@@ -24,7 +24,7 @@ import de.unisaarland.cs.se.selab.environment.incident.Incident
 data class Tile(
     val id: Int,
     val coordinates: Coordinates,
-    val category: TileCategory,
+    var category: TileCategory,
     var soilMoisture: Int,
     val maxSoilMoisture: Int,
     var sunlight: Int = 0, // initialised to 0
