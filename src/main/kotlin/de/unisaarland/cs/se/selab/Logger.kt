@@ -98,7 +98,7 @@ object Logger {
     fun logCloudMovement(cloudID: Cloud, amountFluid: Int, startTileID: Tile, endTileID: Tile) {
         log(
             LogLevel.INFO,
-            "Cloud Movement: Cloud ${cloudID.id} with $amountFluid L water moved" +
+            "Cloud Movement: Cloud ${cloudID.id} with $amountFluid L water moved " +
                 "from tile ${startTileID.id} to tile ${endTileID.id}."
         )
     }
@@ -109,7 +109,7 @@ object Logger {
     fun logCloudMovementSunlight(startTileID: Tile, amountSunlight: Int) {
         log(
             LogLevel.DEBUG,
-            "Cloud Movement: On tile ${startTileID.id}, the amount of sunlight is" +
+            "Cloud Movement: On tile ${startTileID.id}, the amount of sunlight is " +
                 "$amountSunlight."
         )
     }
@@ -127,8 +127,8 @@ object Logger {
     ) {
         log(
             LogLevel.IMPORTANT,
-            "Cloud Union: Clouds ${cloudIDFromTile.id} and" +
-                "${cloudIDMovingToTile.id} united to cloud ${cloudIDNew.id} with $amount L water\n" +
+            "Cloud Union: Clouds ${cloudIDFromTile.id} and " +
+                "${cloudIDMovingToTile.id} united to cloud ${cloudIDNew.id} with $amount L water " +
                 "and duration $duration on tile ${tileID.id}."
         )
     }
@@ -153,7 +153,7 @@ object Logger {
     fun logCloudPosition(cloudID: Cloud, tileID: Tile, amountSunlight: Int) {
         log(
             LogLevel.DEBUG,
-            "Cloud Position: Cloud ${cloudID.id} is on tile ${tileID.id}, where the" +
+            "Cloud Position: Cloud ${cloudID.id} is on tile ${tileID.id}, where the " +
                 "amount of sunlight is $amountSunlight."
         )
     }
@@ -171,7 +171,7 @@ object Logger {
     fun logFarmSowingPlans(farmID: Farm, sowingPlanIDs: SowingPlan) {
         log(
             LogLevel.DEBUG,
-            "Farm: Farm ${farmID.id} has the following active sowing plans it" +
+            "Farm: Farm ${farmID.id} has the following active sowing plans it " +
                 "intends to pursue in this tick: ${sowingPlanIDs.id}."
         )
     }
@@ -182,7 +182,7 @@ object Logger {
     fun logFarmAction(machineID: Machine, actionType: ActionType, tileID: Tile, duration: Int) {
         log(
             LogLevel.IMPORTANT,
-            "Farm Action: Machine ${machineID.id} performs $actionType on" +
+            "Farm Action: Machine ${machineID.id} performs $actionType on " +
                 "tile ${tileID.id} for $duration days."
         )
     }
@@ -193,7 +193,7 @@ object Logger {
     fun logFarmSowing(machineID: Machine, plant: Plant, sowingPlanID: SowingPlan) {
         log(
             LogLevel.IMPORTANT,
-            "Machine $machineID has sowed ${plant.type} according" +
+            "Machine $machineID has sowed ${plant.type} according " +
                 "to sowing plan ${sowingPlanID.id}."
         )
     }
@@ -204,7 +204,7 @@ object Logger {
     fun logFarmHarvest(machineID: Machine, amount: Int, plant: Plant) {
         log(
             LogLevel.IMPORTANT,
-            "Farm Harvest: Machine ${machineID.id} has collected $amount g of" +
+            "Farm Harvest: Machine ${machineID.id} has collected $amount g of " +
                 "${plant.type} harvest."
         )
     }
@@ -215,7 +215,7 @@ object Logger {
     fun logFarmMachineToShed(machineID: Machine, tileID: Tile) {
         log(
             LogLevel.IMPORTANT,
-            "Farm Machine: Machine ${machineID.id} is finished and returns to" +
+            "Farm Machine: Machine ${machineID.id} is finished and returns to " +
                 "the shed at ${tileID.id}."
         )
     }
@@ -226,7 +226,7 @@ object Logger {
     fun logFarmMachineFailedToReturn(machineID: Machine) {
         log(
             LogLevel.IMPORTANT,
-            "Machine ${machineID.id} is finished but failed to" +
+            "Machine ${machineID.id} is finished but failed to " +
                 "return."
         ) // not in logger
     }
@@ -237,7 +237,7 @@ object Logger {
     fun logFarmMachineUnloadInShed(machineID: Machine, amount: Int, plant: Plant) {
         log(
             LogLevel.IMPORTANT,
-            "Farm Machine: Machine ${machineID.id} unloads $amount g of" +
+            "Farm Machine: Machine ${machineID.id} unloads $amount g of " +
                 "${plant.type} harvest in the shed."
         )
     }
@@ -255,7 +255,7 @@ object Logger {
     fun logIncident(incident: Incident, tileIDs: MutableList<Tile>) {
         log(
             LogLevel.IMPORTANT,
-            "Incident: Incident ${incident.getId()} of type ${incident.getIncidentType()}" +
+            "Incident: Incident ${incident.getId()} of type ${incident.getIncidentType()} " +
                 "happened and affected tiles ${tileIDs.map { it.id }}."
         )
     }
