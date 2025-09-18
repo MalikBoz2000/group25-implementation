@@ -1,14 +1,19 @@
 package de.unisaarland.cs.se.selab.farm.action
 
-import de.unisaarland.cs.se.selab.farm.Machine
+import de.unisaarland.cs.se.selab.enums.TileCategory
+import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
 
-/** Harvest action. */
-class Irrigating : Action() {
+/** irrigating action.
+ * (plantation disabled ISN'T irrigated)
+ * (log outside)
+ */
+class Irrigating(tile: Tile) : Action(tile) {
     /**
-     * execute method
+     * execute irrigating
      */
-    override fun execute(machine: Machine, tile: Tile) {
-        // TODO: implement
+    override fun execute() {
+        if (tile.category == TileCategory.PLANTATION && (tile.plant as PlantationPlant).disabled) return
+        tile.soilMoisture = tile.maxSoilMoisture
     }
 }
