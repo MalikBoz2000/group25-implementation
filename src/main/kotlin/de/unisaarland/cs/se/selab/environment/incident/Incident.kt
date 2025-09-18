@@ -15,6 +15,7 @@ abstract class Incident(
     fun getLocation(): Tile = location
     fun getRadius(): Int = radius
     fun getTick(): Int = tick
+    fun getIncidentType(): IncidentType = incidentType
 
     /** command pattern for executing incidents */
     abstract fun execute(): Unit
