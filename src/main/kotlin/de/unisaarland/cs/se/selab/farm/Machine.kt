@@ -1,8 +1,7 @@
 package de.unisaarland.cs.se.selab.farm
-import  de.unisaarland.cs.se.selab.enums.PlantType
-import  de.unisaarland.cs.se.selab.enums.ActionType
-import  de.unisaarland.cs.se.selab.tile.Tile
-
+import de.unisaarland.cs.se.selab.enums.ActionType
+import de.unisaarland.cs.se.selab.enums.PlantType
+import de.unisaarland.cs.se.selab.tile.Tile
 
 /**
  * Represents a machine as in Class diagram
@@ -18,15 +17,16 @@ import  de.unisaarland.cs.se.selab.tile.Tile
  * @param isAvailable Operation availability status
  * @param carriedHarvest Map of carried harvest (PlantType to quantity)
  */
-class Machine(
-    id: Int,
-    possibleActions: Set<ActionType>,
-    possiblePlants: Set<PlantType>,
-    durationPerAction: Int,
-    currentLocation: Tile,
-    brokenUntil: Int,
-    sheds: MutableList<Tile>,
-    isAvailable: Boolean,
-    carriedHarvest: MutableMap<PlantType, Int>
+data class Machine(
+    val id: Int,
+    val name: String,
+    val possibleActions: Set<ActionType>,
+    val possiblePlants: Set<PlantType>,
+    val durationPerAction: Int,
+    var currentLocation: Tile,
+    var homeLocation: Tile,
+    var brokenUntil: Int,
+    val sheds: MutableList<Tile>,
+    var isAvailable: Boolean,
+    var carriedHarvest: MutableMap<PlantType, Int>
 )
-

@@ -1,5 +1,8 @@
 package de.unisaarland.cs.se.selab.farm
 
+import de.unisaarland.cs.se.selab.enums.PlantType
+import de.unisaarland.cs.se.selab.tile.Tile
+
 data class SowingPlan(
     val id: Int,
     val tick: Int,

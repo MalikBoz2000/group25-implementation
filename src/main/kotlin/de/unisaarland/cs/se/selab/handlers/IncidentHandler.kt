@@ -11,7 +11,7 @@ class IncidentHandler(
     fun executeIncident(tick: Int) {
         val incidentsHappening = incidentByTick[tick] ?: return
 
-        incidentsHappening.sortedBy { it.getId() }
+        incidentsHappening.sortedBy { it.id() }
             .forEach { it.execute() } // we call execute based on the incident
     }
 }

@@ -1,14 +1,15 @@
 package de.unisaarland.cs.se.selab.farm.action
 
-import de.unisaarland.cs.se.selab.farm.Machine
+import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
 
-/** Harvest action. */
-class Mowing : Action() {
+/** mowing action. */
+class Mowing(tile: Tile, private val tick: Int) : Action(tile) {
     /**
-     * execute method
+     * execute mowing
      */
-    override fun execute(machine: Machine, tile: Tile) {
-        // TODO: implement
+    override fun execute() {
+        require(tile.plant is PlantationPlant) { "Mowing requires PlantationPlant" }
+        (tile.plant as PlantationPlant).lastMowed = tick
     }
 }
