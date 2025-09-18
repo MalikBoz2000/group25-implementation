@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.handlers
 import  de.unisaarland.cs.se.selab.environment.Cloud
 import  de.unisaarland.cs.se.selab.tile.Tile
+import  de.unisaarland.cs.se.selab.enums.Direction
 
 
 class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
