@@ -18,15 +18,17 @@ import  de.unisaarland.cs.se.selab.tile.Tile
  * @param isAvailable Operation availability status
  * @param carriedHarvest Map of carried harvest (PlantType to quantity)
  */
-class Machine(
+data class Machine(
     val id: Int,
+    val name: String,
     val possibleActions: Set<ActionType>,
     val possiblePlants: Set<PlantType>,
     val durationPerAction: Int,
     var currentLocation: Tile,
+    var homeLocation: Tile,
     var brokenUntil: Int,
     val sheds: MutableList<Tile>,
     var isAvailable: Boolean,
-    val carriedHarvest: MutableMap<PlantType, Int>
+    var carriedHarvest: MutableMap<PlantType, Int>
 )
 

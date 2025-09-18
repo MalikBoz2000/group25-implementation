@@ -96,4 +96,7 @@ object Config {
     const val OCT_SUNLIGHT = 112
     const val NOV_SUNLIGHT = 98
     const val DEC_SUNLIGHT = 84
+
+// penalities
+    const val SOW_PENALITY = 0.8
 }
