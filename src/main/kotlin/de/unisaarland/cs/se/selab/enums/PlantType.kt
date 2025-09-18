@@ -13,18 +13,27 @@ package de.unisaarland.cs.se.selab.enums
  * @property sowingPeriod The list of fortnights (represented as a Tick) in which the plant can be sown.
  */
 enum class PlantType(
-    val requiredMoisture: Int,
-    val optimalSunlight: Int,
+    /* val requiredMoisture: Int,
+    val optimalSunlight: Int, */
     val initialHarvestEstimate: Int,
-    val capabilities: Set<ActionType>,
+    /* val capabilities: Set<ActionType>,
     val harvestPeriod: List<Int>,
     val selfPollination: Boolean,
     val bloomingPeriod: List<Int>,
     val mowingPeriod: List<Int>,
     val cuttingPeriod: List<Int>,
     val sowingPeriod: List<Int>
+     */
 ) {
-    POTATO()
-    // Todo
+    POTATO(1000000),
+    WHEAT(1500000),
+    OAT(1200000),
+    PUMPKIN(500000),
+    APPLE(1700000),
+    ALMOND(800000),
+    CHERRY(1200000),
+    GRAPE(1200000)
 
+
+    fun initialHarvestEstimate(): Int = initialHarvestEstimate
 }

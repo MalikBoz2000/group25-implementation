@@ -1,7 +1,12 @@
 package de.unisaarland.cs.se.selab.handlers
 
 import de.unisaarland.cs.se.selab.core.PathFinder
+import de.unisaarland.cs.se.selab.enums.PlantType
+import de.unisaarland.cs.se.selab.farm.Farm
 import de.unisaarland.cs.se.selab.farm.Machine
+import de.unisaarland.cs.se.selab.farm.action.Task
+import de.unisaarland.cs.se.selab.tile.Tile
+import java.util.PriorityQueue
 
 /**
  * machine handler schedules all machines
@@ -12,7 +17,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
     /**
      * called by farm handler
      */
-    fun tickActions(farm: Farm, allActions: MutableList<Task>) {
+    fun tickActions(farm: Farm, allActions: PriorityQueue<Task>) {
         // TODO: implement
     }
 
@@ -53,11 +58,11 @@ class MachineHandler(private val pathfinder: PathFinder) {
     private fun getOtherTasks(
         machine: Machine,
         pastTask: Task,
-        allActions: MutableList<Task>,
+        allActions: PriorityQueue<Task>,
         remainingDuration: Int
-    ): MutableList<Task> {
+    ): PriorityQueue<Task> {
         // TODO: implement
-        return mutableListOf()
+        return PriorityQueue()
     }
 
     /**

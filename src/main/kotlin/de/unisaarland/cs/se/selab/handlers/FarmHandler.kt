@@ -1,5 +1,9 @@
 package de.unisaarland.cs.se.selab.handlers
 
+import de.unisaarland.cs.se.selab.farm.Farm
+import de.unisaarland.cs.se.selab.farm.action.Task
+import java.util.PriorityQueue
+
 /**
  * farm handler schedules all farms
  */
@@ -18,25 +22,24 @@ class FarmHandler(
     /**
      * Get sowing plans for the given farm at a specific tick.
      */
-    private fun getSowingPlans(tick: Int, farm: Farm): MutableList<Task> {
+    private fun getSowingPlans(tick: Int, farm: Farm): PriorityQueue<Task> {
         // TODO: implement
-        return mutableListOf()
+        return PriorityQueue()
     }
 
     /**
      * Collect all actions of a farm at a specific tick.
      */
-    private fun getActionsOfFarm(tick: Int, farm: Farm): MutableList<Task> {
+    private fun getActionsOfFarm(tick: Int, farm: Farm): PriorityQueue<Task> {
         // TODO: implement
-        return mutableListOf()
+        return PriorityQueue()
     }
 
     /**
      * Merge two task queues into one priority queue.
      */
-    private fun mergeLists(l1: MutableList<Task>, l2: MutableList<Task>): MutableList<Task> {
+    private fun mergeLists(l1: PriorityQueue<Task>, l2: PriorityQueue<Task>): PriorityQueue<Task> {
         // TODO: implement
-        return mutableListOf()
+        return PriorityQueue()
     }
 }
-
