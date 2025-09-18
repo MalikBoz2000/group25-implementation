@@ -255,7 +255,7 @@ object Logger {
     fun logIncident(incident: Incident, tileIDs: MutableList<Tile>) {
         log(
             LogLevel.IMPORTANT,
-            "Incident: Incident ${incident.getId()} of type ${incident.getIncidentType()} " +
+            "Incident: Incident ${incident.id()} of type ${incident.incidentType()} " +
                 "happened and affected tiles ${tileIDs.map { it.id }}."
         )
     }
