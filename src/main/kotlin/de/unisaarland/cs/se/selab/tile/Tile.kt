@@ -1,16 +1,22 @@
 package de.unisaarland.cs.se.selab.tile
+import de.unisaarland.cs.se.selab.enums.ActionType
+import de.unisaarland.cs.se.selab.enums.Direction
+import de.unisaarland.cs.se.selab.enums.PlantType
+import de.unisaarland.cs.se.selab.enums.Shape
+import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.environment.incident.Incident
-import de.unisaarland.cs.se.selab.enums.*
 
-
+/**
+ * building block of map
+ */
 data class Tile(
     val id: Int,
     val coordinates: Coordinates,
-    val category: TileCategory,
+    var category: TileCategory,
     var soilMoisture: Int,
     val maxSoilMoisture: Int,
-    var sunlight: Int = 0,  //initialised to 0
-    val farmId: Int, //val cuz it doesnt change after initialised
+    var sunlight: Int = 0, // initialised to 0
+    val farmId: Int, // val cuz it doesn't change after initialised
     val missedActions: MutableList<ActionType>,
     val incidentsApplied: MutableList<Incident>,
     var airflowDirection: Direction?,
