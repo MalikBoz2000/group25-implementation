@@ -41,8 +41,10 @@ class MachineHandler(private val pathfinder: PathFinder) {
      * lowest duration, lowest id
      */
     private fun getPrioritizedMachine(machines: MutableList<Machine>): Machine? {
-        // TODO: implement
-        return null
+        if (machines.isEmpty()) {
+            return null
+        }
+        return machines.sortedWith(compareBy<Machine> { it.durationPerAction }.thenBy { it.id }).first()
     }
 
     /**
