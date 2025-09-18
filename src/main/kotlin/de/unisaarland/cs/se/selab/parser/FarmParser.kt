@@ -11,7 +11,7 @@ import kotlin.Result
 
 
 
-class FarmParser {
+class FarmParser(data: SimulationData) {
     private val farmById: MutableMap<Int, Farm> = mutableMapOf()
     private val machinesById: MutableMap<Int, Machine> = mutableMapOf()
     private val plansById: MutableMap<Int, SowingPlan> = mutableMapOf()
