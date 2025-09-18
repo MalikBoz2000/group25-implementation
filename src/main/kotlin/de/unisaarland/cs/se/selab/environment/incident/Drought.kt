@@ -29,23 +29,23 @@ class Drought(
             tilesByCoordinates[coordinate]
         }
 
-        val hasFieldOrPlantation = coordinateToTile.any {
+        val affectedCrops = coordinateToTile.filter {
             it.category == TileCategory.FIELD || it.category == TileCategory.PLANTATION
         }
 
-        if (!hasFieldOrPlantation) return
+        if (affectedCrops.isEmpty()) return
 
-        coordinateToTile.forEach {
+        affectedCrops.forEach {
                 tile ->
             if (tile.category == TileCategory.PLANTATION || tile.category == TileCategory.FIELD) {
                 tile.soilMoisture = 0
+                tile.plant?.currentHarvestEstimate = 0
             }
             when (tile.category) {
                 TileCategory.FIELD -> {
                     if (tile.plant is FieldPlant) { // can be removed
                         val field = tile.plant as FieldPlant
                         field.fallowUntil = tick() + (2 * 2) // no idea what should it be
-                        tile.plant?.currentHarvestEstimate = 0
                     }
 
                     tile.plant = null
@@ -55,7 +55,6 @@ class Drought(
                     if (tile.plant is PlantationPlant) {
                         val plantation = tile.plant as PlantationPlant
                         plantation.disabled = true // this tile can't be used for rest simulation
-                        tile.plant?.currentHarvestEstimate = 0
                     }
 
                     tile.plant = null
@@ -66,6 +65,6 @@ class Drought(
                 }
             }
         }
-        Logger.logIncident(this, coordinateToTile.toMutableList())
+        Logger.logIncident(this, affectedCrops.toMutableList())
     }
 }
