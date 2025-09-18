@@ -1,5 +1,7 @@
 package de.unisaarland.cs.se.selab.handlers
 
+import de.unisaarland.cs.se.selab.farm.Farm
+import de.unisaarland.cs.se.selab.farm.action.Task
 import java.util.PriorityQueue
 
 /**
@@ -22,7 +24,7 @@ class FarmHandler(
      */
     private fun getSowingPlans(tick: Int, farm: Farm): PriorityQueue<Task> {
         // TODO: implement
-        return mutableListOf()
+        return PriorityQueue()
     }
 
     /**
@@ -30,7 +32,7 @@ class FarmHandler(
      */
     private fun getActionsOfFarm(tick: Int, farm: Farm): PriorityQueue<Task> {
         // TODO: implement
-        return mutableListOf()
+        return PriorityQueue()
     }
 
     /**
@@ -38,6 +40,6 @@ class FarmHandler(
      */
     private fun mergeLists(l1: PriorityQueue<Task>, l2: PriorityQueue<Task>): PriorityQueue<Task> {
         // TODO: implement
-        return mutableListOf()
+        return PriorityQueue()
     }
 }

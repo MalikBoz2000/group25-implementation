@@ -1,7 +1,11 @@
 package de.unisaarland.cs.se.selab.handlers
 
 import de.unisaarland.cs.se.selab.core.PathFinder
+import de.unisaarland.cs.se.selab.enums.PlantType
+import de.unisaarland.cs.se.selab.farm.Farm
 import de.unisaarland.cs.se.selab.farm.Machine
+import de.unisaarland.cs.se.selab.farm.action.Task
+import de.unisaarland.cs.se.selab.tile.Tile
 import java.util.PriorityQueue
 
 /**
@@ -58,7 +62,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
         remainingDuration: Int
     ): PriorityQueue<Task> {
         // TODO: implement
-        return mutableListOf()
+        return PriorityQueue()
     }
 
     /**
