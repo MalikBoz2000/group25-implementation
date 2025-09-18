@@ -1,7 +1,9 @@
 package de.unisaarland.cs.se.selab
 
+import Parser
 import de.unisaarland.cs.se.selab.core.Simulation
 import de.unisaarland.cs.se.selab.enums.LogLevel
+import de.unisaarland.cs.se.selab.parser.SimulationData
 import kotlin.system.exitProcess
 
 /**

@@ -1,5 +1,20 @@
 package de.unisaarland.cs.se.selab.core
 
+import de.unisaarland.cs.se.selab.handlers.CloudHandler
+import de.unisaarland.cs.se.selab.handlers.EnvironmentHandler
+import de.unisaarland.cs.se.selab.handlers.FarmHandler
+import de.unisaarland.cs.se.selab.handlers.HarvestHandler
+import de.unisaarland.cs.se.selab.handlers.IncidentHandler
+import de.unisaarland.cs.se.selab.handlers.MachineHandler
+import de.unisaarland.cs.se.selab.parser.SimulationData
+
+/**
+ * The main simulation class that runs every aspect of the simulation.
+ *
+ * @property data The simulation data containing all necessary information.
+ * @property maxTicks The maximum number of ticks the simulation will run.
+ * @property startYearTick The starting tick of the year for the simulation.
+ */
 class Simulation(
     private val data: SimulationData,
     private val maxTicks: Int,
@@ -17,24 +32,50 @@ class Simulation(
         Companion.startYearTick = startYearTick
     }
 
+    /**
+     * Companion object to hold static members and methods related to the Simulation class.
+     */
     companion object {
         private var simulationTick: Int = 0
         var startYearTick: Int = 0
 
+        /**
+         * Returns the current year tick of the simulation.
+         *
+         * @return The current year tick (1-24).
+         */
         fun getYearTick(): Int {
-            return (simulationTick + startYearTick - 1) % 24 + 1
+            return (simulationTick + startYearTick - 1) % Config.TOTAL_YEAR_TICKS + 1
         }
     }
 
+    /**
+     * Runs the simulation for the specified number of ticks in [maxTicks].
+     */
     fun run() {
-        // logic
+        while (simulationTick < maxTicks) {
+
+        }
     }
 
+    /**
+     * Returns the current simulation tick.
+     *
+     * @return The current simulation tick.
+     */
     fun currentTick(): Int {
         return simulationTick
     }
 
+    /**
+     * Sets the current simulation tick to the specified value.
+     *
+     * @param tick The tick value to set as the current simulation tick.
+     */
     fun currentTick(tick: Int) = { simulationTick = tick }
 
+    /**
+     * Prints the end statistics of the simulation.
+     */
     fun printEndStats() {}
 }

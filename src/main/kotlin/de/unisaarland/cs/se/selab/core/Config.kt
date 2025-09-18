@@ -1,14 +1,5 @@
 package de.unisaarland.cs.se.selab.core
 
-import de.unisaarland.cs.se.selab.enums.ActionType
-import de.unisaarland.cs.se.selab.farm.action.Action
-import de.unisaarland.cs.se.selab.farm.action.Cutting
-import de.unisaarland.cs.se.selab.farm.action.Harvesting
-import de.unisaarland.cs.se.selab.farm.action.Irrigating
-import de.unisaarland.cs.se.selab.farm.action.Mowing
-import de.unisaarland.cs.se.selab.farm.action.Sowing
-import de.unisaarland.cs.se.selab.farm.action.Weeding
-
 /**
  * Configuration object containing constants and mappings used in the simulation.
  */
@@ -36,19 +27,6 @@ object Config {
         DEC_FN1 to DEC_SUNLIGHT, DEC_FN2 to DEC_SUNLIGHT
     )
 
-    /**
-     * Actions table mapping each [ActionType] to its corresponding [Action] handler instance.
-     */
-    val ACTIONS_TABLE: Map<ActionType, Action> = mapOf(
-        ActionType.HARVESTING to Harvesting(),
-        ActionType.IRRIGATING to Irrigating(),
-        ActionType.MOWING to Mowing(),
-        ActionType.SOWING to Sowing(),
-        ActionType.CUTTING to Cutting(),
-        ActionType.WEEDING to Weeding()
-    )
-
-    // Directions
     const val N = 0
     const val NE = 45
     const val E = 90
@@ -58,7 +36,6 @@ object Config {
     const val W = 270
     const val NW = 315
 
-    // SunlightTable
     const val JAN_FN1 = 1
     const val JAN_FN2 = 2
     const val FEB_FN1 = 3
@@ -97,6 +74,19 @@ object Config {
     const val NOV_SUNLIGHT = 98
     const val DEC_SUNLIGHT = 84
 
-// penalities
-    const val SOW_PENALITY = 0.8
+    const val POTATO_REQUIRED_MOISTURE = 500
+    const val POTATO_OPTIMAL_SUNLIGHT = 130
+    const val POTATO_INITIAL_HARVEST = 1000000
+
+    const val WHEAT_REQUIRED_MOISTURE = 450
+    const val WHEAT_OPTIMAL_SUNLIGHT = 90
+    const val WHEAT_INITIAL_HARVEST = 1500000
+
+    const val OAT_REQUIRED_MOISTURE = 300
+    const val OAT_OPTIMAL_SUNLIGHT = 90
+    const val OAT_INITIAL_HARVEST = 1200000
+
+    const val PUMPKIN_REQUIRED_MOISTURE = 600
+    const val PUMPKIN_OPTIMAL_SUNLIGHT = 120
+    const val PUMPKIN_INITIAL_HARVEST = 500000
 }
