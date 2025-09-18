@@ -1,22 +1,29 @@
 package de.unisaarland.cs.se.selab.environment.incident
 
-import de.unisaarland.cs.se.selab.environment.incident.Incident
+import de.unisaarland.cs.se.selab.Logger
+import de.unisaarland.cs.se.selab.enums.IncidentType
+import de.unisaarland.cs.se.selab.enums.TileCategory
+import de.unisaarland.cs.se.selab.tile.Coordinates
+import de.unisaarland.cs.se.selab.tile.FieldPlant
+import de.unisaarland.cs.se.selab.tile.PlantationPlant
+import de.unisaarland.cs.se.selab.tile.Tile
 
+/** Droughts are incidents that impact a tile and a specified radius
+ around the tile */
 class Drought(
 
-    id : Int ,
-    tick : Int ,
-    location : Tile ,
-    radius : Int ,
-    private val tilesByCoordinates: Map<Coordinates, Tile>
-): Incident(id ,tick ,location ,radius){
+    id: Int,
+    tick: Int,
+    location: Tile,
+    radius: Int,
+    private val tilesByCoordinates: Map<Coordinates, Tile>,
+    incidentType: IncidentType
+) : Incident(id, tick, location, radius, incidentType) {
 
+    override fun execute() {
+        val affectedTile = location().coordinates
 
-    override fun execute(): Unit {
-
-        val affectedTile =  getLocation().coordinates
-
-        val affectedNeighbors = affectedTile.getAdjacents(getRadius()) + affectedTile
+        val affectedNeighbors = affectedTile.getAdjacents(radius()) + affectedTile
 
         val coordinateToTile = affectedNeighbors.mapNotNull { coordinate ->
             tilesByCoordinates[coordinate]
@@ -28,18 +35,16 @@ class Drought(
 
         if (!hasFieldOrPlantation) return
 
-
         coordinateToTile.forEach {
-            tile ->
+                tile ->
             if (tile.category == TileCategory.PLANTATION || tile.category == TileCategory.FIELD) {
                 tile.soilMoisture = 0
-
             }
             when (tile.category) {
                 TileCategory.FIELD -> {
                     if (tile.plant is FieldPlant) {
                         val field = tile.plant as FieldPlant
-                        field.fallowUntil = 4 // no idea what should it be
+                        field.fallowUntil = tick() + (2 * 2) // no idea what should it be
                         tile.plant?.currentHarvestEstimate = 0
                     }
 
@@ -49,7 +54,7 @@ class Drought(
                 TileCategory.PLANTATION -> {
                     if (tile.plant is PlantationPlant) {
                         val plantation = tile.plant as PlantationPlant
-                        plantation.disabled = true   // this tile can't be used for rest simulation
+                        plantation.disabled = true // this tile can't be used for rest simulation
                         tile.plant?.currentHarvestEstimate = 0
                     }
 
@@ -61,11 +66,6 @@ class Drought(
                 }
             }
         }
-        logger.logImportant(
-            "Incident: Incident ${getId()} of type ${IncidentType.DROUGHT} " +
-                    "happened and affected tiles ${coordinateToTile.map { it.id }}"
-        )
-
+        Logger.logIncident(this, coordinateToTile.toMutableList())
     }
-
 }
