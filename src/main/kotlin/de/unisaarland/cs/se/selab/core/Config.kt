@@ -48,6 +48,17 @@ object Config {
         ActionType.WEEDING to Weeding()
     )
 
+    // Directions
+    const val N = 0
+    const val NE = 45
+    const val E = 90
+    const val SE = 135
+    const val S = 180
+    const val SW = 225
+    const val W = 270
+    const val NW = 315
+
+    // SunlightTable
     const val JAN_FN1 = 1
     const val JAN_FN2 = 2
     const val FEB_FN1 = 3

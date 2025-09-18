@@ -2,9 +2,15 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.enums.PlantType
 
-abstract class Plant() {
-    abstract val type: PlantType
-    abstract var currentHarvestEstimate: Int
+/**
+ * Represents farm as in Class diagram.
+ *
+ * @property type A unique integer identifier for each farm.
+ * @property currentHarvestEstimate The unique name of the farm.
 
-    //getters and setters by default for val and var
-}
+ */
+
+abstract class Plant(
+    open val type: PlantType,
+    open var currentHarvestEstimate: Int
+)

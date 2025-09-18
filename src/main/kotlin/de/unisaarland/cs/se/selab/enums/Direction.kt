@@ -1,17 +1,20 @@
 package de.unisaarland.cs.se.selab.enums
+import de.unisaarland.cs.se.selab.core.Config
 
-enum class Direction (private val angle: Int) {
-
-    N(0),
-    NE(45),
-    E(90),
-    SE(135),
-    S(180),
-    SW(225),
-    W(270),
-    NW(315) ;
-
-    fun angle(): Int = angle
-
-
+/**
+ * Represents the eight cardinal and intercardinal directions with their corresponding angles.
+ *
+ * This enum class provides a clear and type-safe way to handle direction values.
+ *
+ * @property angle The angle in degrees (0-360) corresponding to the direction.
+ */
+enum class Direction(val angle: Int) {
+    N(Config.N),
+    NE(Config.NE),
+    E(Config.E),
+    SE(Config.SE),
+    S(Config.S),
+    SW(Config.SW),
+    W(Config.W),
+    NW(Config.NW),
 }
