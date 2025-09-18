@@ -17,52 +17,80 @@ enum class PlantType(
     val requiredMoisture: Int,
     val optimalSunlight: Int,
     val initialHarvestEstimate: Int,
-    val harvestPeriod: IntRange,
+    val harvestPeriod: List<Int> = emptyList(),
     val selfPollination: Boolean = false,
-    val bloomingPeriod: IntRange = IntRange.EMPTY,
-    val mowingPeriod: IntRange = IntRange.EMPTY,
-    val cuttingPeriod: IntRange = IntRange.EMPTY,
-    val sowingPeriod: IntRange = IntRange.EMPTY,
+    val bloomingPeriod: List<Int> = (Config.JAN_FN1..Config.DEC_FN2).toList(),
+    val mowingPeriod: List<Int> = emptyList(),
+    val cuttingPeriod: List<Int> = emptyList(),
+    val sowingPeriod: List<Int> = emptyList(),
 ) {
     POTATO(
         requiredMoisture = Config.POTATO_REQUIRED_MOISTURE,
         optimalSunlight = Config.POTATO_OPTIMAL_SUNLIGHT,
         initialHarvestEstimate = Config.POTATO_INITIAL_HARVEST,
-        harvestPeriod = Config.SEP_FN1..Config.OCT_FN2,
-        bloomingPeriod = Config.JUN_FN1..Config.JUL_FN1,
-        sowingPeriod = Config.APR_FN1..Config.MAY_FN2
+        harvestPeriod = (Config.SEP_FN1..Config.OCT_FN2).toList(),
+        bloomingPeriod = (Config.JUN_FN1..Config.JUL_FN1).toList(),
+        sowingPeriod = (Config.APR_FN1..Config.MAY_FN2).toList()
     ),
     WHEAT(
         requiredMoisture = Config.WHEAT_REQUIRED_MOISTURE,
         optimalSunlight = Config.WHEAT_OPTIMAL_SUNLIGHT,
         initialHarvestEstimate = Config.WHEAT_INITIAL_HARVEST,
-        harvestPeriod = Config.JUN_FN1..Config.JUL_FN1,
-        bloomingPeriod = Config.MAY_FN1..Config.MAY_FN1,
+        harvestPeriod = (Config.JUN_FN1..Config.JUL_FN1).toList(),
+        bloomingPeriod = (Config.MAY_FN1..Config.MAY_FN1).toList(),
         selfPollination = true,
-        sowingPeriod = Config.OCT_FN1..Config.OCT_FN2
+        sowingPeriod = (Config.OCT_FN1..Config.OCT_FN2).toList()
     ),
     OAT(
         requiredMoisture = Config.OAT_REQUIRED_MOISTURE,
         optimalSunlight = Config.OAT_OPTIMAL_SUNLIGHT,
         initialHarvestEstimate = Config.OAT_INITIAL_HARVEST,
-        harvestPeriod = Config.JUL_FN1..Config.AUG_FN2,
+        harvestPeriod = (Config.JUL_FN1..Config.AUG_FN2).toList(),
         selfPollination = true,
-        bloomingPeriod = Config.,
-        sowingPeriod = Config.MAR_FN1..Config.MAR_FN1
+        sowingPeriod = (Config.MAR_FN1..Config.MAR_FN1).toList()
     ),
     PUMPKIN(
         requiredMoisture = Config.PUMPKIN_REQUIRED_MOISTURE,
         optimalSunlight = Config.PUMPKIN_OPTIMAL_SUNLIGHT,
         initialHarvestEstimate = Config.PUMPKIN_INITIAL_HARVEST,
-        harvestPeriod = Config.OCT_FN1..Config.OCT_FN2,
-        bloomingPeriod = Config.JUL_FN1..Config.AUG_FN2,
-        sowingPeriod = Config.MAY_FN2..Config.JUN_FN2
+        harvestPeriod = (Config.SEP_FN1..Config.OCT_FN2).toList(),
+        bloomingPeriod = (Config.AUG_FN1..Config.AUG_FN2).toList(),
+        sowingPeriod = (Config.MAY_FN2..Config.JUN_FN2).toList()
     ),
-    APPLE(1700000),
-    ALMOND(800000),
-    CHERRY(1200000),
-    GRAPE(1200000);
-
-
-    fun initialHarvestEstimate(): Int = initialHarvestEstimate
+    APPLE(
+        requiredMoisture = Config.APPLE_REQUIRED_MOISTURE,
+        optimalSunlight = Config.APPLE_OPTIMAL_SUNLIGHT,
+        initialHarvestEstimate = Config.APPLE_INITIAL_HARVEST,
+        harvestPeriod = (Config.SEP_FN1..Config.OCT_FN1).toList(),
+        bloomingPeriod = (Config.APR_FN2..Config.MAY_FN1).toList(),
+        cuttingPeriod = (Config.NOV_FN1..Config.NOV_FN2).toList(),
+        mowingPeriod = listOf(Config.JUN_FN1, Config.SEP_FN1)
+    ),
+    ALMOND(
+        requiredMoisture = Config.ALMOND_REQUIRED_MOISTURE,
+        optimalSunlight = Config.ALMOND_OPTIMAL_SUNLIGHT,
+        initialHarvestEstimate = Config.ALMOND_INITIAL_HARVEST,
+        harvestPeriod = (Config.AUG_FN2..Config.OCT_FN1).toList(),
+        bloomingPeriod = (Config.FEB_FN2..Config.MAR_FN1).toList(),
+        cuttingPeriod = (Config.NOV_FN1..Config.SEP_FN2).toList(),
+        mowingPeriod = listOf(Config.JUN_FN1, Config.SEP_FN1)
+    ),
+    CHERRY(
+        requiredMoisture = Config.CHERRY_REQUIRED_MOISTURE,
+        optimalSunlight = Config.CHERRY_OPTIMAL_SUNLIGHT,
+        initialHarvestEstimate = Config.CHERRY_INITIAL_HARVEST,
+        harvestPeriod = (Config.JUN_FN2..Config.JUL_FN2).toList(),
+        bloomingPeriod = (Config.APR_FN2..Config.MAY_FN1).toList(),
+        cuttingPeriod = (Config.NOV_FN1..Config.FEB_FN2).toList(),
+        mowingPeriod = listOf(Config.JUN_FN1)
+    ),
+    GRAPE(
+        requiredMoisture = Config.GRAPE_REQUIRED_MOISTURE,
+        optimalSunlight = Config.GRAPE_OPTIMAL_SUNLIGHT,
+        initialHarvestEstimate = Config.GRAPE_INITIAL_HARVEST,
+        harvestPeriod = listOf(Config.SEP_FN1),
+        bloomingPeriod = (Config.JUN_FN2..Config.JUL_FN1).toList(),
+        cuttingPeriod = listOf(Config.JUL_FN2, Config.AUG_FN1, Config.AUG_FN2),
+        mowingPeriod = listOf(Config.APR_FN1, Config.JUL_FN1)
+    );
 }
