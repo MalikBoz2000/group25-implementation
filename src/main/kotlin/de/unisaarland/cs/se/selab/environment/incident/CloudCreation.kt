@@ -52,14 +52,11 @@ class CloudCreation(
                 if (this.duration == -1 && existingCloud.duration == -1) {
                     // both are unlimited
                     existingCloud.duration = -1
-
                 } else if (this.duration == -1) {
                     // new cloud duration is unlimited so we keep the old duration
-
                 } else if (existingCloud.duration == -1) {
                     // old cloud duration is unlimited
                     existingCloud.duration = this.duration
-
                 } else {
                     // both are limited we take the minimum
                     existingCloud.duration = minOf(this.duration, existingCloud.duration)
