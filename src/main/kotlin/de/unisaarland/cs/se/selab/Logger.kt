@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab
 import de.unisaarland.cs.se.selab.enums.ActionType
 import de.unisaarland.cs.se.selab.enums.LogLevel
+import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.environment.Cloud
 import de.unisaarland.cs.se.selab.environment.incident.Incident
 import de.unisaarland.cs.se.selab.farm.Farm
@@ -190,11 +191,11 @@ object Logger {
     /**
      * Logs sowing performed by a machine.
      */
-    fun logFarmSowing(machineID: Machine, plant: Plant, sowingPlanID: SowingPlan) {
+    fun logFarmSowing(machineID: Machine, plant: PlantType, sowingPlanID: Int) {
         log(
             LogLevel.IMPORTANT,
-            "Machine $machineID has sowed ${plant.type} according " +
-                "to sowing plan ${sowingPlanID.id}."
+            "Machine ${machineID.id} has sowed $plant according " +
+                "to sowing plan $sowingPlanID."
         )
     }
 

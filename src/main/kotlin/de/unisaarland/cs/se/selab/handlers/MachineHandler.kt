@@ -1,5 +1,6 @@
 package de.unisaarland.cs.se.selab.handlers
 
+import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.core.PathFinder
 import de.unisaarland.cs.se.selab.enums.ActionType
 import de.unisaarland.cs.se.selab.enums.PlantType
@@ -25,7 +26,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
     /**
      * called by farm handler
      */
-    fun tickActions(farm: Farm, allActions: PriorityQueue<Task>) {
+    fun tickActions(farm: Farm, allActions: PriorityQueue<Task>, tick: Int) {
         // TODO: implement
     }
 
@@ -58,8 +59,13 @@ class MachineHandler(private val pathfinder: PathFinder) {
     /**
      * perform action using machine
      */
-    private fun performAction(machine: Machine, task: Task) {
-        // TODO: implement
+    private fun performAction(machine: Machine, task: Task, tick: Int) {
+        val currentAction = createAction(machine, tick, task)
+        Logger.logFarmAction(machine, task.actionType, task.tile, machine.durationPerAction)
+        if (task.actionType == ActionType.SOWING) {
+            Logger.logFarmSowing(machine, task.plantType, task.sowingPlan)
+        }
+        currentAction.execute()
     }
 
     /**

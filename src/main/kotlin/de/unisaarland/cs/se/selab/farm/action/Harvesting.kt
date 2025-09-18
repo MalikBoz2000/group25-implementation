@@ -1,5 +1,6 @@
 package de.unisaarland.cs.se.selab.farm.action
 
+import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.farm.Machine
 import de.unisaarland.cs.se.selab.tile.FieldPlant
@@ -15,7 +16,7 @@ class Harvesting(tile: Tile, private val machine: Machine, private val tick: Int
 
         val type = plant.type
         val amount = plant.currentHarvestEstimate
-
+        Logger.logFarmHarvest(machine, amount, plant)
         machine.carriedHarvest[type] =
             machine.carriedHarvest.getOrDefault(type, 0) + amount
 
