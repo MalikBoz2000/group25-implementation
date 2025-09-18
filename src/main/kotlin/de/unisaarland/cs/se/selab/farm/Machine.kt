@@ -19,14 +19,14 @@ import  de.unisaarland.cs.se.selab.tile.Tile
  * @param carriedHarvest Map of carried harvest (PlantType to quantity)
  */
 class Machine(
-    id: Int,
-    possibleActions: Set<ActionType>,
-    possiblePlants: Set<PlantType>,
-    durationPerAction: Int,
-    currentLocation: Tile,
-    brokenUntil: Int,
-    sheds: MutableList<Tile>,
-    isAvailable: Boolean,
-    carriedHarvest: MutableMap<PlantType, Int>
+    val id: Int,
+    val possibleActions: Set<ActionType>,
+    val possiblePlants: Set<PlantType>,
+    val durationPerAction: Int,
+    var currentLocation: Tile,
+    var brokenUntil: Int,
+    val sheds: MutableList<Tile>,
+    var isAvailable: Boolean,
+    val carriedHarvest: MutableMap<PlantType, Int>
 )
 
