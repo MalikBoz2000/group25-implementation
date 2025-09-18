@@ -42,7 +42,7 @@ class Drought(
             }
             when (tile.category) {
                 TileCategory.FIELD -> {
-                    if (tile.plant is FieldPlant) {
+                    if (tile.plant is FieldPlant) { // can be removed
                         val field = tile.plant as FieldPlant
                         field.fallowUntil = tick() + (2 * 2) // no idea what should it be
                         tile.plant?.currentHarvestEstimate = 0

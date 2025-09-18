@@ -58,7 +58,7 @@ class AnimalAttack(
         if (plant is PlantationPlant) {
             when (plant.type) {
                 PlantType.APPLE, PlantType.ALMOND, PlantType.CHERRY -> {
-                    plant.lastMowed = Simulation.getYearTick()
+                    plant.lastMowed = tick() + 1
                 }
                 else -> {
                     // GRAPE or others → harvest effect handled later in HarvestHandler
