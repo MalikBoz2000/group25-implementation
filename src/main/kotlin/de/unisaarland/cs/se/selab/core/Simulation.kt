@@ -1,5 +1,6 @@
 package de.unisaarland.cs.se.selab.core
 
+import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.handlers.CloudHandler
 import de.unisaarland.cs.se.selab.handlers.EnvironmentHandler
 import de.unisaarland.cs.se.selab.handlers.FarmHandler
@@ -23,7 +24,7 @@ class Simulation(
     val environmentHandler: EnvironmentHandler = EnvironmentHandler(data.tilesById)
     val incidentHandler: IncidentHandler = IncidentHandler(data.incidentsByTick)
     val cloudHandler: CloudHandler = CloudHandler(data.cloudsById)
-    val pathFinder: PathFinder = PathFinder(data)
+    val pathFinder: PathFinder = PathFinder(data.tilesByCoordinates)
     val machineHandler: MachineHandler = MachineHandler(pathFinder)
     val farmHandler: FarmHandler = FarmHandler(data.farmsById, machineHandler)
     val harvestHandler: HarvestHandler = HarvestHandler(data.tilesById)
@@ -53,8 +54,12 @@ class Simulation(
      * Runs the simulation for the specified number of ticks in [maxTicks].
      */
     fun run() {
-        while (simulationTick < maxTicks) {
+        Logger.logSimulationStart(getYearTick())
 
+        while (simulationTick < maxTicks) {
+            Logger.logSimulationTick(simulationTick, getYearTick())
+
+            simulationTick++
         }
     }
 
@@ -77,5 +82,7 @@ class Simulation(
     /**
      * Prints the end statistics of the simulation.
      */
-    fun printEndStats() {}
+    fun printEndStats() {
+        Logger.logSimulationEnded(simulationTick)
+    }
 }

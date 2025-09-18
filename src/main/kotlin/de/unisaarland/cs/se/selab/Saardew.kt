@@ -1,9 +1,11 @@
 package de.unisaarland.cs.se.selab
 
-import Parser
+import de.unisaarland.cs.se.selab.core.Config
 import de.unisaarland.cs.se.selab.core.Simulation
 import de.unisaarland.cs.se.selab.enums.LogLevel
+import de.unisaarland.cs.se.selab.parser.Parser
 import de.unisaarland.cs.se.selab.parser.SimulationData
+import java.io.File
 import kotlin.system.exitProcess
 
 /**
@@ -11,7 +13,7 @@ import kotlin.system.exitProcess
  *
  *
  */
-class Main {
+class Saardew {
     private fun printHelp() {
         println(
             """
@@ -26,10 +28,15 @@ class Main {
             Optional parameters:
             --start_year_tick <year>    Start year tick (default: 1)
             --help                      Show this help message
-        """.trimIndent()
+            """.trimIndent()
         )
     }
 
+    /**
+     * Main function to start the simulation.
+     *
+     * @param args Command line arguments.
+     */
     fun main(args: Array<String>) {
         if ("--help" in args) {
             printHelp()
@@ -47,7 +54,7 @@ class Main {
         val farmsFile = allArgs["--farms"] ?: error("Missing required argument: --farms <path>")
         val scenarioFile = allArgs["--scenario"] ?: error("Missing required argument: --scenario <path>")
         val maxTicks = allArgs["--ticks"]?.toIntOrNull() ?: error("Missing required argument: --maxTicks <amount>")
-        require(maxTicks in 1..1000) { "maxTicks must be between 1 and 1000" }
+        require(maxTicks in 1..Config.MAX_TICKS_POSSIBLE) { "maxTicks must be between 1 and 1000" }
         val logLevel = allArgs["--logLevel"] ?: error("Missing required argument: --logLevel <level>")
         require(LogLevel.exists(logLevel)) { "logLevel does not exist" }
 
@@ -56,13 +63,16 @@ class Main {
         fileNames.add(scenarioFile)
 
         val startYearTick = allArgs["--start_year_tick"]?.toIntOrNull() ?: 1
-        require(startYearTick in 1..24) { "startYearTick must be between 1 and 24" }
+        require(startYearTick in 1..Config.TOTAL_YEAR_TICKS) { "startYearTick must be between 1 and 24" }
 
         val output = allArgs["--output"] ?: "stdout"
 
+        // The first param should be a PrintStream cause stdout would mean using System.out
+        Logger.init(File(output), LogLevel.valueOf(logLevel.uppercase()))
+
         val data = SimulationData()
-        val parser = Parser(data)
-        parser.parse(fileNames)
+        val mainParser = Parser()
+        mainParser.parse(fileNames)
 
         // Still a lot to do
         val simulation = Simulation(data, maxTicks, startYearTick)

@@ -3,6 +3,8 @@ package de.unisaarland.cs.se.selab.enums
 import de.unisaarland.cs.se.selab.core.Config
 
 /**
+ * Represents different types of plants with their specific properties.
+ *
  * @property requiredMoisture The required moisture level for optimal growth.
  * @property optimalSunlight The amount of sunlight (in hours) needed for optimal growth.
  * @property initialHarvestEstimate An estimation of the initial harvest yield for the plant.
@@ -92,5 +94,5 @@ enum class PlantType(
         bloomingPeriod = (Config.JUN_FN2..Config.JUL_FN1).toList(),
         cuttingPeriod = listOf(Config.JUL_FN2, Config.AUG_FN1, Config.AUG_FN2),
         mowingPeriod = listOf(Config.APR_FN1, Config.JUL_FN1)
-    );
+    )
 }

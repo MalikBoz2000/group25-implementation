@@ -10,6 +10,11 @@ object Config {
     const val TOTAL_YEAR_TICKS: Int = 24
 
     /**
+     * Maximum number of ticks possible in the simulation.
+     */
+    const val MAX_TICKS_POSSIBLE: Int = 1000
+
+    /**
      * Sunlight hours per tick table mapping each tick in a year (0-23) to its corresponding sunlight hours.
      */
     val SUNLIGHT_TABLE: Map<Int, Int> = mapOf(

@@ -19,10 +19,11 @@ class PathFinder(val tilesByCoordinates: Map<Coordinates, Tile>) {
      * @return a list of [Tile]s representing the path from start to end, or an empty list if no path exists
      */
     fun findPath(start: Tile, end: Tile, isValid: (Tile) -> Boolean): List<Tile> {
+        if (!isValid(start)) return emptyList()
+
         val queue = LinkedList<MutableList<Tile>>()
         val visited = mutableSetOf<Tile>()
 
-        if (!isValid(start)) return emptyList()
         queue.add(mutableListOf(start))
         visited.add(start)
 
@@ -32,13 +33,12 @@ class PathFinder(val tilesByCoordinates: Map<Coordinates, Tile>) {
 
             if (current == end) return path
 
-            current.neighbors.values.forEach {
-                if (it !in visited && isValid(it)) {
+            current.neighbors.values
+                .filter { it !in visited && isValid(it) }
+                .forEach {
                     visited.add(it)
-                    val newPath = path.toMutableList().apply { add(it) }
-                    queue.add(newPath)
+                    queue.add(path.toMutableList().apply { add(it) })
                 }
-            }
         }
         return emptyList()
     }
