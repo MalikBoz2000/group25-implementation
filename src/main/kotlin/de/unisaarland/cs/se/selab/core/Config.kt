@@ -105,4 +105,7 @@ object Config {
     const val GRAPE_REQUIRED_MOISTURE = 250
     const val GRAPE_OPTIMAL_SUNLIGHT = 150
     const val GRAPE_INITIAL_HARVEST = 1200000
+
+    /**max move that a cloud can do then stops and dissipate */
+    const val MAX_MOVES_CLOUD = 10
 }
