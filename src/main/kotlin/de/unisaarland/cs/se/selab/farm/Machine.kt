@@ -1,8 +1,7 @@
 package de.unisaarland.cs.se.selab.farm
-import  de.unisaarland.cs.se.selab.enums.PlantType
-import  de.unisaarland.cs.se.selab.enums.ActionType
-import  de.unisaarland.cs.se.selab.tile.Tile
-
+import de.unisaarland.cs.se.selab.enums.ActionType
+import de.unisaarland.cs.se.selab.enums.PlantType
+import de.unisaarland.cs.se.selab.tile.Tile
 
 /**
  * Represents a machine as in Class diagram
@@ -31,4 +30,3 @@ data class Machine(
     var isAvailable: Boolean,
     var carriedHarvest: MutableMap<PlantType, Int>
 )
-
