@@ -1,5 +1,9 @@
 package de.unisaarland.cs.se.selab.tile
-import de.unisaarland.cs.se.selab.enums.*
+import de.unisaarland.cs.se.selab.enums.ActionType
+import de.unisaarland.cs.se.selab.enums.Direction
+import de.unisaarland.cs.se.selab.enums.PlantType
+import de.unisaarland.cs.se.selab.enums.Shape
+import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.environment.incident.Incident
 
 /**
@@ -24,7 +28,7 @@ import de.unisaarland.cs.se.selab.environment.incident.Incident
 data class Tile(
     val id: Int,
     val coordinates: Coordinates,
-    var category: TileCategory,
+    var category: TileCategory, // needs to be var, as it can be changed by the City Expansion
     var soilMoisture: Int,
     val maxSoilMoisture: Int,
     var sunlight: Int = 0, // initialised to 0
@@ -36,5 +40,5 @@ data class Tile(
     val possiblePlants: Set<PlantType>,
     val shed: Boolean = false,
     val shape: Shape,
-    val neighbors: MutableMap<Direction, Tile> = mutableMapOf(),
+    var neighbors: MutableMap<Direction, Tile> = mutableMapOf(),
 )

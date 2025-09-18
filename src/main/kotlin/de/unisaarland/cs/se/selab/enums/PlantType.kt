@@ -16,14 +16,14 @@ enum class PlantType(
     /* val requiredMoisture: Int,
     val optimalSunlight: Int, */
     val initialHarvestEstimate: Int,
-    /* val capabilities: Set<ActionType>,
+    val capabilities: Set<ActionType>,
     val harvestPeriod: List<Int>,
     val selfPollination: Boolean,
     val bloomingPeriod: List<Int>,
     val mowingPeriod: List<Int>,
     val cuttingPeriod: List<Int>,
     val sowingPeriod: List<Int>
-     */
+
 ) {
     POTATO(1000000),
     WHEAT(1500000),
