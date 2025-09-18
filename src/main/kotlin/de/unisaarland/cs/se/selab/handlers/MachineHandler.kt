@@ -1,10 +1,18 @@
 package de.unisaarland.cs.se.selab.handlers
 
 import de.unisaarland.cs.se.selab.core.PathFinder
+import de.unisaarland.cs.se.selab.enums.ActionType
 import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.farm.Farm
 import de.unisaarland.cs.se.selab.farm.Machine
+import de.unisaarland.cs.se.selab.farm.action.Action
+import de.unisaarland.cs.se.selab.farm.action.Cutting
+import de.unisaarland.cs.se.selab.farm.action.Harvesting
+import de.unisaarland.cs.se.selab.farm.action.Irrigating
+import de.unisaarland.cs.se.selab.farm.action.Mowing
+import de.unisaarland.cs.se.selab.farm.action.Sowing
 import de.unisaarland.cs.se.selab.farm.action.Task
+import de.unisaarland.cs.se.selab.farm.action.Weeding
 import de.unisaarland.cs.se.selab.tile.Tile
 import java.util.PriorityQueue
 
@@ -71,7 +79,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
      * move machine to location
      */
     private fun move(machine: Machine, tile: Tile) {
-        // TODO: implement
+        machine.currentLocation = tile
     }
 
     /**
@@ -96,5 +104,38 @@ class MachineHandler(private val pathfinder: PathFinder) {
     private fun returnToHome(machine: Machine, tile: Tile): Boolean {
         // TODO: implement
         return false
+    }
+
+    /**
+     * creates the action
+     */
+    private fun createAction(machine: Machine, tick: Int, task: Task): Action {
+        val act: Action
+        when (task.actionType) {
+            ActionType.HARVESTING -> {
+                act = Harvesting(task.tile, machine, tick)
+            }
+
+            ActionType.MOWING -> {
+                act = Mowing(task.tile, tick)
+            }
+
+            ActionType.WEEDING -> {
+                act = Weeding(task.tile, tick)
+            }
+
+            ActionType.CUTTING -> {
+                act = Cutting(task.tile, tick)
+            }
+
+            ActionType.IRRIGATING -> {
+                act = Irrigating(task.tile)
+            }
+
+            ActionType.SOWING -> {
+                act = Sowing(task.tile, task.plantType, tick)
+            }
+        }
+        return act
     }
 }
