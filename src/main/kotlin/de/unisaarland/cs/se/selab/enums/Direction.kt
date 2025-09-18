@@ -16,5 +16,22 @@ enum class Direction(val angle: Int) {
     S(Config.S),
     SW(Config.SW),
     W(Config.W),
-    NW(Config.NW),
+    NW(Config.NW);
+
+    /**
+     * Companion object containing utility functions for the Direction enum.
+     *
+     * Currently provides:
+     * - [fromDegrees]: get the Direction corresponding to a given angle in degrees.
+     */
+    companion object {
+        /**
+         * Returns the Direction corresponding to the given angle in degrees.
+         * Returns null if no matching Direction exists.
+         *
+         * @param degrees the angle in degrees
+         * @return the matching Direction or null
+         */
+        fun fromDegrees(degrees: Int): Direction? = values().find { it.angle == degrees }
+    }
 }
