@@ -47,38 +47,50 @@ class Drought(
             it.category == TileCategory.FIELD || it.category == TileCategory.PLANTATION
         }
 
-        if (affectedCrops.isEmpty()) return
-
-        affectedCrops.forEach {
-                tile ->
-            if (tile.category == TileCategory.PLANTATION || tile.category == TileCategory.FIELD) {
-                tile.soilMoisture = 0
-                tile.plant?.currentHarvestEstimate = 0
-            }
-            when (tile.category) {
-                TileCategory.FIELD -> {
-                    if (tile.plant is FieldPlant) { // can be removed
-                        val field = tile.plant as FieldPlant
-                        field.fallowUntil = tick() + Config.FALLOW_TIME // no idea what should it be
-                    }
-
-                    tile.plant = null
-                }
-
-                TileCategory.PLANTATION -> {
-                    if (tile.plant is PlantationPlant) {
-                        val plantation = tile.plant as PlantationPlant
-                        plantation.disabled = true // this tile can't be used for rest simulation
-                    }
-
-                    tile.plant = null
-                }
-
-                else -> {
-                    // do nothing for VILLAGE, FOREST, MEADOW , ROAD and FARMSTEAD
-                }
-            }
+        if (affectedCrops.isEmpty()) {
+            Logger.logIncident(this, mutableListOf())
+            return
         }
-        Logger.logIncident(this, affectedCrops.toMutableList())
+
+        val changedTiles = mutableSetOf<Tile>() // we only collect tiles that actually changed
+
+        affectedCrops.forEach { tile ->
+            val changed = when (tile.category) {
+                TileCategory.FIELD -> applyDroughtToField(tile)
+                TileCategory.PLANTATION -> applyDroughtToPlantation(tile)
+                else -> false
+            }
+            if (changed) changedTiles.add(tile)
+        }
+
+        Logger.logIncident(this, changedTiles.toMutableList())
+    }
+    private fun applyDroughtToField(tile: Tile): Boolean {
+        if (tile.plant == null && tile.soilMoisture == 0) return false
+
+        tile.soilMoisture = 0
+        tile.plant?.currentHarvestEstimate = 0
+
+        if (tile.plant is FieldPlant) {
+            val field = tile.plant as FieldPlant
+            field.fallowUntil = tick() + Config.FALLOW_TIME
+        }
+
+        tile.plant = null
+        return true
+    }
+
+    private fun applyDroughtToPlantation(tile: Tile): Boolean {
+        if (tile.plant !is PlantationPlant) {
+            return false
+        }
+        val plantation = tile.plant as PlantationPlant
+        if (plantation.disabled) return false
+
+        tile.soilMoisture = 0
+        tile.plant?.currentHarvestEstimate = 0
+        plantation.disabled = true
+        tile.plant = null
+        return true
     }
 }
