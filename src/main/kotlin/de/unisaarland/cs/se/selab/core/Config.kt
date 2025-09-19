@@ -119,4 +119,6 @@ object Config {
 
     /** fallow time after harvesting */
     const val FALLOW_TIME = 4
+
+    const val DAYS_IN_TICK = 14
 }

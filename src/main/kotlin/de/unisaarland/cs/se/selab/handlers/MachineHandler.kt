@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.handlers
 
 import de.unisaarland.cs.se.selab.Logger
+import de.unisaarland.cs.se.selab.core.Config.DAYS_IN_TICK
 import de.unisaarland.cs.se.selab.core.PathFinder
 import de.unisaarland.cs.se.selab.enums.ActionType
 import de.unisaarland.cs.se.selab.enums.PlantType
@@ -28,14 +29,67 @@ class MachineHandler(private val pathfinder: PathFinder) {
      * called by farm handler
      */
     fun tickActions(farm: Farm, allActions: PriorityQueue<Task>, tick: Int) {
-        // TODO: implement
+        val availableMachines = farm.machines
+        var possibleMachines = mutableListOf<Machine>()
+
+        while (allActions.isNotEmpty()) {
+            var remainingDuration = DAYS_IN_TICK
+            val currentTask = allActions.peek()
+            val m1 = getPossibleMachine(availableMachines, currentTask, remainingDuration, pathfinder)
+            if (m1 == null) {
+                allActions.poll()
+                continue
+            }
+
+            possibleMachines.remove(m1)
+            move(m1, currentTask.tile)
+            performAction(m1, currentTask, tick)
+            remainingDuration -= m1.durationPerAction
+
+            if (currentTask.actionType == ActionType.SOWING) {
+                removeSowingPlan(farm, currentTask.sowingPlan, tick)
+            }
+
+            allActions.poll()
+            val otherTasks = getOtherTasks(m1, currentTask, allActions, remainingDuration)
+            for (task in otherTasks) {
+                move(m1, task.tile)
+                performAction(m1, task, tick)
+                remainingDuration -= m1.durationPerAction
+                allActions.remove(task)
+            }
+
+            val shed = findShedToReturn(m1)
+            if (shed != null) {
+                returnToHome(m1, shed)
+                Logger.logFarmMachineToShed(m1, shed)
+            }
+            else {
+                Logger.logFarmMachineFailedToReturn(m1)
+            }
+    // unload harvest remaining
+        }
     }
+
+    /**
+     * helper to remove sowing plan from the farm
+     */
+    private fun removeSowingPlan(farm: Farm, planId: Int, currentTick: Int) {
+        val ticksToCheck = farm.sowingPlans.keys.filter { it <= currentTick }
+        for (tick in ticksToCheck) {
+            farm.sowingPlans[tick]?.removeIf { it.id == planId }
+            if (farm.sowingPlans[tick].isNullOrEmpty()) {
+                farm.sowingPlans.remove(tick)
+            }
+        }
+    }
+
 
     /**
      * getting possible machine for that task
      */
-    private fun getPossibleMachine(machines: MutableList<Machine>, task: Task, remainingDuration: Int): Machine? {
-        // TODO: implement
+    private fun getPossibleMachine(machines: MutableList<Machine>, task: Task, remainingDuration: Int, pathfinder: PathFinder): Machine? {
+        // TODO: implement, dont forget to call getPrioritizedMachine() at the end of this function
         return null
     }
 
@@ -46,7 +100,8 @@ class MachineHandler(private val pathfinder: PathFinder) {
         machine: Machine,
         task: Task,
         remainingDur: Int,
-        start: Tile = machine.currentLocation
+        start: Tile = machine.currentLocation,
+        pathfinder: PathFinder
     ): Boolean {
         // TODO: implement
         return false
