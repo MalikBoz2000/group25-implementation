@@ -232,9 +232,15 @@ class MachineHandler(private val pathfinder: PathFinder) {
     /**
      * return machine to home
      */
-    private fun returnToHome(machine: Machine, tile: Tile): Boolean {
-        // TODO: implement
-        return false
+    private fun returnToHome(machine: Machine, tile: Tile, farm: Farm): Boolean {
+        move(machine, tile)
+
+        if (machine.carriedHarvest.isNotEmpty()) {
+            unloadStorage(machine, farm)
+        }
+
+        machine.isAvailable = true
+        return true
     }
 
     /**
