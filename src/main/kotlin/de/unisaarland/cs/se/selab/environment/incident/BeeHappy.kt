@@ -72,7 +72,7 @@ class BeeHappy(
         if (plant.type.selfPollination) return false // if self_pollination is true then no need for BEE_HAPPY
 
         // must be in blooming period now
-        return yearTick in plant.type.bloomingPeriod
+        return yearTick in plant.type.periods.blooming
     }
 
     /**
