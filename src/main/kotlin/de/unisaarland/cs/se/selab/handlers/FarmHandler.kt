@@ -2,8 +2,11 @@ package de.unisaarland.cs.se.selab.handlers
 
 import de.unisaarland.cs.se.selab.core.Simulation
 import de.unisaarland.cs.se.selab.enums.ActionType
+import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.farm.Farm
 import de.unisaarland.cs.se.selab.farm.action.Task
+import de.unisaarland.cs.se.selab.tile.FieldPlant
+import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import java.util.PriorityQueue
 import kotlin.collections.get
 
@@ -59,6 +62,45 @@ class FarmHandler(
      */
     private fun getActionsOfFarm(tick: Int, farm: Farm): PriorityQueue<Task> {
         // TODO: implement
+        val yearTick = Simulation.getYearTick()
+        val tasks = PriorityQueue<Task>()
+
+        for (tile in farm.tiles) {
+            when (tile.category) {
+                TileCategory.PLANTATION -> {
+                    (tile.plant as? PlantationPlant)?.let { plantation ->
+                        if (plantation.lastCut == -1 && yearTick in plantation.type.cuttingPeriod) {
+                            tasks.add(
+                                Task(ActionType.CUTTING, (tile.plant as PlantationPlant).type, tile, -1)
+                            ) // add Cutting
+                        }
+                        if (plantation.lastMowed == -1 && yearTick in plantation.type.mowingPeriod) {
+                            tasks.add(
+                                Task(ActionType.MOWING, (tile.plant as PlantationPlant).type, tile, -1)
+                            ) // add Mowing
+                        }
+                        if (plantation.currentHarvestEstimate != 0 && yearTick in plantation.type.harvestPeriod) {
+                            tasks.add(
+                                Task(ActionType.HARVESTING, (tile.plant as PlantationPlant).type, tile, -1)
+                            ) // add Harvesting
+                        }
+                        if (tile.soilMoisture < plantation.type.requiredMoisture) {
+                            tasks.add(
+                                Task(ActionType.IRRIGATING, (tile.plant as PlantationPlant).type, tile, -1)
+                            ) // add Irrigating
+                        }
+                    }
+                }
+
+                TileCategory.FIELD -> {
+                    (tile.plant as? FieldPlant)?.let { field ->
+                        if (field.lastWeed == -1)
+                    }
+                }
+                else -> {
+                }
+            }
+        }
         return PriorityQueue()
     }
 
