@@ -35,7 +35,7 @@ class Drought(
      * - Logs only FIELD and PLANTATION tiles that were affected.
      */
     override fun execute() {
-        val affectedTile = location().coordinates
+        val affectedTile = location()!!.coordinates
 
         val affectedNeighbors = affectedTile.getAdjacents(radius()) + affectedTile
 
