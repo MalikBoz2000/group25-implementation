@@ -123,6 +123,6 @@ enum class PlantType(
         val mowing: List<Int> = emptyList(),
         val cutting: List<Int> = emptyList(),
         val sowing: List<Int> = emptyList(),
-        val weeding: List<Int> = emptyList()
+        val weedAfter: List<Int> = emptyList()
     )
 }
