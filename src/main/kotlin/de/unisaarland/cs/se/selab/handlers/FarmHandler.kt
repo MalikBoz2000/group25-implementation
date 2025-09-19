@@ -1,5 +1,6 @@
 package de.unisaarland.cs.se.selab.handlers
 
+import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.core.Simulation
 import de.unisaarland.cs.se.selab.enums.ActionType
 import de.unisaarland.cs.se.selab.enums.TileCategory
@@ -26,7 +27,9 @@ class FarmHandler(
             val sowingPlans = getSowingPlans(simulationTick, farm)
             val otherTasks = getActionsOfFarm(simulationTick, farm)
             val allTasks = mergeLists(sowingPlans, otherTasks)
+            Logger.logFarm(farm)
             machineHandler.tickActions(farm, allTasks, simulationTick)
+            Logger.logFarmFinished(farm)
         }
     }
 

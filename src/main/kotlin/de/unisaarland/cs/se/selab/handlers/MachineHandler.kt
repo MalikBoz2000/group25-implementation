@@ -30,6 +30,8 @@ class MachineHandler(private val pathfinder: PathFinder) {
      */
     fun tickActions(farm: Farm, allActions: PriorityQueue<Task>, tick: Int) {
         val availableMachines = farm.machines
+        // todo need to check the available machines well
+        // todo reset harvest
         var possibleMachines = mutableListOf<Machine>()
 
         while (allActions.isNotEmpty()) {
@@ -62,12 +64,13 @@ class MachineHandler(private val pathfinder: PathFinder) {
             val shed = findShedToReturn(m1)
             if (shed != null) {
                 returnToHome(m1, shed)
+
                 Logger.logFarmMachineToShed(m1, shed)
             }
             else {
                 Logger.logFarmMachineFailedToReturn(m1)
             }
-    // unload harvest remaining
+            // unload harvest remaining
         }
     }
 
