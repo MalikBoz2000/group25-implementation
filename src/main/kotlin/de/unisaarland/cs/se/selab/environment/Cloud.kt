@@ -18,5 +18,5 @@ data class Cloud(
     var waterAmount: Int,
     var duration: Int,
     val maxDuration: Int,
-    var moveCount: Int
+    var moveCount: Int = 0
 )

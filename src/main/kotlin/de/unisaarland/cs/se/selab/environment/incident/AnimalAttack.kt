@@ -23,7 +23,8 @@ class AnimalAttack(
     location: Tile,
     radius: Int,
     incidentType: IncidentType,
-    val effect: Double,
+    // this effect is constant defined in Constants class
+//    val effect: Double,
     private val tilesByCoordinates: Map<Coordinates, Tile>
 ) : Incident(id, tick, location, radius, incidentType) {
 

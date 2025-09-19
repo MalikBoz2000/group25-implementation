@@ -15,7 +15,7 @@ import de.unisaarland.cs.se.selab.tile.Tile
 class BrokenMachine(
     id: Int,
     tick: Int,
-    location: Tile,
+    location: Tile?,
     radius: Int,
     var machine: Machine,
     val duration: Int,
