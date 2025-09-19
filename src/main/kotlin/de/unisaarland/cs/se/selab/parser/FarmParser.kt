@@ -88,7 +88,7 @@ class FarmParser(private var data: SimulationData) {
             errors = "Invalid Farm ID Or Duplicate Farm Id"
         }
         if (!farmNames.add(name)) { // Unique name check
-            errors = "Farmname $name is not Unique"
+            errors = "Farm name $name is not Unique"
         }
 
         // Farm must own at least one field or plantation tile
