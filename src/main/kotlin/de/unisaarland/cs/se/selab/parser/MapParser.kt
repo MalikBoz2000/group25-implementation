@@ -158,7 +158,13 @@ class MapParser(private var data: SimulationData) {
         if (!validatePlantForCategory(plantType, category)) return null
 
         return when (category) {
-            TileCategory.FIELD -> FieldPlant(type = plantType, currentHarvestEstimate = 0)
+            TileCategory.FIELD -> FieldPlant(
+                type = plantType,
+                currentHarvestEstimate = 0,
+                lastSowed = -1,
+                lastWeed = -1,
+                fallowUntil = -1
+            )
             TileCategory.PLANTATION -> PlantationPlant(
                 type = plantType,
                 currentHarvestEstimate = plantType.initialHarvestEstimate,
