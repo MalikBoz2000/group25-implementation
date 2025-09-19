@@ -5,6 +5,7 @@ import de.unisaarland.cs.se.selab.core.Config.DAYS_IN_TICK
 import de.unisaarland.cs.se.selab.core.PathFinder
 import de.unisaarland.cs.se.selab.enums.ActionType
 import de.unisaarland.cs.se.selab.enums.PlantType
+import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.farm.Farm
 import de.unisaarland.cs.se.selab.farm.Machine
 import de.unisaarland.cs.se.selab.farm.action.Action
@@ -37,7 +38,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
         while (allActions.isNotEmpty()) {
             var remainingDuration = DAYS_IN_TICK
             val currentTask = allActions.peek()
-            val m1 = getPossibleMachine(availableMachines, currentTask, remainingDuration, pathfinder)
+            val m1 = getPossibleMachine(availableMachines, currentTask, remainingDuration)
             if (m1 == null) {
                 allActions.poll()
                 continue
@@ -63,7 +64,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
 
             val shed = findShedToReturn(m1)
             if (shed != null) {
-                returnToHome(m1, shed)
+                returnToHome(m1, shed, farm)
 
                 Logger.logFarmMachineToShed(m1, shed)
             } else {
@@ -87,30 +88,54 @@ class MachineHandler(private val pathfinder: PathFinder) {
     }
 
     /**
-     * getting possible machine for that task
+     * Finds a suitable machine that can perform the given task within the remaining duration.
+     *
+     * @param machines A list of available [Machine]s.
+     * @param task The [Task] to be performed.
+     * @param remainingDuration The remaining duration (in ticks) available for performing tasks.
+     * @return A [Machine] that can perform the task, or null if no suitable machine is found.
      */
-    private fun getPossibleMachine(
-        machines: MutableList<Machine>,
-        task: Task,
-        remainingDuration: Int,
-        pathfinder: PathFinder
-    ): Machine? {
-        // TODO: implement, dont forget to call getPrioritizedMachine() at the end of this function
-        return null
+    private fun getPossibleMachine(machines: MutableList<Machine>, task: Task, remainingDuration: Int): Machine? {
+        return getPrioritizedMachine(
+            machines
+                .filter { canPerform(it, task, remainingDuration) }
+                .toMutableList()
+        )
     }
 
     /**
-     * check if machine can perform task
+     * Checks if a machine can perform a certain given task.
+     *
+     * @param machine The [Machine] to check.
+     * @param task The [Task] to be performed.
+     * @param remainingDur The remaining duration (in ticks) available for performing tasks.
+     * @return Boolean
      */
     private fun canPerform(
         machine: Machine,
         task: Task,
-        remainingDur: Int,
-        start: Tile = machine.currentLocation,
-        pathfinder: PathFinder
+        remainingDur: Int
     ): Boolean {
-        // TODO: implement
-        return false
+        val path = pathfinder.findPath(machine.currentLocation, task.tile) {
+            val isNotForest = it.category != TileCategory.FOREST
+
+            val canTraverseVillage = !(!machine.carriedHarvest.isEmpty() && it.category == TileCategory.VILLAGE)
+
+            val isCorrectOwner = when (it.category) {
+                TileCategory.FIELD,
+                TileCategory.PLANTATION,
+                TileCategory.FARMSTEAD -> it.farmId == task.tile.farmId
+                else -> true
+            }
+
+            isNotForest && canTraverseVillage && isCorrectOwner
+        }
+        return machine.isAvailable &&
+            remainingDur - machine.durationPerAction >= 0 &&
+            machine.possiblePlants.contains(task.plantType) &&
+            machine.possibleActions.contains(task.actionType) &&
+            task.tile.plant?.type == task.plantType &&
+            !path.isEmpty()
     }
 
     /**
@@ -181,7 +206,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
         val nearbyCoordinates = loc.coordinates.getAdjacents(2)
         val possibleTasks = mutableListOf<Task>()
         for (t in similarActions) {
-            if (t.tile.coordinates in nearbyCoordinates && canPerform(machine, t, dur, loc)) {
+            if (t.tile.coordinates in nearbyCoordinates && canPerform(machine, t, dur)) {
                 possibleTasks.add(t)
             }
         }
