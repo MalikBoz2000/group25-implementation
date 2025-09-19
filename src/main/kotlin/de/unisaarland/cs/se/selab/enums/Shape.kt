@@ -1,7 +1,7 @@
 package de.unisaarland.cs.se.selab.enums
 
 /**
- * shape of the tile
+ * Enum representing the shape of a tile.
  */
 enum class Shape {
 

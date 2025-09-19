@@ -13,17 +13,26 @@ import de.unisaarland.cs.se.selab.tile.Tile
  * created by the parser
  */
 data class SimulationData(
-    val tilesById: MutableMap<Int, Tile> = mutableMapOf()
-    val tilesByCoordinates: MutableMap<Coordinates, Tile> = mutableMapOf()
-    val farmsById: MutableMap<Int, Farm> = mutableMapOf()
-    val machinesById: MutableMap<Int, Machine> = mutableMapOf()
-    val sowingPlansById: MutableMap<Int, SowingPlan> = mutableMapOf()
-    val cloudsById: MutableMap<Int, Cloud> = mutableMapOf()
-    val incidentsById: MutableMap<Int, Incident> = mutableMapOf()
-    val incidentsByTick: MutableMap<Int, MutableList<Incident>> = mutableMapOf()
+    val tilesById: MutableMap<Int, Tile> = mutableMapOf(),
+    val tilesByCoordinates: MutableMap<Coordinates, Tile> = mutableMapOf(),
+    val farmsById: MutableMap<Int, Farm> = mutableMapOf(),
+    val machinesById: MutableMap<Int, Machine> = mutableMapOf(),
+    val sowingPlansById: MutableMap<Int, SowingPlan> = mutableMapOf(),
+    val cloudsById: MutableMap<Int, Cloud> = mutableMapOf(),
+    val incidentsById: MutableMap<Int, Incident> = mutableMapOf(),
+    val incidentsByTick: MutableMap<Int, MutableList<Incident>> = mutableMapOf(),
 ) {
+    /**
+     * Holds static data and utility functions related to SimulationData.
+     */
     companion object {
         private var maxCloudsId: Int = 0
+
+        /**
+         * Returns a new unique cloud ID by incrementing the internal counter.
+         *
+         * @return the new unique cloud ID
+         */
         fun getNewMaxCloudId(): Int {
             val current = maxCloudsId
             maxCloudsId += 1
@@ -31,3 +40,4 @@ data class SimulationData(
         }
     }
 }
+

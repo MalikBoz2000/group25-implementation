@@ -1,7 +1,7 @@
 package de.unisaarland.cs.se.selab.enums
 
 /**
- * enum for tile categories
+ * Enum representing the category of a tile.
  */
 enum class TileCategory {
     FARMSTEAD,

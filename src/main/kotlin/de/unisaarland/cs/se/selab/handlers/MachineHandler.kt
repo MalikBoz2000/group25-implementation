@@ -16,6 +16,7 @@ import de.unisaarland.cs.se.selab.farm.action.Task
 import de.unisaarland.cs.se.selab.farm.action.Weeding
 import de.unisaarland.cs.se.selab.tile.Tile
 import java.util.PriorityQueue
+import kotlin.collections.remove
 
 /**
  * machine handler schedules all machines
@@ -41,7 +42,12 @@ class MachineHandler(private val pathfinder: PathFinder) {
     /**
      * check if machine can perform task
      */
-    private fun canPerform(machine: Machine, task: Task, remainingDuration: Int): Boolean {
+    private fun canPerform(
+        machine: Machine,
+        task: Task,
+        remainingDur: Int,
+        start: Tile = machine.currentLocation
+    ): Boolean {
         // TODO: implement
         return false
     }
@@ -66,6 +72,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
             Logger.logFarmSowing(machine, task.plantType, task.sowingPlan)
         }
         currentAction.execute()
+        // Info: the logging for harvest separately is done in the execute function of the harvesting action
     }
 
     /**
@@ -76,9 +83,50 @@ class MachineHandler(private val pathfinder: PathFinder) {
         pastTask: Task,
         allActions: PriorityQueue<Task>,
         remainingDuration: Int
-    ): PriorityQueue<Task> {
-        // TODO: implement
-        return PriorityQueue()
+    ): MutableList<Task> {
+        var start = machine.currentLocation
+
+        var similarActions: MutableList<Task> =
+            allActions.filter { it.actionType == pastTask.actionType }.toMutableList()
+
+        similarActions = when (pastTask.actionType) {
+            ActionType.HARVESTING ->
+                similarActions.filter { it.plantType == pastTask.plantType }.toMutableList()
+            ActionType.SOWING ->
+                similarActions.filter { it.sowingPlan == pastTask.sowingPlan }.toMutableList()
+            else -> similarActions
+        }
+
+        val actionsToPerform = mutableListOf<Task>()
+        while (true) {
+            val nextTask = getNextTask(start, machine, similarActions, remainingDuration)
+            allActions.remove(nextTask)
+            similarActions.remove(nextTask)
+            if (nextTask != null) {
+                actionsToPerform.add(nextTask)
+                start = nextTask.tile
+            }
+            if (nextTask == null || nextTask.tile == pastTask.tile) {
+                break
+            }
+        }
+        return actionsToPerform
+    }
+
+    /**
+     * helper for getOtherTasks for getting to know which tiles are nearby to current one
+     */
+    private fun getNextTask(loc: Tile, machine: Machine, similarActions: MutableList<Task>, dur: Int): Task? {
+        val nearbyCoordinates = loc.coordinates.getAdjacents(2)
+        val possibleTasks = mutableListOf<Task>()
+        for (t in similarActions) {
+            if (t.tile.coordinates in nearbyCoordinates && canPerform(machine, t, dur, loc)) {
+                possibleTasks.add(t)
+            }
+        }
+        val minTask = possibleTasks.minByOrNull { it.tile.id }
+
+        return minTask
     }
 
     /**
