@@ -9,18 +9,23 @@ import de.unisaarland.cs.se.selab.parser.SimulationData
 import de.unisaarland.cs.se.selab.tile.Coordinates
 import de.unisaarland.cs.se.selab.tile.Tile
 
-/** */
+/**
+ * Incident for creating new clouds on a tile and its surrounding radius.
+ *
+ * - skips VILLAGE tiles.
+ * - duration > 0 = limited lifetime, -1 = unlimited.
+ * - amount = initial water amount in each new cloud.
+ */
 class CloudCreation(
     id: Int,
     tick: Int,
     location: Tile,
     radius: Int,
+    incidentType: IncidentType,
     private val cloudsById: MutableMap<Int, Cloud>,
     private val tilesByCoordinates: Map<Coordinates, Tile>,
     private val duration: Int,
     private var amount: Int,
-
-    incidentType: IncidentType
 
 ) : Incident(id, tick, location, radius, incidentType) {
 
@@ -29,6 +34,14 @@ class CloudCreation(
         }
     }
 
+    /**
+     * executes the CloudCreation incident.
+     *
+     * - creates new clouds on the affected tiles (except VILLAGE tiles).
+     * - if a cloud already exists, it merges by adding water and adjusting duration.
+     * - new clouds get IDs in ascending tile order.
+     * - Logs all tiles where clouds were created or merged.
+     */
     override fun execute() {
         val affectedTile = location().coordinates
         val affectedNeighbors = affectedTile.getAdjacents(radius()) + affectedTile

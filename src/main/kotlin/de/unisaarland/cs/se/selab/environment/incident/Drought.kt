@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.environment.incident
 
 import de.unisaarland.cs.se.selab.Logger
+import de.unisaarland.cs.se.selab.core.Config
 import de.unisaarland.cs.se.selab.enums.IncidentType
 import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.tile.Coordinates
@@ -8,8 +9,13 @@ import de.unisaarland.cs.se.selab.tile.FieldPlant
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
 
-/** Droughts are incidents that impact a tile and a specified radius
- around the tile */
+/**
+ * Incident type representing a drought incident.
+ *
+ * affects all FIELD and PLANTATION tiles in the given radius
+ *
+ * other tile types (VILLAGE, FOREST, MEADOW, ROAD, FARMSTEAD) are not affected.
+ */
 class Drought(
 
     id: Int,
@@ -20,6 +26,14 @@ class Drought(
     incidentType: IncidentType
 ) : Incident(id, tick, location, radius, incidentType) {
 
+    /**
+     * executes the drought incident.
+     *
+     * - sets soil moisture and harvest estimate to 0.
+     * - FIELD: removes plant and sets fallow period.
+     * - PLANTATION: removes plant and marks it as permanently disabled.
+     * - Logs only FIELD and PLANTATION tiles that were affected.
+     */
     override fun execute() {
         val affectedTile = location().coordinates
 
@@ -45,7 +59,7 @@ class Drought(
                 TileCategory.FIELD -> {
                     if (tile.plant is FieldPlant) { // can be removed
                         val field = tile.plant as FieldPlant
-                        field.fallowUntil = tick() + (2 * 2) // no idea what should it be
+                        field.fallowUntil = tick() + Config.FALLOW_TIME // no idea what should it be
                     }
 
                     tile.plant = null

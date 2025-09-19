@@ -7,19 +7,32 @@ import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.tile.Coordinates
 import de.unisaarland.cs.se.selab.tile.Tile
 
-/**  Bee_happy is an incident that impacts a tile and a specified radius around*/
+/**
+ * Incident type representing the "Bee Happy" event.
+ *
+ * Bees from MEADOW tiles within the affected radius swarm and
+ * excessively pollinate plants on nearby FIELD and PLANTATION tiles.
+ *
+ * @property effect the pollination increase percentage
+ * @property tilesByCoordinates mapping of coordinates to tiles in the simulation
+ */
 class BeeHappy(
     id: Int,
     tick: Int,
     location: Tile,
     radius: Int,
-    private val effect: Double,
     incidentType: IncidentType,
+    private val effect: Double,
     private val tilesByCoordinates: Map<Coordinates, Tile>
-
 ) : Incident(id, tick, location, radius, incidentType) {
 
-    /** it executes the incident BEE_HAPPY */
+    /**
+     * executes the BeeHappy incident.
+     *
+     * finds MEADOW tiles in range, then boosts nearby FIELD and PLANTATION tiles
+     * (within 2 tiles) if they require insect pollination and are blooming.
+     * each tile is only boosted once per incident.
+     */
     override fun execute() {
         val affectedTile = location().coordinates
         val affectedNeighbors = affectedTile.getAdjacents(radius()) + affectedTile
@@ -62,7 +75,10 @@ class BeeHappy(
         return yearTick in plant.type.bloomingPeriod
     }
 
-    fun effect(): Double {
-        return TODO("Provide the return value")
-    }
+    /**
+     * gets the effect of this incident.
+     *
+     * @return effect value as Double
+     */
+    fun effect(): Double = effect
 }

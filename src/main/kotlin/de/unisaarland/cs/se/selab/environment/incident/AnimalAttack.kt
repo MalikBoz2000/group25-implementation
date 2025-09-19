@@ -1,7 +1,6 @@
 package de.unisaarland.cs.se.selab.environment.incident
 
 import de.unisaarland.cs.se.selab.Logger
-import de.unisaarland.cs.se.selab.core.Simulation
 import de.unisaarland.cs.se.selab.enums.IncidentType
 import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.enums.TileCategory
@@ -9,18 +8,31 @@ import de.unisaarland.cs.se.selab.tile.Coordinates
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
 
-/** Animal Attack */
+/**
+ * Incident type representing an animal attack.
+ *
+ * animals break out from FOREST tiles within the affected area and attack
+ * adjoining FIELD and PLANTATION tiles.
+ *
+ * @property effect percentage reduction applied
+ * @property tilesByCoordinates mapping of coordinates to tiles in the simulation
+ */
 class AnimalAttack(
     id: Int,
     tick: Int,
     location: Tile,
     radius: Int,
+    incidentType: IncidentType,
     val effect: Double,
-    private val tilesByCoordinates: Map<Coordinates, Tile>,
-    incidentType: IncidentType
+    private val tilesByCoordinates: Map<Coordinates, Tile>
 ) : Incident(id, tick, location, radius, incidentType) {
-    /** executes the animal attack incident  */
 
+    /**
+     * executes the Animal Attack incident.
+     *
+     * finds all FOREST tiles in range, gets their adjoining FIELD/PLANTATION tiles,
+     * applies the attack effects, and logs the impacted tiles.
+     */
     override fun execute() {
         val affectedTile = location().coordinates
         val affectedNeighbors = affectedTile.getAdjacents(radius()) + affectedTile
@@ -67,8 +79,10 @@ class AnimalAttack(
         }
     }
 
-    fun effect(): Double {
-        return TODO("Provide the return value")
-    }
+    /**
+     * gets the effect of this incident.
+     *
+     * @return effect value as Double
+     */
+    fun effect(): Double = effect
 }
-
