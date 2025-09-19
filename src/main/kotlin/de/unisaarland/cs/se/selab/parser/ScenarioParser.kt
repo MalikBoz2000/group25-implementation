@@ -60,7 +60,8 @@ class ScenarioParser (private val data: SimulationData = SimulationData()) {
             return Result.failure(ParserException("2 clouds on one tile"))
         }
         this.cloudsLocations.add(location)
-        val locationTile = data.tilesById[location] ?: return Result.failure(ParserException("cloud location doesn't exist!"))
+        val locationTile = data.tilesById[location]
+            ?: return Result.failure(ParserException("cloud location doesn't exist!"))
         val duration = cloud.getInt(JsonKeys.DURATION)
         val amount = cloud.getInt(JsonKeys.AMOUNT)
         return Result.success(
@@ -90,6 +91,10 @@ class ScenarioParser (private val data: SimulationData = SimulationData()) {
                 return false
             }
         }
+        if (!validateCityExpansion() || !validateDrought() || !validateAnimalAttack() || !validateBeeHappy() ||
+                !validateBrokenMachine() || !validateCloudCreation() || !crossValidateSowingPlans()) {
+            return false
+        }
         return true
     }
 
@@ -105,10 +110,12 @@ class ScenarioParser (private val data: SimulationData = SimulationData()) {
         val amount = incident.optInt(JsonKeys.AMOUNT)
 
         val newIncident = if (type == JsonKeys.BROKEN_MACHINE) {
-            val machine = data.machinesById[machineId] ?: return Result.failure(ParserException("machine doesn't exist"))
+            val machine = data.machinesById[machineId]
+                ?: return Result.failure(ParserException("machine doesn't exist"))
             BrokenMachine(id, tick, null, 0, machine, duration, IncidentType.BROKEN_MACHINE)
         } else {
-            val tile = data.tilesById[location] ?: return Result.failure(ParserException("tile doesn't exist!"))
+            val tile = data.tilesById[location]
+                ?: return Result.failure(ParserException("tile doesn't exist!"))
             when (type) {
                 JsonKeys.DROUGHT -> {
                     Drought(id, tick, tile, radius, data.tilesByCoordinates, IncidentType.DROUGHT)
@@ -117,7 +124,13 @@ class ScenarioParser (private val data: SimulationData = SimulationData()) {
                     AnimalAttack(id, tick, tile, radius, IncidentType.ANIMAL_ATTACK, data.tilesByCoordinates)
                 }
                 JsonKeys.BEE_HAPPY -> {
-                    BeeHappy(id, tick, tile, radius, IncidentType.BEE_HAPPY, effect.toDouble(), data.tilesByCoordinates)
+                    BeeHappy(id,
+                        tick,
+                        tile,
+                        radius,
+                        IncidentType.BEE_HAPPY,
+                        effect.toDouble(),
+                        data.tilesByCoordinates)
                 }
                 JsonKeys.CLOUD_CREATION -> {
                     CloudCreation(
@@ -133,7 +146,12 @@ class ScenarioParser (private val data: SimulationData = SimulationData()) {
                     )
                 }
                 JsonKeys.CITY_EXPANSION -> {
-                    CityExpansion(id, tick, tile, 0, IncidentType.CITY_EXPANSION, data.farmsById)
+                    CityExpansion(id,
+                        tick,
+                        tile,
+                        0,
+                        IncidentType.CITY_EXPANSION,
+                        data.farmsById)
                 }
 
                 else -> {return Result.failure(ParserException("no such incident type"))}
@@ -181,7 +199,8 @@ class ScenarioParser (private val data: SimulationData = SimulationData()) {
         occupiedTilesByTick[0] = mutableSetOf<Tile>()
         thisIncidents.forEach { incident ->
             val occupiedTiles = occupiedTilesByTick.floorEntry(incident.tick()).value
-            if (!incident.location()!!.neighbors.values.any {it.category == TileCategory.VILLAGE || it in  occupiedTiles}) {
+            if (!incident.location()!!.neighbors.values
+                    .any {it.category == TileCategory.VILLAGE || it in  occupiedTiles}) {
                 return false
             }
             occupiedTilesByTick
