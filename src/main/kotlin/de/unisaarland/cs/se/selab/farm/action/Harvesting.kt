@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.farm.action
 
 import de.unisaarland.cs.se.selab.Logger
+import de.unisaarland.cs.se.selab.core.Config.FALLOW_TIME
 import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.farm.Machine
 import de.unisaarland.cs.se.selab.tile.FieldPlant
@@ -22,7 +23,8 @@ class Harvesting(tile: Tile, private val machine: Machine, private val tick: Int
 
         plant.currentHarvestEstimate = 0
         if (tile.category == TileCategory.FIELD) {
-            (tile.plant as FieldPlant).fallowUntil = tick
+            (tile.plant as FieldPlant).fallowUntil = tick + FALLOW_TIME
         }
+        // tick > fallow_until then it is ready for sowing
     }
 }
