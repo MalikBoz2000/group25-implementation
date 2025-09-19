@@ -49,5 +49,5 @@ abstract class Incident(
     fun incidentType(): IncidentType = incidentType
 
     /** Subclasses must implement execute to apply the specific incident logic. */
-    abstract fun execute(): Unit
+    abstract fun execute()
 }

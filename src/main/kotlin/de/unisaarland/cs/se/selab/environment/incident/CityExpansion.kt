@@ -38,6 +38,11 @@ class CityExpansion(
             TileCategory.FIELD -> {
                 if (affectedTile.plant != null) {
                     affectedTile.plant = null
+                    affectedTile.soilMoisture = 0
+
+                    // do we need to set soil moisture
+                    // and harvest to 0 or just ignore as
+                    // mentioned in specif
                 }
             }
 
@@ -51,10 +56,12 @@ class CityExpansion(
         }
         affectedTile.category = TileCategory.VILLAGE
 
-        farmById.values
+        val machine = farmById.values
             .flatMap { it.machines }
             .find { it.currentLocation == affectedTile }
-            ?.isAvailable = false
+        if (machine != null) {
+            machine.isAvailable = false
+        }
         // do we need to consider it as broken or not ?
         Logger.logIncident(this, mutableListOf(affectedTile))
     }

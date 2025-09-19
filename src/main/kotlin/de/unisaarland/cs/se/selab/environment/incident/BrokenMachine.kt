@@ -35,19 +35,32 @@ class BrokenMachine(
         val affectedTile = location()
 
         if (machine.currentLocation != affectedTile) {
+            Logger.logIncident(this, mutableListOf())
             return
         }
 
-        if (duration == -1) {
-            // machine is permanently broken
-            machine.brokenUntil = -1
-            machine.isAvailable = false
-        } else if (duration > 0) {
-            // we set broken until to tick + duration
-            machine.brokenUntil = tick() + duration
-            machine.isAvailable = false
-        }
+        val oldBrokenUntil = machine.brokenUntil
+        var changed = false
 
-        Logger.logIncident(this, mutableListOf(affectedTile))
+        if (duration == -1) {
+            if (oldBrokenUntil != Int.MAX_VALUE) {
+                // machine is permanently broken
+                machine.brokenUntil = Int.MAX_VALUE
+                changed = true
+            }
+        } else if (duration > 0) {
+            val newUntil = tick() + duration
+            if (newUntil > oldBrokenUntil) {
+                // we set broken until to tick + duration
+                machine.brokenUntil = newUntil
+                changed = true
+            }
+
+            if (changed) {
+                Logger.logIncident(this, mutableListOf(affectedTile)) // tile really affected
+            } else {
+                Logger.logIncident(this, mutableListOf()) // incident happened but no change
+            }
+        }
     }
 }
