@@ -37,7 +37,7 @@ class FarmParser(private var data: SimulationData) {
         }
         val root = JSONObject(jsonString)
         val farmsArray = root.getJSONArray("farms")
-        if (farmsArray.isEmpty) { // Constraint from schema minItems: 1
+        if (farmsArray.isEmpty) {
             Logger.logInitializeInfoInvalid(filename)
             return false
         }
