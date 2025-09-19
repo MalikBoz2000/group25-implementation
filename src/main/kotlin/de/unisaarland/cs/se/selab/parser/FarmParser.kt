@@ -51,16 +51,17 @@ class FarmParser(private var data: SimulationData) {
     }
 
     private fun parseFarms(farms: JSONArray): Boolean {
+        val newFarms = mutableListOf<Farm>()
         for (i in 0 until farms.length()) {
             val farmJson = farms.getJSONObject(i)
-            val farmResult = validateAndCreateFarm(farmJson)
-            farmResult.onSuccess { farm ->
-                data.farmsById[farm.id] = farm // add them to simulation when they are valid
-            }.onFailure { Logger.logInitializeInfoInvalid(filename) }
+            val farm = validateAndCreateFarm(farmJson).getOrNull() ?: return false
+            newFarms.add(farm)
         }
-        data.farmsById.values.forEach { farm ->
-            if (!validateFarmsteadsNeighbors(farm)) { // Check for adjacent restrictions for Farmstead
-                return false
+        for (farm in newFarms) {
+            if (!validateFarmsteadsNeighbors(farm)) {
+                return false // stop immediately if fails
+            } else {
+                data.farmsById[farm.id] = farm // otherwise commit the farm
             }
         }
         return true
