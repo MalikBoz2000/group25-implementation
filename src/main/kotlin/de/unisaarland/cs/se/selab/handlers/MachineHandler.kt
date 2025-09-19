@@ -66,8 +66,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
                 returnToHome(m1, shed)
 
                 Logger.logFarmMachineToShed(m1, shed)
-            }
-            else {
+            } else {
                 Logger.logFarmMachineFailedToReturn(m1)
             }
             // unload harvest remaining
@@ -87,11 +86,15 @@ class MachineHandler(private val pathfinder: PathFinder) {
         }
     }
 
-
     /**
      * getting possible machine for that task
      */
-    private fun getPossibleMachine(machines: MutableList<Machine>, task: Task, remainingDuration: Int, pathfinder: PathFinder): Machine? {
+    private fun getPossibleMachine(
+        machines: MutableList<Machine>,
+        task: Task,
+        remainingDuration: Int,
+        pathfinder: PathFinder
+    ): Machine? {
         // TODO: implement, dont forget to call getPrioritizedMachine() at the end of this function
         return null
     }
@@ -198,8 +201,24 @@ class MachineHandler(private val pathfinder: PathFinder) {
      * unload storage
      */
     private fun unloadStorage(machine: Machine, farm: Farm): MutableMap<PlantType, Int> {
-        // TODO: implement
-        return mutableMapOf()
+        val unloadedHarvest = mutableMapOf<PlantType, Int>()
+
+        // Transfer each plant type from machine to farm storage
+        for ((plantType, amount) in machine.carriedHarvest) {
+            // Add to farm storage
+            farm.harvestStorage[plantType] = farm.harvestStorage.getOrDefault(plantType, 0) + amount
+
+            // Record what was unloaded
+            unloadedHarvest[plantType] = amount
+
+            // Log the unloading (as specified in requirements)
+            Logger.logFarmMachineUnloadInShed(machine, amount, plantType)
+        }
+
+        // Clear machine's carried harvest
+        machine.carriedHarvest.clear()
+
+        return unloadedHarvest
     }
 
     /**
