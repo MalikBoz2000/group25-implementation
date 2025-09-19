@@ -1,8 +1,12 @@
-package de.unisaarland.cs.se.selab.parser
+package general
 
+import de.unisaarland.cs.se.selab.parser.MapParser
+import de.unisaarland.cs.se.selab.parser.SimulationData
 import org.junit.jupiter.api.Test
-import kotlin.test.assertTrue
+import java.nio.file.Files
+import java.nio.file.Paths
 import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class MapParserTest {
 
@@ -54,5 +58,18 @@ class MapParserTest {
         val parser = MapParser(simulationData)
         val result = parser.parse(invalidMapJson)
         assertFalse(result, "MapParser should fail on invalid map")
+    }
+
+    @Test
+    fun `parses 17 tile map correctly`() {
+        val path = Paths.get("src/systemtest/resources/example/mapOf_17_Tiles.json")
+        val jsonString = Files.readString(path)
+
+        val simulationData = SimulationData()
+        val parser = MapParser(simulationData)
+
+        val result = parser.parse(jsonString)
+
+        assertTrue(result, "MapParser should parse a valid map successfully")
     }
 }

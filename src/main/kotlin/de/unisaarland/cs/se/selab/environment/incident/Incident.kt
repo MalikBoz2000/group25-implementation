@@ -18,7 +18,7 @@ import de.unisaarland.cs.se.selab.tile.Tile
 abstract class Incident(
     private val id: Int,
     private val tick: Int,
-    private val location: Tile?, //no location for broken_machine
+    private val location: Tile?, // no location for broken_machine
     private val radius: Int,
     private val incidentType: IncidentType
 ) {
