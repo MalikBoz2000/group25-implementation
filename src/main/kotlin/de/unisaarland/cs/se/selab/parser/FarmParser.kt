@@ -20,7 +20,7 @@ import kotlin.Result
 class FarmParser(private var data: SimulationData) {
     private val farmNames: MutableSet<String> = mutableSetOf()
     private val tilesAlreadyAppeared: MutableSet<Int> = mutableSetOf()
-    val filename = "FarmJSON"
+    val filename = "farms.json"
 
     /**
      * Parses the main JSON string for farm data.
@@ -32,15 +32,22 @@ class FarmParser(private var data: SimulationData) {
         val jsonInstance = JsonParser(jsonString).parse()
         val failure = validator.validate(jsonInstance)
         if (failure != null) {
+            Logger.logInitializeInfoInvalid(filename)
             return false
         }
         val root = JSONObject(jsonString)
         val farmsArray = root.getJSONArray("farms")
         if (farmsArray.isEmpty) { // Constraint from schema minItems: 1
             Logger.logInitializeInfoInvalid(filename)
+            return false
         }
-
-        return parseFarms(farmsArray)
+        val success = parseFarms(farmsArray)
+        if (!success) {
+            Logger.logInitializeInfoInvalid(filename)
+            return false
+        }
+        Logger.logInitializeInfoValid(filename)
+        return true
     }
 
     private fun parseFarms(farms: JSONArray): Boolean {
@@ -53,7 +60,6 @@ class FarmParser(private var data: SimulationData) {
         }
         data.farmsById.values.forEach { farm ->
             if (!validateFarmsteadsNeighbors(farm)) { // Check for adjacent restrictions for Farmstead
-                Logger.logInitializeInfoInvalid("farms.json")
                 return false
             }
         }
@@ -62,6 +68,7 @@ class FarmParser(private var data: SimulationData) {
 
     // check if the set of keys are same in the file as they should be
     private fun validateAndCreateFarm(farm: JSONObject): Result<Farm> {
+        var errors: String? = null
         val requiredKeysFarm = setOf(
             "id",
             "name",
@@ -72,15 +79,15 @@ class FarmParser(private var data: SimulationData) {
             "sowingPlans"
         )
         if (requiredKeysFarm != farm.keySet()) {
-            return Result.failure(IllegalArgumentException("FarmJSON does not have the appropriate keys"))
+            errors = "FarmJSON Does Not Have The Appropriate Keys"
         }
         val id = farm.getInt("id")
         val name = farm.getString("name")
         if (id < 0 || data.farmsById.containsKey(id)) { // Unique key and valid key check
-            Logger.logInitializeInfoInvalid(filename)
+            errors = "Invalid Farm ID Or Duplicate Farm Id"
         }
         if (!farmNames.add(name)) { // Unique name check
-            return Result.failure(IllegalArgumentException("Error: $name is not Unique"))
+            errors = "Farmname $name is not Unique"
         }
 
         // Farm must own at least one field or plantation tile
@@ -90,36 +97,31 @@ class FarmParser(private var data: SimulationData) {
         val machineArray = farm.getJSONArray(MACHINES)
 
         if (fieldIds.isEmpty() && plantationIds.isEmpty()) {
-            return Result.failure(
-                IllegalArgumentException("Error: Invalid, Farm must own at least one field or plantation tile")
-            )
+            errors = "A Farm Must Contain At Least One Field Or Plantation Tile"
         }
         if (machineArray.isEmpty) { // A Farm must own at least 1 Machine
-            return Result.failure(IllegalArgumentException("Error: A Farm must own at least one machine"))
+            errors = "A Farm must own at least one machine"
         }
+
+        if (errors != null) return Result.failure(IllegalArgumentException(errors))
+
         // Validate and collect all tiles belonging to the farm
         val allFarmTiles = mutableListOf<Tile>()
 
-        if (!validateFarmsteadsExist(id, farmsteadIds, allFarmTiles)) {
-            Logger.logInitializeInfoInvalid(filename)
+        if (!validateFarmsteadsExist(id, farmsteadIds, allFarmTiles) ||
+            !validateFieldsExist(id, fieldIds, allFarmTiles) ||
+            !validatePlantationsExist(id, plantationIds, allFarmTiles)
+        ) {
+            return Result.failure(IllegalArgumentException("Invalid Tiles For Farm $id"))
         }
-
-        if (!validateFieldsExist(id, fieldIds, allFarmTiles)) {
-            Logger.logInitializeInfoInvalid(filename)
-        }
-
-        if (!validatePlantationsExist(id, plantationIds, allFarmTiles)) {
-            Logger.logInitializeInfoInvalid(filename)
-        }
-
         val machines = mutableListOf<Machine>()
         if (!parseMachines(id, farm.getJSONArray(MACHINES))) {
-            Logger.logInitializeInfoInvalid(filename) // Parse Machines
+            return Result.failure(IllegalArgumentException("Invalid machines for farm $id")) // Parse Machines
         }
 
         val sowingPlans = mutableMapOf<Int, MutableList<SowingPlan>>()
         if (!parseSowingPlans(id, farm.getJSONArray("sowingPlans"))) {
-            Logger.logInitializeInfoInvalid(filename) // Parse sowingPlan
+            return Result.failure(IllegalArgumentException("Invalid sowing plans for farm $id")) // Parse sowingPlan
         }
 
         return Result.success(Farm(id, name, allFarmTiles, machines, sowingPlans, mutableMapOf()))
@@ -201,6 +203,6 @@ class FarmParser(private var data: SimulationData) {
      companion objects for Detekt
      */
     companion object {
-        private const val MACHINES = "machine"
+        private const val MACHINES = "machines"
     }
 }
