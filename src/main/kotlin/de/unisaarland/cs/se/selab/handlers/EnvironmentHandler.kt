@@ -3,6 +3,7 @@ package de.unisaarland.cs.se.selab.handlers
 import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.core.Config
 import de.unisaarland.cs.se.selab.enums.TileCategory
+import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
 private const val REDUCTION_WHEN_GROWING = 100
 private const val REDUCTION_WHEN_FALLOW = 70
@@ -96,5 +97,37 @@ class EnvironmentHandler(private val tilesById: MutableMap<Int, Tile>) {
                 tile.sunlight = baseSunlightHours
             }
         }
+    }
+
+    /**
+     * Resets harvest estimate for all plantation tiles at the start of November (yearTick = 21).
+     * Only resets plantations that are not permanently disabled by drought incidents.
+     *
+     * @param tick The current simulation tick
+     * @param startYearTick The tick within the year when simulation started
+     */
+    fun resetPlantationHarvest(tick: Int, startYearTick: Int) {
+        val currentYearTick = ((startYearTick - 1 + tick) % Config.TOTAL_YEAR_TICKS) + 1
+        if (currentYearTick != Config.NOV_FN1) return // early exit
+
+        for (tile in tilesById.values) {
+            val plant = tile.plant
+            if (tile.category == TileCategory.PLANTATION &&
+                plant != null &&
+                !isPlantationDisabledByDrought(tile)
+            ) {
+                // Reset to initial harvest estimate based on plant type
+                plant.currentHarvestEstimate = plant.type.initialHarvestEstimate
+            }
+        }
+    }
+
+    /**
+     * Helper method to check if a plantation is permanently disabled by drought.
+     * This would need to be implemented based on how drought incidents mark tiles.
+     */
+    private fun isPlantationDisabledByDrought(tile: Tile): Boolean {
+        val plant = tile.plant
+        return plant is PlantationPlant && plant.disabled
     }
 }
