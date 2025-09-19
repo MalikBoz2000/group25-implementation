@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.handlers
 
 import de.unisaarland.cs.se.selab.Logger
+import de.unisaarland.cs.se.selab.core.Config
 import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.tile.Tile
 private const val REDUCTION_WHEN_GROWING = 100
@@ -71,6 +72,28 @@ class EnvironmentHandler(private val tilesById: MutableMap<Int, Tile>) {
                 TileCategory.FIELD -> counts.fields++
                 TileCategory.PLANTATION -> counts.plantations++
                 else -> Unit
+            }
+        }
+    }
+
+    /**
+     * Updates sunlight for all tiles based on the current tick within the year.
+     * Uses the SUNLIGHT_TABLE from Config to get base sunlight hours per tick.
+     *
+     * @param tick The current simulation tick (starts from 0)
+     * @param startYearTick The tick within the year when simulation started (1-24)
+     */
+    fun updateSunlight(tick: Int, startYearTick: Int) {
+        // Calculate current year tick (1-24)
+        val currentYearTick = ((startYearTick - 1 + tick) % Config.TOTAL_YEAR_TICKS) + 1
+
+        // Get base sunlight hours for this year tick
+        val baseSunlightHours = Config.SUNLIGHT_TABLE[currentYearTick] ?: 0
+
+        // Set base sunlight for all tiles that can grow plants
+        tilesById.values.forEach { tile ->
+            if (tile.category == TileCategory.FIELD || tile.category == TileCategory.PLANTATION) {
+                tile.sunlight = baseSunlightHours
             }
         }
     }
