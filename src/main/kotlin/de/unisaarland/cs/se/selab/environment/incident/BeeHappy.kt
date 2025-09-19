@@ -34,7 +34,7 @@ class BeeHappy(
      * each tile is only boosted once per incident.
      */
     override fun execute() {
-        val affectedTile = location().coordinates
+        val affectedTile = location()!!.coordinates
         val affectedNeighbors = affectedTile.getAdjacents(radius()) + affectedTile
 
         val coordinateToTile = affectedNeighbors.mapNotNull { coordinate ->

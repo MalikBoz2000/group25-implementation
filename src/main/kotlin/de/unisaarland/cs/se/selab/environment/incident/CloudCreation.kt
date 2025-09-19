@@ -43,7 +43,7 @@ class CloudCreation(
      * - Logs all tiles where clouds were created or merged.
      */
     override fun execute() {
-        val affectedTile = location().coordinates
+        val affectedTile = location()!!.coordinates
         val affectedNeighbors = affectedTile.getAdjacents(radius()) + affectedTile
 
         val coordinateToTiles = affectedNeighbors.mapNotNull { tilesByCoordinates[it] }
