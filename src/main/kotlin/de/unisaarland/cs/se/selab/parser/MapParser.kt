@@ -4,6 +4,7 @@ import com.github.erosb.jsonsKema.JsonParser
 import com.github.erosb.jsonsKema.SchemaLoader
 import com.github.erosb.jsonsKema.Validator
 import com.github.erosb.jsonsKema.ValidatorConfig
+import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.enums.Direction
 import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.enums.Shape
@@ -33,22 +34,36 @@ class MapParser(private var data: SimulationData) {
      * Parse a JSON string into the map.
      * Returns true if parsing succeeded, false otherwise.
      */
-    fun parse(jsonString: String): Boolean {
+    fun parse(jsonString: String, filename: String): Boolean {
         // JSON Schema Validation
         val schema = SchemaLoader.forURL("classpath://schema/map.schema").load()
-        val validator = Validator.create(schema, ValidatorConfig()) // removed FormatValidationPolicy
+        val validator = Validator.create(schema, ValidatorConfig())
         val jsonInstance = JsonParser(jsonString).parse()
         val failure = validator.validate(jsonInstance)
-        if (failure != null) return false
+        if (failure != null) {
+            Logger.logInitializeInfoInvalid(filename)
+            return false
+        }
 
         // JSON Parsing
         val json = JSONObject(jsonString)
         val tilesArray = json.getJSONArray("tiles")
 
-        if (!parseTiles(tilesArray)) return false
-        if (!setupAdjacencies()) return false
-        if (!validateMapConfiguration()) return false
+        if (!parseTiles(tilesArray)) {
+            Logger.logInitializeInfoInvalid(filename)
+            return false
+        }
+        if (!setupAdjacencies()) {
+            Logger.logInitializeInfoInvalid(filename)
+            return false
+        }
+        if (!validateMapConfiguration()) {
+            Logger.logInitializeInfoInvalid(filename)
+            return false
+        }
 
+        // Everything went fine
+        Logger.logInitializeInfoValid(filename)
         return true
     }
 
@@ -97,18 +112,32 @@ class MapParser(private var data: SimulationData) {
     }
 
     private fun parseBasicTileInfo(tileJson: JSONObject): Triple<Int, Coordinates, TileCategory>? {
-        val id = tileJson.optInt("id", -1).takeIf { it >= 0 } ?: return null
-        val coordJson = tileJson.optJSONObject("coordinates") ?: return null
-        val coordinates = Coordinates(coordJson.getInt("x"), coordJson.getInt("y"))
-        val category = TileCategory.valueOf(tileJson.getString("category"))
-        return Triple(id, coordinates, category)
+        var result: Triple<Int, Coordinates, TileCategory>? = null
+
+        val idCandidate = tileJson.optInt("id", -1)
+        val coordJson = tileJson.optJSONObject("coordinates")
+        val categoryStr = tileJson.optString("category", "")
+
+        if (idCandidate >= 0 && coordJson != null && categoryStr.isNotEmpty()) {
+            val x = coordJson.optInt("x", Int.MIN_VALUE)
+            val y = coordJson.optInt("y", Int.MIN_VALUE)
+
+            val category = runCatching { TileCategory.valueOf(categoryStr) }.getOrNull()
+            if (x != Int.MIN_VALUE && y != Int.MIN_VALUE && category != null) {
+                val coordinates = Coordinates(x, y)
+                result = Triple(idCandidate, coordinates, category)
+            }
+        }
+
+        return result
     }
 
     private fun parseFarmInfo(tileJson: JSONObject, category: TileCategory): Int? {
         return if (category in listOf(TileCategory.FARMSTEAD, TileCategory.FIELD, TileCategory.PLANTATION)) {
-            tileJson.optInt("farm", -1).takeIf { it >= 0 }
+            val farmId = tileJson.optInt("farm", -1)
+            farmId.takeIf { it >= 0 }
         } else {
-            -1
+            -1 // farmId = -1 means no farm
         }
     }
 
@@ -116,23 +145,29 @@ class MapParser(private var data: SimulationData) {
         if (category == TileCategory.VILLAGE) return null
         val airflow = tileJson.optBoolean("airflow", false)
         if (!airflow) return null
+
         val dirDegrees = tileJson.optInt("direction", -1)
-        if (dirDegrees == -1 || !validateDirection(dirDegrees, coordinates)) return null
-        return Direction.fromDegrees(dirDegrees)
+        if (dirDegrees == -1) return null
+
+        val direction = runCatching { Direction.fromDegrees(dirDegrees) }.getOrNull() ?: return null
+        return if (validateDirection(dirDegrees, coordinates)) direction else null
     }
 
     private fun parseCapacity(tileJson: JSONObject, category: TileCategory): Int? {
         if (category !in listOf(TileCategory.FIELD, TileCategory.PLANTATION)) return null
         val capacity = tileJson.optInt("capacity", 0)
-        return if (capacity > 0) capacity else null
+        return capacity.takeIf { it > 0 }
     }
 
     private fun parsePlant(tileJson: JSONObject, category: TileCategory): Plant? {
         if (category !in listOf(TileCategory.FIELD, TileCategory.PLANTATION)) return null
+
         val plantTypeStr = tileJson.optString("plant", "")
         if (plantTypeStr.isEmpty()) return null
 
-        val plantType = PlantType.valueOf(plantTypeStr)
+        val plantType = runCatching { PlantType.valueOf(plantTypeStr) }.getOrNull()
+            ?: return null
+
         if (!validatePlantForCategory(plantType, category)) return null
 
         return when (category) {
@@ -156,8 +191,9 @@ class MapParser(private var data: SimulationData) {
         if (category != TileCategory.FIELD) return emptySet()
 
         val arr = tileJson.optJSONArray("possiblePlants") ?: return emptySet()
+
         val possiblePlants = (0 until arr.length())
-            .map { PlantType.valueOf(arr.getString(it)) }
+            .mapNotNull { runCatching { PlantType.valueOf(arr.getString(it)) }.getOrNull() }
             .toSet()
 
         val validFieldPlants = setOf(
@@ -213,7 +249,7 @@ class MapParser(private var data: SimulationData) {
     }
 
     private fun validateDirection(direction: Int, coordinates: Coordinates): Boolean {
-        val dir = Direction.fromDegrees(direction)
+        val dir = runCatching { Direction.fromDegrees(direction) }.getOrNull() ?: return false
         val validDirections = if (coordinates.x % 2 == 1 && coordinates.y % 2 == 1) {
             listOf(Direction.NE, Direction.SE, Direction.SW, Direction.NW)
         } else {

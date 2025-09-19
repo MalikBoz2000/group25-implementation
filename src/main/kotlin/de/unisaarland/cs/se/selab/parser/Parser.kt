@@ -30,7 +30,7 @@ class Parser {
         val scenarioJsonString = File(filenames[2]).readText()
 
         // Map
-        if (!mapParser(mapJsonString)) return false
+        if (!mapParser(mapJsonString, filenames[0])) return false
 
         // Farms
         if (!farmParser(farmJsonString)) return false
@@ -42,9 +42,9 @@ class Parser {
     }
 
     /** Parses the map JSON using MapParser. */
-    private fun mapParser(jsonString: String): Boolean {
+    private fun mapParser(jsonString: String, filename: String): Boolean {
         val parser = MapParser(simulationData)
-        return parser.parse(jsonString)
+        return parser.parse(jsonString, filename)
     }
 
     /** Parses the farm JSON using FarmParser. */

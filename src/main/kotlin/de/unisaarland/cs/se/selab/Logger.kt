@@ -235,11 +235,11 @@ object Logger {
     /**
      * Logs unloading of harvest into the shed.
      */
-    fun logFarmMachineUnloadInShed(machineID: Machine, amount: Int, plant: Plant) {
+    fun logFarmMachineUnloadInShed(machineID: Machine, amount: Int, plantType: PlantType) {
         log(
             LogLevel.IMPORTANT,
             "Farm Machine: Machine ${machineID.id} unloads $amount g of " +
-                "${plant.type} harvest in the shed."
+                "$plantType harvest in the shed."
         )
     }
 
