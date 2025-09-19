@@ -40,5 +40,5 @@ data class Tile(
     val possiblePlants: Set<PlantType>,
     val shed: Boolean = false,
     val shape: Shape,
-    var neighbors: MutableMap<Direction, Tile> = mutableMapOf(),
+    val neighbors: MutableMap<Direction, Tile> = mutableMapOf(),
 )

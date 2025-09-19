@@ -113,4 +113,10 @@ object Config {
 
     /**max move that a cloud can do then stops and dissipate */
     const val MAX_MOVES_CLOUD = 10
+
+    /** penality for late sowing */
+    const val SOW_PENALITY = 0.8
+
+    /** fallow time after harvesting */
+    const val FALLOW_TIME = 4
 }
