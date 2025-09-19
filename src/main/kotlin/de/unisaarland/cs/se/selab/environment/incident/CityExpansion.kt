@@ -6,7 +6,13 @@ import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.farm.Farm
 import de.unisaarland.cs.se.selab.tile.Tile
 
-/** An incident that makes a FIELD or ROAD into a VILLAGE  */
+/**
+ * Incident type representing city expansion.
+ *
+ * converts a FIELD or ROAD tile into a VILLAGE tile.
+ *
+ * The tile then behaves as a VILLAGE for the rest of the simulation.
+ */
 class CityExpansion(
     id: Int,
     tick: Int,
@@ -17,6 +23,14 @@ class CityExpansion(
 
 ) : Incident(id, tick, location, radius, incidentType) {
 
+    /**
+     * executes the CityExpansion incident.
+     *
+     * - transforms the tile into a VILLAGE.
+     * - removes plants if it was a FIELD.
+     * - marks machines on the tile as unavailable.
+     * - Logs the affected tile.
+     */
     override fun execute() {
         val affectedTile = location()
 

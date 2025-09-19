@@ -5,9 +5,13 @@ import de.unisaarland.cs.se.selab.enums.IncidentType
 import de.unisaarland.cs.se.selab.farm.Machine
 import de.unisaarland.cs.se.selab.tile.Tile
 
-/** This is an incident of BrokenMachine that shows when machine stop working
- * till a fixed time or be broken for the rest of the simulation  */
-
+/**
+ * Incident type representing a broken machine incident.
+ *
+ * machine on the given tile becomes unavailable for a number of ticks
+ * or permanently depending on the duration.
+ *
+ */
 class BrokenMachine(
     id: Int,
     tick: Int,
@@ -19,6 +23,14 @@ class BrokenMachine(
 
 ) : Incident(id, tick, location, radius, incidentType) {
 
+    /**
+     * executes the BrokenMachine incident.
+     *
+     * - if the machine is not on the given tile, nothing happens.
+     * - if duration = -1, the machine is permanently disabled.
+     * - if duration > 0, the machine is disabled until (tick + duration).
+     * - Logs the affected tile.
+     */
     override fun execute() {
         val affectedTile = location()
 
