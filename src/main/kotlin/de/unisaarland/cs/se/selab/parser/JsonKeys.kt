@@ -18,4 +18,9 @@ object JsonKeys {
     const val DROUGHT = "DROUGHT"
     const val BROKEN_MACHINE = "BROKEN_MACHINE"
     const val CITY_EXPANSION = "CITY_EXPANSION"
+    const val MACHINES = "machines"
+    const val SOWING_PLANS = "sowingPlans"
+    const val ACTIONS = "actions"
+    const val PLANTS = "plants"
+    const val NAME = "name"
 }

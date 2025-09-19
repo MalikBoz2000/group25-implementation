@@ -5,6 +5,8 @@ import com.github.erosb.jsonsKema.SchemaLoader
 import com.github.erosb.jsonsKema.Validator
 import com.github.erosb.jsonsKema.ValidatorConfig
 import de.unisaarland.cs.se.selab.Logger
+import de.unisaarland.cs.se.selab.enums.ActionType
+import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.farm.Farm
 import de.unisaarland.cs.se.selab.farm.Machine
@@ -15,11 +17,13 @@ import org.json.JSONObject
 import kotlin.Result
 
 /**
- Responsible for Parsing and Validating the Farms
+Responsible for Parsing and Validating the Farms
  */
 class FarmParser(private var data: SimulationData) {
     private val farmNames: MutableSet<String> = mutableSetOf()
     private val tilesAlreadyAppeared: MutableSet<Int> = mutableSetOf()
+    private val machinesById: MutableMap<Int, Machine> = mutableMapOf()
+    private val machineNames: MutableSet<String> = mutableSetOf()
     val filename = "farms.json"
 
     /**
@@ -115,15 +119,13 @@ class FarmParser(private var data: SimulationData) {
         ) {
             return Result.failure(IllegalArgumentException("Invalid Tiles For Farm $id"))
         }
-        val machines = mutableListOf<Machine>()
-        if (!parseMachines(id, farm.getJSONArray(MACHINES))) {
-            return Result.failure(IllegalArgumentException("Invalid machines for farm $id")) // Parse Machines
+
+        val machines = parseMachines(farm.getJSONArray(JsonKeys.MACHINES)).getOrElse { return Result.failure(it) }
+        if (!validateMachinesLocation(machines, allFarmTiles)) {
+            return Result.failure(ParserException("Invalid Machine Location"))
         }
 
-        val sowingPlans = mutableMapOf<Int, MutableList<SowingPlan>>()
-        if (!parseSowingPlans(id, farm.getJSONArray("sowingPlans"))) {
-            return Result.failure(IllegalArgumentException("Invalid sowing plans for farm $id")) // Parse sowingPlan
-        }
+        val sowingPlans = parseSowingPlans(farm.getJSONArray(JsonKeys.SOWING_PLANS)).getOrElse { return Result.failure(it) }
 
         return Result.success(Farm(id, name, allFarmTiles, machines, sowingPlans, mutableMapOf()))
     }
@@ -150,13 +152,13 @@ class FarmParser(private var data: SimulationData) {
         return true
     }
 
-// Neighbour check for Farmstead Tiles
+    // Neighbour check for Farmstead Tiles
     private fun validateFarmsteadsNeighbors(farm: Farm): Boolean {
         val farmsteads = farm.tiles.filter { it.category == TileCategory.FARMSTEAD }
         for (farmstead in farmsteads) {
             for (neighbor in farmstead.neighbors) {
                 val isFieldOrPlantationTile = neighbor.value.category == TileCategory.FIELD ||
-                    neighbor.value.category == TileCategory.PLANTATION
+                        neighbor.value.category == TileCategory.PLANTATION
                 val isOwnedByAnotherFarm = neighbor.value.farmId != farm.id
                 if (isFieldOrPlantationTile && isOwnedByAnotherFarm) {
                     return false // Invalid neighbor
@@ -180,28 +182,71 @@ class FarmParser(private var data: SimulationData) {
         return true
     }
 
-    private fun parseMachines(farm: Int, machines: JSONArray): Boolean {
+    private fun parseMachines(machines: JSONArray): Result<MutableList<Machine>> {
+        val machinesOfTheFarm = mutableListOf<Machine>()
+        machines.forEach { machine ->
+            if (machine is JSONObject) {
+                val newMachine = validateAndCreateMachine(machine).getOrElse { return Result.failure(it) }
+                if (newMachine.id in this.machinesById.keys || newMachine.name in this.machineNames) {
+                    return Result.failure(ParserException("machine with same id or name"))
+                }
+                machinesOfTheFarm.add(newMachine)
+                machinesById[newMachine.id] = newMachine
+                machineNames.add(newMachine.name)
+            } else {
+                return Result.failure(ParserException("machine is not a JSONObject"))
+            }
+        }
+        return Result.success(machinesOfTheFarm)
+    }
+
+    private fun validateAndCreateMachine(machine: JSONObject): Result<Machine> {
+        val location = machine.getInt(JsonKeys.LOCATION)
+        val tile = data.tilesById[location] ?: return Result.failure(ParserException("machine with invalid location"))
+        val actionArray = machine.getJSONArray(JsonKeys.ACTIONS)
+        val actionList = MutableList(actionArray.length()) {i -> enumValueOf<ActionType>(actionArray.getString(i))}.toSet()
+        val plantArray = machine.getJSONArray(JsonKeys.PLANTS)
+        val plantList = MutableList(plantArray.length()) {i -> enumValueOf<PlantType>(actionArray.getString(i))}.toSet()
+        return Result.success(
+            Machine(
+                machine.getInt(JsonKeys.ID),
+                machine.getString(JsonKeys.NAME),
+                actionList,
+                plantList,
+                machine.getInt(JsonKeys.DURATION),
+                tile,
+                tile,
+                -1,
+                true
+            )
+        )
+
+    }
+
+    /**
+     *  check if all machines of a farm are located on the tile of this farm with shed
+     */
+    private fun validateMachinesLocation(machines: MutableList<Machine>, tiles: MutableList<Tile>): Boolean {
+        val sheds = tiles.filter { it.shed }
+        machines.forEach { machine ->
+            if (machine.currentLocation !in sheds) {
+                return false
+            }
+            machine.sheds += sheds
+        }
+        return true
+    }
+
+    private fun parseSowingPlans(plans: JSONArray): Result<MutableMap<Int, MutableList<SowingPlan>>> {
         TODO()
     }
 
-    private fun validateAndCreateMachine(farm: Farm, machine: JSONObject): Result<Machine> {
-        TODO()
-    }
-
-    private fun validateMachineLocation(location: Int): Boolean {
-        TODO()
-    }
-
-    private fun parseSowingPlans(farm: Int, plans: JSONArray): Boolean {
-        TODO()
-    }
-
-    private fun validateAndCreateSowingPlan(farm: Farm, plan: JSONObject): Result<SowingPlan> {
+    private fun validateAndCreateSowingPlan(plan: JSONObject): Result<SowingPlan> {
         TODO()
     }
 
     /**
-     companion objects for Detekt
+    companion objects for Detekt
      */
     companion object {
         private const val MACHINES = "machines"

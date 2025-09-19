@@ -26,7 +26,8 @@ data class Machine(
     var currentLocation: Tile,
     var homeLocation: Tile,
     var brokenUntil: Int,
-    val sheds: MutableList<Tile>,
     var isAvailable: Boolean,
-    var carriedHarvest: MutableMap<PlantType, Int>
-)
+) {
+    val sheds: MutableList<Tile> = mutableListOf()
+    var carriedHarvest: MutableMap<PlantType, Int> = mutableMapOf<PlantType, Int>()
+}
