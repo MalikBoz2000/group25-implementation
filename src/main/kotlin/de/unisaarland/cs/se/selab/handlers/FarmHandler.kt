@@ -26,7 +26,7 @@ class FarmHandler(
             val sowingPlans = getSowingPlans(simulationTick, farm)
             val otherTasks = getActionsOfFarm(simulationTick, farm)
             val allTasks = mergeLists(sowingPlans, otherTasks)
-            machineHandler.tickActions(farm, allTasks)
+            machineHandler.tickActions(farm, allTasks, simulationTick)
         }
     }
 
@@ -43,6 +43,8 @@ class FarmHandler(
             val sowingPeriod = plan.plant.sowingPeriod // from plantType smart enum
             if (yearTick in sowingPeriod) {
                 for (tile in plan.fields) {
+                    val isfield = tile.plant as? FieldPlant ?: continue
+                    if (isfield.fallowUntil <= tick) continue
                     tasks.add(
                         Task(
                             actionType = ActionType.SOWING,
@@ -61,7 +63,6 @@ class FarmHandler(
      * Collect all actions of a farm at a specific tick.
      */
     private fun getActionsOfFarm(tick: Int, farm: Farm): PriorityQueue<Task> {
-        // TODO: implement
         val yearTick = Simulation.getYearTick()
         val tasks = PriorityQueue<Task>()
 
@@ -71,22 +72,22 @@ class FarmHandler(
                     (tile.plant as? PlantationPlant)?.let { plantation ->
                         if (plantation.lastCut == -1 && yearTick in plantation.type.cuttingPeriod) {
                             tasks.add(
-                                Task(ActionType.CUTTING, (tile.plant as PlantationPlant).type, tile, -1)
+                                Task(ActionType.CUTTING, plantation.type, tile, -1)
                             ) // add Cutting
                         }
                         if (plantation.lastMowed == -1 && yearTick in plantation.type.mowingPeriod) {
                             tasks.add(
-                                Task(ActionType.MOWING, (tile.plant as PlantationPlant).type, tile, -1)
+                                Task(ActionType.MOWING, plantation.type, tile, -1)
                             ) // add Mowing
                         }
                         if (plantation.currentHarvestEstimate != 0 && yearTick in plantation.type.harvestPeriod) {
                             tasks.add(
-                                Task(ActionType.HARVESTING, (tile.plant as PlantationPlant).type, tile, -1)
+                                Task(ActionType.HARVESTING, plantation.type, tile, -1)
                             ) // add Harvesting
                         }
                         if (tile.soilMoisture < plantation.type.requiredMoisture) {
                             tasks.add(
-                                Task(ActionType.IRRIGATING, (tile.plant as PlantationPlant).type, tile, -1)
+                                Task(ActionType.IRRIGATING, plantation.type, tile, -1)
                             ) // add Irrigating
                         }
                     }
@@ -94,14 +95,28 @@ class FarmHandler(
 
                 TileCategory.FIELD -> {
                     (tile.plant as? FieldPlant)?.let { field ->
-                        if (field.lastWeed == -1)
-                    }
+                        if (field.currentHarvestEstimate != 0 && yearTick in field.type.harvestPeriod) {
+                            tasks.add(Task(ActionType.HARVESTING, (tile.plant as FieldPlant).type, tile, -1))
+                        } // add Harvesting
+                        if (tile.soilMoisture < field.type.requiredMoisture) {
+                            tasks.add(
+                                Task(ActionType.IRRIGATING, (tile.plant as FieldPlant).type, tile, -1)
+                            ) // add Irrigating
+                        }
+                        if (field.lastSowed != -1) {
+                            val tickSinceSowing = tick - field.lastSowed
+                            if (tickSinceSowing in field.type.mowingPeriod) { // change to weedAfter
+                                tasks.add(Task(ActionType.WEEDING, field.type, tile, -1))
+                            }
+                        }
+                    } // add Weeding
                 }
                 else -> {
+                    continue
                 }
             }
         }
-        return PriorityQueue()
+        return tasks
     }
 
     /**
