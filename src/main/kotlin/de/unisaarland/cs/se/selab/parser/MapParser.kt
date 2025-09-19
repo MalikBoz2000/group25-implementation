@@ -4,7 +4,6 @@ import com.github.erosb.jsonsKema.JsonParser
 import com.github.erosb.jsonsKema.SchemaLoader
 import com.github.erosb.jsonsKema.Validator
 import com.github.erosb.jsonsKema.ValidatorConfig
-import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.enums.Direction
 import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.enums.Shape
@@ -34,36 +33,24 @@ class MapParser(private var data: SimulationData) {
      * Parse a JSON string into the map.
      * Returns true if parsing succeeded, false otherwise.
      */
-    fun parse(jsonString: String, filename: String): Boolean {
+    fun parse(jsonString: String): Boolean {
         // JSON Schema Validation
         val schema = SchemaLoader.forURL("classpath://schema/map.schema").load()
         val validator = Validator.create(schema, ValidatorConfig())
         val jsonInstance = JsonParser(jsonString).parse()
         val failure = validator.validate(jsonInstance)
         if (failure != null) {
-            Logger.logInitializeInfoInvalid(filename)
             return false
         }
 
         // JSON Parsing
         val json = JSONObject(jsonString)
         val tilesArray = json.getJSONArray("tiles")
-
-        if (!parseTiles(tilesArray)) {
-            Logger.logInitializeInfoInvalid(filename)
-            return false
-        }
-        if (!setupAdjacencies()) {
-            Logger.logInitializeInfoInvalid(filename)
-            return false
-        }
-        if (!validateMapConfiguration()) {
-            Logger.logInitializeInfoInvalid(filename)
-            return false
-        }
+        if (!parseTiles(tilesArray)) return false
+        if (!setupAdjacencies()) return false
+        if (!validateMapConfiguration()) return false
 
         // Everything went fine
-        Logger.logInitializeInfoValid(filename)
         return true
     }
 

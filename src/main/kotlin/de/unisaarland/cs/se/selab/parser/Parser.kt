@@ -1,5 +1,6 @@
 package de.unisaarland.cs.se.selab.parser
 
+import de.unisaarland.cs.se.selab.Logger
 import java.io.File
 
 /**
@@ -22,29 +23,46 @@ class Parser {
      * @param filenames List of file paths. Must contain exactly 3 files.
      * @return true if all files were successfully parsed, false otherwise.
      */
-    fun parse(filenames: List<String>): Boolean {
-        require(filenames.size == 3) { "There should be 3 filenames" }
+    fun parse(filenames: List<String>): Result<SimulationData> {
+        if (filenames.size != 3) {
+            return Result.failure(IllegalArgumentException("There should be 3 filenames"))
+        }
+        val (mapFile, farmFile, scenarioFile) = filenames
 
         val mapJsonString = File(filenames[0]).readText()
         val farmJsonString = File(filenames[1]).readText()
         val scenarioJsonString = File(filenames[2]).readText()
 
         // Map
-        if (!mapParser(mapJsonString, filenames[0])) return false
+        val mapParser = MapParser(simulationData)
+        if (!mapParser.parse(mapJsonString)) {
+            Logger.logInitializeInfoInvalid(mapFile)
+            return Result.failure(Exception("Map parsing failed for $mapFile"))
+        }
 
         // Farms
-        if (!farmParser(farmJsonString)) return false
+        val farmParser = FarmParser(simulationData)
+        if (!farmParser.parse(farmJsonString)) {
+            Logger.logInitializeInfoInvalid(farmFile)
+            return Result.failure(Exception("Farm parsing failed for $farmFile"))
+        }
 
         // Scenario
-        if (!scenarioParser(scenarioJsonString)) return false
+        val scenarioParser = ScenarioParser(simulationData)
+        if (!scenarioParser.parse(scenarioJsonString)) {
+            Logger.logInitializeInfoInvalid(scenarioFile)
+            return Result.failure(Exception("Scenario parsing failed for $scenarioFile"))
+        }
 
-        return true
+        // Everything succeeded
+        Logger.logInitializeInfoValid(mapFile)
+        return Result.success(simulationData)
     }
 
     /** Parses the map JSON using MapParser. */
-    private fun mapParser(jsonString: String, filename: String): Boolean {
+    private fun mapParser(jsonString: String): Boolean {
         val parser = MapParser(simulationData)
-        return parser.parse(jsonString, filename)
+        return parser.parse(jsonString)
     }
 
     /** Parses the farm JSON using FarmParser. */
