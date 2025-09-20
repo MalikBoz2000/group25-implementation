@@ -7,6 +7,7 @@ import com.github.erosb.jsonsKema.ValidationFailure
 import com.github.erosb.jsonsKema.Validator
 import com.github.erosb.jsonsKema.ValidatorConfig
 import de.unisaarland.cs.se.selab.enums.IncidentType
+import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.environment.Cloud
 import de.unisaarland.cs.se.selab.environment.incident.AnimalAttack
 import de.unisaarland.cs.se.selab.environment.incident.BeeHappy
@@ -27,7 +28,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
     private val incidentsById: MutableMap<Int, Incident> = mutableMapOf()
     private val cloudsLocations: MutableSet<Int> = mutableSetOf()
     private val incidentsByTick: MutableMap<Int, MutableList<Incident>> = mutableMapOf()
-//    private val occupiedTilesByTick: TreeMap<Int, MutableSet<Tile>> = TreeMap()
+    private val occupiedTiles: MutableSet<Tile> = mutableSetOf()
 
     /**
      * parse method in ScenarioParser
@@ -212,7 +213,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
         if (!crossValidateIncidents()) {
             return false
         }
-        if (!validateAnimalAttack() || !validateBeeHappy() || crossValidateSowingPlans()) {
+        if (!validateAnimalAttack() || !validateBeeHappy() || !crossValidateSowingPlans()) {
             return false
         }
         return true
@@ -224,21 +225,25 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
             .sortedWith(compareBy<Incident> { it.tick() }.thenBy { it.id() })
 
         incidents.forEach { incident ->
+            val center = incident.location()!!
+            val area = center.coordinates.getAdjacents(incident.radius())
+                .mapNotNull { data.tilesByCoordinates[it] } + center
+
             when (incident.incidentType()) {
                 IncidentType.CITY_EXPANSION -> {
-                    if (!validateCityExpansion()) {
+                    if (!validateCityExpansion(center)) {
                         return false
                     }
                 }
 
                 IncidentType.CLOUD_CREATION -> {
-                    if (!validateCloudCreation()) {
+                    if (!validateCloudCreation(area)) {
                         return false
                     }
                 }
 
                 IncidentType.DROUGHT -> {
-                    if (!validateDrought()) {
+                    if (!validateDrought(area)) {
                         return false
                     }
                 }
@@ -250,41 +255,62 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
         return true
     }
 
-    private fun validateCityExpansion(): Boolean {
-//        val thisIncidents = incidentsById.values
-//            .filterIsInstance<CityExpansion>()
-//            .sortedWith(compareBy<CityExpansion> { it.tick() }.thenBy { it.id() })
-//
-//        occupiedTilesByTick[0] = mutableSetOf<Tile>()
-//        thisIncidents.forEach { incident ->
-//            val occupiedTiles = occupiedTilesByTick.floorEntry(incident.tick()).value
-//            if (!incident.location()!!.neighbors.values
-//                    .any {it.category == TileCategory.VILLAGE || it in  occupiedTiles}) {
-//                return false
-//            }
-//            occupiedTilesByTick
-//                .getOrPut(incident.tick()) {occupiedTiles.toMutableSet() }
-//                    .add(incident.location()!!)
-//        }
-        TODO()
+    private fun validateCityExpansion(center: Tile): Boolean {
+        if (center.category != TileCategory.ROAD && center.category != TileCategory.FIELD) {
+            return false
+        }
+
+        if (!center.neighbors.values.any { it.category == TileCategory.VILLAGE } && center !in occupiedTiles) {
+            return false
+        }
+
+        occupiedTiles.add(center)
+        return true
     }
-    private fun validateCloudCreation(): Boolean {
-        TODO()
+    private fun validateCloudCreation(area: List<Tile>): Boolean {
+        return area.any { it.category != TileCategory.VILLAGE && it !in occupiedTiles }
     }
 
     private fun validateAnimalAttack(): Boolean {
-        TODO()
+        incidentsById.values.filter { it is AnimalAttack }
+            .forEach { incident ->
+                val center = incident.location()!!
+                val area = center.coordinates.getAdjacents(incident.radius())
+                    .mapNotNull { data.tilesByCoordinates[it] } + center
+                if (!area.any { it.category == TileCategory.FOREST }) {
+                    return false
+                }
+            }
+        return true
     }
 
     private fun validateBeeHappy(): Boolean {
-        TODO()
+        incidentsById.values.filter { it is BeeHappy }
+            .forEach { incident ->
+                val center = incident.location()!!
+                val area = center.coordinates.getAdjacents(incident.radius())
+                    .mapNotNull { data.tilesByCoordinates[it] } + center
+                if (!area.any { it.category == TileCategory.MEADOW }) {
+                    return false
+                }
+            }
+        return true
     }
 
-    private fun validateDrought(): Boolean {
-        TODO()
+    private fun validateDrought(area: List<Tile>): Boolean {
+        return area.any {
+            (it.category == TileCategory.FIELD && it !in occupiedTiles) ||
+                it.category == TileCategory.PLANTATION
+        }
     }
 
     private fun crossValidateSowingPlans(): Boolean {
-        TODO()
+        val sowingPlans = data.sowingPlansById.values
+        sowingPlans.forEach { sowingPlans ->
+            if (!sowingPlans.fields.any { it.category == TileCategory.FIELD && it !in occupiedTiles }) {
+                return false
+            }
+        }
+        return true
     }
 }

@@ -124,16 +124,22 @@ class FarmParser(private var data: SimulationData) {
             return Result.failure(IllegalArgumentException("Invalid Tiles For Farm $id"))
         }
 
-        val machines = parseMachines(farm.getJSONArray(JsonKeys.MACHINES))
-            .getOrElse { return Result.failure(it) }
+        val (machines, sowingPlans) = parseMachinesPlans(farm).getOrElse { return Result.failure(it) }
+
         if (!validateMachinesLocation(machines, allFarmTiles)) {
             return Result.failure(ParserException("Invalid Machine Location"))
         }
 
+        return Result.success(Farm(id, name, allFarmTiles, machines, sowingPlans, mutableMapOf()))
+    }
+
+    private fun parseMachinesPlans(farm: JSONObject):
+        Result<Pair<MutableList<Machine>, MutableMap<Int, MutableList<SowingPlan>>>> {
+        val machines = parseMachines(farm.getJSONArray(JsonKeys.MACHINES))
+            .getOrElse { return Result.failure(it) }
         val sowingPlans = parseSowingPlans(farm.getJSONArray(JsonKeys.SOWING_PLANS))
             .getOrElse { return Result.failure(it) }
-
-        return Result.success(Farm(id, name, allFarmTiles, machines, sowingPlans, mutableMapOf()))
+        return Result.success(Pair(machines, sowingPlans))
     }
 
     // All three functions ensure that the tile IDs listed in the farms.json file for a particular farm are valid.
