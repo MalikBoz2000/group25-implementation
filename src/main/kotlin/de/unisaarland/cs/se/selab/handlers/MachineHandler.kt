@@ -30,10 +30,12 @@ class MachineHandler(private val pathfinder: PathFinder) {
      * called by farm handler
      */
     fun tickActions(farm: Farm, allActions: PriorityQueue<Task>, tick: Int) {
-        val availableMachines = farm.machines
-        // todo need to check the available machines well
-        // todo reset harvest
-        var possibleMachines = mutableListOf<Machine>()
+        val availableMachines = mutableListOf<Machine>()
+        for (m in farm.machines) {
+            if (m.isAvailable && tick > m.brokenUntil) {
+                availableMachines.add(m)
+            }
+        }
 
         while (allActions.isNotEmpty()) {
             var remainingDuration = DAYS_IN_TICK
@@ -44,7 +46,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
                 continue
             }
 
-            possibleMachines.remove(m1)
+            availableMachines.remove(m1)
             move(m1, currentTask.tile)
             performAction(m1, currentTask, tick)
             remainingDuration -= m1.durationPerAction
@@ -65,12 +67,11 @@ class MachineHandler(private val pathfinder: PathFinder) {
             val shed = findShedToReturn(m1)
             if (shed != null) {
                 returnToHome(m1, shed, farm)
-
                 Logger.logFarmMachineToShed(m1, shed)
             } else {
+                m1.isAvailable = false // failed to return to a shed
                 Logger.logFarmMachineFailedToReturn(m1)
             }
-            // unload harvest remaining
         }
     }
 
@@ -225,7 +226,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
     /**
      * unload storage
      */
-    private fun unloadStorage(machine: Machine, farm: Farm): MutableMap<PlantType, Int> {
+    private fun unloadStorage(machine: Machine, farm: Farm) {
         val unloadedHarvest = mutableMapOf<PlantType, Int>()
 
         // Transfer each plant type from machine to farm storage
@@ -242,8 +243,6 @@ class MachineHandler(private val pathfinder: PathFinder) {
 
         // Clear machine's carried harvest
         machine.carriedHarvest.clear()
-
-        return unloadedHarvest
     }
 
     /**
@@ -257,15 +256,12 @@ class MachineHandler(private val pathfinder: PathFinder) {
     /**
      * return machine to home
      */
-    private fun returnToHome(machine: Machine, tile: Tile, farm: Farm): Boolean {
+    private fun returnToHome(machine: Machine, tile: Tile, farm: Farm) {
         move(machine, tile)
 
         if (machine.carriedHarvest.isNotEmpty()) {
             unloadStorage(machine, farm)
         }
-
-        machine.isAvailable = true
-        return true
     }
 
     /**
