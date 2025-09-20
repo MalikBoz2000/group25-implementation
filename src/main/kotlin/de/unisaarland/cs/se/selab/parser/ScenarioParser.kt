@@ -92,11 +92,7 @@ class ScenarioParser (private val data: SimulationData = SimulationData()) {
                 return false
             }
         }
-        if (!validateCityExpansion() || !validateDrought() || !validateAnimalAttack() || !validateBeeHappy() ||
-                !validateBrokenMachine() || !validateCloudCreation() || !crossValidateSowingPlans()) {
-            return false
-        }
-        return true
+        return !(!crossValidateIncidents() || !crossValidateSowingPlans())
     }
 
     private fun validateAndCreateIncident(incident: JSONObject): Result<Incident> {
@@ -196,47 +192,81 @@ class ScenarioParser (private val data: SimulationData = SimulationData()) {
         return incident.keySet() == allowedKeys
     }
 
-    private fun validateCityExpansion(): Boolean {
-        val thisIncidents = incidentsById.values
-            .filterIsInstance<CityExpansion>()
-            .sortedWith(compareBy<CityExpansion> { it.tick() }.thenBy { it.id() })
 
-        occupiedTilesByTick[0] = mutableSetOf<Tile>()
-        thisIncidents.forEach { incident ->
-            val occupiedTiles = occupiedTilesByTick.floorEntry(incident.tick()).value
-            if (!incident.location()!!.neighbors.values
-                    .any {it.category == TileCategory.VILLAGE || it in  occupiedTiles}) {
-                return false
+    private fun crossValidateIncidents(): Boolean {
+        val incidents = incidentsById.values
+            .filter { it !is BrokenMachine }
+            .sortedWith ( compareBy<Incident> { it.tick() }.thenBy { it.id() } )
+        incidents.forEach { incident -> when (incident) {
+            is CityExpansion -> {
+                if (!validateCityExpansion()) {
+                    return false
+                }
             }
-            occupiedTilesByTick
-                .getOrPut(incident.tick()) {occupiedTiles.toMutableSet() }
-                    .add(incident.location()!!)
+            is BeeHappy -> {
+                if (!validateBeeHappy()) {
+                    return false
+                }
+            }
+            is CloudCreation -> {
+                if (!validateCloudCreation()) {
+                    return false
+                }
+            }
+            is AnimalAttack -> {
+                if (!validateAnimalAttack()) {
+                    return false
+                }
+            }
+            is Drought -> {
+                if (!validateDrought()) {
+                    return false
+                }
+            }
+            else -> return false
+        }
         }
         return true
     }
 
+    private fun validateCityExpansion(): Boolean {
+//        val thisIncidents = incidentsById.values
+//            .filterIsInstance<CityExpansion>()
+//            .sortedWith(compareBy<CityExpansion> { it.tick() }.thenBy { it.id() })
+//
+//        occupiedTilesByTick[0] = mutableSetOf<Tile>()
+//        thisIncidents.forEach { incident ->
+//            val occupiedTiles = occupiedTilesByTick.floorEntry(incident.tick()).value
+//            if (!incident.location()!!.neighbors.values
+//                    .any {it.category == TileCategory.VILLAGE || it in  occupiedTiles}) {
+//                return false
+//            }
+//            occupiedTilesByTick
+//                .getOrPut(incident.tick()) {occupiedTiles.toMutableSet() }
+//                    .add(incident.location()!!)
+//        }
+        return true
+    }
+
+
     private fun validateCloudCreation(): Boolean {
-        TODO()
+        return true
     }
 
     private fun validateAnimalAttack(): Boolean {
-        TODO()
+        return true
     }
 
     private fun validateBeeHappy(): Boolean {
-        TODO()
+        return true
     }
 
     private fun validateDrought(): Boolean {
-        TODO()
-    }
-
-    private fun validateBrokenMachine(): Boolean {
-        TODO()
+        return true
     }
 
     private fun crossValidateSowingPlans(): Boolean {
-        TODO()
+        return true
     }
 
 }
