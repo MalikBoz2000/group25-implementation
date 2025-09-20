@@ -23,5 +23,7 @@ object JsonKeys {
     const val ACTIONS = "actions"
     const val PLANTS = "plants"
     const val NAME = "name"
+    const val PLANT = "plant"
+    const val FIELDS = "fields"
 }
 

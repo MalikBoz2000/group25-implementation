@@ -99,6 +99,10 @@ class ScenarioParser (private val data: SimulationData = SimulationData()) {
     }
 
     private fun validateAndCreateIncident(incident: JSONObject): Result<Incident> {
+        if (!validateKeySet(incident)) {
+            return Result.failure(ParserException("Incident invalid keySet"))
+        }
+
         val id = incident.getInt(JsonKeys.ID)
         val type = incident.getString(JsonKeys.TYPE)
         val tick = incident.getInt(JsonKeys.TICK)

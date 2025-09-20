@@ -24,6 +24,7 @@ class FarmParser(private var data: SimulationData) {
     private val tilesAlreadyAppeared: MutableSet<Int> = mutableSetOf()
     private val machinesById: MutableMap<Int, Machine> = mutableMapOf()
     private val machineNames: MutableSet<String> = mutableSetOf()
+    private val sowingPlansById: MutableMap<Int, SowingPlan> = mutableMapOf()
     val filename = "farms.json"
 
     /**
@@ -50,6 +51,10 @@ class FarmParser(private var data: SimulationData) {
             Logger.logInitializeInfoInvalid(filename)
             return false
         }
+
+        data.machinesById.putAll(machinesById)
+        data.sowingPlansById.putAll(sowingPlansById)
+
         Logger.logInitializeInfoValid(filename)
         return true
     }
@@ -243,11 +248,60 @@ class FarmParser(private var data: SimulationData) {
     }
 
     private fun parseSowingPlans(plans: JSONArray): Result<MutableMap<Int, MutableList<SowingPlan>>> {
-        TODO()
+        val plansOfTheFarm : MutableMap<Int, MutableList<SowingPlan>> = mutableMapOf()
+        plans.forEach { plan ->
+            if (plan is JSONObject) {
+                val newPlan = validateAndCreateSowingPlan(plan).getOrElse { return Result.failure(it) }
+                if (newPlan.id in sowingPlansById.keys) {
+                    return Result.failure(ParserException("sowing plan with same id already exists"))
+                }
+                sowingPlansById[newPlan.id] = newPlan
+                plansOfTheFarm.getOrPut(newPlan.tick) { mutableListOf() }.add(newPlan)
+            } else {
+                return Result.failure(ParserException("plan is not JSONObject"))
+            }
+        }
+        plansOfTheFarm.values.forEach { it.sortBy { it.id } }
+        return Result.success(plansOfTheFarm)
     }
 
     private fun validateAndCreateSowingPlan(plan: JSONObject): Result<SowingPlan> {
-        TODO()
+        val plant = enumValueOf<PlantType>(plan.getString(JsonKeys.PLANT))
+        val fields = if (plan.has(JsonKeys.FIELDS)) {
+            val fieldsIdArray = plan.getJSONArray(JsonKeys.FIELDS)
+            val fieldsList = mutableListOf<Tile>()
+            fieldsIdArray.forEach { fieldsId ->
+                val tile = data.tilesById[fieldsId]
+                    ?: return Result.failure(ParserException("missing field '$fieldsId'"))
+                if (tile.category != TileCategory.FIELD) {
+                    return Result.failure(ParserException("not field in sowingPlan"))
+                }
+                fieldsList.add(tile)
+            }
+            fieldsList
+        } else {
+            val location = plan.getInt(JsonKeys.LOCATION)
+            val tile = data.tilesById[location]
+            ?: return Result.failure(ParserException("missing location"))
+            val radius = plan.getInt(JsonKeys.RADIUS)
+            (tile.coordinates.getAdjacents(radius)
+                .mapNotNull { data.tilesByCoordinates[it] } + tile)
+                .filter { it.category == TileCategory.FIELD }
+                .toMutableList()
+        }
+
+        if (fields.isEmpty()) {
+            return Result.failure(ParserException("no fields for sowingPlan"))
+        }
+
+        return Result.success(
+            SowingPlan(
+                plan.getInt(JsonKeys.ID),
+                plan.getInt(JsonKeys.TICK),
+                plant,
+                fields
+            )
+        )
     }
 
     /**
