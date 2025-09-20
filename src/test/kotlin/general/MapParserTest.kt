@@ -127,4 +127,21 @@ class MapParserTest {
 
         assertTrue(result, "MapParser should parse cause airflow true and direction 0")
     }
+
+    @Test
+    fun `checking wrong cases `() {
+        val path = Paths.get("src/systemtest/resources/example/mapParserTests/17tiles_checking_wrong_cases.json")
+        val jsonString = Files.readString(path)
+
+        val simulationData = SimulationData()
+        val parser = MapParser(simulationData)
+
+        val result = parser.parse(jsonString)
+
+        assertFalse(result, "test_wrong cases")
+        // two tiles have same id tested and even coordinates for FARMSTEAD and MEADOW
+        // negative coordinates (-1,-1)
+        // negative values for capacity and farm and id
+        // testing field with a Plantation Plant ALMOND
+    }
 }

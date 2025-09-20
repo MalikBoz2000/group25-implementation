@@ -28,7 +28,7 @@
       "capacity": 8000,
       "plant": "APPLE",
       "airflow": true,
-      "direction": "270"
+      "direction": "0"
 
     },
     {
@@ -40,6 +40,22 @@
       "possiblePlants": ["PUMPKIN", "WHEAT"],
       "airflow": true,
       "direction": "315"
+    },
+    {
+      "id": 17,
+      "coordinates": {"x": 1, "y": 7},
+      "category": "FOREST",
+      "airflow": false
+    },
+    {
+      "id": 4,
+      "coordinates": { "x": 10, "y": 8 },
+      "category": "FIELD",
+      "farm": 0,
+      "capacity": 10000,
+      "possiblePlants": ["PUMPKIN", "WHEAT"],
+      "airflow": false
+
     }
   ]
 }
