@@ -14,7 +14,7 @@ import de.unisaarland.cs.se.selab.tile.Tile
  */
 data class Cloud(
     val id: Int,
-    val location: Tile,
+    var location: Tile,
     var waterAmount: Int,
     var duration: Int,
     val maxDuration: Int,
