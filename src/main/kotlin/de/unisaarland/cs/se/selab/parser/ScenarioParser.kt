@@ -1,23 +1,37 @@
 package de.unisaarland.cs.se.selab.parser
-import com.github.erosb.jsonsKema.*
+import com.github.erosb.jsonsKema.FormatValidationPolicy
+import com.github.erosb.jsonsKema.JsonParser
+import com.github.erosb.jsonsKema.JsonValue
+import com.github.erosb.jsonsKema.SchemaLoader
+import com.github.erosb.jsonsKema.ValidationFailure
+import com.github.erosb.jsonsKema.Validator
+import com.github.erosb.jsonsKema.ValidatorConfig
 import de.unisaarland.cs.se.selab.enums.IncidentType
-import de.unisaarland.cs.se.selab.enums.TileCategory
+import de.unisaarland.cs.se.selab.environment.Cloud
+import de.unisaarland.cs.se.selab.environment.incident.AnimalAttack
+import de.unisaarland.cs.se.selab.environment.incident.BeeHappy
+import de.unisaarland.cs.se.selab.environment.incident.BrokenMachine
+import de.unisaarland.cs.se.selab.environment.incident.CityExpansion
+import de.unisaarland.cs.se.selab.environment.incident.CloudCreation
+import de.unisaarland.cs.se.selab.environment.incident.Drought
+import de.unisaarland.cs.se.selab.environment.incident.Incident
+import de.unisaarland.cs.se.selab.tile.Tile
 import org.json.JSONArray
 import org.json.JSONObject
-import de.unisaarland.cs.se.selab.parser.SimulationData
-import de.unisaarland.cs.se.selab.environment.Cloud
-import de.unisaarland.cs.se.selab.environment.incident.*
-import de.unisaarland.cs.se.selab.tile.Tile
-import java.util.TreeMap
 
-
-class ScenarioParser (private val data: SimulationData = SimulationData()) {
+/**
+ *  Parser for scenario file
+ */
+class ScenarioParser(private val data: SimulationData = SimulationData()) {
     private val cloudsById: MutableMap<Int, Cloud> = mutableMapOf()
     private val incidentsById: MutableMap<Int, Incident> = mutableMapOf()
     private val cloudsLocations: MutableSet<Int> = mutableSetOf()
     private val incidentsByTick: MutableMap<Int, MutableList<Incident>> = mutableMapOf()
-    private val occupiedTilesByTick: TreeMap<Int, MutableSet<Tile>> = TreeMap()
+//    private val occupiedTilesByTick: TreeMap<Int, MutableSet<Tile>> = TreeMap()
 
+    /**
+     * parse method in ScenarioParser
+     */
     fun parse(jsonString: String): Boolean {
         val schema = SchemaLoader.forURL("classpath://schema/scenario.schema").load()
         // Validate the JSON data with the schema
@@ -87,19 +101,17 @@ class ScenarioParser (private val data: SimulationData = SimulationData()) {
                 this.incidentsByTick
                     .getOrPut(newIncident.tick()) { mutableListOf() }
                     .add(newIncident)
-
             } else {
                 return false
             }
         }
-        return !(!crossValidateIncidents() || !crossValidateSowingPlans())
+        return validateAll()
     }
 
     private fun validateAndCreateIncident(incident: JSONObject): Result<Incident> {
         if (!validateKeySet(incident)) {
             return Result.failure(ParserException("Incident invalid keySet"))
         }
-
         val id = incident.getInt(JsonKeys.ID)
         val type = incident.getString(JsonKeys.TYPE)
         val tick = incident.getInt(JsonKeys.TICK)
@@ -109,7 +121,6 @@ class ScenarioParser (private val data: SimulationData = SimulationData()) {
         val effect = incident.optInt(JsonKeys.EFFECT)
         val machineId = incident.optInt(JsonKeys.MACHINE_ID)
         val amount = incident.optInt(JsonKeys.AMOUNT)
-
         val newIncident = if (type == JsonKeys.BROKEN_MACHINE) {
             val machine = data.machinesById[machineId]
                 ?: return Result.failure(ParserException("machine doesn't exist"))
@@ -121,17 +132,19 @@ class ScenarioParser (private val data: SimulationData = SimulationData()) {
                 JsonKeys.DROUGHT -> {
                     Drought(id, tick, tile, radius, data.tilesByCoordinates, IncidentType.DROUGHT)
                 }
-                JsonKeys.ANIMAL_ATTACK-> {
+                JsonKeys.ANIMAL_ATTACK -> {
                     AnimalAttack(id, tick, tile, radius, IncidentType.ANIMAL_ATTACK, data.tilesByCoordinates)
                 }
                 JsonKeys.BEE_HAPPY -> {
-                    BeeHappy(id,
+                    BeeHappy(
+                        id,
                         tick,
                         tile,
                         radius,
                         IncidentType.BEE_HAPPY,
                         effect.toDouble(),
-                        data.tilesByCoordinates)
+                        data.tilesByCoordinates
+                    )
                 }
                 JsonKeys.CLOUD_CREATION -> {
                     CloudCreation(
@@ -147,19 +160,22 @@ class ScenarioParser (private val data: SimulationData = SimulationData()) {
                     )
                 }
                 JsonKeys.CITY_EXPANSION -> {
-                    CityExpansion(id,
-                        tick,
-                        tile,
-                        0,
-                        IncidentType.CITY_EXPANSION,
-                        data.farmsById)
+                    createCityExpansion(id, tick, tile)
                 }
-
-                else -> {return Result.failure(ParserException("no such incident type"))}
+                else -> { return Result.failure(ParserException("no such incident type")) }
             }
         }
-
         return Result.success(newIncident)
+    }
+    private fun createCityExpansion(id: Int, tick: Int, tile: Tile): CityExpansion {
+        return CityExpansion(
+            id,
+            tick,
+            tile,
+            0,
+            IncidentType.CITY_EXPANSION,
+            data.farmsById
+        )
     }
 
     private fun validateKeySet(incident: JSONObject): Boolean {
@@ -187,44 +203,49 @@ class ScenarioParser (private val data: SimulationData = SimulationData()) {
                 commonKeys + JsonKeys.LOCATION
             }
 
-            else -> {return false}
+            else -> { return false }
         }
         return incident.keySet() == allowedKeys
     }
 
+    private fun validateAll(): Boolean {
+        if (!crossValidateIncidents()) {
+            return false
+        }
+        if (!validateAnimalAttack() || !validateBeeHappy() || crossValidateSowingPlans()) {
+            return false
+        }
+        return true
+    }
 
     private fun crossValidateIncidents(): Boolean {
         val incidents = incidentsById.values
-            .filter { it !is BrokenMachine }
-            .sortedWith ( compareBy<Incident> { it.tick() }.thenBy { it.id() } )
-        incidents.forEach { incident -> when (incident) {
-            is CityExpansion -> {
-                if (!validateCityExpansion()) {
+            .filter { it is CityExpansion || it is CloudCreation || it is Drought }
+            .sortedWith(compareBy<Incident> { it.tick() }.thenBy { it.id() })
+
+        incidents.forEach { incident ->
+            when (incident.incidentType()) {
+                IncidentType.CITY_EXPANSION -> {
+                    if (!validateCityExpansion()) {
+                        return false
+                    }
+                }
+
+                IncidentType.CLOUD_CREATION -> {
+                    if (!validateCloudCreation()) {
+                        return false
+                    }
+                }
+
+                IncidentType.DROUGHT -> {
+                    if (!validateDrought()) {
+                        return false
+                    }
+                }
+                else -> {
                     return false
                 }
             }
-            is BeeHappy -> {
-                if (!validateBeeHappy()) {
-                    return false
-                }
-            }
-            is CloudCreation -> {
-                if (!validateCloudCreation()) {
-                    return false
-                }
-            }
-            is AnimalAttack -> {
-                if (!validateAnimalAttack()) {
-                    return false
-                }
-            }
-            is Drought -> {
-                if (!validateDrought()) {
-                    return false
-                }
-            }
-            else -> return false
-        }
         }
         return true
     }
@@ -245,28 +266,25 @@ class ScenarioParser (private val data: SimulationData = SimulationData()) {
 //                .getOrPut(incident.tick()) {occupiedTiles.toMutableSet() }
 //                    .add(incident.location()!!)
 //        }
-        return true
+        TODO()
     }
-
-
     private fun validateCloudCreation(): Boolean {
-        return true
+        TODO()
     }
 
     private fun validateAnimalAttack(): Boolean {
-        return true
+        TODO()
     }
 
     private fun validateBeeHappy(): Boolean {
-        return true
+        TODO()
     }
 
     private fun validateDrought(): Boolean {
-        return true
+        TODO()
     }
 
     private fun crossValidateSowingPlans(): Boolean {
-        return true
+        TODO()
     }
-
 }

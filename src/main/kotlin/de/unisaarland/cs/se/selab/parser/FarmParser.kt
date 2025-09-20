@@ -124,17 +124,22 @@ class FarmParser(private var data: SimulationData) {
         ) {
             return Result.failure(IllegalArgumentException("Invalid Tiles For Farm $id"))
         }
-
-        val machines = parseMachines(farm.getJSONArray(JsonKeys.MACHINES))
-            .getOrElse { return Result.failure(it) }
+        val (machines, sowingPlans) = validateMachinesAndPlans(farm).getOrElse { return Result.failure(it) }
         if (!validateMachinesLocation(machines, allFarmTiles)) {
             return Result.failure(ParserException("Invalid Machine Location"))
         }
 
-        val sowingPlans = parseSowingPlans(farm.getJSONArray(JsonKeys.SOWING_PLANS))
+        return Result.success(Farm(id, name, allFarmTiles, machines, sowingPlans, mutableMapOf()))
+    }
+
+    private fun validateMachinesAndPlans(farm: JSONObject):
+        Result<Pair<MutableList<Machine>, MutableMap<Int, MutableList<SowingPlan>>>> {
+        val machines = parseMachines(farm.getJSONArray(JsonKeys.MACHINES))
             .getOrElse { return Result.failure(it) }
 
-        return Result.success(Farm(id, name, allFarmTiles, machines, sowingPlans, mutableMapOf()))
+        val sowingPlans = parseSowingPlans(farm.getJSONArray(JsonKeys.SOWING_PLANS))
+            .getOrElse { return Result.failure(it) }
+        return Result.success(Pair(machines, sowingPlans))
     }
 
     // All three functions ensure that the tile IDs listed in the farms.json file for a particular farm are valid.
@@ -165,7 +170,7 @@ class FarmParser(private var data: SimulationData) {
         for (farmstead in farmsteads) {
             for (neighbor in farmstead.neighbors) {
                 val isFieldOrPlantationTile = neighbor.value.category == TileCategory.FIELD ||
-                        neighbor.value.category == TileCategory.PLANTATION
+                    neighbor.value.category == TileCategory.PLANTATION
                 val isOwnedByAnotherFarm = neighbor.value.farmId != farm.id
                 if (isFieldOrPlantationTile && isOwnedByAnotherFarm) {
                     return false // Invalid neighbor
@@ -212,11 +217,13 @@ class FarmParser(private var data: SimulationData) {
         val tile = data.tilesById[location]
             ?: return Result.failure(ParserException("machine with invalid location"))
         val actionArray = machine.getJSONArray(JsonKeys.ACTIONS)
-        val actionList = MutableList(actionArray.length()) {i ->
-            enumValueOf<ActionType>(actionArray.getString(i))}.toSet()
+        val actionList = MutableList(actionArray.length()) { i ->
+            enumValueOf<ActionType>(actionArray.getString(i))
+        }.toSet()
         val plantArray = machine.getJSONArray(JsonKeys.PLANTS)
-        val plantList = MutableList(plantArray.length()) {i ->
-            enumValueOf<PlantType>(actionArray.getString(i))}.toSet()
+        val plantList = MutableList(plantArray.length()) { i ->
+            enumValueOf<PlantType>(actionArray.getString(i))
+        }.toSet()
         return Result.success(
             Machine(
                 machine.getInt(JsonKeys.ID),
@@ -230,7 +237,6 @@ class FarmParser(private var data: SimulationData) {
                 true
             )
         )
-
     }
 
     /**
@@ -248,7 +254,7 @@ class FarmParser(private var data: SimulationData) {
     }
 
     private fun parseSowingPlans(plans: JSONArray): Result<MutableMap<Int, MutableList<SowingPlan>>> {
-        val plansOfTheFarm : MutableMap<Int, MutableList<SowingPlan>> = mutableMapOf()
+        val plansOfTheFarm: MutableMap<Int, MutableList<SowingPlan>> = mutableMapOf()
         plans.forEach { plan ->
             if (plan is JSONObject) {
                 val newPlan = validateAndCreateSowingPlan(plan).getOrElse { return Result.failure(it) }
@@ -282,10 +288,12 @@ class FarmParser(private var data: SimulationData) {
         } else {
             val location = plan.getInt(JsonKeys.LOCATION)
             val tile = data.tilesById[location]
-            ?: return Result.failure(ParserException("missing location"))
+                ?: return Result.failure(ParserException("missing location"))
             val radius = plan.getInt(JsonKeys.RADIUS)
-            (tile.coordinates.getAdjacents(radius)
-                .mapNotNull { data.tilesByCoordinates[it] } + tile)
+            (
+                tile.coordinates.getAdjacents(radius)
+                    .mapNotNull { data.tilesByCoordinates[it] } + tile
+                )
                 .filter { it.category == TileCategory.FIELD }
                 .toMutableList()
         }
@@ -305,7 +313,7 @@ class FarmParser(private var data: SimulationData) {
     }
 
     /**
-    companion objects for Detekt
+     companion objects for Detekt
      */
     companion object {
         private const val MACHINES = "machines"
