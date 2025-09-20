@@ -7,7 +7,8 @@
       "farm": 0,
       "capacity": 5000,
       "possiblePlants": ["WHEAT"],
-      "airflow": false
+      "airflow": true,
+      "direction": "180"
     },
     {
       "id": 0,
@@ -15,7 +16,9 @@
       "category": "FARMSTEAD",
       "farm": 0,
       "shed": true,
-      "airflow": false
+      "airflow": true,
+      "direction": "135"
+
     },
     {
       "id": 1,
@@ -35,7 +38,8 @@
       "farm": 0,
       "capacity": 10000,
       "possiblePlants": ["PUMPKIN", "WHEAT"],
-      "airflow": false
+      "airflow": true,
+      "direction": "315"
     }
   ]
 }
