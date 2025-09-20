@@ -216,7 +216,7 @@ class FarmParser(private var data: SimulationData) {
         }.toSet()
         val plantArray = machine.getJSONArray(JsonKeys.PLANTS)
         val plantList = MutableList(plantArray.length()) { i ->
-            enumValueOf<PlantType>(actionArray.getString(i))
+            enumValueOf<PlantType>(plantArray.getString(i))
         }.toSet()
         return Result.success(
             Machine(
