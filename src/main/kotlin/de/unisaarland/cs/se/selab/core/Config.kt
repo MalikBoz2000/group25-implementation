@@ -114,6 +114,15 @@ object Config {
     /**max move that a cloud can do then stops and dissipate */
     const val MAX_MOVES_CLOUD = 10
 
+    /**Last Tile - 50 */
+    const val SUNLIGHT_AT_CLOUD_END = 50
+
+    /**reduce sunligh by 3 */
+    const val SUNLIGHT_AT_CLOUD_MOVE = 3
+
+    /**max move that a cloud can do then stops and dissipate */
+    const val AMOUNT_FOR_RAIN = 5000
+
     /** penality for late sowing */
     const val SOW_PENALITY = 0.8
 
@@ -121,8 +130,4 @@ object Config {
     const val FALLOW_TIME = 4
 
     const val DAYS_IN_TICK = 14
-
-    /** penality for animal attack */
-    const val ANIMAL_ATTACK_FIELD_GRAPES = 0.5
-    const val ANIMAL_ATTACK_OTHERS = 0.9
 }
