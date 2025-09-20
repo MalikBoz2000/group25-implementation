@@ -35,6 +35,7 @@ class ScenarioParser (private val data: SimulationData = SimulationData()) {
         data.cloudsById.putAll(cloudsById)
         val flag2 = parseIncidents(incidents)
         data.incidentsById.putAll(incidentsById)
+        data.incidentsByTick.putAll(incidentsByTick)
         return flag1 && flag2
     }
 

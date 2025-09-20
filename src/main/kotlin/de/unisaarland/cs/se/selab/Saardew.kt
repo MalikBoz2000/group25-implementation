@@ -70,10 +70,9 @@ class Saardew {
         // The first param should be a PrintStream cause stdout would mean using System.out
         Logger.init(File(output), LogLevel.valueOf(logLevel.uppercase()))
 
-        val data = SimulationData()
         val mainParser = Parser()
-        mainParser.parse(fileNames)
-
+        val dataResult = mainParser.parse(fileNames)
+        val data = dataResult.getOrElse { return }
         // Still a lot to do
         val simulation = Simulation(data, maxTicks, startYearTick)
         simulation.run()
