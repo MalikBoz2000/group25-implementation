@@ -14,19 +14,22 @@ class MapParserTest {
         {
             "tiles": [
                 {
-                    "id": 1,
-                    "coordinates": {"x": 0, "y": 0},
-                    "category": "FIELD",
-                    "farm": 0,
-                    "airflow": false,
-                    "plant": "POTATO",
-                    "possiblePlants": ["POTATO", "WHEAT"]
+                  "id": 0,
+                  "coordinates": { "x": 0, "y": 0 },
+                  "category": "FIELD",
+                  "farm": 0,
+                  "capacity": 10000,
+                  "possiblePlants": ["POTATO", "WHEAT"],
+                  "airflow": false
+                  
                 },
                 {
-                    "id": 2,
-                    "coordinates": {"x": 1, "y": 1},
-                    "category": "FARMSTEAD",
-                    "shed": true
+                  "id": 4,
+                  "coordinates": { "x": 1, "y": 1 },
+                  "category": "FARMSTEAD",
+                  "farm": 0,
+                  "shed": true,
+                  "airflow": false
                 }
             ]
         }
@@ -62,7 +65,7 @@ class MapParserTest {
 
     @Test
     fun `parses 17 tile map correctly`() {
-        val path = Paths.get("src/systemtest/resources/example/mapOf_17_Tiles.json")
+        val path = Paths.get("src/systemtest/resources/example/mapParserTests/mapOf_17_Tiles.json")
         val jsonString = Files.readString(path)
 
         val simulationData = SimulationData()
@@ -71,5 +74,57 @@ class MapParserTest {
         val result = parser.parse(jsonString)
 
         assertTrue(result, "MapParser should parse a valid map successfully")
+    }
+
+    @Test
+    fun `parses 17 tile map of ROAD and some VILAAGE and FOREST`() {
+        val path = Paths.get("src/systemtest/resources/example/mapParserTests/mapOf_17_Tiles_all_ROAD.json")
+        val jsonString = Files.readString(path)
+
+        val simulationData = SimulationData()
+        val parser = MapParser(simulationData)
+
+        val result = parser.parse(jsonString)
+
+        assertTrue(result, "MapParser should parse a valid map successfully")
+    }
+
+    @Test
+    fun `parses 17 tile map of ROAD and some Village`() {
+        val path = Paths.get("src/systemtest/resources/example/mapParserTests/mapOf_17_Tiles_all_ROAD.json")
+        val jsonString = Files.readString(path)
+
+        val simulationData = SimulationData()
+        val parser = MapParser(simulationData)
+
+        val result = parser.parse(jsonString)
+
+        assertTrue(result, "MapParser should parse a valid map successfully")
+    }
+
+    @Test
+    fun `parses 17 tile map of Village adjoin Forest Invalid`() {
+        val path = Paths.get("src/systemtest/resources/example/mapParserTests/VILLAGE_adjoin_FOREST.json")
+        val jsonString = Files.readString(path)
+
+        val simulationData = SimulationData()
+        val parser = MapParser(simulationData)
+
+        val result = parser.parse(jsonString)
+
+        assertFalse(result, "MapParser should not parse cause Village adjoin Forest Invalid")
+    }
+
+    @Test
+    fun `parses a map of 3 tiles and have airflow ture `() {
+        val path = Paths.get("src/systemtest/resources/example/mapParserTests/map_Of_3Tiles_airflow_true.json")
+        val jsonString = Files.readString(path)
+
+        val simulationData = SimulationData()
+        val parser = MapParser(simulationData)
+
+        val result = parser.parse(jsonString)
+
+        assertTrue(result, "MapParser should parse cause airflow true and direction 0")
     }
 }

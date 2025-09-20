@@ -1,0 +1,135 @@
+{
+  "tiles": [
+    {
+      "id": 0,
+      "coordinates": { "x": 0, "y": 0 },
+      "category": "FIELD",
+      "farm": 0,
+      "capacity": 10000,
+      "possiblePlants": ["POTATO", "WHEAT"],
+      "airflow": false
+    },
+    {
+      "id": 1,
+      "coordinates": { "x": 2, "y": 0 },
+      "category": "PLANTATION",
+      "farm": 0,
+      "capacity": 9000,
+      "plant": "APPLE",
+      "airflow": false
+    },
+    {
+      "id": 2,
+      "coordinates": { "x": 0, "y": 2 },
+      "category": "FIELD",
+      "farm": 0,
+      "capacity": 12000,
+      "possiblePlants": ["WHEAT", "OAT"],
+      "airflow": false
+    },
+    {
+      "id": 3,
+      "coordinates": { "x": 2, "y": 2 },
+      "category": "PLANTATION",
+      "farm": 0,
+      "capacity": 8000,
+      "plant": "GRAPE",
+      "airflow": false
+    },
+    {
+      "id": 4,
+      "coordinates": { "x": 1, "y": 1 },
+      "category": "FARMSTEAD",
+      "farm": 0,
+      "shed": true,
+      "airflow": false
+    },
+    {
+      "id": 5,
+      "coordinates": { "x": 3, "y": 1 },
+      "category": "FARMSTEAD",
+      "farm": 0,
+      "shed": true,
+      "airflow": false
+    },
+    {
+      "id": 6,
+      "coordinates": { "x": 1, "y": 3 },
+      "category": "VILLAGE"
+
+    },
+    {
+      "id": 7,
+      "coordinates": { "x": 3, "y": 3 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 8,
+      "coordinates": { "x": 4, "y": 0 },
+      "category": "FIELD",
+      "farm": 0,
+      "capacity": 10000,
+      "possiblePlants": ["OAT", "PUMPKIN"],
+      "airflow": false
+    },
+    {
+      "id": 9,
+      "coordinates": { "x": 6, "y": 0 },
+      "category": "PLANTATION",
+      "farm": 0,
+      "capacity": 9500,
+      "plant": "CHERRY",
+      "airflow": false
+    },
+    {
+      "id": 10,
+      "coordinates": { "x": 4, "y": 2 },
+      "category": "FIELD",
+      "farm": 0,
+      "capacity": 10000,
+      "possiblePlants": ["WHEAT", "PUMPKIN"],
+      "airflow": false
+    },
+    {
+      "id": 11,
+      "coordinates": { "x": 6, "y": 2 },
+      "category": "PLANTATION",
+      "farm": 0,
+      "capacity": 8800,
+      "plant": "ALMOND",
+      "airflow": false
+    },
+    {
+      "id": 12,
+      "coordinates": { "x": 5, "y": 1 },
+      "category": "FARMSTEAD",
+      "farm": 0,
+      "shed": true,
+      "airflow": false
+    },
+    {
+      "id": 13,
+      "coordinates": { "x": 7, "y": 1 },
+      "category": "VILLAGE"
+    },
+    {
+      "id": 14,
+      "coordinates": { "x": 5, "y": 3 },
+      "category": "VILLAGE"
+    },
+    {
+      "id": 15,
+      "coordinates": { "x": 7, "y": 3 },
+      "category": "ROAD",
+      "airflow": false
+
+    },
+    {
+      "id": 16,
+      "coordinates": {"x": 4, "y": 4},
+      "category": "FOREST",
+      "airflow": false
+    }
+  ]
+}
