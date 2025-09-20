@@ -121,4 +121,8 @@ object Config {
     const val FALLOW_TIME = 4
 
     const val DAYS_IN_TICK = 14
+
+    /** penality for animal attack */
+    const val ANIMAL_ATTACK_FIELD_GRAPES = 0.5
+    const val ANIMAL_ATTACK_OTHERS = 0.9
 }

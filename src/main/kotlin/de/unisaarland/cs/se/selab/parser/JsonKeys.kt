@@ -1,5 +1,8 @@
 package de.unisaarland.cs.se.selab.parser
 
+/**
+ * List all the keys appeared in json file
+ */
 object JsonKeys {
     const val ID = "id"
     const val LOCATION = "location"
@@ -26,4 +29,3 @@ object JsonKeys {
     const val PLANT = "plant"
     const val FIELDS = "fields"
 }
-
