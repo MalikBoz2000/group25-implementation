@@ -9,7 +9,6 @@ import de.unisaarland.cs.se.selab.farm.Machine
 import de.unisaarland.cs.se.selab.farm.SowingPlan
 import de.unisaarland.cs.se.selab.tile.Plant
 import de.unisaarland.cs.se.selab.tile.Tile
-import java.io.File
 import java.io.PrintWriter
 
 /**
@@ -22,8 +21,8 @@ object Logger {
     /**
      * Initializes writer and takes a path for the logging file
      */
-    fun init(outputfile: File, level: LogLevel) {
-        writer = PrintWriter(outputfile)
+    fun init(printWriter: PrintWriter, level: LogLevel) {
+        writer = printWriter
         logLevel = level
     }
 
@@ -38,6 +37,29 @@ object Logger {
             writer?.println("[${level.name}] $message")
             writer?.flush()
         }
+    }
+
+    /**
+     * Logs Help
+     */
+
+    fun logHelp() {
+        log(
+            LogLevel.INFO,
+            """
+            Required parameters: 
+            --map <path>                Path to the map file
+            --farms <path>              Path to the farms file
+            --scenario <path>           Path to the scenario file
+            --ticks <amount>            Maximum number of ticks to simulate (1-1000)
+            --logLevel <level>          Log level (INFO, DEBUG, ERROR)
+            --out <path>                Path to the output file
+            
+            Optional parameters:
+            --start_year_tick <year>    Start year tick (default: 1)
+            --help                      Show this help message
+            """.trimIndent()
+        )
     }
 
     /**
@@ -304,10 +326,10 @@ object Logger {
     /**
      * Logs plant harvest in simulation statistics.
      */
-    fun logSimulationStatsPlantHarvest(plant: Plant, amount: Int) {
+    fun logSimulationStatsPlantHarvest(plant: PlantType, amount: Int) {
         log(
             LogLevel.IMPORTANT,
-            "Simulation Statistics: Total amount of ${plant.type} harvested:" +
+            "Simulation Statistics: Total amount of $plant harvested:" +
                 "$amount g."
         )
     }

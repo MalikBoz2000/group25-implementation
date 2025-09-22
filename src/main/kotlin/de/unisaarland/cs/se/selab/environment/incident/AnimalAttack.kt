@@ -35,7 +35,8 @@ class AnimalAttack(
      * applies the attack effects, and logs the impacted tiles.
      */
     override fun execute() {
-        val affectedTile = location()!!.coordinates
+        val affectedTile = location().coordinates
+
         val affectedNeighbors = affectedTile.getAdjacents(radius()) + affectedTile
 
         val coordinateToTile = affectedNeighbors.mapNotNull { tilesByCoordinates[it] }
@@ -79,11 +80,4 @@ class AnimalAttack(
             }
         }
     }
-
-    /**
-     * gets the effect of this incident.
-     *
-     * @return effect value as Double
-     */
-//    fun effect(): Double = effect
 }

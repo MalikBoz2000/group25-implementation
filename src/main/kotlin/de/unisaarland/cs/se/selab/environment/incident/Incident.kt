@@ -18,7 +18,7 @@ import de.unisaarland.cs.se.selab.tile.Tile
 abstract class Incident(
     private val id: Int,
     private val tick: Int,
-    private val location: Tile?, // no location for broken_machine
+    private val location: Tile, // no location for broken_machine
     private val radius: Int,
     private val incidentType: IncidentType
 ) {
@@ -29,14 +29,12 @@ abstract class Incident(
     fun id(): Int = id
 
     /**
-     * Returns the central tile where this incident originates.
-     */
-    fun location(): Tile? = location
-
-    /**
      * Returns the radius around the location that is affected by this incident.
      */
     fun radius(): Int = radius
+
+    /** */
+    fun location(): Tile = location
 
     /**
      * Returns the tick at which this incident occurs.

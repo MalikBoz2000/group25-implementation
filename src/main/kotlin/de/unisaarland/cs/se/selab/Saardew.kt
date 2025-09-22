@@ -4,9 +4,8 @@ import de.unisaarland.cs.se.selab.core.Config
 import de.unisaarland.cs.se.selab.core.Simulation
 import de.unisaarland.cs.se.selab.enums.LogLevel
 import de.unisaarland.cs.se.selab.parser.Parser
-import de.unisaarland.cs.se.selab.parser.SimulationData
 import java.io.File
-import kotlin.system.exitProcess
+import java.io.PrintWriter
 
 /**
  * Main entry point of the application.
@@ -14,23 +13,6 @@ import kotlin.system.exitProcess
  *
  */
 class Saardew {
-    private fun printHelp() {
-        println(
-            """
-            Required parameters: 
-            --map <path>                Path to the map file
-            --farms <path>              Path to the farms file
-            --scenario <path>           Path to the scenario file
-            --ticks <amount>            Maximum number of ticks to simulate (1-1000)
-            --logLevel <level>          Log level (INFO, DEBUG, ERROR)
-            --out <path>                Path to the output file
-            
-            Optional parameters:
-            --start_year_tick <year>    Start year tick (default: 1)
-            --help                      Show this help message
-            """.trimIndent()
-        )
-    }
 
     /**
      * Main function to start the simulation.
@@ -39,8 +21,8 @@ class Saardew {
      */
     fun main(args: Array<String>) {
         if ("--help" in args) {
-            printHelp()
-            exitProcess(0)
+            Logger.logHelp()
+            return
         }
 
         val allArgs = args.toList()
@@ -66,14 +48,14 @@ class Saardew {
         require(startYearTick in 1..Config.TOTAL_YEAR_TICKS) { "startYearTick must be between 1 and 24" }
 
         val output = allArgs["--output"] ?: "stdout"
+        val outWriter = if (output == "stdout") PrintWriter(System.out, true) else PrintWriter(File(output))
 
-        // The first param should be a PrintStream cause stdout would mean using System.out
-        Logger.init(File(output), LogLevel.valueOf(logLevel.uppercase()))
+        Logger.init(outWriter, LogLevel.valueOf(logLevel.uppercase()))
 
         val mainParser = Parser()
         val dataResult = mainParser.parse(fileNames)
         val data = dataResult.getOrElse { return }
-        // Still a lot to do
+
         val simulation = Simulation(data, maxTicks, startYearTick)
         simulation.run()
         simulation.printEndStats()

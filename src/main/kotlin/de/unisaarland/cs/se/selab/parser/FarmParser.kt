@@ -100,9 +100,15 @@ class FarmParser(private var data: SimulationData) {
         }
 
         // Farm must own at least one field or plantation tile
-        val farmsteadIds = farm.getJSONArray("farmsteads").map { it as Int }
-        val fieldIds = farm.getJSONArray("fields").map { it as Int }
-        val plantationIds = farm.getJSONArray("plantations").map { it as Int }
+        val farmsteadIds = farm.getJSONArray("farmsteads").map {
+            (it ?: error("null value in farmsteads list")) as Int
+        }
+        val fieldIds = farm.getJSONArray("fields").map {
+            (it ?: error("null value in fields list")) as Int
+        }
+        val plantationIds = farm.getJSONArray("plantations").map {
+            (it ?: error("null value in plantations list")) as Int
+        }
         val machineArray = farm.getJSONArray(MACHINES)
 
         if (fieldIds.isEmpty() && plantationIds.isEmpty()) {
@@ -267,7 +273,9 @@ class FarmParser(private var data: SimulationData) {
                 return Result.failure(ParserException("plan is not JSONObject"))
             }
         }
-        plansOfTheFarm.values.forEach { it.sortBy { it.id } }
+        plansOfTheFarm.values.forEach { plan ->
+            plan.sortBy { it.id }
+        }
         return Result.success(plansOfTheFarm)
     }
 

@@ -1,6 +1,8 @@
 package de.unisaarland.cs.se.selab.core
 
 import de.unisaarland.cs.se.selab.Logger
+import de.unisaarland.cs.se.selab.enums.PlantType
+import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.handlers.CloudHandler
 import de.unisaarland.cs.se.selab.handlers.EnvironmentHandler
 import de.unisaarland.cs.se.selab.handlers.FarmHandler
@@ -59,30 +61,50 @@ class Simulation(
         while (simulationTick < maxTicks) {
             Logger.logSimulationTick(simulationTick, getYearTick())
 
+            environmentHandler.resetPlantationHarvest()
+            environmentHandler.reduceMoistureAll()
+            environmentHandler.updateSunlight()
+
+            cloudHandler.updateClouds()
+
+            farmHandler.performFarmActions(simulationTick)
+
+            incidentHandler.executeIncident(simulationTick)
+
+            harvestHandler.printMissedActionsAndHarvestEstimate()
+
             simulationTick++
         }
-    }
 
-    /**
-     * Returns the current simulation tick.
-     *
-     * @return The current simulation tick.
-     */
-    fun currentTick(): Int {
-        return simulationTick
+        Logger.logSimulationEnded(simulationTick)
+        printEndStats()
     }
-
-    /**
-     * Sets the current simulation tick to the specified value.
-     *
-     * @param tick The tick value to set as the current simulation tick.
-     */
-    fun currentTick(tick: Int) = { simulationTick = tick }
 
     /**
      * Prints the end statistics of the simulation.
      */
     fun printEndStats() {
-        Logger.logSimulationEnded(simulationTick)
+        Logger.logSimulationStatsCalculated()
+
+        data.farmsById.values.forEach {
+            Logger.logSimulationStatsFarmHarvest(it, it.harvestStorage.values.sum())
+        }
+
+        val totalHarvestsByPlant = data.farmsById.values
+            .flatMap { it.harvestStorage.entries }
+            .groupBy({ it.key }, { it.value })
+            .mapValues { it.value.sum() }
+        PlantType.entries.forEach {
+            Logger.logSimulationStatsPlantHarvest(it, totalHarvestsByPlant[it] ?: 0)
+        }
+
+        val totalMissingHarvest = data.tilesById.values
+            .filter {
+                val isFieldOrPlantation = it.category == TileCategory.FIELD || it.category == TileCategory.PLANTATION
+                it.plant != null && isFieldOrPlantation
+            }
+            .mapNotNull { it.plant?.currentHarvestEstimate }
+            .sum()
+        Logger.logSimulationStatsTotalHarvest(totalMissingHarvest)
     }
 }

@@ -125,7 +125,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
         val newIncident = if (type == JsonKeys.BROKEN_MACHINE) {
             val machine = data.machinesById[machineId]
                 ?: return Result.failure(ParserException("machine doesn't exist"))
-            BrokenMachine(id, tick, null, 0, machine, duration, IncidentType.BROKEN_MACHINE)
+            BrokenMachine(id, tick, 0, machine.currentLocation, machine, duration, IncidentType.BROKEN_MACHINE)
         } else {
             val tile = data.tilesById[location]
                 ?: return Result.failure(ParserException("tile doesn't exist!"))
@@ -225,7 +225,8 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
             .sortedWith(compareBy<Incident> { it.tick() }.thenBy { it.id() })
 
         incidents.forEach { incident ->
-            val center = incident.location()!!
+            val center = incident.location()
+
             val area = center.coordinates.getAdjacents(incident.radius())
                 .mapNotNull { data.tilesByCoordinates[it] } + center
 
@@ -247,6 +248,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
                         return false
                     }
                 }
+
                 else -> {
                     return false
                 }
@@ -274,7 +276,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
     private fun validateAnimalAttack(): Boolean {
         incidentsById.values.filter { it is AnimalAttack }
             .forEach { incident ->
-                val center = incident.location()!!
+                val center = incident.location()
                 val area = center.coordinates.getAdjacents(incident.radius())
                     .mapNotNull { data.tilesByCoordinates[it] } + center
                 if (!area.any { it.category == TileCategory.FOREST }) {
@@ -287,7 +289,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
     private fun validateBeeHappy(): Boolean {
         incidentsById.values.filter { it is BeeHappy }
             .forEach { incident ->
-                val center = incident.location()!!
+                val center = incident.location()
                 val area = center.coordinates.getAdjacents(incident.radius())
                     .mapNotNull { data.tilesByCoordinates[it] } + center
                 if (!area.any { it.category == TileCategory.MEADOW }) {
@@ -305,12 +307,12 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
     }
 
     private fun crossValidateSowingPlans(): Boolean {
-        val sowingPlans = data.sowingPlansById.values
-        sowingPlans.forEach { sowingPlans ->
-            if (!sowingPlans.fields.any { it.category == TileCategory.FIELD && it !in occupiedTiles }) {
-                return false
+        data.sowingPlansById.values
+            .forEach { sowingPlans ->
+                if (!sowingPlans.fields.any { it.category == TileCategory.FIELD && it !in occupiedTiles }) {
+                    return false
+                }
             }
-        }
         return true
     }
 }

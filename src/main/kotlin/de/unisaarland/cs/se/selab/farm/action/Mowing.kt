@@ -10,6 +10,6 @@ class Mowing(tile: Tile, private val tick: Int) : Action(tile) {
      */
     override fun execute() {
         require(tile.plant is PlantationPlant) { "Mowing requires PlantationPlant" }
-        (tile.plant as PlantationPlant).lastMowed = tick
+        (tile.plant as? PlantationPlant)?.lastMowed = tick
     }
 }

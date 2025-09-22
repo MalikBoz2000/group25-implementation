@@ -11,7 +11,6 @@ import de.unisaarland.cs.se.selab.tile.FieldPlant
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
 import java.util.PriorityQueue
-import kotlin.collections.get
 
 /**
  * farm handler schedules all farms
@@ -41,12 +40,14 @@ class FarmHandler(
     fun getSowingPlans(tick: Int, farm: Farm): PriorityQueue<Task> {
         val yearTick = Simulation.getYearTick()
         val tasks = PriorityQueue<Task>()
+        // get active plans
+        val allSowingPlans = (0..tick)
+            .flatMap { currentTick -> farm.sowingPlans[currentTick].orEmpty() }
+        // val tickSowingPlans = farm.sowingPlans[tick] ?: return tasks // if null return empty queue
 
-        val tickSowingPlans = farm.sowingPlans[tick] ?: return tasks // if null return empty queue
-
-        for (plan in tickSowingPlans) {
+        for (plan in allSowingPlans) {
             val sowingPeriod = plan.plant.periods.sowing // from plantType smart enum
-            if (yearTick in sowingPeriod) {
+            if (yearTick in sowingPeriod.first()..sowingPeriod.last() + 2) { // checks upto 2 ticks after period
                 addSowingPlanToTask(plan, tick, tasks)
             }
         }
@@ -85,25 +86,26 @@ class FarmHandler(
     // getFarmAction Helper
     private fun getPlantationTasks(tile: Tile, yearTick: Int): PriorityQueue<Task> {
         val tasks = PriorityQueue<Task>()
-        val plantation = tile.plant as? PlantationPlant ?: return tasks
+        val plantation = tile.plant as? PlantationPlant ?: return tasks // plantation plant should exist
+        if (plantation.disabled) return tasks // if plantation is disabled due to drought return empty queue
         if (plantation.lastCut == -1 && yearTick in plantation.type.periods.cutting) {
             tasks.add(
-                Task(ActionType.CUTTING, plantation.type, tile, -1)
+                Task(ActionType.CUTTING, plantation.type, tile)
             ) // add Cutting
         }
         if (plantation.lastMowed == -1 && yearTick in plantation.type.periods.mowing) {
             tasks.add(
-                Task(ActionType.MOWING, plantation.type, tile, -1)
+                Task(ActionType.MOWING, plantation.type, tile)
             ) // add Mowing
         }
         if (plantation.currentHarvestEstimate != 0 && yearTick in plantation.type.periods.harvest) {
             tasks.add(
-                Task(ActionType.HARVESTING, plantation.type, tile, -1)
+                Task(ActionType.HARVESTING, plantation.type, tile)
             ) // add Harvesting
         }
         if (tile.soilMoisture < plantation.type.requiredMoisture) {
             tasks.add(
-                Task(ActionType.IRRIGATING, plantation.type, tile, -1)
+                Task(ActionType.IRRIGATING, plantation.type, tile)
             ) // add Irrigating
         }
         return tasks
@@ -112,19 +114,23 @@ class FarmHandler(
     private fun getFieldTasks(tile: Tile, yearTick: Int, tick: Int): PriorityQueue<Task> {
         val tasks = PriorityQueue<Task>()
         val field = tile.plant as? FieldPlant ?: return tasks
+        // check if a field is disabled due to drought
+        val stillFallow = tick <= field.fallowUntil
+        if (stillFallow) return tasks
+        // continue otherwise
         if (field.currentHarvestEstimate != 0 && yearTick in field.type.periods.harvest) {
-            tasks.add(Task(ActionType.HARVESTING, (tile.plant as FieldPlant).type, tile, -1))
+            tasks.add(Task(ActionType.HARVESTING, field.type, tile))
         } // add Harvesting
         if (tile.soilMoisture < field.type.requiredMoisture) {
             tasks.add(
-                Task(ActionType.IRRIGATING, (tile.plant as FieldPlant).type, tile, -1)
+                Task(ActionType.IRRIGATING, field.type, tile)
             ) // add Irrigating
         }
         if (field.lastSowed != -1) {
             val tickSinceSowing = tick - field.lastSowed
             if (tickSinceSowing in field.type.periods.weedAfter) {
                 tasks.add(
-                    Task(ActionType.WEEDING, field.type, tile, -1)
+                    Task(ActionType.WEEDING, field.type, tile)
                 ) // add Weeding
             }
         }
@@ -134,14 +140,15 @@ class FarmHandler(
     // getSowingPlans Helper
     private fun addSowingPlanToTask(plan: SowingPlan, tick: Int, tasks: PriorityQueue<Task>) {
         for (tile in plan.fields) {
-            val field = tile.plant as? FieldPlant ?: continue
-            if (tick <= field.fallowUntil) continue
+            val field = tile.plant as? FieldPlant ?: continue // field plant should exist
+            if (tick <= field.fallowUntil) continue // if field is still fallowed then skip
             tasks.add(
                 Task(
                     actionType = ActionType.SOWING,
                     plantType = plan.plant,
                     tile = tile,
-                    sowingPlan = plan.id
+                    sowingPlanTick = plan.tick,
+                    sowingPlanId = plan.id
                 )
             )
         }

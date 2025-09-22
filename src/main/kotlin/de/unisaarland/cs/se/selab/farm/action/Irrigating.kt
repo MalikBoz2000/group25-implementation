@@ -13,7 +13,7 @@ class Irrigating(tile: Tile) : Action(tile) {
      * execute irrigating
      */
     override fun execute() {
-        if (tile.category == TileCategory.PLANTATION && (tile.plant as PlantationPlant).disabled) return
+        if (tile.category == TileCategory.PLANTATION && (tile.plant as? PlantationPlant)?.disabled ?: true) return
         tile.soilMoisture = tile.maxSoilMoisture
     }
 }

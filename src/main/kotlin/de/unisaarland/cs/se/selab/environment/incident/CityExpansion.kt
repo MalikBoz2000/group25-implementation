@@ -34,7 +34,7 @@ class CityExpansion(
     override fun execute() {
         val affectedTile = location()
 
-        when (affectedTile!!.category) {
+        when (affectedTile.category) {
             TileCategory.FIELD -> {
                 if (affectedTile.plant != null) {
                     affectedTile.plant = null
