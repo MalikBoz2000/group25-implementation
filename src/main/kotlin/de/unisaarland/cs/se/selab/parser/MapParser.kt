@@ -9,7 +9,6 @@ import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.enums.Shape
 import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.tile.Coordinates
-import de.unisaarland.cs.se.selab.tile.FieldPlant
 import de.unisaarland.cs.se.selab.tile.Plant
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
@@ -71,19 +70,32 @@ class MapParser(private var data: SimulationData) {
     }
 
     private fun createTileFromJson(tileJson: JSONObject): Tile? {
-        val (id, coordinates, category) = parseBasicTileInfo(tileJson) ?: return null
-        if (!validateTileBasics(id, coordinates, category)) return null
-        if (category == TileCategory.VILLAGE && tileJson.has("airflow")) {
-            // invalid: villages must not have airflow
-            return null
-        }
+        val basic = parseBasicTileInfo(tileJson) ?: return null
+        val (id, coordinates, category) = basic
 
-        val farmId = parseFarmInfo(tileJson, category) ?: return null
+        var valid = true
+
+        if (!validateTileBasics(id, coordinates, category)) valid = false
+        if (category == TileCategory.VILLAGE && tileJson.has("airflow")) valid = false
+
+        val farmId = parseFarmInfo(tileJson, category) ?: run {
+            valid = false
+            -1
+        }
         val airflowDirection = parseAirflow(tileJson, category, coordinates)
         val capacity = parseCapacity(tileJson, category) ?: 0
         val plant = parsePlant(tileJson, category)
-        val possiblePlants = parsePossiblePlants(tileJson, category, plant)
-        val shed = parseShed(tileJson, category)
+        if (category == TileCategory.PLANTATION && plant == null) valid = false
+
+        val possiblePlants = parsePossiblePlants(tileJson, category)
+        if (category == TileCategory.FIELD && possiblePlants == null) valid = false
+
+        val shed = parseShed(tileJson, category) ?: run {
+            valid = false
+            false
+        }
+
+        if (!valid) return null
 
         val shape = if (isEven(coordinates.x) && isEven(coordinates.y)) Shape.OCTAGONAL else Shape.SQUARE
 
@@ -128,11 +140,15 @@ class MapParser(private var data: SimulationData) {
     }
 
     private fun parseFarmInfo(tileJson: JSONObject, category: TileCategory): Int? {
+        val hasFarmField = tileJson.has("farm")
+
         return if (category in listOf(TileCategory.FARMSTEAD, TileCategory.FIELD, TileCategory.PLANTATION)) {
             val farmId = tileJson.optInt("farm", -1)
             farmId.takeIf { it >= 0 }
         } else {
-            -1 // farmId = -1 means no farm
+            // Fail if a non-farm tile wrongly has a farm field
+            if (hasFarmField) return null
+            -1
         }
     }
 
@@ -158,48 +174,49 @@ class MapParser(private var data: SimulationData) {
 
     private fun parseCapacity(tileJson: JSONObject, category: TileCategory): Int? {
         if (category !in listOf(TileCategory.FIELD, TileCategory.PLANTATION)) return null
-        val capacity = tileJson.optInt("capacity", 0)
+        val capacity = tileJson.optInt("capacity", -1)
         return capacity.takeIf { it > 0 }
     }
 
     private fun parsePlant(tileJson: JSONObject, category: TileCategory): Plant? {
-        if (category !in listOf(TileCategory.FIELD, TileCategory.PLANTATION)) return null
+        val hasPlantProperty = tileJson.has("plant")
 
-        val plantTypeStr = tileJson.optString("plant", "")
-        if (plantTypeStr.isEmpty()) return null
+        // Only PLANTATION tiles should have plant property
+        if (category != TileCategory.PLANTATION) {
+            // If a non-plantation tile has plant property, fail parsing
+            return if (hasPlantProperty) null else null // Signal error to caller
+        }
 
+        // For PLANTATION tiles, plant property is mandatory
+        if (!hasPlantProperty) return null
+
+        val plantTypeStr = tileJson.getString("plant")
         val plantType = runCatching { PlantType.valueOf(plantTypeStr) }.getOrNull()
             ?: return null
 
-        if (!validatePlantForCategory(plantType, category)) return null
-
-        return when (category) {
-            TileCategory.FIELD -> FieldPlant(
-                type = plantType,
-                currentHarvestEstimate = 0,
-                lastSowed = -1,
-                lastWeed = -1,
-                fallowUntil = -1
-            )
-            TileCategory.PLANTATION -> PlantationPlant(
-                type = plantType,
-                currentHarvestEstimate = plantType.initialHarvestEstimate,
-                lastCut = -1,
-                lastMowed = -1,
-                disabled = false
-            )
-            else -> null
+        // Only plantation plants allowed
+        if (plantType !in listOf(PlantType.APPLE, PlantType.GRAPE, PlantType.ALMOND, PlantType.CHERRY)) {
+            return null
         }
+
+        return PlantationPlant(
+            type = plantType,
+            currentHarvestEstimate = plantType.initialHarvestEstimate,
+            lastCut = -1,
+            lastMowed = -1,
+            disabled = false
+        )
     }
 
-    private fun parsePossiblePlants(
-        tileJson: JSONObject,
-        category: TileCategory,
-        plant: Plant?
-    ): Set<PlantType> {
-        if (category != TileCategory.FIELD) return emptySet()
+    private fun parsePossiblePlants(tileJson: JSONObject, category: TileCategory): Set<PlantType>? {
+        // Only FIELD tiles can have possiblePlants
+        val arr = tileJson.optJSONArray("possiblePlants")
+        if (category != TileCategory.FIELD && arr != null) {
+            // Invalid: non-FIELD tile has possiblePlants
+            return null
+        }
 
-        val arr = tileJson.optJSONArray("possiblePlants") ?: return emptySet()
+        if (category != TileCategory.FIELD || arr == null) return emptySet()
 
         val possiblePlants = (0 until arr.length())
             .mapNotNull { runCatching { PlantType.valueOf(arr.getString(it)) }.getOrNull() }
@@ -212,17 +229,18 @@ class MapParser(private var data: SimulationData) {
             PlantType.PUMPKIN
         )
 
-        return if (possiblePlants.all { it in validFieldPlants } &&
-            (plant?.type == null || plant.type in possiblePlants)
-        ) {
-            possiblePlants
-        } else {
-            emptySet()
-        }
+        return if (possiblePlants.all { it in validFieldPlants }) possiblePlants else null
     }
 
-    private fun parseShed(tileJson: JSONObject, category: TileCategory): Boolean {
-        return category == TileCategory.FARMSTEAD && tileJson.optBoolean("shed", false)
+    private fun parseShed(tileJson: JSONObject, category: TileCategory): Boolean? {
+        val hasShedField = tileJson.has("shed")
+
+        return if (category == TileCategory.FARMSTEAD) {
+            tileJson.optBoolean("shed", false)
+        } else {
+            if (hasShedField) return null
+            false
+        }
     }
 
     // ---------------- Validation ----------------
@@ -274,27 +292,6 @@ class MapParser(private var data: SimulationData) {
             )
         }
         return direction in validDirections
-    }
-
-    private fun validatePlantForCategory(
-        plant: PlantType,
-        category: TileCategory
-    ): Boolean {
-        return when (category) {
-            TileCategory.FIELD -> plant in listOf(
-                PlantType.POTATO,
-                PlantType.WHEAT,
-                PlantType.OAT,
-                PlantType.PUMPKIN
-            )
-            TileCategory.PLANTATION -> plant in listOf(
-                PlantType.APPLE,
-                PlantType.GRAPE,
-                PlantType.ALMOND,
-                PlantType.CHERRY
-            )
-            else -> false
-        }
     }
 
     private fun setupAdjacencies(): Boolean {
