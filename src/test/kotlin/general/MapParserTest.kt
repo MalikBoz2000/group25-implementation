@@ -46,6 +46,212 @@ class MapParserTest {
             ]
         }
     """.trimIndent()
+    private val wrongplant = """
+        {
+           "tiles": [
+                {
+                  "id": 0,
+                  "coordinates": { "x": 0, "y": 0 },
+                  "category": "FIELD",
+                  "farm": 0,
+                  "capacity": 10000,
+                  "possiblePlants": ["POTATO", "APPLE"],
+                  "airflow": false
+                  
+                },
+                {
+                  "id": 4,
+                  "coordinates": { "x": 1, "y": 1 },
+                  "category": "FARMSTEAD",
+                  "farm": 0,
+                  "shed": true,
+                  "airflow": false
+                }
+            ]
+        }
+    """.trimIndent()
+
+    private val airflowtrue = """
+        {
+           "tiles": [
+                {
+                  "id": 0,
+                  "coordinates": { "x": 0, "y": 0 },
+                  "category": "FIELD",
+                  "farm": 0,
+                  "capacity": 10000,
+                  "possiblePlants": ["POTATO", "APPLE"],
+                  "airflow": true
+                  
+                },
+                {
+                  "id": 4,
+                  "coordinates": { "x": 1, "y": 1 },
+                  "category": "FARMSTEAD",
+                  "farm": 0,
+                  "shed": true,
+                  "airflow": true
+                }
+            ]
+        }
+    """.trimIndent()
+
+    private val shedNotThere = """
+        {
+           "tiles": [
+                {
+                  "id": 4,
+                  "coordinates": { "x": 1, "y": 1 },
+                  "category": "FARMSTEAD",
+                  "farm": 0,
+                  "shed": true,
+                  "airflow": false
+                }
+            ]
+        }
+    """.trimIndent()
+
+    private val emptyplant = """
+        {
+           "tiles": [
+                {
+                  "id": 0,
+                  "coordinates": { "x": 0, "y": 2 },
+                  "category": "FIELD",
+                  "farm": 0,
+                  "capacity": 10000,
+                  "possiblePlants": [],
+                  "airflow": false
+                  
+                },
+                {
+                  "id": 4,
+                  "coordinates": { "x": 1, "y": 1 },
+                  "category": "FARMSTEAD",
+                  "farm": 0,
+                  "shed": true,
+                  "airflow": false
+                },
+                { "id": 6,
+                    "coordinates": { "x": 1, "y": 3 },
+                    "category": "VILLAGE"
+                },    
+            ]       
+        }
+    """.trimIndent()
+
+    private val wrongcoordinates = """
+        {
+           "tiles": [
+                {
+                  "id": 0,
+                  "coordinates": { "x": 1, "y": 1 },
+                  "category": "FIELD",
+                  "farm": 0,
+                  "capacity": 10000,
+                  "possiblePlants": [],
+                  "airflow": false
+                  
+                },
+                {
+                  "id": 4,
+                  "coordinates": { "x": 1, "y": 1 },
+                  "category": "FARMSTEAD",
+                  "farm": 0,
+                  "shed": true,
+                  "airflow": false
+                },
+                 {  "id": 6,
+                    "coordinates": { "x": 1, "y": 3 },
+                    "category": "VILLAGE"
+                }, 
+            ]
+        }
+    """.trimIndent()
+
+    private val emptyMap = """
+        {
+           "tiles": [
+                
+          
+            ]
+        }
+    """.trimIndent()
+
+    private val airflowVillage = """
+        {
+           "tiles": [
+                {
+                  "id": 4,
+                  "coordinates": { "x": 1, "y": 1 },
+                  
+                  "category": "VILLAGE",
+                  
+                },
+          
+            ]
+        }
+    """.trimIndent()
+
+    private val meadoHasFarm = """
+        {
+           "tiles": [
+             {
+              "id": 7,
+              "coordinates": { "x": 3, "y": 3 },
+              "farm": 0,
+              "category": "MEADOW",
+              "airflow": false,
+              }
+                
+            ]
+        }
+    """.trimIndent()
+
+    private val idString = """
+        {
+           "tiles": [
+             {
+              "id": "7",
+              "coordinates": { "x": 3  , "y": 3 },
+              "category": "MEADOW",
+              "airflow": false,
+              }
+                
+            ]
+        }
+    """.trimIndent()
+
+    private val roadHasFarm = """
+        {
+           "tiles": [
+              {
+                  "id": 4,
+                  "coordinates": { "x": 1, "y": 1 },
+                  "farm": 0,
+                  "category": "ROAD",
+                  "airflow": false,
+               },
+                
+            ]
+        }
+    """.trimIndent()
+
+    private val forestHasFarm = """
+        {
+           "tiles": [
+              {
+                  "id": 4,
+                  "coordinates": { "x": 1, "y": 1 },
+                  "farm": 0,
+                  "shed": false,
+                  "category": "FOREST",
+                  "airflow": false,
+               },
+                
+            ]
+        }
+    """.trimIndent()
 
     @Test
     fun `parses valid map correctly`() {
@@ -143,5 +349,106 @@ class MapParserTest {
         // negative coordinates (-1,-1)
         // negative values for capacity and farm and id
         // testing field with a Plantation Plant ALMOND
+    }
+
+    @Test
+    fun `50 tiles `() {
+        val path = Paths.get("src/systemtest/resources/example/mapParserTests/map_of_50_tiles.json")
+        val jsonString = Files.readString(path)
+
+        val simulationData = SimulationData()
+        val parser = MapParser(simulationData)
+
+        val result = parser.parse(jsonString)
+
+        assertTrue(result, "test_wrong cases")
+    }
+
+    @Test
+    fun `parses invalid plant`() {
+        val simulationData = SimulationData()
+        val parser = MapParser(simulationData)
+        val result = parser.parse(wrongplant)
+        assertFalse(result, "MapParser should parse a valid map successfully")
+    }
+
+    @Test
+    fun `empty possible plant`() {
+        val simulationData = SimulationData()
+        val parser = MapParser(simulationData)
+        val result = parser.parse(emptyplant)
+        assertTrue(result, "MapParser should parse a valid map successfully")
+    }
+
+    @Test
+    fun `airflow true but no direction`() {
+        val simulationData = SimulationData()
+        val parser = MapParser(simulationData)
+        val result = parser.parse(airflowtrue)
+        assertFalse(result, "MapParser should parse a valid map successfully")
+    }
+
+    @Test
+    fun `wrong coordinates`() {
+        val simulationData = SimulationData()
+        val parser = MapParser(simulationData)
+        val result = parser.parse(wrongcoordinates)
+        assertFalse(result, "MapParser should parse a valid map successfully")
+    }
+
+    @Test
+    fun `empty map`() {
+        val simulationData = SimulationData()
+        val parser = MapParser(simulationData)
+        val result = parser.parse(emptyMap)
+        assertFalse(result, "MapParser should parse a valid map successfully")
+    }
+
+    @Test
+    fun `airflow in village`() {
+        val simulationData = SimulationData()
+        val parser = MapParser(simulationData)
+        val result = parser.parse(airflowVillage)
+        assertTrue(result, "MapParser should parse a valid map successfully")
+    }
+
+    @Test
+    fun `shed not there `() {
+        val simulationData = SimulationData()
+        val parser = MapParser(simulationData)
+        val result = parser.parse(shedNotThere)
+        assertTrue(result, "MapParser should parse a valid map successfully")
+    }
+
+    @Test
+    fun `meadow has farm`() { // should be fixd
+        val simulationData = SimulationData()
+        val parser = MapParser(simulationData)
+        val result = parser.parse(meadoHasFarm)
+        assertFalse(result, "MapParser should parse a valid map successfully")
+    }
+
+    @Test
+    fun `id has String`() {
+        val simulationData = SimulationData()
+        val parser = MapParser(simulationData)
+        val result = parser.parse(idString)
+        assertFalse(result, "MapParser should parse a valid map successfully")
+    }
+
+    @Test
+    fun `road has farm`() { // should be fixed
+        val simulationData = SimulationData()
+        val parser = MapParser(simulationData)
+        val result = parser.parse(roadHasFarm)
+        assertFalse(result, "MapParser should parse a valid map successfully")
+    }
+
+    @Test
+    fun `forest has farm and shed `() { // should be fixed for shed and farm
+        val simulationData = SimulationData()
+        val parser = MapParser(simulationData)
+        val result = parser.parse(forestHasFarm)
+        assertFalse(result, "MapParser should parse a valid map successfully")
     }
 }
