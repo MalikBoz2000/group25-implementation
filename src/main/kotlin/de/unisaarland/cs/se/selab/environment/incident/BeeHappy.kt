@@ -1,25 +1,84 @@
 package de.unisaarland.cs.se.selab.environment.incident
 
-import de.unisaarland.cs.se.selab.environment.incident.Incident
+import de.unisaarland.cs.se.selab.Logger
+import de.unisaarland.cs.se.selab.core.Simulation
+import de.unisaarland.cs.se.selab.enums.IncidentType
+import de.unisaarland.cs.se.selab.enums.TileCategory
+import de.unisaarland.cs.se.selab.tile.Coordinates
+import de.unisaarland.cs.se.selab.tile.Tile
 
+/**
+ * Incident type representing the "Bee Happy" event.
+ *
+ * Bees from MEADOW tiles within the affected radius swarm and
+ * excessively pollinate plants on nearby FIELD and PLANTATION tiles.
+ *
+ * @property effect the pollination increase percentage
+ * @property tilesByCoordinates mapping of coordinates to tiles in the simulation
+ */
 class BeeHappy(
-    id : Int,
-    tick : Int,
-    location : Tile,
+    id: Int,
+    tick: Int,
+    location: Tile,
     radius: Int,
-    val effect : Double
+    incidentType: IncidentType,
+    private val effect: Double,
+    private val tilesByCoordinates: Map<Coordinates, Tile>
+) : Incident(id, tick, location, radius, incidentType) {
 
-) : Incident(id ,tick ,location , radius)
-{
+    /**
+     * executes the BeeHappy incident.
+     *
+     * finds MEADOW tiles in range, then boosts nearby FIELD and PLANTATION tiles
+     * (within 2 tiles) if they require insect pollination and are blooming.
+     * each tile is only boosted once per incident.
+     */
+    override fun execute() {
+        val affectedTile = location().coordinates
+        val affectedNeighbors = affectedTile.getAdjacents(radius()) + affectedTile
 
+        val coordinateToTile = affectedNeighbors.mapNotNull { coordinate ->
+            tilesByCoordinates[coordinate]
+        }
 
-    override fun execute(): Unit {
+        val meadows = coordinateToTile.filter { it.category == TileCategory.MEADOW }
+        if (meadows.isEmpty()) return // in case no meadow exists
 
+        val beeHappyTiles = mutableSetOf<Tile>() // a set so we don't have duplicates of tiles
+        // in incidentsApplied list that are affected by diff meadows
+        // in the same tick
+
+        meadows.forEach { meadow ->
+            val nearbyCoords = meadow.coordinates.getAdjacents(2) + meadow.coordinates
+            val nearbyTiles = nearbyCoords.mapNotNull { tilesByCoordinates[it] }
+
+            nearbyTiles.forEach { tile ->
+                if (canBeBoosted(tile, Simulation.getYearTick()) && beeHappyTiles.add(tile)) {
+                    tile.incidentsApplied.add(this) // true if the element has been added, false if the
+                    // element is already contained in the set.
+                }
+            }
+        }
+        Logger.logIncident(this, beeHappyTiles.toMutableList())
     }
 
-    fun effect(): Double {
+    private fun canBeBoosted(tile: Tile, yearTick: Int): Boolean {
+        val plant = tile.plant ?: return false
 
-        return TODO("Provide the return value")
+        // it must be FIELD or PLANTATION
+        if (tile.category != TileCategory.FIELD && tile.category != TileCategory.PLANTATION) return false
+
+        // it must require insect pollination
+        if (plant.type.selfPollination) return false // if self_pollination is true then no need for BEE_HAPPY
+
+        // must be in blooming period now
+        return yearTick in plant.type.periods.blooming
     }
 
+    /**
+     * gets the effect of this incident.
+     *
+     * @return effect value as Double
+     */
+    fun effect(): Double = effect
 }

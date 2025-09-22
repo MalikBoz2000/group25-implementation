@@ -1,0 +1,318 @@
+package de.unisaarland.cs.se.selab.parser
+import com.github.erosb.jsonsKema.FormatValidationPolicy
+import com.github.erosb.jsonsKema.JsonParser
+import com.github.erosb.jsonsKema.JsonValue
+import com.github.erosb.jsonsKema.SchemaLoader
+import com.github.erosb.jsonsKema.ValidationFailure
+import com.github.erosb.jsonsKema.Validator
+import com.github.erosb.jsonsKema.ValidatorConfig
+import de.unisaarland.cs.se.selab.enums.IncidentType
+import de.unisaarland.cs.se.selab.enums.TileCategory
+import de.unisaarland.cs.se.selab.environment.Cloud
+import de.unisaarland.cs.se.selab.environment.incident.AnimalAttack
+import de.unisaarland.cs.se.selab.environment.incident.BeeHappy
+import de.unisaarland.cs.se.selab.environment.incident.BrokenMachine
+import de.unisaarland.cs.se.selab.environment.incident.CityExpansion
+import de.unisaarland.cs.se.selab.environment.incident.CloudCreation
+import de.unisaarland.cs.se.selab.environment.incident.Drought
+import de.unisaarland.cs.se.selab.environment.incident.Incident
+import de.unisaarland.cs.se.selab.tile.Tile
+import org.json.JSONArray
+import org.json.JSONObject
+
+/**
+ *  Parser for scenario file
+ */
+class ScenarioParser(private val data: SimulationData = SimulationData()) {
+    private val cloudsById: MutableMap<Int, Cloud> = mutableMapOf()
+    private val incidentsById: MutableMap<Int, Incident> = mutableMapOf()
+    private val cloudsLocations: MutableSet<Int> = mutableSetOf()
+    private val incidentsByTick: MutableMap<Int, MutableList<Incident>> = mutableMapOf()
+    private val occupiedTiles: MutableSet<Tile> = mutableSetOf()
+
+    /**
+     * parse method in ScenarioParser
+     */
+    fun parse(jsonString: String): Boolean {
+        val schema = SchemaLoader.forURL("classpath://schema/scenario.schema").load()
+        // Validate the JSON data with the schema
+        val validator = Validator.create(schema, ValidatorConfig(FormatValidationPolicy.ALWAYS))
+        val jsonInstance: JsonValue = JsonParser(jsonString).parse()
+        val failure: ValidationFailure? = validator.validate(jsonInstance)
+        if (failure != null) {
+            return false
+        }
+
+        val json = JSONObject(jsonString)
+        val clouds = json.getJSONArray(JsonKeys.CLOUDS)
+        val incidents = json.getJSONArray(JsonKeys.INCIDENTS)
+        val flag1 = parseClouds(clouds)
+        data.cloudsById.putAll(cloudsById)
+        val flag2 = parseIncidents(incidents)
+        data.incidentsById.putAll(incidentsById)
+        data.incidentsByTick.putAll(incidentsByTick)
+        return flag1 && flag2
+    }
+
+    private fun parseClouds(clouds: JSONArray): Boolean {
+        clouds.forEach { cloud ->
+            if (cloud is JSONObject) {
+                val newCloud = validateAndCreateCloud(cloud).getOrElse { return false }
+                if (newCloud.id in this.cloudsById.keys) {
+                    return false
+                }
+                cloudsById[newCloud.id] = newCloud
+            } else {
+                return false
+            }
+        }
+        return true
+    }
+
+    private fun validateAndCreateCloud(cloud: JSONObject): Result<Cloud> {
+        val id = cloud.getInt(JsonKeys.ID)
+        val location = cloud.getInt(JsonKeys.LOCATION)
+        if (location in this.cloudsLocations) {
+            return Result.failure(ParserException("2 clouds on one tile"))
+        }
+        this.cloudsLocations.add(location)
+        val locationTile = data.tilesById[location]
+            ?: return Result.failure(ParserException("cloud location doesn't exist!"))
+        val duration = cloud.getInt(JsonKeys.DURATION)
+        val amount = cloud.getInt(JsonKeys.AMOUNT)
+        return Result.success(
+            Cloud(
+                id,
+                locationTile,
+                amount,
+                duration,
+                duration,
+            )
+        )
+    }
+
+    private fun parseIncidents(incidents: JSONArray): Boolean {
+        incidents.forEach { incident ->
+            if (incident is JSONObject) {
+                val newIncident = validateAndCreateIncident(incident).getOrElse { return false }
+                if (newIncident.id() in this.incidentsById.keys) {
+                    return false
+                }
+                this.incidentsById[newIncident.id()] = newIncident
+                this.incidentsByTick
+                    .getOrPut(newIncident.tick()) { mutableListOf() }
+                    .add(newIncident)
+            } else {
+                return false
+            }
+        }
+        return validateAll()
+    }
+
+    private fun validateAndCreateIncident(incident: JSONObject): Result<Incident> {
+        if (!validateKeySet(incident)) {
+            return Result.failure(ParserException("Incident invalid keySet"))
+        }
+        val id = incident.getInt(JsonKeys.ID)
+        val type = incident.getString(JsonKeys.TYPE)
+        val tick = incident.getInt(JsonKeys.TICK)
+        val location = incident.optInt(JsonKeys.LOCATION)
+        val radius = incident.optInt(JsonKeys.RADIUS)
+        val duration = incident.optInt(JsonKeys.DURATION)
+        val effect = incident.optInt(JsonKeys.EFFECT)
+        val machineId = incident.optInt(JsonKeys.MACHINE_ID)
+        val amount = incident.optInt(JsonKeys.AMOUNT)
+        val newIncident = if (type == JsonKeys.BROKEN_MACHINE) {
+            val machine = data.machinesById[machineId]
+                ?: return Result.failure(ParserException("machine doesn't exist"))
+            BrokenMachine(id, tick, 0, machine.currentLocation, machine, duration, IncidentType.BROKEN_MACHINE)
+        } else {
+            val tile = data.tilesById[location]
+                ?: return Result.failure(ParserException("tile doesn't exist!"))
+            when (type) {
+                JsonKeys.DROUGHT -> {
+                    Drought(id, tick, tile, radius, data.tilesByCoordinates, IncidentType.DROUGHT)
+                }
+                JsonKeys.ANIMAL_ATTACK -> {
+                    AnimalAttack(id, tick, tile, radius, IncidentType.ANIMAL_ATTACK, data.tilesByCoordinates)
+                }
+                JsonKeys.BEE_HAPPY -> {
+                    BeeHappy(
+                        id,
+                        tick,
+                        tile,
+                        radius,
+                        IncidentType.BEE_HAPPY,
+                        effect.toDouble(),
+                        data.tilesByCoordinates
+                    )
+                }
+                JsonKeys.CLOUD_CREATION -> {
+                    CloudCreation(
+                        id,
+                        tick,
+                        tile,
+                        radius,
+                        IncidentType.CLOUD_CREATION,
+                        data.cloudsById,
+                        data.tilesByCoordinates,
+                        duration,
+                        amount
+                    )
+                }
+                JsonKeys.CITY_EXPANSION -> {
+                    createCityExpansion(id, tick, tile)
+                }
+                else -> { return Result.failure(ParserException("no such incident type")) }
+            }
+        }
+        return Result.success(newIncident)
+    }
+    private fun createCityExpansion(id: Int, tick: Int, tile: Tile): CityExpansion {
+        return CityExpansion(
+            id,
+            tick,
+            tile,
+            0,
+            IncidentType.CITY_EXPANSION,
+            data.farmsById
+        )
+    }
+
+    private fun validateKeySet(incident: JSONObject): Boolean {
+        val commonKeys = setOf(
+            JsonKeys.ID,
+            JsonKeys.TYPE,
+            JsonKeys.TICK
+        )
+        val almostCommonKeys = commonKeys + setOf(JsonKeys.LOCATION, JsonKeys.RADIUS)
+
+        val allowedKeys = when (incident.getString(JsonKeys.TYPE)) {
+            JsonKeys.ANIMAL_ATTACK, JsonKeys.DROUGHT -> {
+                almostCommonKeys
+            }
+            JsonKeys.BEE_HAPPY -> {
+                almostCommonKeys + JsonKeys.EFFECT
+            }
+            JsonKeys.CLOUD_CREATION -> {
+                almostCommonKeys + setOf(JsonKeys.DURATION, JsonKeys.AMOUNT)
+            }
+            JsonKeys.BROKEN_MACHINE -> {
+                commonKeys + setOf(JsonKeys.DURATION, JsonKeys.MACHINE_ID)
+            }
+            JsonKeys.CITY_EXPANSION -> {
+                commonKeys + JsonKeys.LOCATION
+            }
+
+            else -> { return false }
+        }
+        return incident.keySet() == allowedKeys
+    }
+
+    private fun validateAll(): Boolean {
+        if (!crossValidateIncidents()) {
+            return false
+        }
+        if (!validateAnimalAttack() || !validateBeeHappy() || !crossValidateSowingPlans()) {
+            return false
+        }
+        return true
+    }
+
+    private fun crossValidateIncidents(): Boolean {
+        val incidents = incidentsById.values
+            .filter { it is CityExpansion || it is CloudCreation || it is Drought }
+            .sortedWith(compareBy<Incident> { it.tick() }.thenBy { it.id() })
+
+        incidents.forEach { incident ->
+            val center = incident.location()
+
+            val area = center.coordinates.getAdjacents(incident.radius())
+                .mapNotNull { data.tilesByCoordinates[it] } + center
+
+            when (incident.incidentType()) {
+                IncidentType.CITY_EXPANSION -> {
+                    if (!validateCityExpansion(center)) {
+                        return false
+                    }
+                }
+
+                IncidentType.CLOUD_CREATION -> {
+                    if (!validateCloudCreation(area)) {
+                        return false
+                    }
+                }
+
+                IncidentType.DROUGHT -> {
+                    if (!validateDrought(area)) {
+                        return false
+                    }
+                }
+
+                else -> {
+                    return false
+                }
+            }
+        }
+        return true
+    }
+
+    private fun validateCityExpansion(center: Tile): Boolean {
+        if (center.category != TileCategory.ROAD && center.category != TileCategory.FIELD) {
+            return false
+        }
+
+        if (!center.neighbors.values.any { it.category == TileCategory.VILLAGE } && center !in occupiedTiles) {
+            return false
+        }
+
+        occupiedTiles.add(center)
+        return true
+    }
+    private fun validateCloudCreation(area: List<Tile>): Boolean {
+        return area.any { it.category != TileCategory.VILLAGE && it !in occupiedTiles }
+    }
+
+    private fun validateAnimalAttack(): Boolean {
+        incidentsById.values.filter { it is AnimalAttack }
+            .forEach { incident ->
+                val center = incident.location()
+                val area = center.coordinates.getAdjacents(incident.radius())
+                    .mapNotNull { data.tilesByCoordinates[it] } + center
+                if (!area.any { it.category == TileCategory.FOREST }) {
+                    return false
+                }
+            }
+        return true
+    }
+
+    private fun validateBeeHappy(): Boolean {
+        incidentsById.values.filter { it is BeeHappy }
+            .forEach { incident ->
+                val center = incident.location()
+                val area = center.coordinates.getAdjacents(incident.radius())
+                    .mapNotNull { data.tilesByCoordinates[it] } + center
+                if (!area.any { it.category == TileCategory.MEADOW }) {
+                    return false
+                }
+            }
+        return true
+    }
+
+    private fun validateDrought(area: List<Tile>): Boolean {
+        return area.any {
+            (it.category == TileCategory.FIELD && it !in occupiedTiles) ||
+                it.category == TileCategory.PLANTATION
+        }
+    }
+
+    private fun crossValidateSowingPlans(): Boolean {
+        data.sowingPlansById.values
+            .forEach { sowingPlans ->
+                if (!sowingPlans.fields.any { it.category == TileCategory.FIELD && it !in occupiedTiles }) {
+                    return false
+                }
+            }
+        return true
+    }
+}

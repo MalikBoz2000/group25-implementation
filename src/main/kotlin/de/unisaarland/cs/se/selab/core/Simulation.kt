@@ -1,5 +1,23 @@
 package de.unisaarland.cs.se.selab.core
 
+import de.unisaarland.cs.se.selab.Logger
+import de.unisaarland.cs.se.selab.enums.PlantType
+import de.unisaarland.cs.se.selab.enums.TileCategory
+import de.unisaarland.cs.se.selab.handlers.CloudHandler
+import de.unisaarland.cs.se.selab.handlers.EnvironmentHandler
+import de.unisaarland.cs.se.selab.handlers.FarmHandler
+import de.unisaarland.cs.se.selab.handlers.HarvestHandler
+import de.unisaarland.cs.se.selab.handlers.IncidentHandler
+import de.unisaarland.cs.se.selab.handlers.MachineHandler
+import de.unisaarland.cs.se.selab.parser.SimulationData
+
+/**
+ * The main simulation class that runs every aspect of the simulation.
+ *
+ * @property data The simulation data containing all necessary information.
+ * @property maxTicks The maximum number of ticks the simulation will run.
+ * @property startYearTick The starting tick of the year for the simulation.
+ */
 class Simulation(
     private val data: SimulationData,
     private val maxTicks: Int,
@@ -8,7 +26,7 @@ class Simulation(
     val environmentHandler: EnvironmentHandler = EnvironmentHandler(data.tilesById)
     val incidentHandler: IncidentHandler = IncidentHandler(data.incidentsByTick)
     val cloudHandler: CloudHandler = CloudHandler(data.cloudsById)
-    val pathFinder: PathFinder = PathFinder(data)
+    val pathFinder: PathFinder = PathFinder(data.tilesByCoordinates)
     val machineHandler: MachineHandler = MachineHandler(pathFinder)
     val farmHandler: FarmHandler = FarmHandler(data.farmsById, machineHandler)
     val harvestHandler: HarvestHandler = HarvestHandler(data.tilesById)
@@ -17,24 +35,76 @@ class Simulation(
         Companion.startYearTick = startYearTick
     }
 
+    /**
+     * Companion object to hold static members and methods related to the Simulation class.
+     */
     companion object {
         private var simulationTick: Int = 0
         var startYearTick: Int = 0
 
+        /**
+         * Returns the current year tick of the simulation.
+         *
+         * @return The current year tick (1-24).
+         */
         fun getYearTick(): Int {
-            return (simulationTick + startYearTick - 1) % 24 + 1
+            return (simulationTick + startYearTick - 1) % Config.TOTAL_YEAR_TICKS + 1
         }
     }
 
+    /**
+     * Runs the simulation for the specified number of ticks in [maxTicks].
+     */
     fun run() {
-        // logic
+        Logger.logSimulationStart(getYearTick())
+
+        while (simulationTick < maxTicks) {
+            Logger.logSimulationTick(simulationTick, getYearTick())
+
+            environmentHandler.resetPlantationHarvest()
+            environmentHandler.reduceMoistureAll()
+            environmentHandler.updateSunlight()
+
+            cloudHandler.updateClouds()
+
+            farmHandler.performFarmActions(simulationTick)
+
+            incidentHandler.executeIncident(simulationTick)
+
+            harvestHandler.printMissedActionsAndHarvestEstimate()
+
+            simulationTick++
+        }
+
+        Logger.logSimulationEnded(simulationTick)
+        printEndStats()
     }
 
-    fun currentTick(): Int {
-        return simulationTick
+    /**
+     * Prints the end statistics of the simulation.
+     */
+    fun printEndStats() {
+        Logger.logSimulationStatsCalculated()
+
+        data.farmsById.values.forEach {
+            Logger.logSimulationStatsFarmHarvest(it, it.harvestStorage.values.sum())
+        }
+
+        val totalHarvestsByPlant = data.farmsById.values
+            .flatMap { it.harvestStorage.entries }
+            .groupBy({ it.key }, { it.value })
+            .mapValues { it.value.sum() }
+        PlantType.entries.forEach {
+            Logger.logSimulationStatsPlantHarvest(it, totalHarvestsByPlant[it] ?: 0)
+        }
+
+        val totalMissingHarvest = data.tilesById.values
+            .filter {
+                val isFieldOrPlantation = it.category == TileCategory.FIELD || it.category == TileCategory.PLANTATION
+                it.plant != null && isFieldOrPlantation
+            }
+            .mapNotNull { it.plant?.currentHarvestEstimate }
+            .sum()
+        Logger.logSimulationStatsTotalHarvest(totalMissingHarvest)
     }
-
-    fun currentTick(tick: Int) = { simulationTick = tick }
-
-    fun printEndStats() {}
 }

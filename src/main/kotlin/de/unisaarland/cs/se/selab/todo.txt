@@ -1,0 +1,6 @@
+Parser: at last we also have to run a mock simulation on the tiles we have, to check if something is invalid
+        for eg. if on tick 5 a FIELD is becoming VILLAGE, and then on tick 8 there is a cloud generated there, then its invalid
+        but if the cloud is created on it on tick 4 then it is valid
+
+Machine Handler: add second scheduler for irrigation, weeding, mowing
+
