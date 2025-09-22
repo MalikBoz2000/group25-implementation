@@ -16,12 +16,14 @@ enum class PlantType(
     val optimalSunlight: Int,
     val initialHarvestEstimate: Int,
     val selfPollination: Boolean = false,
+    val weedAfter: List<Int> = emptyList(),
     val periods: Periods = Periods()
 ) {
     POTATO(
         requiredMoisture = Config.POTATO_REQUIRED_MOISTURE,
         optimalSunlight = Config.POTATO_OPTIMAL_SUNLIGHT,
         initialHarvestEstimate = Config.POTATO_INITIAL_HARVEST,
+        weedAfter = (2..24 step 2).toList(),
         periods = Periods(
             harvest = (Config.SEP_FN1..Config.OCT_FN2).toList(),
             blooming = (Config.JUN_FN1..Config.JUL_FN1).toList(),
@@ -46,7 +48,7 @@ enum class PlantType(
         initialHarvestEstimate = Config.OAT_INITIAL_HARVEST,
         periods = Periods(
             harvest = (Config.JUL_FN1..Config.AUG_FN2).toList(),
-            sowing = (Config.MAR_FN1..Config.MAR_FN1).toList()
+            sowing = (Config.MAR_FN2..Config.MAR_FN2).toList()
         ),
         selfPollination = true,
     ),
@@ -122,7 +124,6 @@ enum class PlantType(
         val blooming: List<Int> = (Config.JAN_FN1..Config.DEC_FN2).toList(),
         val mowing: List<Int> = emptyList(),
         val cutting: List<Int> = emptyList(),
-        val sowing: List<Int> = emptyList(),
-        val weedAfter: List<Int> = emptyList()
+        val sowing: List<Int> = emptyList()
     )
 }
