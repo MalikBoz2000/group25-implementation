@@ -10,7 +10,7 @@ import de.unisaarland.cs.se.selab.enums.PlantType
 
  */
 
-abstract class Plant(
+open class Plant(
     open val type: PlantType,
     open var currentHarvestEstimate: Int
 )

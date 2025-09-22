@@ -29,5 +29,5 @@ data class Machine(
     var isAvailable: Boolean,
 ) {
     val sheds: MutableList<Tile> = mutableListOf()
-    var carriedHarvest: MutableMap<PlantType, Int> = mutableMapOf<PlantType, Int>()
+    val carriedHarvest: MutableMap<PlantType, Int> = mutableMapOf<PlantType, Int>()
 }
