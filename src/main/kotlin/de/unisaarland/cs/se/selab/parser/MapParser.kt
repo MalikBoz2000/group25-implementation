@@ -29,6 +29,10 @@ import org.json.JSONObject
  */
 class MapParser(private var data: SimulationData) {
 
+    // ---------- parity helpers ----------
+    private fun isEven(n: Int): Boolean = n and 1 == 0
+    private fun isOdd(n: Int): Boolean = !isEven(n)
+
     /**
      * Parse a JSON string into the map.
      * Returns true if parsing succeeded, false otherwise.
@@ -69,6 +73,10 @@ class MapParser(private var data: SimulationData) {
     private fun createTileFromJson(tileJson: JSONObject): Tile? {
         val (id, coordinates, category) = parseBasicTileInfo(tileJson) ?: return null
         if (!validateTileBasics(id, coordinates, category)) return null
+        if (category == TileCategory.VILLAGE && tileJson.has("airflow")) {
+            // invalid: villages must not have airflow
+            return null
+        }
 
         val farmId = parseFarmInfo(tileJson, category) ?: return null
         val airflowDirection = parseAirflow(tileJson, category, coordinates)
@@ -77,7 +85,7 @@ class MapParser(private var data: SimulationData) {
         val possiblePlants = parsePossiblePlants(tileJson, category, plant)
         val shed = parseShed(tileJson, category)
 
-        val shape = if (coordinates.x % 2 == 0 && coordinates.y % 2 == 0) Shape.OCTAGONAL else Shape.SQUARE
+        val shape = if (isEven(coordinates.x) && isEven(coordinates.y)) Shape.OCTAGONAL else Shape.SQUARE
 
         return Tile(
             id = id,
@@ -128,16 +136,24 @@ class MapParser(private var data: SimulationData) {
         }
     }
 
-    private fun parseAirflow(tileJson: JSONObject, category: TileCategory, coordinates: Coordinates): Direction? {
-        if (category == TileCategory.VILLAGE) return null
-        val airflow = tileJson.optBoolean("airflow", false)
-        if (!airflow) return null
+    private fun parseAirflow(
+        tileJson: JSONObject,
+        category: TileCategory,
+        coordinates: Coordinates
+    ): Direction? {
+        if (category == TileCategory.VILLAGE || !tileJson.optBoolean("airflow", false)) {
+            return null
+        }
 
-        val dirDegrees = tileJson.optInt("direction", -1)
-        if (dirDegrees == -1) return null
+        val dirStr = tileJson.optString("direction", "")
+        val dirDegrees = dirStr.toIntOrNull()
+        val direction = dirDegrees?.let { runCatching { Direction.fromDegrees(it) }.getOrNull() }
 
-        val direction = runCatching { Direction.fromDegrees(dirDegrees) }.getOrNull() ?: return null
-        return if (validateDirection(dirDegrees, coordinates)) direction else null
+        return if (direction != null && validateDirection(direction, coordinates)) {
+            direction
+        } else {
+            null
+        }
     }
 
     private fun parseCapacity(tileJson: JSONObject, category: TileCategory): Int? {
@@ -223,14 +239,14 @@ class MapParser(private var data: SimulationData) {
     ): Boolean {
         val (x, y) = coordinates
         return when {
-            x % 2 == 0 && y % 2 == 0 -> category in listOf(
+            isEven(x) && isEven(y) -> category in listOf(
                 TileCategory.FIELD,
                 TileCategory.PLANTATION,
                 TileCategory.FOREST,
                 TileCategory.ROAD,
                 TileCategory.VILLAGE
             )
-            x % 2 == 1 && y % 2 == 1 -> category in listOf(
+            isOdd(x) && isOdd(y) -> category in listOf(
                 TileCategory.FARMSTEAD,
                 TileCategory.MEADOW,
                 TileCategory.FOREST,
@@ -241,9 +257,9 @@ class MapParser(private var data: SimulationData) {
         }
     }
 
-    private fun validateDirection(direction: Int, coordinates: Coordinates): Boolean {
-        val dir = runCatching { Direction.fromDegrees(direction) }.getOrNull() ?: return false
-        val validDirections = if (coordinates.x % 2 == 1 && coordinates.y % 2 == 1) {
+    private fun validateDirection(direction: Direction, coordinates: Coordinates): Boolean {
+        val (x, y) = coordinates
+        val validDirections = if (isOdd(x) && isOdd(y)) {
             listOf(Direction.NE, Direction.SE, Direction.SW, Direction.NW)
         } else {
             listOf(
@@ -257,7 +273,7 @@ class MapParser(private var data: SimulationData) {
                 Direction.NW
             )
         }
-        return dir in validDirections
+        return direction in validDirections
     }
 
     private fun validatePlantForCategory(
@@ -293,7 +309,7 @@ class MapParser(private var data: SimulationData) {
 
     private fun findNeighbors(coordinates: Coordinates): Map<Direction, Coordinates> {
         val (x, y) = coordinates
-        return if (x % 2 == 0 && y % 2 == 0) {
+        return if (isEven(x) && isEven(y)) {
             mapOf(
                 Direction.N to Coordinates(x, y - 2),
                 Direction.NE to Coordinates(x + 1, y - 1),
@@ -316,11 +332,12 @@ class MapParser(private var data: SimulationData) {
 
     private fun validateMapConfiguration(): Boolean {
         for (tile in data.tilesById.values) {
+            // preserve adjacency rule checks
             if (!validateTileAdjacencyRules(tile)) return false
-            tile.airflowDirection?.let { direction ->
-                val destCoords = computeCoordsFromDirection(tile.coordinates, direction)
-                if (!data.tilesByCoordinates.containsKey(destCoords)) return false
-            }
+
+            // airflowDirection presence is already validated during parsing for parity/allowed values.
+            // Do NOT reject maps where an airflow points to an unspecified tile (holes are allowed).
+            // The simulation phase will handle attempts to move clouds onto unspecified tiles.
         }
         return validateFarmOwnership()
     }
@@ -348,19 +365,6 @@ class MapParser(private var data: SimulationData) {
                     !isFieldOrPlantation || neighbor.farmId == farmId
                 }
             }
-        }
-    }
-
-    private fun computeCoordsFromDirection(from: Coordinates, dir: Direction): Coordinates {
-        return when (dir) {
-            Direction.N -> Coordinates(from.x, from.y - 2)
-            Direction.NE -> Coordinates(from.x + 1, from.y - 1)
-            Direction.E -> Coordinates(from.x + 2, from.y)
-            Direction.SE -> Coordinates(from.x + 1, from.y + 1)
-            Direction.S -> Coordinates(from.x, from.y + 2)
-            Direction.SW -> Coordinates(from.x - 1, from.y + 1)
-            Direction.W -> Coordinates(from.x - 2, from.y)
-            Direction.NW -> Coordinates(from.x - 1, from.y - 1)
         }
     }
 }
