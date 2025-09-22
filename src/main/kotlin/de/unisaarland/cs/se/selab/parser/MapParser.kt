@@ -349,7 +349,7 @@ class MapParser(private var data: SimulationData) {
             TileCategory.FARMSTEAD to setOf(TileCategory.FARMSTEAD, TileCategory.MEADOW),
             TileCategory.MEADOW to setOf(TileCategory.FARMSTEAD, TileCategory.MEADOW)
         )
-        val forbidden = forbiddenNeighbors[tile.category] ?: emptySet()
+        val forbidden = forbiddenNeighbors[tile.category].orEmpty()
         return tile.neighbors.values.none { it.category in forbidden }
     }
 
