@@ -19,7 +19,6 @@ class FarmHandler(
     private val farmsById: MutableMap<Int, Farm>,
     private val machineHandler: MachineHandler
 ) {
-
     /**
      * Perform scheduled actions for all farms at the given simulation tick.
      */
@@ -128,7 +127,7 @@ class FarmHandler(
         }
         if (field.lastSowed != -1) {
             val tickSinceSowing = tick - field.lastSowed
-            if (tickSinceSowing in field.type.periods.weedAfter) {
+            if (tickSinceSowing in field.type.weedAfter) {
                 tasks.add(
                     Task(ActionType.WEEDING, field.type, tile)
                 ) // add Weeding

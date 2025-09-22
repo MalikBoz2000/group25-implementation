@@ -235,7 +235,7 @@
         "y": 5
       },
       "category": "FARMSTEAD",
-      "farm": 1,
+      "farm": 0,
       "shed": true,
       "airflow": true,
       "direction": "225"

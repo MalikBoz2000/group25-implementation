@@ -19,10 +19,11 @@ data class Task(
     val sowingPlanTick: Int = -1,
     val sowingPlanId: Int = -1
 ) : Comparable<Task> {
-
-    override fun compareTo(other: Task): Int {
-        // priority of each action
-        val order = mapOf(
+    /**
+     * TODO
+     */
+    companion object {
+        private val order = mapOf(
             ActionType.SOWING to 1,
             ActionType.HARVESTING to 2,
             ActionType.CUTTING to 3,
@@ -30,6 +31,15 @@ data class Task(
             ActionType.MOWING to 2 * 2,
             ActionType.IRRIGATING to 2 * 2
         )
+    }
+
+    /**
+     * TODO
+     */
+    fun getPriority(): Int {
+        return order[actionType] ?: Int.MAX_VALUE
+    }
+    override fun compareTo(other: Task): Int {
         // return higher priority first
         val p1 = order[this.actionType] ?: Int.MAX_VALUE
         val p2 = order[other.actionType] ?: Int.MAX_VALUE

@@ -157,4 +157,21 @@ object Config {
      * Amount of days per tick.
      */
     const val DAYS_IN_TICK = 14
+
+    const val SUNLIGHT_DAMAGE_UNIT = 25
+    const val SUNLIGHT_DAMAGE = 0.9
+    const val MOISTURE_DAMAGE_UNIT = 100
+    const val MOISTURE_DAMAGE = 50
+
+    const val WEEDING_DAMAGE = 0.9
+    const val CUTTING_DAMAGE = 0.5
+    const val MOWING_DAMAGE = 0.9
+    const val HARVEST_WHEAT_OAT_DAMAGE = 0.8
+    const val HARVEST_APPLE_DAMAGE = 0.5
+    const val HARVEST_ALMOND_DAMAGE = 0.9
+    const val HARVEST_CHERRY_DAMAGE = 0.3
+    const val HARVEST_GRAPE_DAMAGE = 0.95
+
+    const val ANIMAL_DAMAGE_FIELD_GRAPE = 0.5
+    const val ANIMAL_DAMAGE_OTHER = 0.9
 }
