@@ -9,7 +9,6 @@ import de.unisaarland.cs.se.selab.farm.Machine
 import de.unisaarland.cs.se.selab.farm.SowingPlan
 import de.unisaarland.cs.se.selab.tile.Plant
 import de.unisaarland.cs.se.selab.tile.Tile
-import java.io.File
 import java.io.PrintWriter
 
 /**
@@ -22,8 +21,8 @@ object Logger {
     /**
      * Initializes writer and takes a path for the logging file
      */
-    fun init(outputfile: File, level: LogLevel) {
-        writer = PrintWriter(outputfile)
+    fun init(printWriter: PrintWriter, level: LogLevel) {
+        writer = printWriter
         logLevel = level
     }
 
@@ -304,10 +303,10 @@ object Logger {
     /**
      * Logs plant harvest in simulation statistics.
      */
-    fun logSimulationStatsPlantHarvest(plant: Plant, amount: Int) {
+    fun logSimulationStatsPlantHarvest(plant: PlantType, amount: Int) {
         log(
             LogLevel.IMPORTANT,
-            "Simulation Statistics: Total amount of ${plant.type} harvested:" +
+            "Simulation Statistics: Total amount of $plant harvested:" +
                 "$amount g."
         )
     }
