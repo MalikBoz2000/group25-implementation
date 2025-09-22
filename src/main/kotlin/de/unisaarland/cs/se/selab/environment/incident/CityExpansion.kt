@@ -16,12 +16,12 @@ import de.unisaarland.cs.se.selab.tile.Tile
 class CityExpansion(
     id: Int,
     tick: Int,
-    location: Tile,
+    private val location: Tile,
     radius: Int,
     incidentType: IncidentType,
     private val farmById: MutableMap<Int, Farm>
 
-) : Incident(id, tick, location, radius, incidentType) {
+) : Incident(id, tick, radius, incidentType) {
 
     /**
      * executes the CityExpansion incident.
@@ -32,9 +32,9 @@ class CityExpansion(
      * - Logs the affected tile.
      */
     override fun execute() {
-        val affectedTile = location()
+        val affectedTile = location
 
-        when (affectedTile!!.category) {
+        when (affectedTile.category) {
             TileCategory.FIELD -> {
                 if (affectedTile.plant != null) {
                     affectedTile.plant = null

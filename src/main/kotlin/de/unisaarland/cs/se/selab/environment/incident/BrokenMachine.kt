@@ -3,7 +3,6 @@ package de.unisaarland.cs.se.selab.environment.incident
 import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.enums.IncidentType
 import de.unisaarland.cs.se.selab.farm.Machine
-import de.unisaarland.cs.se.selab.tile.Tile
 
 /**
  * Incident type representing a broken machine incident.
@@ -15,13 +14,12 @@ import de.unisaarland.cs.se.selab.tile.Tile
 class BrokenMachine(
     id: Int,
     tick: Int,
-    location: Tile?,
     radius: Int,
     var machine: Machine,
     val duration: Int,
     incidentType: IncidentType
 
-) : Incident(id, tick, location, radius, incidentType) {
+) : Incident(id, tick, radius, incidentType) {
 
     /**
      * executes the BrokenMachine incident.
@@ -32,12 +30,12 @@ class BrokenMachine(
      * - Logs the affected tile.
      */
     override fun execute() {
-        val affectedTile = location()
+//        val affectedTile = location()
 
-        if (machine.currentLocation != affectedTile) {
-            Logger.logIncident(this, mutableListOf())
-            return
-        }
+//        if (machine.currentLocation != affectedTile) {
+//            Logger.logIncident(this, mutableListOf())
+//            return
+//        }
 
         val oldBrokenUntil = machine.brokenUntil
         var changed = false
@@ -57,7 +55,7 @@ class BrokenMachine(
             }
 
             if (changed) {
-                Logger.logIncident(this, mutableListOf(affectedTile)) // tile really affected
+                Logger.logIncident(this, mutableListOf(machine.currentLocation)) // tile really affected
             } else {
                 Logger.logIncident(this, mutableListOf()) // incident happened but no change
             }

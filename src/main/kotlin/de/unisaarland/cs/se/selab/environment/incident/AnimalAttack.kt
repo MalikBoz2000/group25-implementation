@@ -20,13 +20,13 @@ import de.unisaarland.cs.se.selab.tile.Tile
 class AnimalAttack(
     id: Int,
     tick: Int,
-    location: Tile,
+    private val location: Tile,
     radius: Int,
     incidentType: IncidentType,
     // this effect is constant defined in Constants class
 //    val effect: Double,
     private val tilesByCoordinates: Map<Coordinates, Tile>
-) : Incident(id, tick, location, radius, incidentType) {
+) : Incident(id, tick, radius, incidentType) {
 
     /**
      * executes the Animal Attack incident.
@@ -35,7 +35,7 @@ class AnimalAttack(
      * applies the attack effects, and logs the impacted tiles.
      */
     override fun execute() {
-        val affectedTile = location()!!.coordinates
+        val affectedTile = location.coordinates
         val affectedNeighbors = affectedTile.getAdjacents(radius()) + affectedTile
 
         val coordinateToTile = affectedNeighbors.mapNotNull { tilesByCoordinates[it] }
