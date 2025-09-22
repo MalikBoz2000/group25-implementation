@@ -246,11 +246,47 @@ class MachineHandler(private val pathfinder: PathFinder) {
     }
 
     /**
-     * prefer home shed then other sheds
+     * prefer home shed, then other sheds (lowest tile id) if reachable
      */
     private fun findShedToReturn(machine: Machine): Tile? {
-        // TODO: implement
-        return null
+        val farmId = machine.currentLocation.farmId
+        val allFarmsteadTiles = pathfinder.tilesByCoordinates.values.filter {
+            it.category == TileCategory.FARMSTEAD && it.farmId == farmId && it.shed
+        }
+
+        // 1. Try returning to home shed (initial location)
+        val homeShed = machine.homeLocation
+        val pathToHome = pathfinder.findPath(machine.currentLocation, homeShed) { tile ->
+            canTraverse(tile, machine)
+        }
+        if (pathToHome.isNotEmpty()) {
+            return homeShed
+        }
+
+        // 2. Try other sheds, pick the lowest id
+        val reachableOtherSheds = allFarmsteadTiles
+            .filter { it.id != homeShed.id }
+            .filter {
+                pathfinder.findPath(machine.currentLocation, it) { tile ->
+                    canTraverse(tile, machine)
+                }.isNotEmpty()
+            }
+
+        return reachableOtherSheds.minByOrNull { it.id }
+    }
+
+    /**
+     * Helper to check if a machine can traverse a tile when returning.
+     */
+    private fun canTraverse(tile: Tile, machine: Machine): Boolean {
+        val isNotForest = tile.category != TileCategory.FOREST
+        val canTraverseVillage = !(machine.carriedHarvest.isNotEmpty() && tile.category == TileCategory.VILLAGE)
+        val isCorrectOwner = when (tile.category) {
+            TileCategory.FIELD, TileCategory.PLANTATION, TileCategory.FARMSTEAD ->
+                tile.farmId == machine.currentLocation.farmId
+            else -> true
+        }
+        return isNotForest && canTraverseVillage && isCorrectOwner
     }
 
     /**
