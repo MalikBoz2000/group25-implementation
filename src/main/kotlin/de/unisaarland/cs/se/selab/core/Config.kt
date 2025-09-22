@@ -15,23 +15,8 @@ object Config {
     const val MAX_TICKS_POSSIBLE: Int = 1000
 
     /**
-     * Sunlight hours per tick table mapping each tick in a year (0-23) to its corresponding sunlight hours.
+     * Direction constants in degrees.
      */
-    val SUNLIGHT_TABLE: Map<Int, Int> = mapOf(
-        JAN_FN1 to JAN_SUNLIGHT, JAN_FN2 to JAN_SUNLIGHT,
-        FEB_FN1 to FEB_SUNLIGHT, FEB_FN2 to FEB_SUNLIGHT,
-        MAR_FN1 to MAR_SUNLIGHT, MAR_FN2 to MAR_SUNLIGHT,
-        APR_FN1 to APR_SUNLIGHT, APR_FN2 to APR_SUNLIGHT,
-        MAY_FN1 to MAY_SUNLIGHT, MAY_FN2 to MAY_SUNLIGHT,
-        JUN_FN1 to JUN_SUNLIGHT, JUN_FN2 to JUN_SUNLIGHT,
-        JUL_FN1 to JUL_SUNLIGHT, JUL_FN2 to JUL_SUNLIGHT,
-        AUG_FN1 to AUG_SUNLIGHT, AUG_FN2 to AUG_SUNLIGHT,
-        SEP_FN1 to SEP_SUNLIGHT, SEP_FN2 to SEP_SUNLIGHT,
-        OCT_FN1 to OCT_SUNLIGHT, OCT_FN2 to OCT_SUNLIGHT,
-        NOV_FN1 to NOV_SUNLIGHT, NOV_FN2 to NOV_SUNLIGHT,
-        DEC_FN1 to DEC_SUNLIGHT, DEC_FN2 to DEC_SUNLIGHT
-    )
-
     const val N = 0
     const val NE = 45
     const val E = 90
@@ -41,6 +26,9 @@ object Config {
     const val W = 270
     const val NW = 315
 
+    /**
+     * First and second half of each month represented as ticks.
+     */
     const val JAN_FN1 = 1
     const val JAN_FN2 = 2
     const val FEB_FN1 = 3
@@ -66,6 +54,9 @@ object Config {
     const val DEC_FN1 = 23
     const val DEC_FN2 = 24
 
+    /**
+     * Mapping of year ticks to sunlight hours.
+     */
     const val JAN_SUNLIGHT = 98
     const val FEB_SUNLIGHT = 112
     const val MAR_SUNLIGHT = 126
@@ -79,6 +70,27 @@ object Config {
     const val NOV_SUNLIGHT = 98
     const val DEC_SUNLIGHT = 84
 
+    /**
+     * Sunlight hours per tick table mapping each tick in a year (1-24) to its corresponding sunlight hours.
+     */
+    val SUNLIGHT_TABLE: Map<Int, Int> = mapOf(
+        JAN_FN1 to JAN_SUNLIGHT, JAN_FN2 to JAN_SUNLIGHT,
+        FEB_FN1 to FEB_SUNLIGHT, FEB_FN2 to FEB_SUNLIGHT,
+        MAR_FN1 to MAR_SUNLIGHT, MAR_FN2 to MAR_SUNLIGHT,
+        APR_FN1 to APR_SUNLIGHT, APR_FN2 to APR_SUNLIGHT,
+        MAY_FN1 to MAY_SUNLIGHT, MAY_FN2 to MAY_SUNLIGHT,
+        JUN_FN1 to JUN_SUNLIGHT, JUN_FN2 to JUN_SUNLIGHT,
+        JUL_FN1 to JUL_SUNLIGHT, JUL_FN2 to JUL_SUNLIGHT,
+        AUG_FN1 to AUG_SUNLIGHT, AUG_FN2 to AUG_SUNLIGHT,
+        SEP_FN1 to SEP_SUNLIGHT, SEP_FN2 to SEP_SUNLIGHT,
+        OCT_FN1 to OCT_SUNLIGHT, OCT_FN2 to OCT_SUNLIGHT,
+        NOV_FN1 to NOV_SUNLIGHT, NOV_FN2 to NOV_SUNLIGHT,
+        DEC_FN1 to DEC_SUNLIGHT, DEC_FN2 to DEC_SUNLIGHT
+    )
+
+    /**
+     * Constants used in each PlantType.
+     */
     const val POTATO_REQUIRED_MOISTURE = 500
     const val POTATO_OPTIMAL_SUNLIGHT = 130
     const val POTATO_INITIAL_HARVEST = 1000000
@@ -111,23 +123,38 @@ object Config {
     const val GRAPE_OPTIMAL_SUNLIGHT = 150
     const val GRAPE_INITIAL_HARVEST = 1200000
 
-    /**max move that a cloud can do then stops and dissipate */
+    /**
+     * Maximum amount of moves that a cloud can do before it stops and dissipates.
+     */
     const val MAX_MOVES_CLOUD = 10
 
-    /**Last Tile - 50 */
+    /**
+     * Amount of sunlight reduced by a cloud when it is the last move in a tile.
+     */
     const val SUNLIGHT_AT_CLOUD_END = 50
 
-    /**reduce sunligh by 3 */
+    /**
+     * Amount of sunlight reduced by a cloud when it is passing by a tile.
+     */
     const val SUNLIGHT_AT_CLOUD_MOVE = 3
 
-    /**max move that a cloud can do then stops and dissipate */
+    /**
+     * Amount of water required for the cloud to automatically stop and rain.
+     */
     const val AMOUNT_FOR_RAIN = 5000
 
-    /** penality for late sowing */
+    /**
+     * Pentality for late sowing represented in %.
+     */
     const val SOW_PENALITY = 0.8
 
-    /** fallow time after harvesting */
+    /**
+     * Fallow time after harvesting.
+     */
     const val FALLOW_TIME = 4
 
+    /**
+     * Amount of days per tick.
+     */
     const val DAYS_IN_TICK = 14
 }
