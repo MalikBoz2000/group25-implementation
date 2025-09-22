@@ -30,6 +30,8 @@ class MachineHandler(private val pathfinder: PathFinder) {
      * called by farm handler
      */
     fun tickActions(farm: Farm, allActions: PriorityQueue<Task>, tick: Int) {
+        // to do: missed actions
+        // to do: work on second priority queue
         val availableMachines = mutableListOf<Machine>()
         for (m in farm.machines) {
             if (m.isAvailable && tick > m.brokenUntil) {
