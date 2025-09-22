@@ -27,35 +27,36 @@ class Parser {
         if (filenames.size != 3) {
             return Result.failure(IllegalArgumentException("There should be 3 filenames"))
         }
-        val (mapFile, farmFile, scenarioFile) = filenames
 
-        val mapJsonString = File(filenames[0]).readText()
-        val farmJsonString = File(filenames[1]).readText()
-        val scenarioJsonString = File(filenames[2]).readText()
+        val mapFile = filenames[0]
+        val farmFile = filenames[1]
+        val scenarioFile = filenames[2]
 
-        // Map
+        // Parse and validate Map
         val mapParser = MapParser(simulationData)
-        if (!mapParser.parse(mapJsonString)) {
+        if (!mapParser.parse(File(mapFile).readText())) {
             Logger.logInitializeInfoInvalid(mapFile)
             return Result.failure(Exception("Map parsing failed for $mapFile"))
         }
+        Logger.logInitializeInfoValid(mapFile)
 
-        // Farms
+        // Parse and validate Farms
         val farmParser = FarmParser(simulationData)
-        if (!farmParser.parse(farmJsonString)) {
+        if (!farmParser.parse(File(farmFile).readText())) {
             Logger.logInitializeInfoInvalid(farmFile)
             return Result.failure(Exception("Farm parsing failed for $farmFile"))
         }
+        Logger.logInitializeInfoValid(farmFile)
 
-        // Scenario
+        // Parse and validate Scenario
         val scenarioParser = ScenarioParser(simulationData)
-        if (!scenarioParser.parse(scenarioJsonString)) {
+        if (!scenarioParser.parse(File(scenarioFile).readText())) {
             Logger.logInitializeInfoInvalid(scenarioFile)
             return Result.failure(Exception("Scenario parsing failed for $scenarioFile"))
         }
+        Logger.logInitializeInfoValid(scenarioFile)
 
-        // Everything succeeded
-        Logger.logInitializeInfoValid(mapFile)
+        // All files parsed successfully
         return Result.success(simulationData)
     }
 
