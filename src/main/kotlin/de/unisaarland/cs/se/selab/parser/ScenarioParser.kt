@@ -225,7 +225,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
             .sortedWith(compareBy<Incident> { it.tick() }.thenBy { it.id() })
 
         incidents.forEach { incident ->
-            val center = incident.location()!!
+            val center = incident.location()
 
             val area = center.coordinates.getAdjacents(incident.radius())
                 .mapNotNull { data.tilesByCoordinates[it] } + center
@@ -276,7 +276,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
     private fun validateAnimalAttack(): Boolean {
         incidentsById.values.filter { it is AnimalAttack }
             .forEach { incident ->
-                val center = incident.location()!!
+                val center = incident.location()
                 val area = center.coordinates.getAdjacents(incident.radius())
                     .mapNotNull { data.tilesByCoordinates[it] } + center
                 if (!area.any { it.category == TileCategory.FOREST }) {
@@ -289,7 +289,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
     private fun validateBeeHappy(): Boolean {
         incidentsById.values.filter { it is BeeHappy }
             .forEach { incident ->
-                val center = incident.location()!!
+                val center = incident.location()
                 val area = center.coordinates.getAdjacents(incident.radius())
                     .mapNotNull { data.tilesByCoordinates[it] } + center
                 if (!area.any { it.category == TileCategory.MEADOW }) {
@@ -307,12 +307,12 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
     }
 
     private fun crossValidateSowingPlans(): Boolean {
-        val sowingPlans = data.sowingPlansById.values
-        sowingPlans.forEach { sowingPlans ->
-            if (!sowingPlans.fields.any { it.category == TileCategory.FIELD && it !in occupiedTiles }) {
-                return false
+        data.sowingPlansById.values
+            .forEach { sowingPlans ->
+                if (!sowingPlans.fields.any { it.category == TileCategory.FIELD && it !in occupiedTiles }) {
+                    return false
+                }
             }
-        }
         return true
     }
 }
