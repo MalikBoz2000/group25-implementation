@@ -267,7 +267,9 @@ class FarmParser(private var data: SimulationData) {
                 return Result.failure(ParserException("plan is not JSONObject"))
             }
         }
-        plansOfTheFarm.values.forEach { it.sortBy { it.id } }
+        plansOfTheFarm.values.forEach { plan ->
+            plan.sortBy { it.id }
+        }
         return Result.success(plansOfTheFarm)
     }
 
