@@ -59,22 +59,4 @@ class Parser {
         // All files parsed successfully
         return Result.success(simulationData)
     }
-
-    /** Parses the map JSON using MapParser. */
-    private fun mapParser(jsonString: String): Boolean {
-        val parser = MapParser(simulationData)
-        return parser.parse(jsonString)
-    }
-
-    /** Parses the farm JSON using FarmParser. */
-    private fun farmParser(jsonString: String): Boolean {
-        val parser = FarmParser(simulationData)
-        return parser.parse(jsonString)
-    }
-
-    /** Parses the scenario JSON using ScenarioParser. */
-    private fun scenarioParser(jsonString: String): Boolean {
-        val parser = ScenarioParser(simulationData)
-        return parser.parse(jsonString)
-    }
 }
