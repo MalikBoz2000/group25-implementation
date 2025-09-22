@@ -35,7 +35,7 @@ data class Coordinates(val x: Int, val y: Int) {
      */
     private fun getAdjacents(coord: Coordinates, radiusLeft: Int): Set<Coordinates> {
         if (radiusLeft == 1) return coord.getAdjacents()
-        if (radiusLeft == 0) return setOf()
+        if (radiusLeft == 0) return emptySet()
 
         val adjacents = getAdjacents()
         val result = mutableSetOf<Coordinates>()

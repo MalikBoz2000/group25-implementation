@@ -13,23 +13,6 @@ import java.io.PrintWriter
  *
  */
 class Saardew {
-    private fun printHelp() {
-        println(
-            """
-            Required parameters: 
-            --map <path>                Path to the map file
-            --farms <path>              Path to the farms file
-            --scenario <path>           Path to the scenario file
-            --ticks <amount>            Maximum number of ticks to simulate (1-1000)
-            --logLevel <level>          Log level (INFO, DEBUG, ERROR)
-            --out <path>                Path to the output file
-            
-            Optional parameters:
-            --start_year_tick <year>    Start year tick (default: 1)
-            --help                      Show this help message
-            """.trimIndent()
-        )
-    }
 
     /**
      * Main function to start the simulation.
@@ -38,7 +21,7 @@ class Saardew {
      */
     fun main(args: Array<String>) {
         if ("--help" in args) {
-            printHelp()
+            Logger.logHelp()
             return
         }
 
