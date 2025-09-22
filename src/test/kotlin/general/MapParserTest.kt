@@ -451,4 +451,43 @@ class MapParserTest {
         val result = parser.parse(forestHasFarm)
         assertFalse(result, "MapParser should parse a valid map successfully")
     }
+
+    @Test
+    fun `big map `() {
+        val path = Paths.get("src/systemtest/resources/testConfig/map_big.json")
+        val jsonString = Files.readString(path)
+
+        val simulationData = SimulationData()
+        val parser = MapParser(simulationData)
+
+        val result = parser.parse(jsonString)
+
+        assertTrue(result, "it should succeed")
+    }
+
+    @Test
+    fun `medium map `() {
+        val path = Paths.get("src/systemtest/resources/testConfig/map_medium.json")
+        val jsonString = Files.readString(path)
+
+        val simulationData = SimulationData()
+        val parser = MapParser(simulationData)
+
+        val result = parser.parse(jsonString)
+
+        assertTrue(result, "it should succeed")
+    }
+
+    @Test
+    fun `small map `() {
+        val path = Paths.get("src/systemtest/resources/testConfig/map_small.json")
+        val jsonString = Files.readString(path)
+
+        val simulationData = SimulationData()
+        val parser = MapParser(simulationData)
+
+        val result = parser.parse(jsonString)
+
+        assertTrue(result, "it should succeed")
+    }
 }
