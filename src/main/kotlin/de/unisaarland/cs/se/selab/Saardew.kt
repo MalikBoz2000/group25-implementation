@@ -4,9 +4,8 @@ import de.unisaarland.cs.se.selab.core.Config
 import de.unisaarland.cs.se.selab.core.Simulation
 import de.unisaarland.cs.se.selab.enums.LogLevel
 import de.unisaarland.cs.se.selab.parser.Parser
-import de.unisaarland.cs.se.selab.parser.SimulationData
 import java.io.File
-import kotlin.system.exitProcess
+import java.io.PrintWriter
 
 /**
  * Main entry point of the application.
@@ -40,7 +39,7 @@ class Saardew {
     fun main(args: Array<String>) {
         if ("--help" in args) {
             printHelp()
-            exitProcess(0)
+            return
         }
 
         val allArgs = args.toList()
@@ -66,14 +65,14 @@ class Saardew {
         require(startYearTick in 1..Config.TOTAL_YEAR_TICKS) { "startYearTick must be between 1 and 24" }
 
         val output = allArgs["--output"] ?: "stdout"
+        val outWriter = if (output == "stdout") PrintWriter(System.out, true) else PrintWriter(File(output))
 
-        // The first param should be a PrintStream cause stdout would mean using System.out
-        Logger.init(File(output), LogLevel.valueOf(logLevel.uppercase()))
+        Logger.init(outWriter, LogLevel.valueOf(logLevel.uppercase()))
 
         val mainParser = Parser()
         val dataResult = mainParser.parse(fileNames)
         val data = dataResult.getOrElse { return }
-        // Still a lot to do
+
         val simulation = Simulation(data, maxTicks, startYearTick)
         simulation.run()
         simulation.printEndStats()
