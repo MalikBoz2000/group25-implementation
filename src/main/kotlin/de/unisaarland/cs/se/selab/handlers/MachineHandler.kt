@@ -53,7 +53,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
             performAction(m1, currentTask, tick)
             remainingDuration -= m1.durationPerAction
 
-            if (currentTask.actionType == ActionType.SOWING && currentTask.sowingPlanId != null) {
+            if (currentTask.actionType == ActionType.SOWING) {
                 removeSowingPlan(farm, currentTask.sowingPlanId, tick)
             }
 
@@ -157,7 +157,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
     private fun performAction(machine: Machine, task: Task, tick: Int) {
         val currentAction = createAction(machine, tick, task)
         Logger.logFarmAction(machine, task.actionType, task.tile, machine.durationPerAction)
-        if (task.actionType == ActionType.SOWING && task.sowingPlanId != null) {
+        if (task.actionType == ActionType.SOWING) {
             Logger.logFarmSowing(machine, task.plantType, task.sowingPlanId)
         }
         currentAction.execute()
