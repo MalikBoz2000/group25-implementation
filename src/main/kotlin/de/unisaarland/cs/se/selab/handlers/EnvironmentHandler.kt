@@ -2,6 +2,7 @@ package de.unisaarland.cs.se.selab.handlers
 
 import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.core.Config
+import de.unisaarland.cs.se.selab.core.Simulation
 import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
@@ -81,12 +82,11 @@ class EnvironmentHandler(private val tilesById: MutableMap<Int, Tile>) {
      * Updates sunlight for all tiles based on the current tick within the year.
      * Uses the SUNLIGHT_TABLE from Config to get base sunlight hours per tick.
      *
-     * @param tick The current simulation tick (starts from 0)
-     * @param startYearTick The tick within the year when simulation started (1-24)
      */
-    fun updateSunlight(tick: Int, startYearTick: Int) {
+    fun updateSunlight() {
         // Calculate current year tick (1-24)
-        val currentYearTick = ((startYearTick - 1 + tick) % Config.TOTAL_YEAR_TICKS) + 1
+        // val currentYearTick = ((startYearTick - 1 + tick) % Config.TOTAL_YEAR_TICKS) + 1
+        val currentYearTick = Simulation.getYearTick()
 
         // Get base sunlight hours for this year tick
         val baseSunlightHours = Config.SUNLIGHT_TABLE[currentYearTick] ?: 0
@@ -106,8 +106,8 @@ class EnvironmentHandler(private val tilesById: MutableMap<Int, Tile>) {
      * @param tick The current simulation tick
      * @param startYearTick The tick within the year when simulation started
      */
-    fun resetPlantationHarvest(tick: Int, startYearTick: Int) {
-        val currentYearTick = ((startYearTick - 1 + tick) % Config.TOTAL_YEAR_TICKS) + 1
+    fun resetPlantationHarvest() {
+        val currentYearTick = Simulation.getYearTick()
         if (currentYearTick != Config.NOV_FN1) return // early exit
 
         for (tile in tilesById.values) {
