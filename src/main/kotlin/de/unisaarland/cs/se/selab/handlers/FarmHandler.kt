@@ -11,7 +11,6 @@ import de.unisaarland.cs.se.selab.tile.FieldPlant
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
 import java.util.PriorityQueue
-import kotlin.collections.get
 
 /**
  * farm handler schedules all farms

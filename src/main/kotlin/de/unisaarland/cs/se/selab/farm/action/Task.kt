@@ -16,8 +16,8 @@ data class Task(
     val actionType: ActionType,
     val plantType: PlantType,
     val tile: Tile,
-    val sowingPlanTick: Int? = null,
-    val sowingPlanId: Int? = null
+    val sowingPlanTick: Int = -1,
+    val sowingPlanId: Int = -1
 ) : Comparable<Task> {
 
     override fun compareTo(other: Task): Int {
