@@ -53,8 +53,8 @@ class MachineHandler(private val pathfinder: PathFinder) {
             performAction(m1, currentTask, tick)
             remainingDuration -= m1.durationPerAction
 
-            if (currentTask.actionType == ActionType.SOWING) {
-                removeSowingPlan(farm, currentTask.sowingPlan, tick)
+            if (currentTask.actionType == ActionType.SOWING && currentTask.sowingPlanId != null) {
+                removeSowingPlan(farm, currentTask.sowingPlanId, tick)
             }
 
             allActions.poll()
@@ -157,8 +157,8 @@ class MachineHandler(private val pathfinder: PathFinder) {
     private fun performAction(machine: Machine, task: Task, tick: Int) {
         val currentAction = createAction(machine, tick, task)
         Logger.logFarmAction(machine, task.actionType, task.tile, machine.durationPerAction)
-        if (task.actionType == ActionType.SOWING) {
-            Logger.logFarmSowing(machine, task.plantType, task.sowingPlan)
+        if (task.actionType == ActionType.SOWING && task.sowingPlanId != null) {
+            Logger.logFarmSowing(machine, task.plantType, task.sowingPlanId)
         }
         currentAction.execute()
         // Info: the logging for harvest separately is done in the execute function of the harvesting action
@@ -175,15 +175,13 @@ class MachineHandler(private val pathfinder: PathFinder) {
     ): MutableList<Task> {
         var start = machine.currentLocation
 
-        var similarActions: MutableList<Task> =
+        val similarActions: MutableList<Task> =
             allActions.filter { it.actionType == pastTask.actionType }.toMutableList()
 
-        similarActions = when (pastTask.actionType) {
-            ActionType.HARVESTING ->
-                similarActions.filter { it.plantType == pastTask.plantType }.toMutableList()
-            ActionType.SOWING ->
-                similarActions.filter { it.sowingPlan == pastTask.sowingPlan }.toMutableList()
-            else -> similarActions
+        if (pastTask.actionType == ActionType.HARVESTING) {
+            similarActions.filter { it.plantType == pastTask.plantType }
+        } else if (pastTask.actionType == ActionType.SOWING) {
+            similarActions.filter { it.sowingPlanId == pastTask.sowingPlanId }
         }
 
         val actionsToPerform = mutableListOf<Task>()
