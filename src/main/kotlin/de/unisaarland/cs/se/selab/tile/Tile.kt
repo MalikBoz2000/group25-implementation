@@ -37,7 +37,7 @@ data class Tile(
     val incidentsApplied: MutableList<Incident>,
     val airflowDirection: Direction?,
     var plant: Plant?,
-    val possiblePlants: Set<PlantType>,
+    val possiblePlants: Set<PlantType>?,
     val shed: Boolean = false,
     val shape: Shape,
     val neighbors: MutableMap<Direction, Tile> = mutableMapOf(),
