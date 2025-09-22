@@ -42,7 +42,7 @@ class FarmHandler(
         val tasks = PriorityQueue<Task>()
         // get active plans
         val allSowingPlans = (0..tick)
-            .flatMap { currentTick -> farm.sowingPlans[currentTick] ?: emptyList() }
+            .flatMap { currentTick -> farm.sowingPlans[currentTick].orEmpty() }
         // val tickSowingPlans = farm.sowingPlans[tick] ?: return tasks // if null return empty queue
 
         for (plan in allSowingPlans) {
@@ -119,11 +119,11 @@ class FarmHandler(
         if (stillFallow) return tasks
         // continue otherwise
         if (field.currentHarvestEstimate != 0 && yearTick in field.type.periods.harvest) {
-            tasks.add(Task(ActionType.HARVESTING, (tile.plant as FieldPlant).type, tile))
+            tasks.add(Task(ActionType.HARVESTING, field.type, tile))
         } // add Harvesting
         if (tile.soilMoisture < field.type.requiredMoisture) {
             tasks.add(
-                Task(ActionType.IRRIGATING, (tile.plant as FieldPlant).type, tile)
+                Task(ActionType.IRRIGATING, field.type, tile)
             ) // add Irrigating
         }
         if (field.lastSowed != -1) {
