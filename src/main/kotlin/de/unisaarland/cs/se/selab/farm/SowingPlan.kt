@@ -4,7 +4,12 @@ import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.tile.Tile
 
 /**
- *  Sowing plan class
+ * Data class representing a sowing plan for planting crops on specific tiles at a given tick.
+ *
+ * @property id The unique identifier for the sowing plan.
+ * @property tick The simulatioj tick when the sowing is planned to occur.
+ * @property plant The type of plant to be sown.
+ * @property fields The list of tiles where the plants will be sown.
  */
 data class SowingPlan(
     val id: Int,
