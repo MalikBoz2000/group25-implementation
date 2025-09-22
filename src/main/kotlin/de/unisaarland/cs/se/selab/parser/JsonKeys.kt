@@ -28,4 +28,6 @@ object JsonKeys {
     const val NAME = "name"
     const val PLANT = "plant"
     const val FIELDS = "fields"
+    const val DIRECTION = "direction"
+    const val AIRFLOW = "airflow"
 }

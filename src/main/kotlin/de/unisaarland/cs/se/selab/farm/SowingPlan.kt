@@ -11,6 +11,7 @@ import de.unisaarland.cs.se.selab.tile.Tile
  * @property plant The type of plant to be sown.
  * @property fields The list of [Tile]s where the plants will be sown.
  */
+
 data class SowingPlan(
     val id: Int,
     val tick: Int,
