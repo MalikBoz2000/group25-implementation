@@ -19,12 +19,12 @@ import de.unisaarland.cs.se.selab.tile.Tile
 class BeeHappy(
     id: Int,
     tick: Int,
-    private val location: Tile,
+    location: Tile,
     radius: Int,
     incidentType: IncidentType,
     private val effect: Double,
     private val tilesByCoordinates: Map<Coordinates, Tile>
-) : Incident(id, tick, radius, incidentType) {
+) : Incident(id, tick, location, radius, incidentType) {
 
     /**
      * executes the BeeHappy incident.
@@ -34,7 +34,7 @@ class BeeHappy(
      * each tile is only boosted once per incident.
      */
     override fun execute() {
-        val affectedTile = location.coordinates
+        val affectedTile = location().coordinates
         val affectedNeighbors = affectedTile.getAdjacents(radius()) + affectedTile
 
         val coordinateToTile = affectedNeighbors.mapNotNull { coordinate ->

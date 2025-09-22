@@ -3,6 +3,7 @@ package de.unisaarland.cs.se.selab.environment.incident
 import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.enums.IncidentType
 import de.unisaarland.cs.se.selab.farm.Machine
+import de.unisaarland.cs.se.selab.tile.Tile
 
 /**
  * Incident type representing a broken machine incident.
@@ -15,11 +16,12 @@ class BrokenMachine(
     id: Int,
     tick: Int,
     radius: Int,
+    location: Tile,
     var machine: Machine,
     val duration: Int,
     incidentType: IncidentType
 
-) : Incident(id, tick, radius, incidentType) {
+) : Incident(id, tick, location, radius, incidentType) {
 
     /**
      * executes the BrokenMachine incident.

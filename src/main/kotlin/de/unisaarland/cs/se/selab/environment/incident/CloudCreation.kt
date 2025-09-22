@@ -19,7 +19,7 @@ import de.unisaarland.cs.se.selab.tile.Tile
 class CloudCreation(
     id: Int,
     tick: Int,
-    private val location: Tile,
+    location: Tile,
     radius: Int,
     incidentType: IncidentType,
     private val cloudsById: MutableMap<Int, Cloud>,
@@ -27,7 +27,7 @@ class CloudCreation(
     private val duration: Int,
     private var amount: Int,
 
-) : Incident(id, tick, radius, incidentType) {
+) : Incident(id, tick, location, radius, incidentType) {
 
     init {
         require(duration > 0 || duration == -1) {
@@ -43,7 +43,7 @@ class CloudCreation(
      * - Logs all tiles where clouds were created or merged.
      */
     override fun execute() {
-        val affectedTile = location.coordinates
+        val affectedTile = location().coordinates
         val affectedNeighbors = affectedTile.getAdjacents(radius()) + affectedTile
 
         val coordinateToTiles = affectedNeighbors.mapNotNull { tilesByCoordinates[it] }

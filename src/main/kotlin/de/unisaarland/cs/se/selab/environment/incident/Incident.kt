@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.environment.incident
 
 import de.unisaarland.cs.se.selab.enums.IncidentType
+import de.unisaarland.cs.se.selab.tile.Tile
 
 /**
  * abstract class for all incidents.
@@ -17,7 +18,7 @@ import de.unisaarland.cs.se.selab.enums.IncidentType
 abstract class Incident(
     private val id: Int,
     private val tick: Int,
-    // private val location: Tile?, // no location for broken_machine
+    private val location: Tile, // no location for broken_machine
     private val radius: Int,
     private val incidentType: IncidentType
 ) {
@@ -31,6 +32,9 @@ abstract class Incident(
      * Returns the radius around the location that is affected by this incident.
      */
     fun radius(): Int = radius
+
+    /** */
+    fun location(): Tile = location
 
     /**
      * Returns the tick at which this incident occurs.

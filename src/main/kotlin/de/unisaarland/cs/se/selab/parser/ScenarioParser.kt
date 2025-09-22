@@ -125,7 +125,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
         val newIncident = if (type == JsonKeys.BROKEN_MACHINE) {
             val machine = data.machinesById[machineId]
                 ?: return Result.failure(ParserException("machine doesn't exist"))
-            BrokenMachine(id, tick, null, 0, machine, duration, IncidentType.BROKEN_MACHINE)
+            BrokenMachine(id, tick, 0, machine.currentLocation, machine, duration, IncidentType.BROKEN_MACHINE)
         } else {
             val tile = data.tilesById[location]
                 ?: return Result.failure(ParserException("tile doesn't exist!"))
@@ -226,6 +226,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
 
         incidents.forEach { incident ->
             val center = incident.location()!!
+
             val area = center.coordinates.getAdjacents(incident.radius())
                 .mapNotNull { data.tilesByCoordinates[it] } + center
 
@@ -247,6 +248,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
                         return false
                     }
                 }
+
                 else -> {
                     return false
                 }
