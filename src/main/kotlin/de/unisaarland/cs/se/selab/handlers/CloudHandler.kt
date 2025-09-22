@@ -162,7 +162,12 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
     }
 
     private fun canMove(cloud: Cloud): Tile? {
-        TODO()
+        val dir = cloud.location.airflowDirection ?: return null
+        val nextTile = cloud.location.neighbors[dir] ?: return null
+
+        // No movement onto unspecified tiles
+        // Cloud can always traverse, only restriction: cannot move if neighbor missing
+        return nextTile
     }
 
     private fun reduceSunlight(tile: Tile, amount: Int) {
@@ -181,6 +186,20 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
     }
 
     private fun merge(original: Cloud, other: Cloud): Cloud {
-        TODO()
+        val newId = SimulationData.getNewMaxCloudId()
+        val newWater = original.waterAmount + other.waterAmount
+        val newMaxDuration = minOf(
+            if (original.maxDuration == -1) Int.MAX_VALUE else original.maxDuration,
+            if (other.maxDuration == -1) Int.MAX_VALUE else other.maxDuration
+        ).let { if (it == Int.MAX_VALUE) -1 else it }
+
+        return Cloud(
+            id = newId,
+            location = other.location, // or original.location, they’re the same target
+            waterAmount = newWater,
+            duration = min(original.duration, other.duration),
+            maxDuration = newMaxDuration,
+            moveCount = min(original.moveCount, other.moveCount)
+        )
     }
 }
