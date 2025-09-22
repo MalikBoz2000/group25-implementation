@@ -34,6 +34,7 @@ enum class PlantType(
         requiredMoisture = Config.WHEAT_REQUIRED_MOISTURE,
         optimalSunlight = Config.WHEAT_OPTIMAL_SUNLIGHT,
         initialHarvestEstimate = Config.WHEAT_INITIAL_HARVEST,
+        weedAfter = (3..9 step 3).toList(),
         periods = Periods(
             harvest = (Config.JUN_FN1..Config.JUL_FN1).toList(),
             blooming = (Config.MAY_FN1..Config.MAY_FN1).toList(),
@@ -46,6 +47,7 @@ enum class PlantType(
         requiredMoisture = Config.OAT_REQUIRED_MOISTURE,
         optimalSunlight = Config.OAT_OPTIMAL_SUNLIGHT,
         initialHarvestEstimate = Config.OAT_INITIAL_HARVEST,
+        weedAfter = (1..3).toList(),
         periods = Periods(
             harvest = (Config.JUL_FN1..Config.AUG_FN2).toList(),
             sowing = (Config.MAR_FN2..Config.MAR_FN2).toList()
@@ -56,6 +58,7 @@ enum class PlantType(
         requiredMoisture = Config.PUMPKIN_REQUIRED_MOISTURE,
         optimalSunlight = Config.PUMPKIN_OPTIMAL_SUNLIGHT,
         initialHarvestEstimate = Config.PUMPKIN_INITIAL_HARVEST,
+        weedAfter = (2..24 step 2).toList(),
         periods = Periods(
             harvest = (Config.SEP_FN1..Config.OCT_FN2).toList(),
             blooming = (Config.AUG_FN1..Config.AUG_FN2).toList(),
