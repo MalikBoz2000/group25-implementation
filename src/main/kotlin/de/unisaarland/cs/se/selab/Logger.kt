@@ -40,7 +40,7 @@ object Logger {
     }
 
     /**
-     * Logs a valid initialization of a file.
+     * Logs Help
      */
 
     fun logHelp() {
