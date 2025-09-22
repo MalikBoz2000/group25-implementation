@@ -72,8 +72,8 @@ class Drought(
         tile.plant?.currentHarvestEstimate = 0
 
         if (tile.plant is FieldPlant) {
-            val field = (tile.plant ?: error("it can not be null "))as FieldPlant
-            field.fallowUntil = tick() + Config.FALLOW_TIME
+            val field = tile.plant as? FieldPlant
+            field?.fallowUntil = tick() + Config.FALLOW_TIME
         }
 
         tile.plant = null
@@ -84,8 +84,8 @@ class Drought(
         if (tile.plant !is PlantationPlant) {
             return false
         }
-        val plantation = (tile.plant ?: error("it can not be null ")) as PlantationPlant
-        if (plantation.disabled) return false
+        val plantation = tile.plant as? PlantationPlant
+        if (plantation?.disabled ?: true) return false
 
         tile.soilMoisture = 0
         tile.plant?.currentHarvestEstimate = 0
