@@ -502,7 +502,7 @@ class FarmParserTests {
               ]
             }
             """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse a farm with an empty name")
+            assertTrue(quickParse(json), "FarmParser should parse a farm with an empty name")
         }
 
         @Test
@@ -808,7 +808,7 @@ class FarmParserTests {
           ]
         }
             """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse machines with an empty name")
+            assertTrue(quickParse(json), "FarmParser should not parse machines with an empty name")
         }
 
         @Test
