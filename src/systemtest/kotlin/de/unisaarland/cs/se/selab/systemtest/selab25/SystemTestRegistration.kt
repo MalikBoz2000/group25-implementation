@@ -1,7 +1,7 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.NegativeId
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.NegativeIdTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.SameTileIdTest
 
 /**
@@ -17,7 +17,7 @@ object SystemTestRegistration {
     fun registerSystemTestsForReferenceImplementation(testSuite: SELab25TestSuite) {
         testSuite.registerTest(ExampleSystemTest())
         testSuite.registerTest(SameTileIdTest())
-        testSuite.registerTest(NegativeId())
+        testSuite.registerTest(NegativeIdTest())
     }
 
     /**
