@@ -17,7 +17,6 @@ import de.unisaarland.cs.se.selab.farm.action.Sowing
 import de.unisaarland.cs.se.selab.farm.action.Task
 import de.unisaarland.cs.se.selab.farm.action.Weeding
 import de.unisaarland.cs.se.selab.tile.Tile
-import java.util.PriorityQueue
 import kotlin.collections.remove
 
 /**
@@ -47,7 +46,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
      * @param tick Current execution tick
      */
      */
-    fun tickActions(farm: Farm, allActions: PriorityQueue<Task>, tick: Int) {
+    fun tickActions(farm: Farm, allActions: MutableList<Task>, tick: Int) {
         val highPriorityTasks = allActions.filter { it.getPriority() <= 3 }.toMutableList()
         val remMachines = tickActionsHigh(farm, highPriorityTasks, tick) // remaining machines that can be assigned
         val lowPriorityTasks = allActions.filter { it.getPriority() > 3 }.toMutableList()
