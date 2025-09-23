@@ -118,7 +118,6 @@ class FarmParser(private var data: SimulationData) {
         }
 
         if (errors.isNotEmpty()) {
-            // you could log them here if useful
             return null
         }
 
