@@ -173,17 +173,20 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
     private fun merge(original: Cloud, other: Cloud): Cloud {
         val newId = SimulationData.getNewMaxCloudId()
         val newWater = original.waterAmount + other.waterAmount
-        val newMaxDuration = minOf(
-            if (original.maxDuration == -1) Int.MAX_VALUE else original.maxDuration,
-            if (other.maxDuration == -1) Int.MAX_VALUE else other.maxDuration
-        ).let { if (it == Int.MAX_VALUE) -1 else it }
+        val remainingDur1 = if (original.maxDuration == -1) Int.MAX_VALUE else original.maxDuration - original.duration
+        val remainingDur2 = if (other.maxDuration == -1) Int.MAX_VALUE else other.maxDuration - other.duration
+
+        // The new cloud's max duration is the minimum of the remaining lifespans.
+        // Its own duration (age) starts at 0.
+        val newMaxDurationFromNow = min(remainingDur1, remainingDur2)
+        val finalNewMaxDuration = if (newMaxDurationFromNow == Int.MAX_VALUE) -1 else newMaxDurationFromNow
 
         return Cloud(
             id = newId,
             location = other.location, // or original.location, they’re the same target
             waterAmount = newWater,
-            duration = min(original.duration, other.duration),
-            maxDuration = newMaxDuration,
+            duration = 0,
+            maxDuration = finalNewMaxDuration,
             moveCount = min(original.moveCount, other.moveCount)
         )
     }
