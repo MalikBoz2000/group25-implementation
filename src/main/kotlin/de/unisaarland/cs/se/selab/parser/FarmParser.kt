@@ -93,10 +93,10 @@ class FarmParser(private var data: SimulationData) {
         } // Unique name check
 
         // Farm must own at least one field or plantation tile
-        val farmsteadIds = farm.optJSONArray("farmsteads")?.map { it as Int } ?: return null
-        val fieldIds = farm.optJSONArray("fields")?.map { it as Int } ?: return null
-        val plantationIds = farm.optJSONArray("plantations")?.map { it as Int } ?: return null
-        val machineArray = farm.optJSONArray(MACHINES) ?: return null
+        val farmsteadIds = farm.optJSONArray("farmsteads")?.map { it as Int } ?: emptyList() // can be empty
+        val fieldIds = farm.optJSONArray("fields")?.map { it as Int } ?: emptyList()
+        val plantationIds = farm.optJSONArray("plantations")?.map { it as Int } ?: emptyList()
+        val machineArray = farm.optJSONArray(MACHINES) ?: JSONArray() // empty
 
         if (fieldIds.isEmpty() && plantationIds.isEmpty()) {
             errors.add("Farm must contain at least one field or plantation")
