@@ -3,6 +3,7 @@ package de.unisaarland.cs.se.selab.systemtest.selab25
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.NegativeIdTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.SameTileIdTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidMapFarmTest
 
 /**
  * Used for test registration
@@ -18,6 +19,7 @@ object SystemTestRegistration {
         testSuite.registerTest(ExampleSystemTest())
         testSuite.registerTest(SameTileIdTest())
         testSuite.registerTest(NegativeIdTest())
+        testSuite.registerTest(ValidMapFarmTest())
     }
 
     /**
