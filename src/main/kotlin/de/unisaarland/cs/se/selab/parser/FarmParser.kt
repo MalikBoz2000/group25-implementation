@@ -92,6 +92,9 @@ class FarmParser(private var data: SimulationData) {
         }
         val id = farm.getInt("id")
         val name = farm.getString("name")
+        if (name.isBlank()) {
+            errors = "farm name can not be blank"
+        }
         if (id < 0 || data.farmsById.containsKey(id)) { // Unique key and valid key check
             errors = "Invalid Farm ID Or Duplicate Farm Id"
         }
@@ -132,8 +135,8 @@ class FarmParser(private var data: SimulationData) {
 
         val (machines, sowingPlans) = parseMachinesPlans(farm).getOrElse { return Result.failure(it) }
 
-        if (!validateMachinesLocation(machines, allFarmTiles)) {
-            return Result.failure(ParserException("Invalid Machine Location"))
+        if (!validateMachinesLocation(machines, allFarmTiles) || !canPlanBeSowed(machines, sowingPlans)) {
+            return Result.failure(ParserException("properties mismatch"))
         }
 
         return Result.success(Farm(id, name, allFarmTiles, machines, sowingPlans, mutableMapOf()))
@@ -221,6 +224,10 @@ class FarmParser(private var data: SimulationData) {
 
     private fun validateAndCreateMachine(machine: JSONObject): Result<Machine> {
         val location = machine.getInt(JsonKeys.LOCATION)
+        val name = machine.getString(JsonKeys.NAME)
+        if (name.isBlank()) {
+            return Result.failure(ParserException("name is blank"))
+        }
         val tile = data.tilesById[location]
             ?: return Result.failure(ParserException("machine with invalid location"))
         val actionArray = machine.getJSONArray(JsonKeys.ACTIONS)
@@ -234,7 +241,7 @@ class FarmParser(private var data: SimulationData) {
         return Result.success(
             Machine(
                 machine.getInt(JsonKeys.ID),
-                machine.getString(JsonKeys.NAME),
+                name,
                 actionList,
                 plantList,
                 machine.getInt(JsonKeys.DURATION),
@@ -319,6 +326,24 @@ class FarmParser(private var data: SimulationData) {
                 fields
             )
         )
+    }
+
+    /**
+     * make sure at least one machine can perform the sowingPlan
+     */
+    private fun canPlanBeSowed(machines: MutableList<Machine>, plans: MutableMap<Int, MutableList<SowingPlan>>):
+        Boolean {
+        val plantsCanSow = machines
+            .filter { it.possibleActions.contains(ActionType.SOWING) }
+            .flatMap { it.possiblePlants }
+            .toSet()
+        plans.flatMap { it.value }
+            .forEach { plan ->
+                if (plan.plant !in plantsCanSow) {
+                    return false
+                }
+            }
+        return true
     }
 
     /**
