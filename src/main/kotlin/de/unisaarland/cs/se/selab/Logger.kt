@@ -107,7 +107,7 @@ object Logger {
      * @param yearTick The year tick within the year.
      */
     fun logSimulationTick(tick: Int, yearTick: Int) {
-        log(LogLevel.INFO, "Simulation Info: Tick $tick started at tick $yearTick yearTick within the year.")
+        log(LogLevel.INFO, "Simulation Info: Tick $tick started at tick $yearTick within the year.")
     }
 
     /**
@@ -341,7 +341,7 @@ object Logger {
         log(
             LogLevel.DEBUG,
             "Harvest Estimate: Required actions on tile ${tile.id} were not" +
-                "performed: ${actions.map{ it.name }}."
+                "performed: ${actions.joinToString(", ") { it.name }}."
         )
     }
 
