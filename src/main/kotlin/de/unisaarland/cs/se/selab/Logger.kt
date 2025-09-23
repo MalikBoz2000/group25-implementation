@@ -6,7 +6,6 @@ import de.unisaarland.cs.se.selab.environment.Cloud
 import de.unisaarland.cs.se.selab.environment.incident.Incident
 import de.unisaarland.cs.se.selab.farm.Farm
 import de.unisaarland.cs.se.selab.farm.Machine
-import de.unisaarland.cs.se.selab.farm.SowingPlan
 import de.unisaarland.cs.se.selab.tile.Plant
 import de.unisaarland.cs.se.selab.tile.Tile
 import java.io.PrintWriter
@@ -89,7 +88,7 @@ object Logger {
      * @param yearTick The year tick at which the simulation starts.
      */
     fun logSimulationStart(yearTick: Int) {
-        log(LogLevel.INFO, "Simulation Info: Simulation started at tick ${yearTick}Tick within the year.")
+        log(LogLevel.INFO, "Simulation Info: Simulation started at tick $yearTick Tick within the year.")
     }
 
     /**
@@ -108,7 +107,7 @@ object Logger {
      * @param yearTick The year tick within the year.
      */
     fun logSimulationTick(tick: Int, yearTick: Int) {
-        log(LogLevel.INFO, "Simulation Info: Tick $tick started at tick ${yearTick}earTick within the year.")
+        log(LogLevel.INFO, "Simulation Info: Tick $tick started at tick $yearTick yearTick within the year.")
     }
 
     /**
@@ -241,11 +240,12 @@ object Logger {
      * @param farm The farm whose sowing plans are being logged.
      * @param sowingPlans The sowing plans the farm intends to pursue.
      */
-    fun logFarmSowingPlans(farm: Farm, sowingPlanIDs: SowingPlan) {
+    fun logFarmSowingPlans(farm: Farm, sowingPlanIDs: List<Int>) {
+        val sortedIds = sowingPlanIDs.sorted().joinToString(" , ")
         log(
             LogLevel.DEBUG,
             "Farm: Farm ${farm.id} has the following active sowing plans it " +
-                "intends to pursue in this tick: ${sowingPlanIDs.id}."
+                "intends to pursue in this tick: $sortedIds."
         )
     }
 
@@ -266,7 +266,7 @@ object Logger {
     fun logFarmSowing(machineID: Machine, plant: PlantType, sowingPlanID: Int) {
         log(
             LogLevel.IMPORTANT,
-            "Machine ${machineID.id} has sowed $plant according " +
+            "Farm Sowing: Machine ${machineID.id} has sowed $plant according " +
                 "to sowing plan $sowingPlanID."
         )
     }
@@ -299,7 +299,7 @@ object Logger {
     fun logFarmMachineFailedToReturn(machineID: Machine) {
         log(
             LogLevel.IMPORTANT,
-            "Machine ${machineID.id} is finished but failed to " +
+            "Farm Machine: Machine ${machineID.id} is finished but failed to " +
                 "return."
         ) // not in logger
     }
@@ -368,7 +368,7 @@ object Logger {
     fun logSimulationStatsFarmHarvest(farm: Farm, amount: Int) {
         log(
             LogLevel.IMPORTANT,
-            "Simulation Statistics: Farm ${farm.id} collected $amount g of" +
+            "Simulation Statistics: Farm ${farm.id} collected $amount g of " +
                 "harvest."
         )
     }
@@ -380,7 +380,7 @@ object Logger {
         log(
             LogLevel.IMPORTANT,
             "Simulation Statistics: Total amount of $plant harvested:" +
-                "$amount g."
+                " $amount g."
         )
     }
 
