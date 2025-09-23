@@ -244,7 +244,7 @@ object Logger {
         log(
             LogLevel.DEBUG,
             "Farm: Farm ${farm.id} has the following active sowing plans it " +
-                "intends to pursue in this tick: $sowingPlanIDs."
+                "intends to pursue in this tick: ${sowingPlanIDs.joinToString(" , ") }."
         )
     }
 
