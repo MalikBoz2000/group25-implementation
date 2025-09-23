@@ -339,7 +339,7 @@ object Logger {
     fun logHarvestEstimateActionsIncomplete(tile: Tile, actions: MutableList<ActionType>) {
         log(
             LogLevel.DEBUG,
-            "Harvest Estimate: Required actions on tile ${tile.id} were not" +
+            "Harvest Estimate: Required actions on tile ${tile.id} were not " +
                 "performed: ${actions.joinToString(", ") { it.name }}."
         )
     }
@@ -350,7 +350,7 @@ object Logger {
     fun logHarvestEstimateTileUpdate(tile: Tile, amount: Int, plant: Plant) {
         log(
             LogLevel.INFO,
-            "Harvest Estimate: Harvest estimate on tile ${tile.id} changed to" +
+            "Harvest Estimate: Harvest estimate on tile ${tile.id} changed to " +
                 "$amount g of ${plant.type}."
         )
     }
@@ -390,7 +390,7 @@ object Logger {
     fun logSimulationStatsTotalHarvest(amount: Int) {
         log(
             LogLevel.IMPORTANT,
-            "Simulation Statistics: Total harvest estimate still in" +
+            "Simulation Statistics: Total harvest estimate still in " +
                 "fields and plantations: $amount g."
         )
     }
