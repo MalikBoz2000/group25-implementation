@@ -41,4 +41,5 @@ data class Tile(
     val shed: Boolean = false,
     val shape: Shape,
     val neighbors: MutableMap<Direction, Tile> = mutableMapOf(),
+    var fallowUntil: Int = -1
 )

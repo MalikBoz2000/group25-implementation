@@ -25,5 +25,6 @@ class Sowing(tile: Tile, private val plantT: PlantType, private val tick: Int) :
                 tile.plant = FieldPlant(plantT, (SOW_PENALITY * SOW_PENALITY * ini).roundToInt(), lastSowed = tick)
             }
         }
+        // to do log for late sowing harvest estimate changed
     }
 }

@@ -20,7 +20,7 @@ data class Task(
     val sowingPlanId: Int = -1
 ) : Comparable<Task> {
     /**
-     * TODO
+     * Sets the priority of each action for the Priority Queue (PQ)
      */
     companion object {
         private val order = mapOf(
@@ -34,7 +34,7 @@ data class Task(
     }
 
     /**
-     * TODO
+     * gets the priority of the ActionType and returns max int in case action type not part of map (failsafe)
      */
     fun getPriority(): Int {
         return order[actionType] ?: Int.MAX_VALUE
@@ -43,7 +43,7 @@ data class Task(
         // return higher priority first
         val p1 = order[this.actionType] ?: Int.MAX_VALUE
         val p2 = order[other.actionType] ?: Int.MAX_VALUE
-
+        // -ve value implies former action is of higher priority than later action
         return when {
             p1 != p2 -> {
                 p1 - p2
