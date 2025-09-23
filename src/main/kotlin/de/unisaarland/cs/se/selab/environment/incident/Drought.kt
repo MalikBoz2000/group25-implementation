@@ -72,8 +72,8 @@ class Drought(
         tile.plant?.currentHarvestEstimate = 0
 
         if (tile.plant is FieldPlant) {
-            val field = tile.plant as? FieldPlant
-            field?.fallowUntil = tick() + Config.FALLOW_TIME
+            // val field = tile.plant as? FieldPlant
+            tile.fallowUntil = tick() + Config.FALLOW_TIME
         }
 
         tile.plant = null

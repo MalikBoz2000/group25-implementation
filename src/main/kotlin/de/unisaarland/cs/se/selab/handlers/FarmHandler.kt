@@ -13,14 +13,16 @@ import de.unisaarland.cs.se.selab.tile.Tile
 import java.util.PriorityQueue
 
 /**
- * farm handler schedules all farms
+ * farm handler is used to get the sowing plans and actions of each farm
  */
 class FarmHandler(
     private val farmsById: MutableMap<Int, Farm>,
     private val machineHandler: MachineHandler
 ) {
     /**
-     * Perform scheduled actions for all farms at the given simulation tick.
+     * public method called by the Simulation class to do all the required actions of the farm in the given tick
+     * @param simulationTick uses the current simulation tick to get the actions and sowing plans of farm
+     * using helper method respectively
      */
     fun performFarmActions(simulationTick: Int) {
         for (farm in farmsById.values) {
@@ -34,12 +36,14 @@ class FarmHandler(
     }
 
     /**
-     * Get sowing plans for the given farm at a specific tick and make a priority queue.
+     * Helper method to get sowing plans for the given farm at a specific tick and make a priority queue.
+     * @param tick is the simulation tick passed by the performFarmActions method
+     * @param farm is the farm instance of which to get the active plans
      */
-    fun getSowingPlans(tick: Int, farm: Farm): PriorityQueue<Task> {
+    private fun getSowingPlans(tick: Int, farm: Farm): PriorityQueue<Task> {
         val yearTick = Simulation.getYearTick()
         val tasks = PriorityQueue<Task>()
-        // get active plans
+        // get active plans := all plans till the current tick
         val allSowingPlans = (0..tick)
             .flatMap { currentTick -> farm.sowingPlans[currentTick].orEmpty() }
         // val tickSowingPlans = farm.sowingPlans[tick] ?: return tasks // if null return empty queue
@@ -55,6 +59,8 @@ class FarmHandler(
 
     /**
      * Collect all actions of a farm at a specific tick.
+     * @param tick current simulation tick
+     * @param farm is the farm instance of which to get the necessary actions
      */
     private fun getActionsOfFarm(tick: Int, farm: Farm): PriorityQueue<Task> {
         val yearTick = Simulation.getYearTick()
@@ -71,7 +77,9 @@ class FarmHandler(
     }
 
     /**
-     * Merge two task queues into one priority queue.
+     * Merge two task queues into one priority queue (PQ).
+     * @param l1: first PQ
+     * @param l2: second PQ
      */
     private fun mergeLists(l1: PriorityQueue<Task>, l2: PriorityQueue<Task>): PriorityQueue<Task> {
         val merged = PriorityQueue<Task>()
@@ -83,6 +91,11 @@ class FarmHandler(
     // Helper functions cuz Detekt no likey too complex functions
 
     // getFarmAction Helper
+    /**
+     * Collect all Plantation Plant actions of a farm at a specific tick
+     * @param tile: the Plantation Tile
+     * @param yearTick: the corresponding year tick of the simulationTick
+     */
     private fun getPlantationTasks(tile: Tile, yearTick: Int): PriorityQueue<Task> {
         val tasks = PriorityQueue<Task>()
         val plantation = tile.plant as? PlantationPlant ?: return tasks // plantation plant should exist
@@ -110,11 +123,16 @@ class FarmHandler(
         return tasks
     }
 
+    /**
+     * Collect all Field Plant actions of a farm at a specific tick
+     * @param tile: the Field Tile
+     * @param yearTick: the corresponding year tick of the simulationTick
+     */
     private fun getFieldTasks(tile: Tile, yearTick: Int, tick: Int): PriorityQueue<Task> {
         val tasks = PriorityQueue<Task>()
         val field = tile.plant as? FieldPlant ?: return tasks
         // check if a field is disabled due to drought
-        val stillFallow = tick <= field.fallowUntil
+        val stillFallow = tick <= tile.fallowUntil
         if (stillFallow) return tasks
         // continue otherwise
         if (field.currentHarvestEstimate != 0 && yearTick in field.type.periods.harvest) {
@@ -137,10 +155,16 @@ class FarmHandler(
     }
 
     // getSowingPlans Helper
+    /**
+     * Helper method for the helper method to add the sowing plan to the PQ if restrictions are met
+     * @param plan: the Plantation Tile
+     * @param SowingPlan: instance of sowing plan to add
+     * @param tasks: the PQ to add the action to
+     */
     private fun addSowingPlanToTask(plan: SowingPlan, tick: Int, tasks: PriorityQueue<Task>) {
         for (tile in plan.fields) {
             val field = tile.plant as? FieldPlant ?: continue // field plant should exist
-            if (tick <= field.fallowUntil) continue // if field is still fallowed then skip
+            if (tick <= tile.fallowUntil) continue // if field is still fallowed then skip
             tasks.add(
                 Task(
                     actionType = ActionType.SOWING,

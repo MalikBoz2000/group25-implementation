@@ -27,17 +27,10 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
             }
             .forEach { tile ->
                 val plant = tile.plant ?: return@forEach
-                if (tile.category == TileCategory.FIELD) {
-                    calculateSunlightDamage(plant, tile)
-                    calculateMoistureDamage(plant, tile)
-                    calculateMissedActionsDamage(plant, tile)
-                    calculateIncidentDamage(plant, tile)
-                } else {
-                    calculateSunlightDamage(plant, tile)
-                    calculateMoistureDamage(plant, tile)
-                    calculateMissedActionsDamage(plant, tile)
-                    calculateIncidentDamage(plant, tile)
-                }
+                calculateSunlightDamage(plant, tile)
+                calculateMoistureDamage(plant, tile)
+                calculateMissedActionsDamage(plant, tile)
+                calculateIncidentDamage(plant, tile)
             }
     }
 
