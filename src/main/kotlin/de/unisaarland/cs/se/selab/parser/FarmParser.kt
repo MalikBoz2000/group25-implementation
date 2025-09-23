@@ -92,9 +92,6 @@ class FarmParser(private var data: SimulationData) {
         }
         val id = farm.getInt("id")
         val name = farm.getString("name")
-        if (name.isBlank()) {
-            errors = "farm name can not be blank"
-        }
         if (id < 0 || data.farmsById.containsKey(id)) { // Unique key and valid key check
             errors = "Invalid Farm ID Or Duplicate Farm Id"
         }
@@ -225,9 +222,9 @@ class FarmParser(private var data: SimulationData) {
     private fun validateAndCreateMachine(machine: JSONObject): Result<Machine> {
         val location = machine.getInt(JsonKeys.LOCATION)
         val name = machine.getString(JsonKeys.NAME)
-        if (name.isBlank()) {
-            return Result.failure(ParserException("name is blank"))
-        }
+//        if (name.isBlank()) {
+//            return Result.failure(ParserException("name is blank"))
+//        }
         val tile = data.tilesById[location]
             ?: return Result.failure(ParserException("machine with invalid location"))
         val actionArray = machine.getJSONArray(JsonKeys.ACTIONS)
