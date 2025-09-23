@@ -19,7 +19,7 @@ abstract class Incident(
     private val id: Int,
     private val tick: Int,
     private val location: Tile, // no location for broken_machine
-    private val radius: Int,
+    private val radius: Int = 0,
     private val incidentType: IncidentType
 ) {
 
