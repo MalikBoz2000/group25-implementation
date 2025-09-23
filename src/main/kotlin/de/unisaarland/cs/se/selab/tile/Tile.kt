@@ -29,15 +29,15 @@ data class Tile(
     val id: Int,
     val coordinates: Coordinates,
     var category: TileCategory, // needs to be var, as it can be changed by the City Expansion
-    var soilMoisture: Int,
-    val maxSoilMoisture: Int,
-    var sunlight: Int = 0, // initialised to 0
-    val farmId: Int, // val cuz it doesn't change after initialised
-    val missedActions: MutableList<ActionType>,
-    val incidentsApplied: MutableList<Incident>,
-    val airflowDirection: Direction?,
-    var plant: Plant?,
-    val possiblePlants: Set<PlantType>?,
+    var soilMoisture: Int = 0, // initialised to 0
+    val maxSoilMoisture: Int = 0,
+    var sunlight: Int = 0,
+    val farmId: Int = -1,
+    val missedActions: MutableList<ActionType> = mutableListOf(),
+    val incidentsApplied: MutableList<Incident> = mutableListOf(),
+    val airflowDirection: Direction? = null,
+    var plant: Plant? = null,
+    val possiblePlants: Set<PlantType>? = emptySet(),
     val shed: Boolean = false,
     val shape: Shape,
     val neighbors: MutableMap<Direction, Tile> = mutableMapOf(),

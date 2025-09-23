@@ -77,7 +77,6 @@ class Simulation(
         }
 
         Logger.logSimulationEnded(simulationTick)
-        printEndStats()
     }
 
     /**

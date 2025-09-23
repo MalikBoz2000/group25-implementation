@@ -1,0 +1,67 @@
+{
+  "tiles": [
+    {
+      "id": 1,
+      "coordinates": { "x": 0, "y": 0 },
+      "category": "FIELD",
+      "farm": 0,
+      "capacity": 10000,
+      "possiblePlants": ["OATS"]
+    },
+    {
+      "id": 2,
+      "coordinates": { "x": 2, "y": 0 },
+      "category": "VILLAGE"
+    },
+    {
+      "id": 3,
+      "coordinates": { "x": -1, "y": 1 },
+      "category": "ROAD"
+    },
+    {
+      "id": 4,
+      "coordinates": { "x": 1, "y": 1 },
+      "category": "MEADOW",
+      "airflow": "true",
+      "direction": "225"
+    },
+    {
+      "id": 5,
+      "coordinates": { "x": 3, "y": 1 },
+      "category": "MEADOW"
+    },
+    {
+      "id": 6,
+      "coordinates": { "x": 0, "y": 2 },
+      "category": "FIELD",
+      "farm": 0,
+      "capacity": 10000,
+      "possiblePlants": ["OATS"]
+    },
+    {
+      "id": 7,
+      "coordinates": { "x": 2, "y": 2 },
+      "category": "FIELD",
+      "farm": 0,
+      "capacity": 10000,
+      "possiblePlants": ["OATS"]
+    },
+    {
+      "id": 8,
+      "coordinates": { "x": -1, "y": 3 },
+      "category": "ROAD"
+    },
+    {
+      "id": 9,
+      "coordinates": { "x": 1, "y": 3 },
+      "category": "FARMSTEAD",
+      "farm": 0,
+      "shed": true
+    },
+    {
+      "id": 10,
+      "coordinates": { "x": 3, "y": 3 },
+      "category": "ROAD"
+    }
+  ]
+}

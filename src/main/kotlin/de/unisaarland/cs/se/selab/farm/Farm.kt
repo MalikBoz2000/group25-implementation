@@ -20,8 +20,8 @@ import de.unisaarland.cs.se.selab.tile.Tile
 data class Farm(
     val id: Int,
     val name: String,
-    val tiles: MutableList<Tile>,
-    val machines: MutableList<Machine>,
-    val sowingPlans: MutableMap<Int, MutableList<SowingPlan>>,
-    val harvestStorage: MutableMap<PlantType, Int>
+    val tiles: MutableList<Tile> = mutableListOf(),
+    val machines: MutableList<Machine> = mutableListOf(),
+    val sowingPlans: MutableMap<Int, MutableList<SowingPlan>> = mutableMapOf(),
+    val harvestStorage: MutableMap<PlantType, Int> = mutableMapOf()
 )

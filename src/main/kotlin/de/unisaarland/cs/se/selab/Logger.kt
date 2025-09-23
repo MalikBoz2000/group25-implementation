@@ -54,7 +54,7 @@ object Logger {
             --farms <path>              Path to the farms file
             --scenario <path>           Path to the scenario file
             --ticks <amount>            Maximum number of ticks to simulate (1-1000)
-            --logLevel <level>          Log level (INFO, DEBUG, ERROR)
+            --log_level <level>          Log level (INFO, DEBUG, ERROR)
             --out <path>                Path to the output file
             
             Optional parameters:
@@ -238,85 +238,108 @@ object Logger {
      * Logs a farm's sowing plans.
      *
      * @param farm The farm whose sowing plans are being logged.
-     * @param sowingPlans The sowing plans the farm intends to pursue.
+     * @param sowingPlanIDs The sowing plans the farm intends to pursue.
      */
     fun logFarmSowingPlans(farm: Farm, sowingPlanIDs: List<Int>) {
-        val sortedIds = sowingPlanIDs.sorted().joinToString(" , ")
         log(
             LogLevel.DEBUG,
             "Farm: Farm ${farm.id} has the following active sowing plans it " +
-                "intends to pursue in this tick: $sortedIds."
+                "intends to pursue in this tick: ${sowingPlanIDs.joinToString(", ") }."
         )
     }
 
     /**
      * Logs a farm machine performing an action.
+     *
+     * @param machine The machine performing the action.
+     * @param actionType The type of action being performed.
+     * @param tile The tile on which the action is performed.
+     * @param duration The duration of the action in days.
      */
-    fun logFarmAction(machineID: Machine, actionType: ActionType, tile: Tile, duration: Int) {
+    fun logFarmAction(machine: Machine, actionType: ActionType, tile: Tile, duration: Int) {
         log(
             LogLevel.IMPORTANT,
-            "Farm Action: Machine ${machineID.id} performs $actionType on " +
+            "Farm Action: Machine ${machine.id} performs $actionType on " +
                 "tile ${tile.id} for $duration days."
         )
     }
 
     /**
      * Logs sowing performed by a machine.
+     *
+     * @param machine The machine that performed the sowing.
+     * @param plantType The type of plant that was sowed.
+     * @param sowingPlanID The ID of the sowing plan according to which the
      */
-    fun logFarmSowing(machineID: Machine, plant: PlantType, sowingPlanID: Int) {
+    fun logFarmSowing(machine: Machine, plantType: PlantType, sowingPlanID: Int) {
         log(
             LogLevel.IMPORTANT,
-            "Farm Sowing: Machine ${machineID.id} has sowed $plant according " +
+            "Farm Sowing: Machine ${machine.id} has sowed $plantType according " +
                 "to sowing plan $sowingPlanID."
         )
     }
 
     /**
      * Logs harvest collected by a machine.
+     *
+     * @param machine The machine that collected the harvest.
+     * @param amount The amount of harvest collected in grams.
+     * @param plant The type of plant that was harvested.
      */
-    fun logFarmHarvest(machineID: Machine, amount: Int, plant: Plant) {
+    fun logFarmHarvest(machine: Machine, amount: Int, plant: Plant) {
         log(
             LogLevel.IMPORTANT,
-            "Farm Harvest: Machine ${machineID.id} has collected $amount g of " +
+            "Farm Harvest: Machine ${machine.id} has collected $amount g of " +
                 "${plant.type} harvest."
         )
     }
 
     /**
      * Logs a machine returning to the shed.
+     *
+     * @param machine The machine that is returning to the shed.
+     * @param tile The tile where the shed is located.
      */
-    fun logFarmMachineToShed(machineID: Machine, tile: Tile) {
+    fun logFarmMachineToShed(machine: Machine, tile: Tile) {
         log(
             LogLevel.IMPORTANT,
-            "Farm Machine: Machine ${machineID.id} is finished and returns to " +
+            "Farm Machine: Machine ${machine.id} is finished and returns to " +
                 "the shed at ${tile.id}."
         )
     }
 
     /**
      * Logs when a machine fails to return to the shed.
+     *
+     * @param machine The machine that failed to return.
      */
-    fun logFarmMachineFailedToReturn(machineID: Machine) {
+    fun logFarmMachineFailedToReturn(machine: Machine) {
         log(
             LogLevel.IMPORTANT,
-            "Farm Machine: Machine ${machineID.id} is finished but failed to " +
+            "Farm Machine: Machine ${machine.id} is finished but failed to " +
                 "return."
         ) // not in logger
     }
 
     /**
      * Logs unloading of harvest into the shed.
+     *
+     * @param machine The machine that is unloading the harvest.
+     * @param amount The amount of harvest being unloaded in grams.
+     * @param plantType The type of plant being unloaded.
      */
-    fun logFarmMachineUnloadInShed(machineID: Machine, amount: Int, plantType: PlantType) {
+    fun logFarmMachineUnloadInShed(machine: Machine, amount: Int, plantType: PlantType) {
         log(
             LogLevel.IMPORTANT,
-            "Farm Machine: Machine ${machineID.id} unloads $amount g of " +
+            "Farm Machine: Machine ${machine.id} unloads $amount g of " +
                 "$plantType harvest in the shed."
         )
     }
 
     /**
      * Logs farm finishing actions.
+     *
+     * @param farm The farm that has finished its actions.
      */
     fun logFarmFinished(farm: Farm) {
         log(LogLevel.IMPORTANT, "Farm: Farm ${farm.id} finished its actions.")
@@ -324,9 +347,12 @@ object Logger {
 
     /**
      * Logs an incident affecting tiles.
+     *
+     * @param incident The incident that occurred.
+     * @param tiles The list of tiles affected by the incident.
      */
     fun logIncident(incident: Incident, tiles: MutableList<Tile>) {
-        val formattedIDs = tiles.map { it.id }.sorted().joinToString(" , ")
+        val formattedIDs = tiles.map { it.id }.joinToString(", ")
         log(
             LogLevel.IMPORTANT,
             "Incident: Incident ${incident.id()} of type ${incident.incidentType()} " +
@@ -336,22 +362,29 @@ object Logger {
 
     /**
      * Logs incomplete harvest estimate actions.
+     *
+     * @param tile The tile where actions were not completed.
+     * @param actions The list of actions that were not performed.
      */
     fun logHarvestEstimateActionsIncomplete(tile: Tile, actions: MutableList<ActionType>) {
         log(
             LogLevel.DEBUG,
-            "Harvest Estimate: Required actions on tile ${tile.id} were not" +
+            "Harvest Estimate: Required actions on tile ${tile.id} were not " +
                 "performed: ${actions.joinToString(", ") { it.name }}."
         )
     }
 
     /**
      * Logs update to a harvest estimate.
+     *
+     * @param tile The tile where the harvest estimate was updated.
+     * @param amount The new estimated amount of harvest in grams.
+     * @param plant The type of plant associated with the harvest estimate.
      */
     fun logHarvestEstimateTileUpdate(tile: Tile, amount: Int, plant: Plant) {
         log(
             LogLevel.INFO,
-            "Harvest Estimate: Harvest estimate on tile ${tile.id} changed to" +
+            "Harvest Estimate: Harvest estimate on tile ${tile.id} changed to " +
                 "$amount g of ${plant.type}."
         )
     }
@@ -365,6 +398,9 @@ object Logger {
 
     /**
      * Logs farm harvest in simulation statistics.
+     *
+     * @param farm The farm that collected the harvest.
+     * @param amount The amount of harvest collected in grams.
      */
     fun logSimulationStatsFarmHarvest(farm: Farm, amount: Int) {
         log(
@@ -376,6 +412,9 @@ object Logger {
 
     /**
      * Logs plant harvest in simulation statistics.
+     *
+     * @param plant The type of plant that was harvested.
+     * @param amount The amount of harvest collected in grams.
      */
     fun logSimulationStatsPlantHarvest(plant: PlantType, amount: Int) {
         log(
@@ -387,11 +426,13 @@ object Logger {
 
     /**
      * Logs total harvest estimate remaining.
+     *
+     * @param amount The total estimated amount of harvest still in fields and plantations in grams.
      */
     fun logSimulationStatsTotalHarvest(amount: Int) {
         log(
             LogLevel.IMPORTANT,
-            "Simulation Statistics: Total harvest estimate still in" +
+            "Simulation Statistics: Total harvest estimate still in " +
                 "fields and plantations: $amount g."
         )
     }
