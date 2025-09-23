@@ -325,7 +325,7 @@ object Logger {
      * Logs an incident affecting tiles.
      */
     fun logIncident(incident: Incident, tiles: MutableList<Tile>) {
-        val formattedIDs = tiles.map { it.id }.sorted().joinToString(" , ")
+        val formattedIDs = tiles.map { it.id }.joinToString(", ")
         log(
             LogLevel.IMPORTANT,
             "Incident: Incident ${incident.id()} of type ${incident.incidentType()} " +
