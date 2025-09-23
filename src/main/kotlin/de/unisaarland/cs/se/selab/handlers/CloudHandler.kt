@@ -68,7 +68,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
             }
         }
 
-        val targetTile: Tile = canMove(cloud) ?: return null
+        val targetTile: Tile = canMove(cloud) ?: return cloud
         reduceSunlight(currentTile, Config.SUNLIGHT_AT_CLOUD_MOVE) // Reduce sunlight on the last tile
         Logger.logCloudMovementSunlight(currentTile, currentTile.sunlight)
 
@@ -142,7 +142,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
     }
     private fun shouldDissipate(cloud: Cloud): Boolean {
         val expired = if (cloud.maxDuration != -1) cloud.duration >= cloud.maxDuration else false
-        return cloud.waterAmount == 0 || expired
+        return cloud.waterAmount == 0 || expired || cloud.location.category == TileCategory.VILLAGE
     }
 
     private fun dissipate(cloud: Cloud) {
