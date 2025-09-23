@@ -76,7 +76,7 @@ class FarmParser(private var data: SimulationData) {
         return true
     }
     private fun validateAndCreateFarm(farm: JSONObject): Result<Farm> {
-        var errors: String? = null
+        val errors = mutableListOf<String>()
         // check if the set of keys are same in the file as they should be
         val requiredKeysFarm = setOf(
             "id",
@@ -87,16 +87,17 @@ class FarmParser(private var data: SimulationData) {
             "machines",
             "sowingPlans"
         )
-        if (requiredKeysFarm != farm.keySet()) {
-            errors = "FarmJSON Does Not Have The Appropriate Keys"
+        if (!farm.keySet().containsAll(requiredKeysFarm)) {
+            errors.add("Invalid JSON File")
         }
+
         val id = farm.getInt("id")
         val name = farm.getString("name")
         if (id < 0 || data.farmsById.containsKey(id)) { // Unique key and valid key check
-            errors = "Invalid Farm ID Or Duplicate Farm Id"
+            errors.add("Invalid Farm ID Or Duplicate Farm Id")
         }
         if (!farmNames.add(name)) { // Unique name check
-            errors = "Farm name $name is not Unique"
+            errors.add("Farm name $name is not Unique")
         }
 
         // Farm must own at least one field or plantation tile
@@ -112,13 +113,13 @@ class FarmParser(private var data: SimulationData) {
         val machineArray = farm.getJSONArray(MACHINES)
 
         if (fieldIds.isEmpty() && plantationIds.isEmpty()) {
-            errors = "A Farm Must Contain At Least One Field Or Plantation Tile"
+            errors.add("A Farm Must Contain At Least One Field Or Plantation Tile")
         }
         if (machineArray.isEmpty) { // A Farm must own at least 1 Machine
-            errors = "A Farm must own at least one machine"
+            errors.add("A Farm must own at least one machine")
         }
 
-        if (errors != null) return Result.failure(IllegalArgumentException(errors))
+        if (errors.isNotEmpty()) return Result.failure(IllegalArgumentException(errors.joinToString("; ")))
 
         // Validate and collect all tiles belonging to the farm
         val allFarmTiles = mutableListOf<Tile>()
