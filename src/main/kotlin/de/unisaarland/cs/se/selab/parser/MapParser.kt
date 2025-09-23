@@ -174,7 +174,9 @@ class MapParser(private var data: SimulationData) {
         // airflow = true → must have valid direction
         val dir = if (tileJson.has(JsonKeys.DIRECTION)) {
             runCatching { Direction.fromDegrees(tileJson.getString(JsonKeys.DIRECTION).toInt()) }.getOrNull()
-        } else { null }
+        } else {
+            null
+        }
 
         return if (dir != null && validateDirection(dir, coordinates)) {
             true to dir
@@ -194,7 +196,7 @@ class MapParser(private var data: SimulationData) {
             if (tileJson.has("capacity")) {
                 return null // Invalid property on a non-farm tile
             }
-            return -1 // Default value for non-farm tiles
+            return 0 // Default value for non-farm tiles
         }
     }
 
@@ -306,6 +308,7 @@ class MapParser(private var data: SimulationData) {
                 TileCategory.ROAD,
                 TileCategory.VILLAGE
             )
+
             isOdd(x) && isOdd(y) -> category in listOf(
                 TileCategory.FARMSTEAD,
                 TileCategory.MEADOW,
@@ -313,6 +316,7 @@ class MapParser(private var data: SimulationData) {
                 TileCategory.ROAD,
                 TileCategory.VILLAGE
             )
+
             else -> false
         }
     }
