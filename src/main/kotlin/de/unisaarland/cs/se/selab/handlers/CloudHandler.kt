@@ -1,5 +1,6 @@
 package de.unisaarland.cs.se.selab.handlers
 import de.unisaarland.cs.se.selab.Logger
+import de.unisaarland.cs.se.selab.Logger.logCloudRain
 import de.unisaarland.cs.se.selab.core.Config
 import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.environment.Cloud
@@ -58,7 +59,8 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
 
         // Rain check before moving
         if (canRain(cloud, currentTile)) {
-            rain(cloud, currentTile)
+            val amountRained = rain(cloud, currentTile)
+            logCloudRain(cloud, currentTile, amountRained)
             if (shouldDissipate(cloud)) {
                 dissipate(cloud)
                 Logger.logDissipation(cloud, cloud.location)
@@ -107,6 +109,8 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
         // Rain Check after moving/merging
         if (canRain(cloudAfterMove, cloudAfterMove.location)) {
             rain(cloudAfterMove, cloudAfterMove.location)
+            val amountRained = rain(cloudAfterMove, cloudAfterMove.location)
+            logCloudRain(cloudAfterMove, cloudAfterMove.location, amountRained)
             if (shouldDissipate(cloudAfterMove)) {
                 dissipate(cloudAfterMove)
                 Logger.logDissipation(cloudAfterMove, cloudAfterMove.location)
