@@ -15,7 +15,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
 
     /**
      * Main function point for updating all cloud states during a tick.
-     * Handles movement, rain, merging, and dissipation in ascending order of cloud IDs.
+     * Handles movement, rain, merging, and dissipation in ascending order of cloud Ids.
      */
     fun updateClouds() {
         val sortedCloudIds = cloudsById.keys.sorted()
