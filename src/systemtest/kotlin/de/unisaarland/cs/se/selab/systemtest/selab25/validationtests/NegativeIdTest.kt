@@ -3,7 +3,7 @@ package de.unisaarland.cs.se.selab.systemtest.selab25.validationtests
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
 
 /**
- * Example system test
+ * Example system test for negative id negative capacity , negative farm id
  */
 class NegativeIdTest : ExampleSystemTestExtension() {
     override val name = "NegativeIdTest"
