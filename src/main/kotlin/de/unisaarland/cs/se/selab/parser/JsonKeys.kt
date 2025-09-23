@@ -30,4 +30,5 @@ object JsonKeys {
     const val FIELDS = "fields"
     const val DIRECTION = "direction"
     const val AIRFLOW = "airflow"
+    const val FARM = "farm"
 }

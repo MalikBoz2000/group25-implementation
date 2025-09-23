@@ -136,13 +136,14 @@ class MapParser(private var data: SimulationData) {
     // Simplified version of parseFarmInfo
     private fun parseFarmInfo(tileJson: JSONObject, category: TileCategory): Int? {
         if (category in listOf(TileCategory.FARMSTEAD, TileCategory.FIELD, TileCategory.PLANTATION)) {
-            val farmId = tileJson.optInt("farm", -1)
-            if (farmId >= 0) {
-                return farmId
+            // Since schema validation passed, we know farm exists and is valid
+            if (!tileJson.has(JsonKeys.FARM)) {
+                return null // Required property missing
             }
-            return null // Invalid farm ID
+            val farmId = tileJson.getInt(JsonKeys.FARM) // Use getInt, not optInt
+            return farmId // Schema already validated it's >= 0
         } else {
-            if (tileJson.has("farm")) {
+            if (tileJson.has(JsonKeys.FARM)) {
                 return null // Invalid property on a non-farm tile
             }
             return -1 // Default value for non-farm tiles
@@ -386,14 +387,19 @@ class MapParser(private var data: SimulationData) {
     }
 
     private fun validateTileAdjacencyRules(tile: Tile): Boolean {
-        val forbiddenNeighbors = mapOf(
-            TileCategory.VILLAGE to setOf(TileCategory.FOREST),
-            TileCategory.FOREST to setOf(TileCategory.VILLAGE),
-            TileCategory.FARMSTEAD to setOf(TileCategory.FARMSTEAD, TileCategory.MEADOW),
-            TileCategory.MEADOW to setOf(TileCategory.FARMSTEAD, TileCategory.MEADOW)
-        )
-        val forbidden = forbiddenNeighbors[tile.category].orEmpty()
-        return tile.neighbors.values.none { it.category in forbidden }
+        // Define forbidden neighbor relationships
+        val forbiddenNeighbors = when (tile.category) {
+            TileCategory.VILLAGE -> setOf(TileCategory.FOREST)
+            TileCategory.FOREST -> setOf(TileCategory.VILLAGE)
+            TileCategory.FARMSTEAD -> setOf(TileCategory.FARMSTEAD, TileCategory.MEADOW)
+            TileCategory.MEADOW -> setOf(TileCategory.FARMSTEAD, TileCategory.MEADOW)
+            else -> emptySet()
+        }
+
+        // Check if any neighbor has a forbidden category
+        return tile.neighbors.values.none { neighbor ->
+            neighbor.category in forbiddenNeighbors
+        }
     }
 
     private fun validateFarmOwnership(): Boolean {
