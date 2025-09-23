@@ -191,12 +191,12 @@ class MapParser(private var data: SimulationData) {
             if (capacity > 0) {
                 return capacity
             }
-            return null // Invalid farm ID
+            return null // Invalid capacity
         } else {
             if (tileJson.has("capacity")) {
-                return null // Invalid property on a non-farm tile
+                return null // Invalid property on a non-capacity tile
             }
-            return 0 // Default value for non-farm tiles
+            return -1 // Default value for non capacity tiles
         }
     }
 
