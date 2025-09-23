@@ -131,7 +131,7 @@ object Logger {
      * @param tile The tile that received the rain.
      */
     fun logCloudRain(cloud: Cloud, tile: Tile, amount: Int) {
-        log(LogLevel.IMPORTANT, "Cloud Rain: Cloud ${cloud.id} on tile ${tile.id} rained down $amount L water")
+        log(LogLevel.IMPORTANT, "Cloud Rain: Cloud ${cloud.id} on tile ${tile.id} rained down $amount L water.")
     }
 
     /**

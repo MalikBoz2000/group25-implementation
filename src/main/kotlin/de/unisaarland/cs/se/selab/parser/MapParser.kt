@@ -173,7 +173,7 @@ class MapParser(private var data: SimulationData) {
 
         // airflow = true → must have valid direction
         val dir = if (tileJson.has(JsonKeys.DIRECTION)) {
-            runCatching { Direction.fromDegrees(tileJson.getInt(JsonKeys.DIRECTION)) }.getOrNull()
+            runCatching { Direction.fromDegrees(tileJson.getString(JsonKeys.DIRECTION).toInt()) }.getOrNull()
         } else { null }
 
         return if (dir != null && validateDirection(dir, coordinates)) {
