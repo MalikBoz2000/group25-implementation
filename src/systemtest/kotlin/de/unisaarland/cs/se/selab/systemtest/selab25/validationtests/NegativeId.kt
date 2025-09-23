@@ -12,7 +12,7 @@ class NegativeId : ExampleSystemTestExtension() {
     // Paths are relative from the `src/systemtest/resources` directory.
     override val farms = "example/farms.json"
     override val scenario = "example/scenario.json"
-    override val map = "src/systemtest/resources/example/mapParserTests/17tiles_checking_wrong_cases.json"
+    override val map = "example/mapParserTests/17tiles_checking_wrong_cases.json"
 
     override val logLevel = "DEBUG"
     override val maxTicks = 0
