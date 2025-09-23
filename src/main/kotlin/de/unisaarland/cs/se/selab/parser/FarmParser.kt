@@ -21,6 +21,7 @@ Responsible for Parsing and Validating the Farms
  */
 class FarmParser(private var data: SimulationData) {
     private val farmNames: MutableSet<String> = mutableSetOf()
+    private val farmIds: MutableSet<Int> = mutableSetOf()
     private val tilesAlreadyAppeared: MutableSet<Int> = mutableSetOf()
     private val machinesById: MutableMap<Int, Machine> = mutableMapOf()
     private val machineNames: MutableSet<String> = mutableSetOf()
@@ -95,6 +96,9 @@ class FarmParser(private var data: SimulationData) {
         val name = farm.getString("name")
         if (id < 0 || data.farmsById.containsKey(id)) { // Unique key and valid key check
             errors.add("Invalid Farm ID Or Duplicate Farm Id")
+        }
+        if (!farmIds.add(id)) {
+            errors.add("Duplicate Farm ID $id")
         }
         if (!farmNames.add(name)) { // Unique name check
             errors.add("Farm name $name is not Unique")
