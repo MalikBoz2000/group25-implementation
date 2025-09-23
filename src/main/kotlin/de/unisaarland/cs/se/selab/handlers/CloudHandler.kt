@@ -61,14 +61,14 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
         if (canRain(cloud, currentTile)) {
             val amountRained = rain(cloud, currentTile)
             logCloudRain(cloud, currentTile, amountRained)
-            if (shouldDissipate(cloud)) {
+            if (cloud.waterAmount == 0) { // dissipate only if empty
                 dissipate(cloud)
                 Logger.logDissipation(cloud, cloud.location)
                 return null
             }
         }
 
-        val targetTile: Tile = canMove(cloud) ?: return cloud
+        val targetTile: Tile = canMove(cloud) ?: return null
         reduceSunlight(currentTile, Config.SUNLIGHT_AT_CLOUD_MOVE) // Reduce sunlight on the last tile
         Logger.logCloudMovementSunlight(currentTile, currentTile.sunlight)
 
@@ -78,7 +78,6 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
 
         when {
             otherCloud != null -> {
-                val newId = SimulationData.getNewMaxCloudId()
                 val newCloud = merge(cloud, otherCloud)
                 Logger.logCloudUnion(
                     cloud,
@@ -90,7 +89,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
                 )
                 dissipate(cloud)
                 dissipate(otherCloud)
-                cloudsById[newId] = newCloud
+                cloudsById[newCloud.id] = newCloud
                 cloudAfterMove = newCloud
             }
             targetTile.category == TileCategory.VILLAGE -> {
@@ -108,10 +107,9 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
 
         // Rain Check after moving/merging
         if (canRain(cloudAfterMove, cloudAfterMove.location)) {
-            rain(cloudAfterMove, cloudAfterMove.location)
             val amountRained = rain(cloudAfterMove, cloudAfterMove.location)
             logCloudRain(cloudAfterMove, cloudAfterMove.location, amountRained)
-            if (shouldDissipate(cloudAfterMove)) {
+            if (cloudAfterMove.waterAmount == 0) {
                 dissipate(cloudAfterMove)
                 Logger.logDissipation(cloudAfterMove, cloudAfterMove.location)
                 return null
@@ -128,16 +126,14 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
         if (cloud.waterAmount < Config.AMOUNT_FOR_RAIN) {
             return false
         }
-        val maxCapacity = tile.maxSoilMoisture
-        return maxCapacity == -1 || tile.soilMoisture < maxCapacity
+        return tile.maxSoilMoisture == -1 || tile.soilMoisture < tile.maxSoilMoisture
     }
 
     private fun rain(cloud: Cloud, tile: Tile): Int {
-        val maxCapacity = tile.maxSoilMoisture
-        val rainAmount = if (maxCapacity == -1) {
+        val rainAmount = if (tile.maxSoilMoisture == -1) {
             cloud.waterAmount
         } else {
-            val neededRain = maxCapacity - tile.soilMoisture
+            val neededRain = tile.maxSoilMoisture - tile.soilMoisture
             min(neededRain, cloud.waterAmount)
         }
         cloud.waterAmount -= rainAmount
@@ -145,13 +141,8 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
         return rainAmount
     }
     private fun shouldDissipate(cloud: Cloud): Boolean {
-        val expired = if (cloud.maxDuration != -1) {
-            cloud.duration >= cloud.maxDuration
-        } else {
-            false
-        }
-        return cloud.waterAmount == 0 || cloud.location.category == TileCategory.VILLAGE ||
-            expired
+        val expired = if (cloud.maxDuration != -1) cloud.duration >= cloud.maxDuration else false
+        return cloud.waterAmount == 0 || expired
     }
 
     private fun dissipate(cloud: Cloud) {
@@ -160,7 +151,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
 
     private fun canMove(cloud: Cloud): Tile? {
         val dir = cloud.location.airflowDirection ?: return null
-        val nextTile = cloud.location.neighbors[dir] ?: return null
+        val nextTile = cloud.location.neighbors[dir]
 
         // No movement onto unspecified tiles
         // Cloud can always traverse, only restriction: cannot move if neighbor missing
@@ -168,10 +159,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
     }
 
     private fun reduceSunlight(tile: Tile, amount: Int) {
-        tile.sunlight -= amount
-        if (tile.sunlight < 0) {
-            tile.sunlight = 0
-        }
+        tile.sunlight = (tile.sunlight - amount).coerceAtLeast(0)
     }
 
     private fun getAdjacentCloud(target: Tile): Cloud? {
