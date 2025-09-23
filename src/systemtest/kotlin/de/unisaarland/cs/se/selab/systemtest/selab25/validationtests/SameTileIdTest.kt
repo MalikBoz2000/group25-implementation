@@ -19,6 +19,6 @@ class SameTileIdTest : ExampleSystemTestExtension() {
     override val startYearTick = 1
 
     override suspend fun run() {
-        assertNextLine("[IMPORTANT] Initialization Info: same_tile_id is invalid.")
+        assertNextLine("[IMPORTANT] Initialization Info: same_tile_id.json is invalid.")
     }
 }

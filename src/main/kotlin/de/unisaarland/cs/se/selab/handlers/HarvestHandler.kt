@@ -1,5 +1,6 @@
 package de.unisaarland.cs.se.selab.handlers
 
+import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.core.Config
 import de.unisaarland.cs.se.selab.core.Simulation
 import de.unisaarland.cs.se.selab.enums.ActionType
@@ -9,6 +10,7 @@ import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.environment.incident.BeeHappy
 import de.unisaarland.cs.se.selab.tile.Plant
 import de.unisaarland.cs.se.selab.tile.Tile
+import kotlin.math.abs
 import kotlin.math.pow
 
 /**
@@ -27,6 +29,7 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
             }
             .forEach { tile ->
                 val plant = tile.plant ?: return@forEach
+                val lastHarvestEstimate = plant.currentHarvestEstimate
                 if (tile.category == TileCategory.PLANTATION && Simulation.getYearTick() == Config.OCT_FN2) {
                     plant.currentHarvestEstimate = plant.type.initialHarvestEstimate
                 } else {
@@ -34,6 +37,13 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
                     calculateMoistureDamage(plant, tile)
                     calculateMissedActionsDamage(plant, tile)
                     calculateIncidentDamage(plant, tile)
+                }
+                if (lastHarvestEstimate != plant.currentHarvestEstimate) {
+                    Logger.logHarvestEstimateTileUpdate(
+                        tile,
+                        abs(lastHarvestEstimate - plant.currentHarvestEstimate),
+                        plant
+                    )
                 }
             }
     }
@@ -56,6 +66,11 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
 
     private fun calculateMissedActionsDamage(plant: Plant, tile: Tile) {
         val missedActions = tile.missedActions
+        if (missedActions.isNotEmpty()) {
+            Logger.logHarvestEstimateActionsIncomplete(tile, missedActions)
+        } else {
+            return
+        }
         if (tile.category == TileCategory.FIELD) {
             if (ActionType.WEEDING in missedActions) {
                 plant.currentHarvestEstimate = (plant.currentHarvestEstimate * Config.WEEDING_DAMAGE).toInt()
