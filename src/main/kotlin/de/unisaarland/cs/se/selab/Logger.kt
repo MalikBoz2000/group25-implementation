@@ -241,11 +241,10 @@ object Logger {
      * @param sowingPlans The sowing plans the farm intends to pursue.
      */
     fun logFarmSowingPlans(farm: Farm, sowingPlanIDs: List<Int>) {
-        val sortedIds = sowingPlanIDs.sorted().joinToString(" , ")
         log(
             LogLevel.DEBUG,
             "Farm: Farm ${farm.id} has the following active sowing plans it " +
-                "intends to pursue in this tick: $sortedIds."
+                "intends to pursue in this tick: $sowingPlanIDs."
         )
     }
 
