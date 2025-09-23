@@ -12,14 +12,17 @@ import de.unisaarland.cs.se.selab.tile.Tile
 import java.io.PrintWriter
 
 /**
- * Logs everything.
+ * Logger responsible for logging events during the simulation.
  */
 object Logger {
     private var logLevel: LogLevel = LogLevel.INFO
     private var writer: PrintWriter? = null
 
     /**
-     * Initializes writer and takes a path for the logging file
+     * Initializes the logger with a PrintWriter and log level.
+     *
+     * @param printWriter The PrintWriter to write logs to.
+     * @param level The log level to filter logs.
      */
     fun init(printWriter: PrintWriter, level: LogLevel) {
         writer = printWriter
@@ -40,7 +43,7 @@ object Logger {
     }
 
     /**
-     * Logs Help
+     * Logs the help message for required and optional parameters.
      */
 
     fun logHelp() {
@@ -64,6 +67,8 @@ object Logger {
 
     /**
      * Logs a valid initialization of a file.
+     *
+     * @param filename The name of the file that was successfully parsed and validated.
      */
     fun logInitializeInfoValid(filename: String) {
         log(LogLevel.INFO, "Initialization Info: $filename successfully parsed and validated.")
@@ -71,6 +76,8 @@ object Logger {
 
     /**
      * Logs an invalid initialization of a file.
+     *
+     * @param filename The name of the file that failed to parse or validate.
      */
     fun logInitializeInfoInvalid(filename: String) {
         log(LogLevel.IMPORTANT, "Initialization Info: $filename is invalid.")
@@ -78,6 +85,8 @@ object Logger {
 
     /**
      * Logs the start of the simulation.
+     *
+     * @param yearTick The year tick at which the simulation starts.
      */
     fun logSimulationStart(yearTick: Int) {
         log(LogLevel.INFO, "Simulation Info: Simulation started at tick ${yearTick}Tick within the year.")
@@ -85,6 +94,8 @@ object Logger {
 
     /**
      * Logs the end of the simulation.
+     *
+     * @param tick The tick at which the simulation ended.
      */
     fun logSimulationEnded(tick: Int) {
         log(LogLevel.IMPORTANT, "Simulation Info: Simulation ended at tick $tick.")
@@ -92,6 +103,9 @@ object Logger {
 
     /**
      * Logs the start of a simulation tick.
+     *
+     * @param tick The current simulation tick.
+     * @param yearTick The year tick within the year.
      */
     fun logSimulationTick(tick: Int, yearTick: Int) {
         log(LogLevel.INFO, "Simulation Info: Tick $tick started at tick ${yearTick}earTick within the year.")
@@ -99,6 +113,9 @@ object Logger {
 
     /**
      * Logs the number of field and plantation tiles if the moisture is below minimum.
+     *
+     * @param amountField The number of field tiles below minimum soil moisture.
+     * @param amountPlantation The number of plantation tiles below minimum soil moisture.
      */
     fun logSoilMoistureBelowMinimum(amountField: Int, amountPlantation: Int) {
         log(
@@ -110,91 +127,124 @@ object Logger {
 
     /**
      * Logs the amount a cloud rained on a tile.
+     *
+     * @param cloud The cloud that rained.
+     * @param tile The tile that received the rain.
      */
-    fun logCloudRain(cloudID: Cloud, tileID: Tile, amount: Int) {
-        log(LogLevel.IMPORTANT, "Cloud Rain: Cloud ${cloudID.id} on tile ${tileID.id} rained down $amount L water")
+    fun logCloudRain(cloud: Cloud, tile: Tile, amount: Int) {
+        log(LogLevel.IMPORTANT, "Cloud Rain: Cloud ${cloud.id} on tile ${tile.id} rained down $amount L water")
     }
 
     /**
      * Logs the movement of the cloud from one tile to another.
+     *
+     * @param cloud The cloud that moved.
+     * @param amountFluid The amount of fluid the cloud carries.
+     * @param startTile The tile the cloud moved from.
+     * @param endTile The tile the cloud moved to.
      */
-    fun logCloudMovement(cloudID: Cloud, amountFluid: Int, startTileID: Tile, endTileID: Tile) {
+    fun logCloudMovement(cloud: Cloud, amountFluid: Int, startTile: Tile, endTile: Tile) {
         log(
             LogLevel.INFO,
-            "Cloud Movement: Cloud ${cloudID.id} with $amountFluid L water moved " +
-                "from tile ${startTileID.id} to tile ${endTileID.id}."
+            "Cloud Movement: Cloud ${cloud.id} with $amountFluid L water moved " +
+                "from tile ${startTile.id} to tile ${endTile.id}."
         )
     }
 
     /**
-     * Logs the update in Sunlight caused by a cloud
+     * Logs the update in Sunlight caused by a cloud.
+     *
+     * @param tile The tile where the cloud is located.
+     * @param amountSunlight The amount of sunlight on that tile.
      */
-    fun logCloudMovementSunlight(startTileID: Tile, amountSunlight: Int) {
+    fun logCloudMovementSunlight(tile: Tile, amountSunlight: Int) {
         log(
             LogLevel.DEBUG,
-            "Cloud Movement: On tile ${startTileID.id}, the amount of sunlight is " +
+            "Cloud Movement: On tile ${tile.id}, the amount of sunlight is " +
                 "$amountSunlight."
         )
     }
 
     /**
      * Logs merging of the clouds.
+     *
+     * @param cloudFromTile The cloud that is moving from its tile.
+     * @param cloudMovingToTile The cloud that is on the tile where the other cloud is moving to.
+     * @param cloudNew The new cloud formed after the union.
+     * @param amount The total amount of water in the new cloud.
+     * @param duration The duration of the new cloud.
+     * @param tile The tile where the clouds united.
      */
     fun logCloudUnion(
-        cloudIDFromTile: Cloud,
-        cloudIDMovingToTile: Cloud,
-        cloudIDNew: Cloud,
+        cloudFromTile: Cloud,
+        cloudMovingToTile: Cloud,
+        cloudNew: Cloud,
         amount: Int,
         duration: Int,
-        tileID: Tile
+        tile: Tile
     ) {
         log(
             LogLevel.IMPORTANT,
-            "Cloud Union: Clouds ${cloudIDFromTile.id} and " +
-                "${cloudIDMovingToTile.id} united to cloud ${cloudIDNew.id} with $amount L water " +
-                "and duration $duration on tile ${tileID.id}."
+            "Cloud Union: Clouds ${cloudFromTile.id} and " +
+                "${cloudMovingToTile.id} united to cloud ${cloudNew.id} with $amount L water " +
+                "and duration $duration on tile ${tile.id}."
         )
     }
 
     /**
      * Logs when the cloud gets stuck.
+     *
+     * @param cloud The cloud that got stuck.
+     * @param tile The tile where the cloud got stuck.
      */
-    fun logCloudStuck(cloudID: Cloud, tileID: Tile) {
-        log(LogLevel.INFO, "Cloud Dissipation: Cloud ${cloudID.id} got stuck on tile ${tileID.id}.")
+    fun logCloudStuck(cloud: Cloud, tile: Tile) {
+        log(LogLevel.INFO, "Cloud Dissipation: Cloud ${cloud.id} got stuck on tile ${tile.id}.")
     }
 
     /**
      * Logs the dissipation of a cloud.
+     *
+     * @param cloud The cloud that dissipated.
+     * @param tile The tile where the cloud dissipated.
      */
-    fun logDissipation(cloudID: Cloud, tileID: Tile) {
-        log(LogLevel.INFO, "Cloud Dissipation: Cloud ${cloudID.id} dissipates on tile ${tileID.id}.")
+    fun logDissipation(cloud: Cloud, tile: Tile) {
+        log(LogLevel.INFO, "Cloud Dissipation: Cloud ${cloud.id} dissipates on tile ${tile.id}.")
     }
 
     /**
      * Logs cloud position and sunlight
+     *
+     * @param cloud The cloud whose position is being logged.
+     * @param tile The tile where the cloud is located.
+     * @param amountSunlight The amount of sunlight on that tile.
      */
-    fun logCloudPosition(cloudID: Cloud, tileID: Tile, amountSunlight: Int) {
+    fun logCloudPosition(cloud: Cloud, tile: Tile, amountSunlight: Int) {
         log(
             LogLevel.DEBUG,
-            "Cloud Position: Cloud ${cloudID.id} is on tile ${tileID.id}, where the " +
+            "Cloud Position: Cloud ${cloud.id} is on tile ${tile.id}, where the " +
                 "amount of sunlight is $amountSunlight."
         )
     }
 
     /**
      * Logs when a farm starts its action.
+     *
+     * @param farm The farm that is starting its actions.
      */
-    fun logFarm(farmID: Farm) {
-        log(LogLevel.IMPORTANT, "Farm: Farm ${farmID.id} starts its actions.")
+    fun logFarm(farm: Farm) {
+        log(LogLevel.IMPORTANT, "Farm: Farm ${farm.id} starts its actions.")
     }
 
     /**
      * Logs a farm's sowing plans.
+     *
+     * @param farm The farm whose sowing plans are being logged.
+     * @param sowingPlans The sowing plans the farm intends to pursue.
      */
-    fun logFarmSowingPlans(farmID: Farm, sowingPlanIDs: SowingPlan) {
+    fun logFarmSowingPlans(farm: Farm, sowingPlanIDs: SowingPlan) {
         log(
             LogLevel.DEBUG,
-            "Farm: Farm ${farmID.id} has the following active sowing plans it " +
+            "Farm: Farm ${farm.id} has the following active sowing plans it " +
                 "intends to pursue in this tick: ${sowingPlanIDs.id}."
         )
     }
@@ -202,11 +252,11 @@ object Logger {
     /**
      * Logs a farm machine performing an action.
      */
-    fun logFarmAction(machineID: Machine, actionType: ActionType, tileID: Tile, duration: Int) {
+    fun logFarmAction(machineID: Machine, actionType: ActionType, tile: Tile, duration: Int) {
         log(
             LogLevel.IMPORTANT,
             "Farm Action: Machine ${machineID.id} performs $actionType on " +
-                "tile ${tileID.id} for $duration days."
+                "tile ${tile.id} for $duration days."
         )
     }
 
@@ -235,11 +285,11 @@ object Logger {
     /**
      * Logs a machine returning to the shed.
      */
-    fun logFarmMachineToShed(machineID: Machine, tileID: Tile) {
+    fun logFarmMachineToShed(machineID: Machine, tile: Tile) {
         log(
             LogLevel.IMPORTANT,
             "Farm Machine: Machine ${machineID.id} is finished and returns to " +
-                "the shed at ${tileID.id}."
+                "the shed at ${tile.id}."
         )
     }
 
@@ -268,28 +318,28 @@ object Logger {
     /**
      * Logs farm finishing actions.
      */
-    fun logFarmFinished(farmID: Farm) {
-        log(LogLevel.IMPORTANT, "Farm: Farm ${farmID.id} finished its actions.")
+    fun logFarmFinished(farm: Farm) {
+        log(LogLevel.IMPORTANT, "Farm: Farm ${farm.id} finished its actions.")
     }
 
     /**
      * Logs an incident affecting tiles.
      */
-    fun logIncident(incident: Incident, tileIDs: MutableList<Tile>) {
+    fun logIncident(incident: Incident, tiles: MutableList<Tile>) {
         log(
             LogLevel.IMPORTANT,
             "Incident: Incident ${incident.id()} of type ${incident.incidentType()} " +
-                "happened and affected tiles ${tileIDs.map { it.id }}."
+                "happened and affected tiles ${tiles.map { it.id }}."
         )
     }
 
     /**
      * Logs incomplete harvest estimate actions.
      */
-    fun logHarvestEstimateActionsIncomplete(tileID: Tile, actions: MutableList<ActionType>) {
+    fun logHarvestEstimateActionsIncomplete(tile: Tile, actions: MutableList<ActionType>) {
         log(
             LogLevel.DEBUG,
-            "Harvest Estimate: Required actions on tile ${tileID.id} were not" +
+            "Harvest Estimate: Required actions on tile ${tile.id} were not" +
                 "performed: ${actions.map{ it.name }}."
         )
     }
@@ -297,10 +347,10 @@ object Logger {
     /**
      * Logs update to a harvest estimate.
      */
-    fun logHarvestEstimateTileUpdate(tileID: Tile, amount: Int, plant: Plant) {
+    fun logHarvestEstimateTileUpdate(tile: Tile, amount: Int, plant: Plant) {
         log(
             LogLevel.INFO,
-            "Harvest Estimate: Harvest estimate on tile ${tileID.id} changed to" +
+            "Harvest Estimate: Harvest estimate on tile ${tile.id} changed to" +
                 "$amount g of ${plant.type}."
         )
     }
@@ -315,10 +365,10 @@ object Logger {
     /**
      * Logs farm harvest in simulation statistics.
      */
-    fun logSimulationStatsFarmHarvest(farmID: Farm, amount: Int) {
+    fun logSimulationStatsFarmHarvest(farm: Farm, amount: Int) {
         log(
             LogLevel.IMPORTANT,
-            "Simulation Statistics: Farm ${farmID.id} collected $amount g of" +
+            "Simulation Statistics: Farm ${farm.id} collected $amount g of" +
                 "harvest."
         )
     }

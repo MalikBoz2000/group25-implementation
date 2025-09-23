@@ -35,26 +35,26 @@ class Parser {
         // Parse and validate Map
         val mapParser = MapParser(simulationData)
         if (!mapParser.parse(File(mapFile).readText())) {
-            Logger.logInitializeInfoInvalid(mapFile)
+            Logger.logInitializeInfoInvalid(File(filenames[0]).name)
             return Result.failure(Exception("Map parsing failed for $mapFile"))
         }
-        Logger.logInitializeInfoValid(mapFile)
+        Logger.logInitializeInfoValid(File(filenames[0]).name)
 
         // Parse and validate Farms
         val farmParser = FarmParser(simulationData)
         if (!farmParser.parse(File(farmFile).readText())) {
-            Logger.logInitializeInfoInvalid(farmFile)
+            Logger.logInitializeInfoInvalid(File(filenames[1]).name)
             return Result.failure(Exception("Farm parsing failed for $farmFile"))
         }
-        Logger.logInitializeInfoValid(farmFile)
+        Logger.logInitializeInfoValid(File(filenames[1]).name)
 
         // Parse and validate Scenario
         val scenarioParser = ScenarioParser(simulationData)
         if (!scenarioParser.parse(File(scenarioFile).readText())) {
-            Logger.logInitializeInfoInvalid(scenarioFile)
+            Logger.logInitializeInfoInvalid(File(filenames[2]).name)
             return Result.failure(Exception("Scenario parsing failed for $scenarioFile"))
         }
-        Logger.logInitializeInfoValid(scenarioFile)
+        Logger.logInitializeInfoValid(File(filenames[2]).name)
 
         // All files parsed successfully
         return Result.success(simulationData)
