@@ -13,7 +13,6 @@ import de.unisaarland.cs.se.selab.farm.SowingPlan
 import de.unisaarland.cs.se.selab.tile.Tile
 import org.json.JSONArray
 import org.json.JSONObject
-import kotlin.Result
 
 /**
 Responsible for Parsing and Validating the Farms
@@ -93,9 +92,9 @@ class FarmParser(private var data: SimulationData) {
         } // Unique name check
 
         // Farm must own at least one field or plantation tile
-        val farmsteadIds = farm.optJSONArray("farmsteads")?.map { it as Int } ?: emptyList() // can be empty
-        val fieldIds = farm.optJSONArray("fields")?.map { it as Int } ?: emptyList()
-        val plantationIds = farm.optJSONArray("plantations")?.map { it as Int } ?: emptyList()
+        val farmsteadIds = farm.optJSONArray("farmsteads")?.mapNotNull { it as? Int }.orEmpty() // can be empty
+        val fieldIds = farm.optJSONArray("fields")?.mapNotNull { it as? Int }.orEmpty()
+        val plantationIds = farm.optJSONArray("plantations")?.mapNotNull { it as? Int }.orEmpty()
         val machineArray = farm.optJSONArray(MACHINES) ?: JSONArray() // empty
 
         if (fieldIds.isEmpty() && plantationIds.isEmpty()) {
@@ -129,12 +128,10 @@ class FarmParser(private var data: SimulationData) {
     }
 
     private fun parseMachinesPlans(farm: JSONObject):
-        Result<Pair<MutableList<Machine>, MutableMap<Int, MutableList<SowingPlan>>>>? {
-        val machines = parseMachines(farm.getJSONArray(JsonKeys.MACHINES))
-            .getOrElse { return Result.failure(it) }
-        val sowingPlans = parseSowingPlans(farm.getJSONArray(JsonKeys.SOWING_PLANS))
-            .getOrElse { return Result.failure(it) }
-        return Result.success(Pair(machines, sowingPlans))
+        Pair<MutableList<Machine>, MutableMap<Int, MutableList<SowingPlan>>>? {
+        val machines = parseMachines(farm.getJSONArray(JsonKeys.MACHINES)) ?: return null
+        val sowingPlans = parseSowingPlans(farm.getJSONArray(JsonKeys.SOWING_PLANS)) ?: return null
+        return Pair(machines, sowingPlans)
     }
 
     // All three functions ensure that the tile IDs listed in the farms.json file for a particular farm are valid.
@@ -189,33 +186,33 @@ class FarmParser(private var data: SimulationData) {
         return true
     }
 
-    private fun parseMachines(machines: JSONArray): Result<MutableList<Machine>> {
+    private fun parseMachines(machines: JSONArray): MutableList<Machine>? {
         val machinesOfTheFarm = mutableListOf<Machine>()
         machines.forEach { machine ->
             if (machine is JSONObject) {
-                val newMachine = validateAndCreateMachine(machine).getOrElse { return Result.failure(it) }
+                val newMachine = validateAndCreateMachine(machine) ?: return null
                 if (newMachine.id in this.machinesById.keys || newMachine.name in this.machineNames) {
-                    return Result.failure(ParserException("machine with same id or name"))
+                    return null
                 }
                 machinesOfTheFarm.add(newMachine)
                 machinesById[newMachine.id] = newMachine
                 machineNames.add(newMachine.name)
             } else {
-                return Result.failure(ParserException("machine is not a JSONObject"))
+                return null
             }
         }
         machinesOfTheFarm.sortBy { it.id }
-        return Result.success(machinesOfTheFarm)
+        return machinesOfTheFarm
     }
 
-    private fun validateAndCreateMachine(machine: JSONObject): Result<Machine> {
+    private fun validateAndCreateMachine(machine: JSONObject): Machine? {
         val location = machine.getInt(JsonKeys.LOCATION)
         val name = machine.getString(JsonKeys.NAME)
 //        if (name.isBlank()) {
 //            return Result.failure(ParserException("name is blank"))
 //        }
         val tile = data.tilesById[location]
-            ?: return Result.failure(ParserException("machine with invalid location"))
+            ?: return null
         val actionArray = machine.getJSONArray(JsonKeys.ACTIONS)
         val actionList = MutableList(actionArray.length()) { i ->
             enumValueOf<ActionType>(actionArray.getString(i))
@@ -224,18 +221,16 @@ class FarmParser(private var data: SimulationData) {
         val plantList = MutableList(plantArray.length()) { i ->
             enumValueOf<PlantType>(plantArray.getString(i))
         }.toSet()
-        return Result.success(
-            Machine(
-                machine.getInt(JsonKeys.ID),
-                name,
-                actionList,
-                plantList,
-                machine.getInt(JsonKeys.DURATION),
-                tile,
-                tile,
-                -1,
-                true
-            )
+        return Machine(
+            machine.getInt(JsonKeys.ID),
+            name,
+            actionList,
+            plantList,
+            machine.getInt(JsonKeys.DURATION),
+            tile,
+            tile,
+            -1,
+            true
         )
     }
 
@@ -253,36 +248,36 @@ class FarmParser(private var data: SimulationData) {
         return true
     }
 
-    private fun parseSowingPlans(plans: JSONArray): Result<MutableMap<Int, MutableList<SowingPlan>>> {
+    private fun parseSowingPlans(plans: JSONArray): MutableMap<Int, MutableList<SowingPlan>>? {
         val plansOfTheFarm: MutableMap<Int, MutableList<SowingPlan>> = mutableMapOf()
         plans.forEach { plan ->
             if (plan is JSONObject) {
-                val newPlan = validateAndCreateSowingPlan(plan).getOrElse { return Result.failure(it) }
+                val newPlan = validateAndCreateSowingPlan(plan) ?: return null
                 if (newPlan.id in sowingPlansById.keys) {
-                    return Result.failure(ParserException("sowing plan with same id already exists"))
+                    return null
                 }
                 sowingPlansById[newPlan.id] = newPlan
                 plansOfTheFarm.getOrPut(newPlan.tick) { mutableListOf() }.add(newPlan)
             } else {
-                return Result.failure(ParserException("plan is not JSONObject"))
+                return null
             }
         }
         plansOfTheFarm.values.forEach { plan ->
             plan.sortBy { it.id }
         }
-        return Result.success(plansOfTheFarm)
+        return plansOfTheFarm
     }
 
-    private fun validateAndCreateSowingPlan(plan: JSONObject): Result<SowingPlan> {
+    private fun validateAndCreateSowingPlan(plan: JSONObject): SowingPlan? {
         val plant = enumValueOf<PlantType>(plan.getString(JsonKeys.PLANT))
         val fields = if (plan.has(JsonKeys.FIELDS)) {
             val fieldsIdArray = plan.getJSONArray(JsonKeys.FIELDS)
             val fieldsList = mutableListOf<Tile>()
             fieldsIdArray.forEach { fieldsId ->
                 val tile = data.tilesById[fieldsId]
-                    ?: return Result.failure(ParserException("missing field '$fieldsId'"))
+                    ?: return null
                 if (tile.category != TileCategory.FIELD) {
-                    return Result.failure(ParserException("not field in sowingPlan"))
+                    return null
                 }
                 fieldsList.add(tile)
             }
@@ -290,7 +285,7 @@ class FarmParser(private var data: SimulationData) {
         } else {
             val location = plan.getInt(JsonKeys.LOCATION)
             val tile = data.tilesById[location]
-                ?: return Result.failure(ParserException("missing location"))
+                ?: return null
             val radius = plan.getInt(JsonKeys.RADIUS)
             (
                 tile.coordinates.getAdjacents(radius)
@@ -301,16 +296,14 @@ class FarmParser(private var data: SimulationData) {
         }
 
         if (fields.isEmpty()) {
-            return Result.failure(ParserException("no fields for sowingPlan"))
+            return null
         }
 
-        return Result.success(
-            SowingPlan(
-                plan.getInt(JsonKeys.ID),
-                plan.getInt(JsonKeys.TICK),
-                plant,
-                fields
-            )
+        return SowingPlan(
+            plan.getInt(JsonKeys.ID),
+            plan.getInt(JsonKeys.TICK),
+            plant,
+            fields
         )
     }
 
