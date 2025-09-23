@@ -65,6 +65,7 @@ class FarmParser(private var data: SimulationData) {
         return true
     }
     private fun validateAndCreateFarm(farm: JSONObject): Farm? {
+        val errors = mutableListOf<String>()
         val requiredKeysFarm = setOf(
             "id",
             "name",
@@ -74,14 +75,22 @@ class FarmParser(private var data: SimulationData) {
             "machines",
             "sowingPlans"
         )
-        if (!farm.keySet().containsAll(requiredKeysFarm)) return null
+        if (!farm.keySet().containsAll(requiredKeysFarm)) {
+            errors.add("Missing Required Farm Keys")
+        }
 
         val id = farm.getInt("id")
         val name = farm.getString("name")
-        if (id < 0 || data.farmsById.containsKey(id)) return null // Unique key and valid key check
+        if (id < 0 || data.farmsById.containsKey(id)) {
+            errors.add("Invalid or Duplicate Key")
+        } // Unique key and valid key check
 
-        if (!farmIds.add(id)) return null
-        if (!farmNames.add(name)) return null // Unique name check
+        if (!farmIds.add(id)) {
+            errors.add("Duplicate Farm Id (Same File)")
+        }
+        if (!farmNames.add(name)) {
+            errors.add("Duplicate Farm Name")
+        } // Unique name check
 
         // Farm must own at least one field or plantation tile
         val farmsteadIds = farm.optJSONArray("farmsteads")?.map { it as Int } ?: return null
@@ -89,15 +98,29 @@ class FarmParser(private var data: SimulationData) {
         val plantationIds = farm.optJSONArray("plantations")?.map { it as Int } ?: return null
         val machineArray = farm.optJSONArray(MACHINES) ?: return null
 
-        if (fieldIds.isEmpty() && plantationIds.isEmpty()) return null
-        if (machineArray.isEmpty) return null // A Farm must own at least 1 Machine
+        if (fieldIds.isEmpty() && plantationIds.isEmpty()) {
+            errors.add("Farm must contain at least one field or plantation")
+        }
+        if (machineArray.isEmpty) {
+            errors.add("Farm must own at least one machine")
+        } // A Farm must own at least 1 Machine
 
         // Validate and collect all tiles belonging to the farm
         val allFarmTiles = mutableListOf<Tile>()
+        if (!validateFarmsteadsExist(id, farmsteadIds, allFarmTiles)) {
+            errors.add("Invalid farmstead tiles")
+        }
+        if (!validateFieldsExist(id, fieldIds, allFarmTiles)) {
+            errors.add("Invalid field tiles")
+        }
+        if (!validatePlantationsExist(id, plantationIds, allFarmTiles)) {
+            errors.add("Invalid plantation tiles")
+        }
 
-        if (!validateFarmsteadsExist(id, farmsteadIds, allFarmTiles)) return null
-        if (!validateFieldsExist(id, fieldIds, allFarmTiles)) return null
-        if (!validatePlantationsExist(id, plantationIds, allFarmTiles)) return null
+        if (errors.isNotEmpty()) {
+            // you could log them here if useful
+            return null
+        }
 
         val (machines, sowingPlans) = parseMachinesPlans(farm) ?: return null
         if (!validateMachinesLocation(machines, allFarmTiles)) return null
@@ -107,7 +130,7 @@ class FarmParser(private var data: SimulationData) {
     }
 
     private fun parseMachinesPlans(farm: JSONObject):
-        Result<Pair<MutableList<Machine>, MutableMap<Int, MutableList<SowingPlan>>>> {
+        Result<Pair<MutableList<Machine>, MutableMap<Int, MutableList<SowingPlan>>>>? {
         val machines = parseMachines(farm.getJSONArray(JsonKeys.MACHINES))
             .getOrElse { return Result.failure(it) }
         val sowingPlans = parseSowingPlans(farm.getJSONArray(JsonKeys.SOWING_PLANS))
