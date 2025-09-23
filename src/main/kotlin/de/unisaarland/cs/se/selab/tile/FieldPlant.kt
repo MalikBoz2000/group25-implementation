@@ -20,5 +20,4 @@ data class FieldPlant(
     override var currentHarvestEstimate: Int,
     var lastWeed: Int = -1,
     var lastSowed: Int = -1,
-    var fallowUntil: Int = -1
 ) : Plant(type, currentHarvestEstimate)

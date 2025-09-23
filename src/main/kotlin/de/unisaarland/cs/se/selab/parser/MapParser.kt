@@ -107,8 +107,8 @@ class MapParser(private var data: SimulationData) {
             possiblePlants = possiblePlants,
             shed = shed,
             shape = shape,
-            neighbors = mutableMapOf()
-
+            neighbors = mutableMapOf(),
+            fallowUntil = -1
         )
     }
 
@@ -186,7 +186,7 @@ class MapParser(private var data: SimulationData) {
     private fun parseCapacity(tileJson: JSONObject, category: TileCategory): Int? {
         if (category in listOf(TileCategory.FIELD, TileCategory.PLANTATION)) {
             val capacity = tileJson.optInt("capacity", -1)
-            if (capacity >= 0) {
+            if (capacity > 0) {
                 return capacity
             }
             return null // Invalid farm ID
