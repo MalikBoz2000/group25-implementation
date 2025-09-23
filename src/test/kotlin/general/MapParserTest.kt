@@ -2,6 +2,7 @@ package general
 
 import de.unisaarland.cs.se.selab.parser.MapParser
 import de.unisaarland.cs.se.selab.parser.SimulationData
+import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 import java.nio.file.Files
 import java.nio.file.Paths
@@ -128,7 +129,7 @@ class MapParserTest {
 
     @Test
     fun `checking wrong cases `() {
-        val path = Paths.get("src/systemtest/resources/example/mapParserTests/17tiles_checking_wrong_cases.json")
+        val path = Paths.get("src/systemtest/resources/mapValidation/17tiles_checking_wrong_cases.json")
         val jsonString = Files.readString(path)
 
         val simulationData = SimulationData()
@@ -422,35 +423,37 @@ class MapParserTest {
         assertTrue(result, "it should succeed")
     }
 
-    @Test
-    fun `medium map `() {
-        val path = Paths.get("src/systemtest/resources/testConfig/map_medium.json")
-        val jsonString = Files.readString(path)
+    @Nested
+    inner class FarmFocusedTests {
+        @Test
+        fun `medium map `() {
+            val path = Paths.get("src/systemtest/resources/testConfig/map_medium.json")
+            val jsonString = Files.readString(path)
 
-        val simulationData = SimulationData()
-        val parser = MapParser(simulationData)
+            val simulationData = SimulationData()
+            val parser = MapParser(simulationData)
 
-        val result = parser.parse(jsonString)
+            val result = parser.parse(jsonString)
 
-        assertTrue(result, "it should succeed")
-    }
+            assertTrue(result, "it should succeed")
+        }
 
-    @Test
-    fun `small map `() {
-        val path = Paths.get("src/systemtest/resources/testConfig/map_small.json")
-        val jsonString = Files.readString(path)
+        @Test
+        fun `small map `() {
+            val path = Paths.get("src/systemtest/resources/testConfig/map_small.json")
+            val jsonString = Files.readString(path)
 
-        val simulationData = SimulationData()
-        val parser = MapParser(simulationData)
+            val simulationData = SimulationData()
+            val parser = MapParser(simulationData)
 
-        val result = parser.parse(jsonString)
+            val result = parser.parse(jsonString)
 
-        assertTrue(result, "it should succeed")
-    }
+            assertTrue(result, "it should succeed")
+        }
 
-    @Test
-    fun `Dont grow on square FIELD Plant (road )`() {
-        val json = """
+        @Test
+        fun `Dont grow on square FIELD Plant (road )`() {
+            val json = """
         {
            "tiles": [
               {
@@ -464,14 +467,14 @@ class MapParserTest {
                 
             ]
         }
-        """.trimIndent()
+            """.trimIndent()
 
-        assertFalse(quickParse(json), "MapParser should not parse a invalid map successfully")
-    }
+            assertFalse(quickParse(json), "MapParser should not parse a invalid map successfully")
+        }
 
-    @Test
-    fun `Dont grow on square PLANTAION Plant (road )`() {
-        val json = """
+        @Test
+        fun `Dont grow on square PLANTAION Plant (road )`() {
+            val json = """
         {
            "tiles": [
               {
@@ -485,13 +488,13 @@ class MapParserTest {
                 
             ]
         }
-        """.trimIndent()
-        assertFalse(quickParse(json), "MapParser should not parse a invalid map successfully")
-    }
+            """.trimIndent()
+            assertFalse(quickParse(json), "MapParser should not parse a invalid map successfully")
+        }
 
-    @Test
-    fun `Dont grow on square PLANTAION Plant (Village)`() {
-        val json = """
+        @Test
+        fun `Dont grow on square PLANTAION Plant (Village)`() {
+            val json = """
         {
            "tiles": [
               {
@@ -504,14 +507,14 @@ class MapParserTest {
                 
             ]
         }
-        """.trimIndent()
+            """.trimIndent()
 
-        assertFalse(quickParse(json), "MapParser should not parse a invalid map successfully")
-    }
+            assertFalse(quickParse(json), "MapParser should not parse a invalid map successfully")
+        }
 
-    @Test
-    fun `Dont grow on square FIELD Plant (Village)`() {
-        val json = """
+        @Test
+        fun `Dont grow on square FIELD Plant (Village)`() {
+            val json = """
         {
            "tiles": [
               {
@@ -524,13 +527,13 @@ class MapParserTest {
                 
             ]
         }
-        """.trimIndent()
-        assertFalse(quickParse(json), "MapParser should not parse a invalid map successfully")
-    }
+            """.trimIndent()
+            assertFalse(quickParse(json), "MapParser should not parse a invalid map successfully")
+        }
 
-    @Test
-    fun `Dont grow on square PLANTATION Plant (Forest)`() {
-        val json = """
+        @Test
+        fun `Dont grow on square PLANTATION Plant (Forest)`() {
+            val json = """
         {
            "tiles": [
               {
@@ -545,13 +548,13 @@ class MapParserTest {
                 
             ]
         }
-        """.trimIndent()
-        assertFalse(quickParse(json), "MapParser should not parse a invalid map successfully")
-    }
+            """.trimIndent()
+            assertFalse(quickParse(json), "MapParser should not parse a invalid map successfully")
+        }
 
-    @Test
-    fun `Dont grow on square FIELD Plant (Forest)`() {
-        val json = """
+        @Test
+        fun `Dont grow on square FIELD Plant (Forest)`() {
+            val json = """
         {
            "tiles": [
               {
@@ -566,13 +569,13 @@ class MapParserTest {
                 
             ]
         }
-        """.trimIndent()
-        assertFalse(quickParse(json), "MapParser should not parse a invalid map successfully")
-    }
+            """.trimIndent()
+            assertFalse(quickParse(json), "MapParser should not parse a invalid map successfully")
+        }
 
-    @Test
-    fun `Dont grow on square FIELD Plant (Farmstead)`() {
-        val json = """
+        @Test
+        fun `Dont grow on square FIELD Plant (Farmstead)`() {
+            val json = """
         {
            "tiles": [
               {
@@ -587,13 +590,13 @@ class MapParserTest {
                 
             ]
         }
-        """.trimIndent()
-        assertFalse(quickParse(json), "MapParser should not parse a invalid map successfully")
-    }
+            """.trimIndent()
+            assertFalse(quickParse(json), "MapParser should not parse a invalid map successfully")
+        }
 
-    @Test
-    fun `Dont grow on square PLANTATION Plant (Farmstead)`() {
-        val json = """
+        @Test
+        fun `Dont grow on square PLANTATION Plant (Farmstead)`() {
+            val json = """
         {
            "tiles": [
                 {
@@ -608,13 +611,13 @@ class MapParserTest {
                  
             ]
         }
-        """.trimIndent()
-        assertFalse(quickParse(json), "MapParser should not parse a invalid map successfully")
-    }
+            """.trimIndent()
+            assertFalse(quickParse(json), "MapParser should not parse a invalid map successfully")
+        }
 
-    @Test
-    fun `Dont grow on square PLANTATION Plant (Meadow)`() {
-        val json = """
+        @Test
+        fun `Dont grow on square PLANTATION Plant (Meadow)`() {
+            val json = """
         {
            "tiles": [
                {
@@ -631,13 +634,13 @@ class MapParserTest {
                  
             ]
         }
-        """.trimIndent()
-        assertFalse(quickParse(json), "MapParser should not parse a invalid map successfully")
-    }
+            """.trimIndent()
+            assertFalse(quickParse(json), "MapParser should not parse a invalid map successfully")
+        }
 
-    @Test
-    fun `Dont grow on square Field Plant (Meadow)`() {
-        val json = """
+        @Test
+        fun `Dont grow on square Field Plant (Meadow)`() {
+            val json = """
         {
            "tiles": [
                {
@@ -654,7 +657,281 @@ class MapParserTest {
                  
             ]
         }
-        """.trimIndent()
-        assertFalse(quickParse(json), "MapParser should not parse a invalid map successfully")
+            """.trimIndent()
+            assertFalse(quickParse(json), "MapParser should not parse a invalid map successfully")
+        }
+
+        @Test
+        fun `Village next to Forest should fail`() {
+            val json = """
+        {
+           "tiles": [
+               {
+                  "id": 0,
+                  "coordinates": {"x": 0, "y": 0},
+                  "category": "VILLAGE"
+               },
+               {
+                  "id": 1,
+                  "coordinates": {"x": 2, "y": 0},
+                  "category": "FOREST",
+                  "airflow": false
+               }
+           ]
+        }
+            """.trimIndent()
+            assertFalse(quickParse(json), "MapParser should not allow Village next to Forest")
+        }
+
+        @Test
+        fun `Village next to Forest should fail odd and even coordinates `() {
+            val json = """
+        {
+           "tiles": [
+               {
+                  "id": 0,
+                  "coordinates": {"x": 0, "y": 0},
+                  "category": "VILLAGE"
+               },
+               {
+                  "id": 1,
+                  "coordinates": {"x": -1, "y": 1},
+                  "category": "FOREST",
+                  "airflow": false
+               }
+           ]
+        }
+            """.trimIndent()
+            assertFalse(quickParse(json), "MapParser should not allow Village next to Forest")
+        }
+
+        @Test
+        fun `Village next to Forest should fail odd and even coordinates2 `() {
+            val json = """
+        {
+           "tiles": [
+               {
+                  "id": 0,
+                  "coordinates": {"x": 0, "y": 0},
+                  "category": "FOREST",
+                  "airflow": false
+               },
+               {
+                  "id": 1,
+                  "coordinates": {"x": -1, "y": 1},
+                  "category": "VILLAGE",
+                  
+               }
+           ]
+        }
+            """.trimIndent()
+            assertFalse(quickParse(json), "MapParser should not allow Village next to Forest")
+        }
+
+        @Test
+        fun `WeDontSpeakNegative should accept negative coordinates`() {
+            val json = """
+        {
+          "tiles": [
+            {
+              "id": 0,
+              "coordinates": { "x": -1, "y": -1 },
+              "category": "FARMSTEAD",
+              "farm": 0,
+              "shed": false,
+              
+              "airflow": false
+            }
+          ]
+        }
+            """.trimIndent()
+            assertTrue(quickParse(json), "MapParser should accept negative coordinates")
+        }
+
+        @Test
+        fun `WeDontSpeakNegative should fail on negative tile id`() {
+            val json = """
+        {
+          "tiles": [
+            {
+              "id": -55,
+              "coordinates": { "x": 0, "y": 0 },
+              "category": "FIELD",
+              "farm": 0,
+              "capacity": 5000,
+              "possiblePlants": ["WHEAT"],
+              "airflow": false
+            }
+          ]
+        }
+            """.trimIndent()
+            assertFalse(quickParse(json), "MapParser should not allow negative tile id")
+        }
+
+        @Test
+        fun `WeDontSpeakNegative should fail on negative farm id`() {
+            val json = """
+        {
+          "tiles": [
+            {
+              "id": 0,
+              "coordinates": { "x": 0, "y": 0 },
+              "category": "FIELD",
+              "farm": 1,
+              "capacity": -5000,
+              "possiblePlants": ["WHEAT"],
+              "airflow": false
+            }
+          ]
+        }
+            """.trimIndent()
+            assertFalse(quickParse(json), "MapParser should not allow negative farm id")
+        }
+
+        @Test
+        fun `WeDontSpeakNegative should fail on negative capacity`() {
+            val json = """
+        {
+          "tiles": [
+            {
+              "id": 0,
+              "coordinates": { "x": 0, "y": 0 },
+              "category": "PLANTATION",
+              "farm": 0,
+              "capacity": -100,
+              "possiblePlants": ["WHEAT"],
+              "airflow": false
+            }
+          ]
+        }
+            """.trimIndent()
+            assertFalse(quickParse(json), "MapParser should not allow negative capacity")
+        }
+
+        @Test
+        fun `WeDontSpeakNegative - negative id on FIELD`() {
+            val json = """
+        {
+          "tiles": [
+            {
+              "id": -1,
+              "coordinates": { "x": 0, "y": 0 },
+              "category": "FIELD",
+              "farm": 0,
+              "capacity": 5000,
+              "possiblePlants": ["WHEAT"],
+              "airflow": false
+            }
+          ]
+        }
+            """.trimIndent()
+            assertFalse(quickParse(json), "MapParser should not allow negative tile id for FIELD")
+        }
+
+        @Test
+        fun `WeDontSpeakNegative - negative id on PLANTATION`() {
+            val json = """
+        {
+          "tiles": [
+            {
+              "id": -2,
+              "coordinates": { "x": 2, "y": 0 },
+              "category": "PLANTATION",
+              "farm": 0,
+              "capacity": 6000,
+              "plant": "APPLE",
+              "airflow": false
+            }
+          ]
+        }
+            """.trimIndent()
+            assertFalse(quickParse(json), "MapParser should not allow negative tile id for PLANTATION")
+        }
+
+        @Test
+        fun `WeDontSpeakNegative - negative id on FARMSTEAD`() {
+            val json = """
+        {
+          "tiles": [
+            {
+              "id": -3,
+              "coordinates": { "x": 1, "y": 1 },
+              "category": "FARMSTEAD",
+              "farm": 0,
+              "shed": true,
+              "airflow": false
+            }
+          ]
+        }
+            """.trimIndent()
+            assertFalse(quickParse(json), "MapParser should not allow negative tile id for FARMSTEAD")
+        }
+
+        @Test
+        fun `WeDontSpeakNegative - negative id on MEADOW`() {
+            val json = """
+        {
+          "tiles": [
+            {
+              "id": -4,
+              "coordinates": { "x": 3, "y": 3 },
+              "category": "MEADOW",
+              "airflow": false
+            }
+          ]
+        }
+            """.trimIndent()
+            assertFalse(quickParse(json), "MapParser should not allow negative tile id for MEADOW")
+        }
+
+        @Test
+        fun `WeDontSpeakNegative - negative id on VILLAGE`() {
+            val json = """
+        {
+          "tiles": [
+            {
+              "id": -5,
+              "coordinates": { "x": 1, "y": 3 },
+              "category": "VILLAGE"
+            }
+          ]
+        }
+            """.trimIndent()
+            assertFalse(quickParse(json), "MapParser should not allow negative tile id for VILLAGE")
+        }
+
+        @Test
+        fun `WeDontSpeakNegative - negative id on ROAD`() {
+            val json = """
+        {
+          "tiles": [
+            {
+              "id": -6,
+              "coordinates": { "x": 7, "y": 3 },
+              "category": "ROAD",
+              "airflow": false
+            }
+          ]
+        }
+            """.trimIndent()
+            assertFalse(quickParse(json), "MapParser should not allow negative tile id for ROAD")
+        }
+
+        @Test
+        fun `WeDontSpeakNegative - negative id on FOREST`() {
+            val json = """
+        {
+          "tiles": [
+            {
+              "id": -7,
+              "coordinates": { "x": 3, "y": 3 },
+              "category": "FOREST",
+              "airflow": false
+            }
+          ]
+        }
+            """.trimIndent()
+            assertFalse(quickParse(json), "MapParser should not allow negative tile id for FOREST")
+        }
     }
 }

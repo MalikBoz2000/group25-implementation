@@ -6,9 +6,8 @@
         "x": 1,
         "y": 1
       },
-      "category": "FARMSTEAD",
-      "farm": 0,
-      "shed": true,
+      "category": "MEADOW",
+
       "airflow": false
     },
     {
@@ -31,7 +30,7 @@
         "y": 2
       },
       "category": "FIELD",
-      "farm": 0,
+      "farm": 1,
       "capacity": 10000,
       "possiblePlants": [
         "PUMPKIN",
@@ -65,7 +64,9 @@
         "x": 3,
         "y": 3
       },
-      "category": "FOREST",
+      "category": "FARMSTEAD",
+      "farm": 1,
+      "shed": true,
       "airflow": false
     },
     {
@@ -83,7 +84,7 @@
         "y": 4
       },
       "category": "FIELD",
-      "farm": 0,
+      "farm": 1,
       "capacity": 9000,
       "possiblePlants": [
         "OAT",
@@ -112,6 +113,17 @@
       "category": "ROAD",
       "airflow": true,
       "direction": "45"
+    },
+    {
+      "id": 10,
+      "coordinates": {
+        "x": -1,
+        "y": 3
+      },
+      "category": "FARMSTEAD",
+      "farm": 0,
+      "shed": true,
+      "airflow": false
     }
   ]
 }
