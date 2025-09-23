@@ -88,7 +88,7 @@ object Logger {
      * @param yearTick The year tick at which the simulation starts.
      */
     fun logSimulationStart(yearTick: Int) {
-        log(LogLevel.INFO, "Simulation Info: Simulation started at tick $yearTick Tick within the year.")
+        log(LogLevel.INFO, "Simulation Info: Simulation started at tick $yearTick within the year.")
     }
 
     /**
@@ -326,10 +326,11 @@ object Logger {
      * Logs an incident affecting tiles.
      */
     fun logIncident(incident: Incident, tiles: MutableList<Tile>) {
+        val formattedIDs = tiles.map { it.id }.sorted().joinToString(" , ")
         log(
             LogLevel.IMPORTANT,
             "Incident: Incident ${incident.id()} of type ${incident.incidentType()} " +
-                "happened and affected tiles ${tiles.map { it.id }}."
+                "happened and affected tiles $formattedIDs."
         )
     }
 
@@ -359,7 +360,7 @@ object Logger {
      * Logs calculation of simulation statistics.
      */
     fun logSimulationStatsCalculated() {
-        log(LogLevel.IMPORTANT, "Simulation Info: Simulation stats are calculated.")
+        log(LogLevel.IMPORTANT, "Simulation Info: Simulation statistics are calculated.")
     }
 
     /**
