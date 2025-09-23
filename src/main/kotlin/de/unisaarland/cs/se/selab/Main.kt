@@ -28,19 +28,19 @@ fun main(args: Array<String>) {
     val mapFile = allArgs["--map"] ?: error("Missing required argument: --map <path>")
     val farmsFile = allArgs["--farms"] ?: error("Missing required argument: --farms <path>")
     val scenarioFile = allArgs["--scenario"] ?: error("Missing required argument: --scenario <path>")
-    val maxTicks = allArgs["--ticks"]?.toIntOrNull() ?: error("Missing required argument: --maxTicks <amount>")
-    require(maxTicks in 1..Config.MAX_TICKS_POSSIBLE) { "maxTicks must be between 1 and 1000" }
-    val logLevel = allArgs["--logLevel"] ?: error("Missing required argument: --logLevel <level>")
-    require(LogLevel.exists(logLevel)) { "logLevel does not exist" }
+    val maxTicks = allArgs["--max_ticks"]?.toIntOrNull() ?: error("Missing required argument: --max_ticks <amount>")
+    require(maxTicks in 1..Config.MAX_TICKS_POSSIBLE) { "max_ticks must be between 1 and 1000" }
+    val logLevel = allArgs["--log_level"] ?: error("Missing required argument: --log_level <level>")
+    require(LogLevel.exists(logLevel)) { "log_level does not exist" }
 
     fileNames.add(mapFile)
     fileNames.add(farmsFile)
     fileNames.add(scenarioFile)
 
     val startYearTick = allArgs["--start_year_tick"]?.toIntOrNull() ?: 1
-    require(startYearTick in 1..Config.TOTAL_YEAR_TICKS) { "startYearTick must be between 1 and 24" }
+    require(startYearTick in 1..Config.TOTAL_YEAR_TICKS) { "start_year_tick must be between 1 and 24" }
 
-    val output = allArgs["--output"] ?: "stdout"
+    val output = allArgs["--out"] ?: "stdout"
     val outWriter = if (output == "stdout") PrintWriter(System.out, true) else PrintWriter(File(output))
 
     Logger.init(outWriter, LogLevel.valueOf(logLevel.uppercase()))
