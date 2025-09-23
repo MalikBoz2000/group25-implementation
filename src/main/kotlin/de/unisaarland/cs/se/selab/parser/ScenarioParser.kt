@@ -78,6 +78,9 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
         this.cloudsLocations.add(location)
         val locationTile = data.tilesById[location]
             ?: return Result.failure(ParserException("cloud location doesn't exist!"))
+        if (locationTile.category == TileCategory.VILLAGE) {
+            return Result.failure(ParserException("cloud location is village"))
+        }
         val duration = cloud.getInt(JsonKeys.DURATION)
         val amount = cloud.getInt(JsonKeys.AMOUNT)
         return Result.success(
@@ -216,6 +219,9 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
         if (!validateAnimalAttack() || !validateBeeHappy() || !crossValidateSowingPlans()) {
             return false
         }
+        if (!noCreationOnSameTile()) {
+            return false
+        }
         return true
     }
 
@@ -262,23 +268,53 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
             return false
         }
 
-        if (!center.neighbors.values.any { it.category == TileCategory.VILLAGE } && center !in occupiedTiles) {
+        if (!center.neighbors.values.any { it.category == TileCategory.VILLAGE || it in occupiedTiles }) {
+            return false
+        }
+
+        if (center.neighbors.values.any { it.category == TileCategory.FOREST }) {
             return false
         }
 
         occupiedTiles.add(center)
         return true
     }
+
+    /**
+     * at least one tile is not village
+     */
     private fun validateCloudCreation(area: List<Tile>): Boolean {
         return area.any { it.category != TileCategory.VILLAGE && it !in occupiedTiles }
+    }
+
+    /**
+     * clouds cannot be created on same tile in same tick
+     */
+    private fun noCreationOnSameTile(): Boolean {
+        incidentsByTick.values.forEach { incidents ->
+            val duplicatedTiles = incidents.filterIsInstance<CloudCreation>()
+                .flatMap { getAreas(it.location(), it.radius()) }
+                .groupBy { it }
+                .filter { it.value.size > 1 }
+                .keys
+                .toList()
+            if (validateCloudCreation(duplicatedTiles)) {
+                return false
+            }
+        }
+        return true
+    }
+
+    private fun getAreas(tile: Tile, radius: Int): List<Tile> {
+        return tile.coordinates.getAdjacents(radius)
+            .mapNotNull { data.tilesByCoordinates[it] } + tile
     }
 
     private fun validateAnimalAttack(): Boolean {
         incidentsById.values.filter { it is AnimalAttack }
             .forEach { incident ->
                 val center = incident.location()
-                val area = center.coordinates.getAdjacents(incident.radius())
-                    .mapNotNull { data.tilesByCoordinates[it] } + center
+                val area = getAreas(center, incident.radius())
                 if (!area.any { it.category == TileCategory.FOREST }) {
                     return false
                 }
