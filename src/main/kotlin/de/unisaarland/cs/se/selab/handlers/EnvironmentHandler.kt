@@ -65,7 +65,7 @@ class EnvironmentHandler(private val tilesById: MutableMap<Int, Tile>) {
         tile.soilMoisture = maxOf(0, tile.soilMoisture - moistureReduction)
 
         // If there is no growing plant, nothing more to check
-        if (!hasGrowingPlants || plant == null) return
+        if (!hasGrowingPlants) return
 
         // Check required moisture (plant is non-null here)
         val requiredMoisture = plant.type.requiredMoisture
@@ -103,8 +103,6 @@ class EnvironmentHandler(private val tilesById: MutableMap<Int, Tile>) {
      * Resets harvest estimate for all plantation tiles at the start of November (yearTick = 21).
      * Only resets plantations that are not permanently disabled by drought incidents.
      *
-     * @param tick The current simulation tick
-     * @param startYearTick The tick within the year when simulation started
      */
     fun resetPlantationHarvest() {
         val currentYearTick = Simulation.getYearTick()
