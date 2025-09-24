@@ -56,9 +56,9 @@ class FarmParserTests {
     val baseFarm = FarmModel(
         id = 0,
         name = "Very Cool Farm",
-        farmsteads = listOf(6),
-        fields = listOf(2),
-        plantations = listOf(5),
+        farmsteads = listOf(6, 14, 22),
+        fields = listOf(2, 3, 4, 15, 21),
+        plantations = listOf(5, 8, 11, 29),
         machines = listOf(baseMachine)
     )
 
@@ -126,8 +126,8 @@ class FarmParserTests {
             id = 1,
             name = "Even Cooler Farm",
             farmsteads = listOf(37),
-            fields = listOf(26),
-            plantations = listOf(18),
+            fields = listOf(26, 19),
+            plantations = listOf(18, 25, 27, 23),
             machines = listOf(baseMachine.copy(id = 1, name = "Tractor Pro", location = 37))
         )
         val json = TestingUtils.farmsJson(baseFarm, farm1)
@@ -180,13 +180,19 @@ class FarmParserTests {
     @Test
     fun `only a field present`() {
         val json = TestingUtils.farmsJson(baseFarm.copy(plantations = emptyList()))
-        assertTrue(quickParse(json), "FarmParser should parse a farm with only a field present")
+        assertTrue(
+            quickParse(json, "mapValidation/map_medium_NoPlantations"),
+            "FarmParser should parse a farm with only a field present"
+        )
     }
 
     @Test
     fun `only a plantation present`() {
         val json = TestingUtils.farmsJson(baseFarm.copy(fields = emptyList()))
-        assertTrue(quickParse(json), "FarmParser should parse a farm with only a plantation present")
+        assertTrue(
+            quickParse(json, "mapValidation/map_medium_noFields"),
+            "FarmParser should parse a farm with only a plantation present"
+        )
     }
 
     @Test
@@ -336,14 +342,14 @@ class FarmParserTests {
 
     @Test
     fun `single sowing plan with fields`() {
-        val json = TestingUtils.farmsJson(baseFarm.copy(fields = listOf(2, 3), sowingPlans = listOf(baseSowingPlan)))
+        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(baseSowingPlan)))
         assertTrue(quickParse(json), "FarmParser should parse a single valid sowing plan with fields successfully")
     }
 
     @Test
     fun `single sowing plan with location and radius`() {
         val spRadius = baseSowingPlan.copy(fields = null, location = 2, radius = 2)
-        val json = TestingUtils.farmsJson(baseFarm.copy(fields = listOf(2, 3, 4, 15), sowingPlans = listOf(spRadius)))
+        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(spRadius)))
         assertTrue(quickParse(json), "FarmParser should parse a valid sowing plan with location and radius")
     }
 
@@ -352,7 +358,6 @@ class FarmParserTests {
         val spRadius = baseSowingPlan.copy(id = 1, fields = null, location = 2, radius = 2)
         val json = TestingUtils.farmsJson(
             baseFarm.copy(
-                fields = listOf(2, 3, 4, 15),
                 sowingPlans = listOf(baseSowingPlan, spRadius)
             )
         )
@@ -433,7 +438,7 @@ class FarmParserTests {
     @Test
     fun `non-field center with sowable neighbors`() {
         val newSp = baseSowingPlan.copy(fields = null, location = 12, radius = 2)
-        val json = TestingUtils.farmsJson(baseFarm.copy(fields = listOf(2, 3, 4), sowingPlans = listOf(newSp)))
+        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(newSp)))
         assertTrue(quickParse(json), "FarmParser should parse plans with a non-field center with sowable neighbors")
     }
 
@@ -441,6 +446,12 @@ class FarmParserTests {
     fun `non-field center with non-sowable neighbors`() {
         val newSp = baseSowingPlan.copy(fields = null, location = 12, radius = 2, plant = PlantType.POTATO)
         val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(newSp)))
+        assertFalse(quickParse(json), "FarmParser shouldn't parse a P. w/ non-field center with non-sowable adj.")
+    }
+
+    @Test
+    fun `tile has farmid but farm does not have tile`() {
+        val json = TestingUtils.farmsJson(baseFarm.copy(farmsteads = listOf(6, 14)))
         assertFalse(quickParse(json), "FarmParser shouldn't parse a P. w/ non-field center with non-sowable adj.")
     }
 }
