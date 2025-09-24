@@ -168,9 +168,17 @@ class FarmParser(private var data: SimulationData) {
         val farmsteads = farm.tiles.filter { it.category == TileCategory.FARMSTEAD }
         for (farmstead in farmsteads) {
             for (neighbor in farmstead.neighbors) {
-                val isFieldOrPlantationTile = neighbor.value.category == TileCategory.FIELD ||
-                    neighbor.value.category == TileCategory.PLANTATION
-                val isOwnedByAnotherFarm = neighbor.value.farmId != farm.id
+                val neighborCategory = neighbor.value.category
+                val neighborFarmId = neighbor.value.farmId
+
+                if (neighborCategory == TileCategory.FARMSTEAD ||
+                    neighborCategory == TileCategory.MEADOW
+                ) {
+                    return false
+                }
+                val isFieldOrPlantationTile = neighborCategory == TileCategory.FIELD ||
+                    neighborCategory == TileCategory.PLANTATION
+                val isOwnedByAnotherFarm = neighborFarmId != farm.id
                 if (isFieldOrPlantationTile && isOwnedByAnotherFarm) {
                     return false // Invalid neighbor
                 }
