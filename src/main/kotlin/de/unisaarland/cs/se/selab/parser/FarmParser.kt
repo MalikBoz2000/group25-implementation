@@ -86,8 +86,11 @@ class FarmParser(private var data: SimulationData, private val maxTick: Int) {
         val machineArray = farm.optJSONArray(MACHINES) ?: JSONArray() // empty
 
         val hasFieldOrPlantation = fieldIds.isEmpty() || plantationIds.isEmpty()
-        if (hasFieldOrPlantation && !hasShed(farmsteadIds)) {
+        if (hasFieldOrPlantation) {
             errors.add("Farm must contain at least one field or plantation/Farmstead empty or no shed")
+        }
+        if (!hasShed(farmsteadIds)) {
+            errors.add("Farm must contain at least one shed or shed")
         }
 
         if (machineArray.isEmpty) {
