@@ -46,6 +46,9 @@ class ScenarioParserIncidents {
         id = 3,
         type = IncidentType.BEE_HAPPY,
         tick = 10,
+        location = 1,
+        radius = 1,
+        effect = 10,
     )
     val baseCloud = CloudModel(
         id = 1,
@@ -89,6 +92,13 @@ class ScenarioParserIncidents {
         assertFalse(quickParse(json), "Drought needs at least one FIELD/PLANTATION tile in radius")
     }
 
+    @Test
+    fun `BeeNoLikeyCity possible`() {
+        val cityCopy = baseCityExpansion.copy(location = 2)
+        val json = TestingUtils.scenarioJson(emptyList(), listOf(baseCityExpansion, cityCopy))
+        assertFalse(quickParse(json), "Drought needs at least one FIELD/PLANTATION tile in radius")
+    }
+
     // cloud
     @Test
     fun `parse cloud on village`() {
@@ -98,7 +108,7 @@ class ScenarioParserIncidents {
 
     @Test
     fun `city expansion on meadow should fail`() {
-        val badExpansion = baseCityExpansion.copy(location = 3) // id=0 is MEADOW in map
+        val badExpansion = baseCityExpansion.copy(location = 9) // id=0 is MEADOW in map
         val json = TestingUtils.scenarioJson(emptyList(), listOf(badExpansion))
         assertTrue(quickParse(json), "City expansion cannot happen on MEADOW")
     }
