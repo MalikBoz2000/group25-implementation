@@ -20,7 +20,6 @@ data class Coordinates(val x: Int, val y: Int) {
      * @return A set of adjacent [Coordinates] within the specified radius.
      */
     fun getAdjacents(radius: Int): Set<Coordinates> {
-        require(radius >= 1) { "Radius must be at least 1" }
         require(hasParity()) { "Coordinates must have the same parity" }
 
         return getAdjacents(this, radius)
