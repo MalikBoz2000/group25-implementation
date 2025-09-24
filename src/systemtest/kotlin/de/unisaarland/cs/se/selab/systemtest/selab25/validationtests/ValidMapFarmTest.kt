@@ -28,5 +28,6 @@ class ValidMapFarmTest : ExampleSystemTestExtension() {
         assertNextLine(
             "[INFO] Initialization Info: scenario.json successfully parsed and validated."
         )
+        skipLines()
     }
 }

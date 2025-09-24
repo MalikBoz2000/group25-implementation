@@ -425,7 +425,7 @@ class FarmParserTests {
         )
         val json = TestingUtils.farmsJson(farm1)
         assertFalse(
-            quickParse(json, "mapValidation/small_map_edited"),
+            quickParse(json, "mapValidation/small_map_wrongCase_UnitTest"),
             "FarmParser should not parse single farmstead where shed is false"
         )
     }
