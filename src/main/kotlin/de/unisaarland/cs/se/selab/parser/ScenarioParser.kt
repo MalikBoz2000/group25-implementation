@@ -23,7 +23,7 @@ import org.json.JSONObject
 /**
  *  Parser for scenario file
  */
-class ScenarioParser(private val data: SimulationData = SimulationData(), private val maxTick: Int) {
+class ScenarioParser(private val data: SimulationData = SimulationData()) {
     private val cloudsById: MutableMap<Int, Cloud> = mutableMapOf()
     private val incidentsById: MutableMap<Int, Incident> = mutableMapOf()
     private val cloudsLocations: MutableSet<Int> = mutableSetOf()
@@ -78,9 +78,9 @@ class ScenarioParser(private val data: SimulationData = SimulationData(), privat
         this.cloudsLocations.add(location)
         val locationTile = data.tilesById[location]
             ?: return Result.failure(ParserException("cloud location doesn't exist!"))
-        if (locationTile.category == TileCategory.VILLAGE) {
-            return Result.failure(ParserException("cloud location is village"))
-        }
+//        if (locationTile.category == TileCategory.VILLAGE) {
+//            return Result.failure(ParserException("cloud location is village"))
+//        }
         val duration = cloud.getInt(JsonKeys.DURATION)
         val amount = cloud.getInt(JsonKeys.AMOUNT)
         return Result.success(
@@ -125,16 +125,15 @@ class ScenarioParser(private val data: SimulationData = SimulationData(), privat
         val effect = incident.optInt(JsonKeys.EFFECT)
         val machineId = incident.optInt(JsonKeys.MACHINE_ID)
         val amount = incident.optInt(JsonKeys.AMOUNT)
-
         val machine = data.machinesById[machineId]
         val tile = data.tilesById[location]
-        if (tile == null || machine == null || tick > maxTick) {
+        if ((type == JsonKeys.BROKEN_MACHINE && machine == null) || tile == null) {
             return Result.failure(ParserException("Incident property invalid"))
         }
-
         val newIncident = when (type) {
             JsonKeys.BROKEN_MACHINE -> {
-                BrokenMachine(id, tick, 0, machine.currentLocation, machine, duration, IncidentType.BROKEN_MACHINE)
+                val f = machine ?: return Result.failure(ParserException("Incident property invalid"))
+                BrokenMachine(id, tick, 0, f.currentLocation, f, duration, IncidentType.BROKEN_MACHINE)
             }
             JsonKeys.DROUGHT -> {
                 Drought(id, tick, tile, radius, data.tilesByCoordinates, IncidentType.DROUGHT)
@@ -162,8 +161,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData(), privat
                     IncidentType.CLOUD_CREATION,
                     data.cloudsById,
                     data.tilesByCoordinates,
-                    duration,
-                    amount
+                    duration, amount
                 )
             }
             JsonKeys.CITY_EXPANSION -> {

@@ -9,9 +9,9 @@ data class IncidentModel(
     val type: IncidentType,
     val tick: Int = 1,
     val location: Int = 0,
-    val radius: Int = 0,
-    val duration: Int = -1,
-    val amount: Int = 1,
-    val effect: Int = 1,
-    val machineId: Int = 0
+    val radius: Int? = null,
+    val duration: Int? = null,
+    val amount: Int? = null,
+    val effect: Int? = null,
+    val machineId: Int? = null
 )
