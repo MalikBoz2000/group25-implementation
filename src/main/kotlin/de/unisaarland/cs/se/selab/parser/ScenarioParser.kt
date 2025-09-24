@@ -78,9 +78,9 @@ class ScenarioParser(private val data: SimulationData = SimulationData(), privat
         this.cloudsLocations.add(location)
         val locationTile = data.tilesById[location]
             ?: return Result.failure(ParserException("cloud location doesn't exist!"))
-        if (locationTile.category == TileCategory.VILLAGE) {
-            return Result.failure(ParserException("cloud location is village"))
-        }
+//        if (locationTile.category == TileCategory.VILLAGE) {
+//            return Result.failure(ParserException("cloud location is village"))
+//        }
         val duration = cloud.getInt(JsonKeys.DURATION)
         val amount = cloud.getInt(JsonKeys.AMOUNT)
         return Result.success(
