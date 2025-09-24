@@ -3,16 +3,12 @@ package general
 import de.unisaarland.cs.se.selab.enums.ActionType
 import de.unisaarland.cs.se.selab.enums.Shape
 import de.unisaarland.cs.se.selab.enums.TileCategory
-import de.unisaarland.cs.se.selab.environment.Cloud
 import de.unisaarland.cs.se.selab.environment.incident.Incident
-import de.unisaarland.cs.se.selab.parser.MapParser
 import de.unisaarland.cs.se.selab.parser.ScenarioParser
 import de.unisaarland.cs.se.selab.parser.SimulationData
 import de.unisaarland.cs.se.selab.tile.Coordinates
 import de.unisaarland.cs.se.selab.tile.Tile
 import org.junit.jupiter.api.Test
-import java.nio.file.Files
-import java.nio.file.Paths
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -62,8 +58,8 @@ class ScenarioParserTests {
         // Asserts
         assertTrue(parsed, "Parsing valid clouds + empty incidents should succeed")
         assertTrue(data.cloudsById.containsKey(0), "Cloud with id 0 should be present in SimulationData")
-        val created = data.cloudsById[0] as Cloud
-        assertEquals(fieldTile, created.location, "Cloud location should reference the tile we provided")
+        val created = data.cloudsById[0]
+        assertEquals(fieldTile, created?.location, "Cloud location should reference the tile we provided")
     }
 
     @Test
@@ -205,19 +201,19 @@ class ScenarioParserTests {
     }
 
     // Incidents
-    private fun quickParse2(json: String, map: String = "testConfig/map_medium"): Boolean {
-        val path = Paths.get("src/systemtest/resources/$map.json") ?: return false
-
-        val mapJson = Files.readString(path)
-
-        val data = SimulationData()
-
-        val mapParser = MapParser(data)
-        assertTrue(mapParser.parse(mapJson))
-
-        val parser = ScenarioParser(data)
-        return parser.parse(json)
-    }
+//    private fun quickParse2(json: String, map: String = "testConfig/map_medium"): Boolean {
+//        val path = Paths.get("src/systemtest/resources/$map.json") ?: return false
+//
+//        val mapJson = Files.readString(path)
+//
+//        val data = SimulationData()
+//
+//        val mapParser = MapParser(data)
+//        assertTrue(mapParser.parse(mapJson))
+//
+//        val parser = ScenarioParser(data)
+//        return parser.parse(json)
+//    }
 
     @Test
     fun `parse duplicate id`() {
@@ -310,7 +306,8 @@ class ScenarioParserTests {
     fun testCloudValidationFailure() {
         val cloudJson = """
             {
-                "clouds": [{"id": 1, "location": 2, "duration": 5, "amount": 10}, {"id": 1, "location": 3, "duration": 2, "amount": 15}],
+                "clouds": [{"id": 1, "location": 2, "duration": 5, "amount": 10},
+                {"id": 1, "location": 3, "duration": 2, "amount": 15}],
                 "incidents": []
             }
         """.trimIndent()

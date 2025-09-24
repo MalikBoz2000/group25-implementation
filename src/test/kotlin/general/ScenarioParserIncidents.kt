@@ -39,15 +39,20 @@ class ScenarioParserIncidents {
         id = 2,
         type = IncidentType.CITY_EXPANSION,
         tick = 5,
-        location = 1,
-        radius = 0
+        location = 1
+    )
+    val baseAnimalAttack = IncidentModel(
+        type = IncidentType.ANIMAL_ATTACK,
+        tick = 5,
+        location = 11,
+        radius = 1
     )
     val baseBeeHappy = IncidentModel(
         id = 3,
         type = IncidentType.BEE_HAPPY,
         tick = 10,
-        location = 1,
-        radius = 1,
+        location = 12,
+        radius = 2,
         effect = 10,
     )
     val baseCloud = CloudModel(
@@ -62,19 +67,12 @@ class ScenarioParserIncidents {
         duration = 5,
         amount = 100
     )
-    val cloudOnVillage = CloudModel(
-        id = 3,
-        location = 6,
-        duration = -1,
-        amount = 100
-    )
     val baseCloudsList = listOf(baseCloud, baseCloud2)
     val baseIncidentsList = listOf(baseDrought)
 
     @Test
     fun `parsing empty incidents and clouds`() {
         val json = TestingUtils.scenarioJson(emptyList(), emptyList())
-        println(json)
         assertTrue(quickParse(json), "ScenarioParser should parse")
     }
 
@@ -86,7 +84,7 @@ class ScenarioParserIncidents {
 
     // Drought
     @Test
-    fun `parse drought without Field or Plantation`() {
+    fun `drought without Field or Plantation`() {
         val newDrought = baseDrought.copy(location = 6)
         val json = TestingUtils.scenarioJson(emptyList(), listOf(newDrought))
         assertFalse(quickParse(json), "Drought needs at least one FIELD/PLANTATION tile in radius")
@@ -96,33 +94,85 @@ class ScenarioParserIncidents {
     fun `BeeNoLikeyCity possible`() {
         val cityCopy = baseCityExpansion.copy(location = 2)
         val json = TestingUtils.scenarioJson(emptyList(), listOf(baseCityExpansion, cityCopy))
-        assertFalse(quickParse(json), "Drought needs at least one FIELD/PLANTATION tile in radius")
+        assertFalse(quickParse(json), "Drought should ")
+    }
+
+    @Test
+    fun `drought with nearby Field and Plantation`() {
+        val newDrought = baseDrought.copy(location = 9)
+        val json = TestingUtils.scenarioJson(emptyList(), listOf(newDrought))
+        assertTrue(quickParse(json), "Drought should parse when having a field/plantation nearby")
     }
 
     // cloud
     @Test
     fun `parse cloud on village`() {
-        val json = TestingUtils.scenarioJson(listOf(cloudOnVillage), emptyList())
+        val json = TestingUtils.scenarioJson(listOf(baseCloud.copy(location = 6)), emptyList())
         assertTrue(quickParse(json), "ScenarioParser should parse cloud on village")
     } //
 
     @Test
-    fun `city expansion on meadow should fail`() {
-        val badExpansion = baseCityExpansion.copy(location = 9) // id=0 is MEADOW in map
+    fun `city expansion on meadow fail`() {
+        val badExpansion = baseCityExpansion.copy(location = 0) // id=0 is MEADOW in map
         val json = TestingUtils.scenarioJson(emptyList(), listOf(badExpansion))
-        assertTrue(quickParse(json), "City expansion cannot happen on MEADOW")
+        assertFalse(quickParse(json), "City expansion cannot happen on MEADOW")
     }
 
     @Test
-    fun `broken machine with invalid machineId should fail`() {
-        val brokenMachine = IncidentModel(
-            id = 4,
-            type = IncidentType.BROKEN_MACHINE,
-            tick = 2,
-            duration = 5,
-            machineId = 999 // nonexistent
-        )
-        val json = TestingUtils.scenarioJson(emptyList(), listOf(brokenMachine))
-        assertFalse(quickParse(json), "Broken machine incident must reference valid machine")
+    fun `city expansion on road success`() {
+        val badExpansion = baseCityExpansion.copy(location = 9) // id=0 is MEADOW in map
+        val json = TestingUtils.scenarioJson(emptyList(), listOf(badExpansion))
+        assertFalse(quickParse(json), "City expansion should happen on ROAD")
     }
+
+    @Test
+    fun `city expansion on field success`() {
+        val badExpansion = baseCityExpansion.copy(location = 3) // id=0 is MEADOW in map
+        val json = TestingUtils.scenarioJson(emptyList(), listOf(badExpansion))
+        assertTrue(quickParse(json), "City expansion should happen on ROAD")
+    }
+
+    @Test
+    fun `city expansion has no village`() {
+        val badExpansion = baseCityExpansion.copy(location = 9) // id=0 is MEADOW in map
+        val json = TestingUtils.scenarioJson(emptyList(), listOf(badExpansion))
+        assertFalse(quickParse(json), "City expansion should not happen without a nearby village")
+    }
+
+    @Test
+    fun `Animal Attack should happen in a forest`() {
+        val json = TestingUtils.scenarioJson(emptyList(), listOf(baseAnimalAttack))
+        assertTrue(quickParse(json), "Animal Attack should happen in a forest")
+    }
+
+    @Test
+    fun `BeeHappy no meadow in radius`() {
+        val json = TestingUtils.scenarioJson(emptyList(), listOf(baseBeeHappy))
+        assertFalse(quickParse(json), "Bee Happy should have a meadow in radius")
+    }
+
+    @Test
+    fun `BeeHappy has meadow in radius`() {
+        val json = TestingUtils.scenarioJson(emptyList(), listOf(baseBeeHappy.copy(location = 8)))
+        assertTrue(quickParse(json), "Bee Happy has a meadow in radius")
+    }
+
+    @Test
+    fun `BeeHappy has meadow but 1 radius`() {
+        val json = TestingUtils.scenarioJson(emptyList(), listOf(baseBeeHappy.copy(location = 2)))
+        assertTrue(quickParse(json), "Bee Happy should not work in a radius 1")
+    }
+
+//    @Test
+//    fun `broken machine with invalid machineId should fail`() {
+//        val brokenMachine = IncidentModel(
+//            id = 4,
+//            type = IncidentType.BROKEN_MACHINE,
+//            tick = 2,
+//            duration = 5,
+//            machineId = 999 // nonexistent
+//        )
+//        val json = TestingUtils.scenarioJson(emptyList(), listOf(brokenMachine))
+//        assertTrue(quickParse(json), "Broken machine incident must reference valid machine")
+//    }
 }

@@ -28,7 +28,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
     private val incidentsById: MutableMap<Int, Incident> = mutableMapOf()
     private val cloudsLocations: MutableSet<Int> = mutableSetOf()
     private val incidentsByTick: MutableMap<Int, MutableList<Incident>> = mutableMapOf()
-    private val occupiedTiles: MutableSet<Tile> = mutableSetOf()
+    private val occupiedTiles: MutableList<Tile> = mutableListOf()
 
     /**
      * parse method in ScenarioParser
@@ -57,7 +57,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
     private fun parseClouds(clouds: JSONArray): Boolean {
         clouds.forEach { cloud ->
             if (cloud is JSONObject) {
-                val newCloud = validateAndCreateCloud(cloud).getOrElse { return false }
+                val newCloud = validateAndCreateCloud(cloud) ?: return false
                 if (newCloud.id in this.cloudsById.keys) {
                     return false
                 }
@@ -69,35 +69,33 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
         return true
     }
 
-    private fun validateAndCreateCloud(cloud: JSONObject): Result<Cloud> {
+    private fun validateAndCreateCloud(cloud: JSONObject): Cloud? {
         val id = cloud.getInt(JsonKeys.ID)
         val location = cloud.getInt(JsonKeys.LOCATION)
         if (location in this.cloudsLocations) {
-            return Result.failure(ParserException("2 clouds on one tile"))
+            return null
         }
         this.cloudsLocations.add(location)
         val locationTile = data.tilesById[location]
-            ?: return Result.failure(ParserException("cloud location doesn't exist!"))
+            ?: return null
 //        if (locationTile.category == TileCategory.VILLAGE) {
-//            return Result.failure(ParserException("cloud location is village"))
+//            return null
 //        }
         val duration = cloud.getInt(JsonKeys.DURATION)
         val amount = cloud.getInt(JsonKeys.AMOUNT)
-        return Result.success(
-            Cloud(
-                id,
-                locationTile,
-                amount,
-                duration,
-                duration,
-            )
+        return Cloud(
+            id,
+            locationTile,
+            amount,
+            duration,
+            duration,
         )
     }
 
     private fun parseIncidents(incidents: JSONArray): Boolean {
         incidents.forEach { incident ->
             if (incident is JSONObject) {
-                val newIncident = validateAndCreateIncident(incident).getOrElse { return false }
+                val newIncident = validateAndCreateIncident(incident) ?: return false
                 if (newIncident.id() in this.incidentsById.keys) {
                     return false
                 }
@@ -112,9 +110,9 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
         return validateAll()
     }
 
-    private fun validateAndCreateIncident(incident: JSONObject): Result<Incident> {
+    private fun validateAndCreateIncident(incident: JSONObject): Incident? {
         if (!validateKeySet(incident)) {
-            return Result.failure(ParserException("Incident invalid keySet"))
+            return null
         }
         val id = incident.getInt(JsonKeys.ID)
         val type = incident.getString(JsonKeys.TYPE)
@@ -128,12 +126,12 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
         val machine = data.machinesById[machineId]
         val tile = data.tilesById[location]
         if ((type == JsonKeys.BROKEN_MACHINE && machine == null) || tile == null) {
-            return Result.failure(ParserException("Incident property invalid"))
+            return null
         }
         val newIncident = when (type) {
             JsonKeys.BROKEN_MACHINE -> {
-                val f = machine ?: return Result.failure(ParserException("Incident property invalid"))
-                BrokenMachine(id, tick, 0, f.currentLocation, f, duration, IncidentType.BROKEN_MACHINE)
+                val f = machine ?: return null
+                BrokenMachine(id, tick, f.currentLocation, f, duration, IncidentType.BROKEN_MACHINE)
             }
             JsonKeys.DROUGHT -> {
                 Drought(id, tick, tile, radius, data.tilesByCoordinates, IncidentType.DROUGHT)
@@ -142,42 +140,28 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
                 AnimalAttack(id, tick, tile, radius, IncidentType.ANIMAL_ATTACK, data.tilesByCoordinates)
             }
             JsonKeys.BEE_HAPPY -> {
-                BeeHappy(
-                    id,
-                    tick,
-                    tile,
-                    radius,
-                    IncidentType.BEE_HAPPY,
-                    effect.toDouble(),
-                    data.tilesByCoordinates
-                )
+                BeeHappy(id, tick, tile, radius, IncidentType.BEE_HAPPY, effect.toDouble(), data.tilesByCoordinates)
             }
             JsonKeys.CLOUD_CREATION -> {
                 CloudCreation(
-                    id,
-                    tick,
-                    tile,
-                    radius,
-                    IncidentType.CLOUD_CREATION,
-                    data.cloudsById,
-                    data.tilesByCoordinates,
-                    duration, amount
+                    id, tick, tile, radius, IncidentType.CLOUD_CREATION,
+                    data.cloudsById, data.tilesByCoordinates, duration, amount
                 )
             }
             JsonKeys.CITY_EXPANSION -> {
                 createCityExpansion(id, tick, tile)
             }
 
-            else -> { return Result.failure(ParserException("Unknown type")) }
+            else -> { return null }
         }
-        return Result.success(newIncident)
+        return newIncident
     }
-    private fun createCityExpansion(id: Int, tick: Int, tile: Tile): CityExpansion {
+    private fun createCityExpansion(id: Int, tick: Int, tile: Tile): CityExpansion? {
+        if (tile.category != TileCategory.ROAD && tile.category != TileCategory.FIELD) return null
         return CityExpansion(
             id,
             tick,
             tile,
-            0,
             IncidentType.CITY_EXPANSION,
             data.farmsById
         )
@@ -233,10 +217,6 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
 
         incidents.forEach { incident ->
             val center = incident.location()
-
-            val area = center.coordinates.getAdjacents(incident.radius())
-                .mapNotNull { data.tilesByCoordinates[it] } + center
-
             when (incident.incidentType()) {
                 IncidentType.CITY_EXPANSION -> {
                     if (!validateCityExpansion(center)) {
@@ -245,12 +225,16 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
                 }
 
                 IncidentType.CLOUD_CREATION -> {
+                    val area = center.coordinates.getAdjacents((incident as CloudCreation).radius)
+                        .mapNotNull { data.tilesByCoordinates[it] } + center
                     if (!validateCloudCreation(area)) {
                         return false
                     }
                 }
 
                 IncidentType.DROUGHT -> {
+                    val area = center.coordinates.getAdjacents((incident as Drought).radius)
+                        .mapNotNull { data.tilesByCoordinates[it] } + center
                     if (!validateDrought(area)) {
                         return false
                     }
@@ -294,7 +278,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
     private fun noCreationOnSameTile(): Boolean {
         incidentsByTick.values.forEach { incidents ->
             val duplicatedTiles = incidents.filterIsInstance<CloudCreation>()
-                .flatMap { getAreas(it.location(), it.radius()) }
+                .flatMap { getAreas(it.location(), it.radius) }
                 .groupBy { it }
                 .filter { it.value.size > 1 }
                 .keys
@@ -315,7 +299,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
         incidentsById.values.filter { it is AnimalAttack }
             .forEach { incident ->
                 val center = incident.location()
-                val area = getAreas(center, incident.radius())
+                val area = getAreas(center, (incident as AnimalAttack).radius)
                 if (!area.any { it.category == TileCategory.FOREST }) {
                     return false
                 }
@@ -327,7 +311,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
         incidentsById.values.filter { it is BeeHappy }
             .forEach { incident ->
                 val center = incident.location()
-                val area = center.coordinates.getAdjacents(incident.radius())
+                val area = center.coordinates.getAdjacents((incident as BeeHappy).radius)
                     .mapNotNull { data.tilesByCoordinates[it] } + center
                 if (!area.any { it.category == TileCategory.MEADOW }) {
                     return false
