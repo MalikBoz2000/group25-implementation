@@ -97,9 +97,10 @@ class FarmParser(private var data: SimulationData) {
         val plantationIds = farm.optJSONArray("plantations")?.mapNotNull { it as? Int }.orEmpty()
         val machineArray = farm.optJSONArray(MACHINES) ?: JSONArray() // empty
 
-        if (fieldIds.isEmpty() && plantationIds.isEmpty()) {
-            errors.add("Farm must contain at least one field or plantation")
+        if (fieldIds.isEmpty() && plantationIds.isEmpty() && hasShed(farmsteadIds)) {
+            errors.add("Farm must contain at least one field or plantation/ Farmstead empty or no shed")
         }
+
         if (machineArray.isEmpty) {
             errors.add("Farm must own at least one machine")
         } // A Farm must own at least 1 Machine
@@ -125,6 +126,13 @@ class FarmParser(private var data: SimulationData) {
         if (!canPlanBeSowed(machines, sowingPlans)) return null
 
         return Farm(id, name, allFarmTiles, machines, sowingPlans, mutableMapOf())
+    }
+
+    private fun hasShed(tiles: List<Int>): Boolean {
+        return tiles.any { tileId ->
+            val tile = data.tilesById[tileId]
+            tile?.category == TileCategory.FARMSTEAD && tile.shed
+        }
     }
 
     private fun parseMachinesPlans(farm: JSONObject):
