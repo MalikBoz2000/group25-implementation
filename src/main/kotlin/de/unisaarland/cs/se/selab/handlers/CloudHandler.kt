@@ -142,7 +142,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
             val neededRain = tile.maxSoilMoisture - tile.soilMoisture
             min(neededRain, cloud.waterAmount)
         }
-        if (tile.soilMoisture != -1) {
+        if (tile.maxSoilMoisture != -1) {
             cloud.waterAmount -= rainAmount
             tile.soilMoisture += rainAmount
         }
