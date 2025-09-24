@@ -45,7 +45,7 @@ fun main(args: Array<String>) {
 
     Logger.init(outWriter, LogLevel.valueOf(logLevel.uppercase()))
 
-    val mainParser = Parser()
+    val mainParser = Parser(maxTicks)
     val dataResult = mainParser.parse(fileNames)
     val data = dataResult.getOrElse { return }
 
