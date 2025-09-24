@@ -128,6 +128,7 @@ class FarmParser(private var data: SimulationData, private val maxTick: Int) {
         return Farm(id, name, allFarmTiles, machines, sowingPlans, mutableMapOf())
     }
 
+// check if the farm has farmsteads and it has shed
     private fun hasShed(tiles: List<Int>): Boolean {
         return tiles.any { tileId ->
             val tile = data.tilesById[tileId]
