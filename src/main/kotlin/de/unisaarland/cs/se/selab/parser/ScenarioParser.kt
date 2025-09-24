@@ -272,9 +272,9 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
             return false
         }
 
-        if (center.neighbors.values.any { it.category == TileCategory.FOREST }) {
-            return false
-        }
+//        if (center.neighbors.values.any { it.category == TileCategory.FOREST }) {
+//            return false
+//        }
 
         occupiedTiles.add(center)
         return true
