@@ -30,14 +30,12 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
             .forEach { tile ->
                 val plant = tile.plant ?: return@forEach
                 val lastHarvestEstimate = plant.currentHarvestEstimate
-                if (tile.category == TileCategory.PLANTATION && Simulation.getYearTick() == Config.OCT_FN2) {
-                    plant.currentHarvestEstimate = plant.type.initialHarvestEstimate
-                } else {
-                    calculateSunlightDamage(plant, tile)
-                    calculateMoistureDamage(plant, tile)
-                    calculateMissedActionsDamage(plant, tile)
-                    calculateIncidentDamage(plant, tile)
-                }
+
+                calculateSunlightDamage(plant, tile)
+                calculateMoistureDamage(plant, tile)
+                calculateMissedActionsDamage(plant, tile)
+                calculateIncidentDamage(plant, tile)
+
                 if (lastHarvestEstimate != plant.currentHarvestEstimate) {
                     Logger.logHarvestEstimateTileUpdate(
                         tile,
