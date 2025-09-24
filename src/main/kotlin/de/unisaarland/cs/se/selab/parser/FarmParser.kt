@@ -99,7 +99,7 @@ class FarmParser(private var data: SimulationData, private val maxTick: Int) {
 
         // Validate and collect all tiles belonging to the farm
         val allFarmTiles = mutableListOf<Tile>()
-        if (!validateFarmsteadsExist(id, farmsteadIds, allFarmTiles) &&
+        if (!validateFarmsteadsExist(id, farmsteadIds, allFarmTiles) ||
             !validateFieldsExist(id, fieldIds, allFarmTiles)
         ) {
             errors.add("Invalid field tiles")
