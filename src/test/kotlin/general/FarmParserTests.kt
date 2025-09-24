@@ -336,28 +336,37 @@ class FarmParserTests {
 
     @Test
     fun `single sowing plan with fields`() {
-        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(baseSowingPlan)))
+        val json = TestingUtils.farmsJson(baseFarm.copy(fields = listOf(2, 3), sowingPlans = listOf(baseSowingPlan)))
         assertTrue(quickParse(json), "FarmParser should parse a single valid sowing plan with fields successfully")
     }
 
     @Test
     fun `single sowing plan with location and radius`() {
         val spRadius = baseSowingPlan.copy(fields = null, location = 2, radius = 2)
-        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(spRadius)))
+        val json = TestingUtils.farmsJson(baseFarm.copy(fields = listOf(2, 3, 4, 15), sowingPlans = listOf(spRadius)))
         assertTrue(quickParse(json), "FarmParser should parse a valid sowing plan with location and radius")
     }
 
     @Test
     fun `mixed sowing plans`() {
         val spRadius = baseSowingPlan.copy(id = 1, fields = null, location = 2, radius = 2)
-        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(baseSowingPlan, spRadius)))
+        val json = TestingUtils.farmsJson(
+            baseFarm.copy(
+                fields = listOf(2, 3, 4, 15),
+                sowingPlans = listOf(baseSowingPlan, spRadius)
+            )
+        )
         assertTrue(quickParse(json), "FarmParser should parse a valid sowing plan with a mix of both types")
     }
 
     @Test
     fun `duplicated ids sowing plans`() {
-        val spRadius = baseSowingPlan.copy(fields = null, location = 2, radius = 2)
-        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(baseSowingPlan, spRadius)))
+        val json = TestingUtils.farmsJson(
+            baseFarm.copy(
+                fields = listOf(2, 3),
+                sowingPlans = listOf(baseSowingPlan, baseSowingPlan)
+            )
+        )
         assertFalse(quickParse(json), "FarmParser should not parse sowing plans with duplicated ids")
     }
 
@@ -397,12 +406,12 @@ class FarmParserTests {
         assertFalse(quickParse(json), "FarmParser should not parse sowing plans with a negative tick")
     }
 
-//    @Test
-//    fun `no fields but sowing plans`() {
-//        val newSp = baseSowingPlan.copy()
-//        val json = TestingUtils.farmsJson(baseFarm.copy(fields = emptyList(), sowingPlans = listOf(newSp)))
-//        assertFalse(quickParse(json), "FarmParser should not parse sowing plans with a negative tick")
-//    }
+    @Test
+    fun `no fields but sowing plans`() {
+        val newSp = baseSowingPlan.copy()
+        val json = TestingUtils.farmsJson(baseFarm.copy(fields = emptyList(), sowingPlans = listOf(newSp)))
+        assertFalse(quickParse(json), "FarmParser should not parse sowing plans with a negative tick")
+    }
 
     @Test
     fun `has farmstead but shed is false`() {
@@ -424,7 +433,7 @@ class FarmParserTests {
     @Test
     fun `non-field center with sowable neighbors`() {
         val newSp = baseSowingPlan.copy(fields = null, location = 12, radius = 2)
-        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(newSp)))
+        val json = TestingUtils.farmsJson(baseFarm.copy(fields = listOf(2, 3, 4), sowingPlans = listOf(newSp)))
         assertTrue(quickParse(json), "FarmParser should parse plans with a non-field center with sowable neighbors")
     }
 

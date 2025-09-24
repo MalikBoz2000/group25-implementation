@@ -114,7 +114,7 @@ class FarmParser(private var data: SimulationData, private val maxTick: Int) {
 
         val (machines, sowingPlans) = parseMachinesPlans(farm) ?: return null
         if (!validateMachinesLocation(machines, allFarmTiles)) return null
-        if (!canPlanBeSowed(machines, sowingPlans)) return null
+        if (!canPlanBeSowed(machines, sowingPlans, allFarmTiles)) return null
 
         return Farm(id, name, allFarmTiles, machines, sowingPlans, mutableMapOf())
     }
@@ -136,7 +136,8 @@ class FarmParser(private var data: SimulationData, private val maxTick: Int) {
     private fun parseMachinesPlans(farm: JSONObject):
         Pair<MutableList<Machine>, MutableMap<Int, MutableList<SowingPlan>>>? {
         val machines = parseMachines(farm.getJSONArray(JsonKeys.MACHINES)) ?: return null
-        val sowingPlans = parseSowingPlans(farm.getJSONArray(JsonKeys.SOWING_PLANS)) ?: return null
+        val sowingPlans =
+            parseSowingPlans(farm.getJSONArray(JsonKeys.SOWING_PLANS), farm.getInt(JsonKeys.ID)) ?: return null
         return Pair(machines, sowingPlans)
     }
 
@@ -254,11 +255,11 @@ class FarmParser(private var data: SimulationData, private val maxTick: Int) {
         return true
     }
 
-    private fun parseSowingPlans(plans: JSONArray): MutableMap<Int, MutableList<SowingPlan>>? {
+    private fun parseSowingPlans(plans: JSONArray, farmId: Int): MutableMap<Int, MutableList<SowingPlan>>? {
         val plansOfTheFarm: MutableMap<Int, MutableList<SowingPlan>> = mutableMapOf()
         plans.forEach { plan ->
             if (plan is JSONObject) {
-                val newPlan = validateAndCreateSowingPlan(plan) ?: return null
+                val newPlan = validateAndCreateSowingPlan(plan, farmId) ?: return null
                 if (newPlan.id in sowingPlansById.keys) {
                     return null
                 }
@@ -274,7 +275,7 @@ class FarmParser(private var data: SimulationData, private val maxTick: Int) {
         return plansOfTheFarm
     }
 
-    private fun validateAndCreateSowingPlan(plan: JSONObject): SowingPlan? {
+    private fun validateAndCreateSowingPlan(plan: JSONObject, farmId: Int): SowingPlan? {
         val plant = enumValueOf<PlantType>(plan.getString(JsonKeys.PLANT))
         val tick = plan.getInt(JsonKeys.TICK)
         if (tick > maxTick) {
@@ -286,7 +287,7 @@ class FarmParser(private var data: SimulationData, private val maxTick: Int) {
             fieldsIdArray.forEach { fieldsId ->
                 val tile = data.tilesById[fieldsId]
 
-                if (tile == null || tile.category != TileCategory.FIELD) {
+                if (tile == null || tile.category != TileCategory.FIELD || tile.farmId != farmId) {
                     return null
                 }
                 fieldsList.add(tile)
@@ -301,7 +302,7 @@ class FarmParser(private var data: SimulationData, private val maxTick: Int) {
                 tile.coordinates.getAdjacents(radius)
                     .mapNotNull { data.tilesByCoordinates[it] } + tile
                 )
-                .filter { it.category == TileCategory.FIELD }
+                .filter { it.category == TileCategory.FIELD && it.farmId == farmId }
                 .toMutableList()
         }
 
@@ -320,20 +321,56 @@ class FarmParser(private var data: SimulationData, private val maxTick: Int) {
     /**
      * make sure at least one machine can perform the sowingPlan
      */
-    private fun canPlanBeSowed(machines: MutableList<Machine>, plans: MutableMap<Int, MutableList<SowingPlan>>):
+    private fun canPlanBeSowed(
+        machines: MutableList<Machine>,
+        plans: MutableMap<Int, MutableList<SowingPlan>>,
+        tiles: MutableList<Tile>
+    ):
         Boolean {
+        if (plans.isEmpty()) return true
         val plantsCanSow = machines
             .filter { it.possibleActions.contains(ActionType.SOWING) }
             .flatMap { it.possiblePlants }
             .toSet()
+
+        val fieldsOfFarm = tiles.filter { it.category == TileCategory.FIELD }
+        if (fieldsOfFarm.isEmpty()) return false
+
         plans.flatMap { it.value }
             .forEach { plan ->
                 if (plan.plant !in plantsCanSow) {
                     return false
                 }
+                if (!plan.fields.any { it.possiblePlants?.contains(plan.plant) == true }) {
+                    return false
+                }
             }
         return true
     }
+
+//    private fun canPlanBeSowed(
+//        machines: MutableList<Machine>,
+//        plans: MutableMap<Int, MutableList<SowingPlan>>,
+//        tiles: MutableList<Tile>
+//    ): Boolean {
+//        val plantsCanSow = machines
+//            .filter { it.possibleActions.contains(ActionType.SOWING) }
+//            .flatMap { it.possiblePlants }
+//            .toSet()
+//        val fieldsOfFarm = tiles.filter { it.category == TileCategory.FIELD }
+//
+//        plans.flatMap { it.value }
+//            .forEach { plan ->
+//                if (plan.plant !in plantsCanSow || !fieldsOfFarm.containsAll(plan.fields)) {
+//                    return false
+//                }
+//
+//                if (!plan.fields.any { it.possiblePlants?.contains(plan.plant) == true }) {
+//                    return false
+//                }
+//            }
+//        return true
+//    }
 
     /**
      companion objects for Detekt

@@ -9,6 +9,6 @@ data class SowingPlanModel(
     val tick: Int = 0,
     val plant: PlantType?,
     val fields: List<Int>? = emptyList(),
-    val location: Int? = 0,
-    val radius: Int? = 0
+    val location: Int? = null,
+    val radius: Int? = null
 )
