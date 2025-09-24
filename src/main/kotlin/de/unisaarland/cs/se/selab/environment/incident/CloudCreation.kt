@@ -20,14 +20,14 @@ class CloudCreation(
     id: Int,
     tick: Int,
     location: Tile,
-    radius: Int,
+    val radius: Int,
     incidentType: IncidentType,
     private val cloudsById: MutableMap<Int, Cloud>,
     private val tilesByCoordinates: Map<Coordinates, Tile>,
     private val duration: Int,
     private var amount: Int,
 
-) : Incident(id, tick, location, radius, incidentType) {
+) : Incident(id, tick, location, incidentType) {
 
     init {
         require(duration > 0 || duration == -1) {
@@ -44,7 +44,7 @@ class CloudCreation(
      */
     override fun execute() {
         val affectedTile = location().coordinates
-        val affectedNeighbors = affectedTile.getAdjacents(radius()) + affectedTile
+        val affectedNeighbors = affectedTile.getAdjacents(radius) + affectedTile
 
         val coordinateToTiles = affectedNeighbors.mapNotNull { tilesByCoordinates[it] }
 

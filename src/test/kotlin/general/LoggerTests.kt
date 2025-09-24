@@ -79,7 +79,6 @@ class LoggerTests {
         id = 0,
         tick = 5,
         location = tile0,
-        radius = 2,
         machine = machine0,
         duration = 2,
         incidentType = IncidentType.BROKEN_MACHINE

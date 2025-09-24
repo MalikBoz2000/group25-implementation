@@ -12,14 +12,12 @@ import de.unisaarland.cs.se.selab.tile.Tile
  * @property id unique identifier of the incident
  * @property tick the tick at which this incident happens
  * @property location the central tile where this incident starts
- * @property radius the radius around the location that is affected
  * @property incidentType the specific type of the incident ( DROUGHT, BROKEN_MACHINE....)
  */
 abstract class Incident(
     private val id: Int,
     private val tick: Int,
     private val location: Tile, // no location for broken_machine
-    private val radius: Int = 0,
     private val incidentType: IncidentType
 ) {
 
@@ -27,11 +25,6 @@ abstract class Incident(
      * Returns the unique identifier of this incident.
      */
     fun id(): Int = id
-
-    /**
-     * Returns the radius around the location that is affected by this incident.
-     */
-    fun radius(): Int = radius
 
     /** */
     fun location(): Tile = location

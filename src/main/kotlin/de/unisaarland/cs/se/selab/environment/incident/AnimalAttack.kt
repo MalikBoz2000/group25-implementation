@@ -14,19 +14,18 @@ import de.unisaarland.cs.se.selab.tile.Tile
  * animals break out from FOREST tiles within the affected area and attack
  * adjoining FIELD and PLANTATION tiles.
  *
- * @property effect percentage reduction applied
  * @property tilesByCoordinates mapping of coordinates to tiles in the simulation
  */
 class AnimalAttack(
     id: Int,
     tick: Int,
     location: Tile,
-    radius: Int,
+    val radius: Int,
     incidentType: IncidentType,
     // this effect is constant defined in Constants class
 //    val effect: Double,
     private val tilesByCoordinates: Map<Coordinates, Tile>
-) : Incident(id, tick, location, radius, incidentType) {
+) : Incident(id, tick, location, incidentType) {
 
     /**
      * executes the Animal Attack incident.
@@ -37,7 +36,7 @@ class AnimalAttack(
     override fun execute() {
         val affectedTile = location().coordinates
 
-        val affectedNeighbors = affectedTile.getAdjacents(radius()) + affectedTile
+        val affectedNeighbors = affectedTile.getAdjacents(radius) + affectedTile
 
         val coordinateToTile = affectedNeighbors.mapNotNull { tilesByCoordinates[it] }
 

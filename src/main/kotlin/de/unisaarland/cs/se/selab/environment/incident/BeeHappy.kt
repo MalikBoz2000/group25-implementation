@@ -20,11 +20,11 @@ class BeeHappy(
     id: Int,
     tick: Int,
     location: Tile,
-    radius: Int,
+    val radius: Int,
     incidentType: IncidentType,
     private val effect: Double,
     private val tilesByCoordinates: Map<Coordinates, Tile>
-) : Incident(id, tick, location, radius, incidentType) {
+) : Incident(id, tick, location, incidentType) {
 
     /**
      * executes the BeeHappy incident.
@@ -35,7 +35,7 @@ class BeeHappy(
      */
     override fun execute() {
         val affectedTile = location().coordinates
-        val affectedNeighbors = affectedTile.getAdjacents(radius()) + affectedTile
+        val affectedNeighbors = affectedTile.getAdjacents(radius) + affectedTile
 
         val coordinateToTile = affectedNeighbors.mapNotNull { coordinate ->
             tilesByCoordinates[coordinate]

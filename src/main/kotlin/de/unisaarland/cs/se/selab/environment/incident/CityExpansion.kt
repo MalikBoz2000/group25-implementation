@@ -17,11 +17,10 @@ class CityExpansion(
     id: Int,
     tick: Int,
     location: Tile,
-    radius: Int,
     incidentType: IncidentType,
     private val farmById: MutableMap<Int, Farm>
 
-) : Incident(id, tick, location, radius, incidentType) {
+) : Incident(id, tick, location, incidentType) {
 
     /**
      * executes the CityExpansion incident.

@@ -15,13 +15,12 @@ import de.unisaarland.cs.se.selab.tile.Tile
 class BrokenMachine(
     id: Int,
     tick: Int,
-    radius: Int,
     location: Tile,
     var machine: Machine,
     val duration: Int,
     incidentType: IncidentType
 
-) : Incident(id, tick, location, radius, incidentType) {
+) : Incident(id, tick, location, incidentType) {
 
     /**
      * executes the BrokenMachine incident.
