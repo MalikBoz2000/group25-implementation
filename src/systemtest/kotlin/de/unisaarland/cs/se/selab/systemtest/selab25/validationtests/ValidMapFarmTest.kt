@@ -20,7 +20,13 @@ class ValidMapFarmTest : ExampleSystemTestExtension() {
 
     override suspend fun run() {
         assertNextLine(
+            "[INFO] Initialization Info: small_map_edited.json successfully parsed and validated."
+        )
+        assertNextLine(
             "[INFO] Initialization Info: valid_2Farms_ownTiles.json successfully parsed and validated."
+        )
+        assertNextLine(
+            "[INFO] Initialization Info: scenario.json successfully parsed and validated."
         )
     }
 }
