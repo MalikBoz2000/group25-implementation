@@ -32,6 +32,7 @@ class Simulation(
     val harvestHandler: HarvestHandler = HarvestHandler(data.tilesById)
 
     init {
+        Companion.simulationTick = 0
         Companion.startYearTick = startYearTick
     }
 
