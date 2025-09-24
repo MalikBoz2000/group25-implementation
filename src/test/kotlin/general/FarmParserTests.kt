@@ -159,11 +159,11 @@ class FarmParserTests {
         assertFalse(quickParse(json), "FarmParser should not parse a farm with negative tile ids")
     }
 
-//    @Test
-//    fun `non-existent tile ids`() {
-//        val json = TestingUtils.farmsJson(baseFarm.copy(fields = listOf(29424)))
-//        assertFalse(quickParse(json), "FarmParser should not parse a farm with non-existent tile ids")
-//    }
+    @Test
+    fun `non-existent tile ids`() {
+        val json = TestingUtils.farmsJson(baseFarm.copy(fields = listOf(29424)))
+        assertFalse(quickParse(json), "FarmParser should not parse a farm with non-existent tile ids")
+    }
 
     @Test
     fun `no farmstead`() {
