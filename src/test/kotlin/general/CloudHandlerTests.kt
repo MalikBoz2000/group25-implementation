@@ -196,4 +196,122 @@ class CloudHandlerTests {
         assertEquals(tiles[10], cloud.location)
         assertEquals(10, cloud.moveCount)
     }
+
+    // Rain conditional testing
+    @Test
+    fun `rain the whole water amount in cloud`() {
+        val tile23 =
+            createTestTile(
+                id = 23,
+                TileCategory.FOREST,
+                Coordinates(10, 4),
+                maxSoilMoisture = -1,
+                soilMoisture = 0,
+                airflow = Direction.W
+            )
+        val tile22 = createTestTile(
+            id = 22,
+            TileCategory.FOREST,
+            Coordinates(8, 4),
+            maxSoilMoisture = -1,
+            soilMoisture = 0,
+            airflow = Direction.W
+        )
+        tile23.neighbors[Direction.W] = tile22
+
+        val cloud = Cloud(3, tile23, 7000, 0, -1)
+        cloudsById[3] = cloud
+        assertTrue(cloudsById.containsKey(cloud.id))
+
+        cloudHandler.updateClouds()
+        assertTrue(tile23.soilMoisture == 0)
+        assertTrue(!cloudsById.containsKey(cloud.id))
+    }
+
+    @Test
+    fun `rain possible on tile with soilMoisture lt maxSoilMoisture`() {
+        val tile23 =
+            createTestTile(
+                id = 23,
+                TileCategory.FIELD,
+                Coordinates(10, 4),
+                maxSoilMoisture = 2000,
+                soilMoisture = 0,
+                airflow = Direction.W
+            )
+        val tile22 =
+            createTestTile(
+                id = 22,
+                TileCategory.FIELD,
+                Coordinates(8, 4),
+                maxSoilMoisture = 2000,
+                soilMoisture = 0,
+                airflow = Direction.W
+            )
+        tile23.neighbors[Direction.W] = tile22
+
+        val cloud = Cloud(3, tile23, 7000, 0, -1)
+        cloudsById[3] = cloud
+        assertTrue(cloudsById.containsKey(cloud.id))
+
+        cloudHandler.updateClouds()
+        assertTrue(tile23.soilMoisture == 2000)
+        assertTrue(cloudsById.containsKey(cloud.id))
+
+        cloudHandler.updateClouds()
+        assertTrue(tile22.soilMoisture == 2000)
+        assertTrue(cloud.waterAmount == 3000)
+    }
+
+    @Test
+    fun `Rain`() {
+        val tile23 =
+            createTestTile(
+                id = 23,
+                TileCategory.FIELD,
+                Coordinates(10, 4),
+                maxSoilMoisture = 2000,
+                soilMoisture = 0,
+                airflow = Direction.W
+            )
+        val cloud = Cloud(3, tile23, 4999, 0, -1)
+        cloudsById[3] = cloud
+        cloudHandler.updateClouds()
+        assertTrue(tile23.soilMoisture == 0)
+    }
+
+    @Test
+    fun `multiple clouds should interact with sun and rain correctly in one tick`() {
+        // Arrange: Set up two independent paths, A->B and C->D.
+        // Path 1: Cloud 1 will move from A to B and rain.
+        val tileB = createTestTile(id = 2, coordinates = Coordinates(0, 0), airflow = null, soilMoisture = 500)
+        val tileA = createTestTile(id = 1, coordinates = Coordinates(0, 2), airflow = Direction.N)
+        tileA.neighbors[Direction.N] = tileB
+
+        // Path 2: Cloud 2 will move from C to D and will not rain.
+        val tileD = createTestTile(id = 4, coordinates = Coordinates(4, 6), airflow = null)
+        val tileC = createTestTile(id = 3, coordinates = Coordinates(4, 8), airflow = Direction.N)
+        tileC.neighbors[Direction.N] = tileD
+
+        // Cloud 1 is heavy enough to rain.
+        val cloud1 = Cloud(id = 1, location = tileA, waterAmount = 6000, duration = 0, maxDuration = -1)
+        // Cloud 2 is too light to rain.
+        val cloud2 = Cloud(id = 2, location = tileC, waterAmount = 4000, duration = 0, maxDuration = -1)
+
+        cloudsById[1] = cloud1
+        cloudsById[2] = cloud2
+
+        // Act
+        cloudHandler.updateClouds()
+        assertEquals(tileB, cloud1.location, "Cloud 1 should be on Tile B.")
+        assertEquals(4500, cloud1.waterAmount, "Cloud 1 should rain 1500L.")
+        assertEquals(tileD, cloud2.location, "Cloud 2 should be on Tile D.")
+        assertEquals(4000, cloud2.waterAmount, "Cloud 1 should rain 1500L.")
+
+        assertEquals(97, tileA.sunlight, "Traversed Tile A should lose 3 sunlight.")
+        assertEquals(50, tileB.sunlight, "Final position Tile B should lose 50 sunlight.")
+        assertEquals(97, tileC.sunlight, "Traversed Tile C should lose 3 sunlight.")
+        assertEquals(50, tileD.sunlight, "Final position Tile D should lose 50 sunlight.")
+        // Assert: Group all assertions to verify the complex final state
+    }
 }
