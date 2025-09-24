@@ -23,7 +23,7 @@ import org.json.JSONObject
 /**
  *  Parser for scenario file
  */
-class ScenarioParser(private val data: SimulationData = SimulationData()) {
+class ScenarioParser(private val data: SimulationData = SimulationData(), private val maxTick: Int) {
     private val cloudsById: MutableMap<Int, Cloud> = mutableMapOf()
     private val incidentsById: MutableMap<Int, Incident> = mutableMapOf()
     private val cloudsLocations: MutableSet<Int> = mutableSetOf()
@@ -119,55 +119,58 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
         val id = incident.getInt(JsonKeys.ID)
         val type = incident.getString(JsonKeys.TYPE)
         val tick = incident.getInt(JsonKeys.TICK)
-        val location = incident.optInt(JsonKeys.LOCATION)
+        val location = incident.optInt(JsonKeys.LOCATION, -1)
         val radius = incident.optInt(JsonKeys.RADIUS)
         val duration = incident.optInt(JsonKeys.DURATION)
         val effect = incident.optInt(JsonKeys.EFFECT)
         val machineId = incident.optInt(JsonKeys.MACHINE_ID)
         val amount = incident.optInt(JsonKeys.AMOUNT)
-        val newIncident = if (type == JsonKeys.BROKEN_MACHINE) {
-            val machine = data.machinesById[machineId]
-                ?: return Result.failure(ParserException("machine doesn't exist"))
-            BrokenMachine(id, tick, 0, machine.currentLocation, machine, duration, IncidentType.BROKEN_MACHINE)
-        } else {
-            val tile = data.tilesById[location]
-                ?: return Result.failure(ParserException("tile doesn't exist!"))
-            when (type) {
-                JsonKeys.DROUGHT -> {
-                    Drought(id, tick, tile, radius, data.tilesByCoordinates, IncidentType.DROUGHT)
-                }
-                JsonKeys.ANIMAL_ATTACK -> {
-                    AnimalAttack(id, tick, tile, radius, IncidentType.ANIMAL_ATTACK, data.tilesByCoordinates)
-                }
-                JsonKeys.BEE_HAPPY -> {
-                    BeeHappy(
-                        id,
-                        tick,
-                        tile,
-                        radius,
-                        IncidentType.BEE_HAPPY,
-                        effect.toDouble(),
-                        data.tilesByCoordinates
-                    )
-                }
-                JsonKeys.CLOUD_CREATION -> {
-                    CloudCreation(
-                        id,
-                        tick,
-                        tile,
-                        radius,
-                        IncidentType.CLOUD_CREATION,
-                        data.cloudsById,
-                        data.tilesByCoordinates,
-                        duration,
-                        amount
-                    )
-                }
-                JsonKeys.CITY_EXPANSION -> {
-                    createCityExpansion(id, tick, tile)
-                }
-                else -> { return Result.failure(ParserException("no such incident type")) }
+
+        val machine = data.machinesById[machineId]
+        val tile = data.tilesById[location]
+        if (tile == null || machine == null || tick > maxTick) {
+            return Result.failure(ParserException("Incident property invalid"))
+        }
+
+        val newIncident = when (type) {
+            JsonKeys.BROKEN_MACHINE -> {
+                BrokenMachine(id, tick, 0, machine.currentLocation, machine, duration, IncidentType.BROKEN_MACHINE)
             }
+            JsonKeys.DROUGHT -> {
+                Drought(id, tick, tile, radius, data.tilesByCoordinates, IncidentType.DROUGHT)
+            }
+            JsonKeys.ANIMAL_ATTACK -> {
+                AnimalAttack(id, tick, tile, radius, IncidentType.ANIMAL_ATTACK, data.tilesByCoordinates)
+            }
+            JsonKeys.BEE_HAPPY -> {
+                BeeHappy(
+                    id,
+                    tick,
+                    tile,
+                    radius,
+                    IncidentType.BEE_HAPPY,
+                    effect.toDouble(),
+                    data.tilesByCoordinates
+                )
+            }
+            JsonKeys.CLOUD_CREATION -> {
+                CloudCreation(
+                    id,
+                    tick,
+                    tile,
+                    radius,
+                    IncidentType.CLOUD_CREATION,
+                    data.cloudsById,
+                    data.tilesByCoordinates,
+                    duration,
+                    amount
+                )
+            }
+            JsonKeys.CITY_EXPANSION -> {
+                createCityExpansion(id, tick, tile)
+            }
+
+            else -> { return Result.failure(ParserException("Unknown type")) }
         }
         return Result.success(newIncident)
     }
@@ -272,9 +275,9 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
             return false
         }
 
-        if (center.neighbors.values.any { it.category == TileCategory.FOREST }) {
-            return false
-        }
+//        if (center.neighbors.values.any { it.category == TileCategory.FOREST }) {
+//            return false
+//        }
 
         occupiedTiles.add(center)
         return true

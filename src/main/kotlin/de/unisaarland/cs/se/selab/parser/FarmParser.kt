@@ -17,7 +17,7 @@ import org.json.JSONObject
 /**
 Responsible for Parsing and Validating the Farms
  */
-class FarmParser(private var data: SimulationData) {
+class FarmParser(private var data: SimulationData, private val maxTick: Int) {
     private val farmNames: MutableSet<String> = mutableSetOf()
     private val farmIds: MutableSet<Int> = mutableSetOf()
     private val tilesAlreadyAppeared: MutableSet<Int> = mutableSetOf()
@@ -278,13 +278,17 @@ class FarmParser(private var data: SimulationData) {
 
     private fun validateAndCreateSowingPlan(plan: JSONObject): SowingPlan? {
         val plant = enumValueOf<PlantType>(plan.getString(JsonKeys.PLANT))
+        val tick = plan.getInt(JsonKeys.TICK)
+        if (tick > maxTick) {
+            return null
+        }
         val fields = if (plan.has(JsonKeys.FIELDS)) {
             val fieldsIdArray = plan.getJSONArray(JsonKeys.FIELDS)
             val fieldsList = mutableListOf<Tile>()
             fieldsIdArray.forEach { fieldsId ->
                 val tile = data.tilesById[fieldsId]
-                    ?: return null
-                if (tile.category != TileCategory.FIELD) {
+
+                if (tile == null || tile.category != TileCategory.FIELD) {
                     return null
                 }
                 fieldsList.add(tile)
@@ -309,7 +313,7 @@ class FarmParser(private var data: SimulationData) {
 
         return SowingPlan(
             plan.getInt(JsonKeys.ID),
-            plan.getInt(JsonKeys.TICK),
+            tick,
             plant,
             fields
         )

@@ -76,6 +76,17 @@ enum class PlantType(
             mowing = listOf(Config.JUN_FN1, Config.SEP_FN1)
         ),
     ),
+    GRAPE(
+        requiredMoisture = Config.GRAPE_REQUIRED_MOISTURE,
+        optimalSunlight = Config.GRAPE_OPTIMAL_SUNLIGHT,
+        initialHarvestEstimate = Config.GRAPE_INITIAL_HARVEST,
+        periods = Periods(
+            harvest = listOf(Config.SEP_FN1),
+            blooming = (Config.JUN_FN2..Config.JUL_FN1).toList(),
+            cutting = listOf(Config.JUL_FN2, Config.AUG_FN1, Config.AUG_FN2),
+            mowing = listOf(Config.APR_FN1, Config.JUL_FN1)
+        ),
+    ),
     ALMOND(
         requiredMoisture = Config.ALMOND_REQUIRED_MOISTURE,
         optimalSunlight = Config.ALMOND_OPTIMAL_SUNLIGHT,
@@ -98,18 +109,6 @@ enum class PlantType(
             cutting = (Config.NOV_FN1..Config.FEB_FN2).toList(),
             mowing = listOf(Config.JUN_FN1)
         ),
-    ),
-    GRAPE(
-        requiredMoisture = Config.GRAPE_REQUIRED_MOISTURE,
-        optimalSunlight = Config.GRAPE_OPTIMAL_SUNLIGHT,
-        initialHarvestEstimate = Config.GRAPE_INITIAL_HARVEST,
-        periods = Periods(
-            harvest = listOf(Config.SEP_FN1),
-            blooming = (Config.JUN_FN2..Config.JUL_FN1).toList(),
-            cutting = listOf(Config.JUL_FN2, Config.AUG_FN1, Config.AUG_FN2),
-            mowing = listOf(Config.APR_FN1, Config.JUL_FN1)
-        ),
-
     );
 
     /**
@@ -120,7 +119,6 @@ enum class PlantType(
      * @property mowing List of fortnights (Ticks) when the plant can be mowed.
      * @property cutting List of fortnights (Ticks) when the plant can be cut.
      * @property sowing List of fortnights (Ticks) when the plant can be sown.
-     * @property weeding List of fortnights (Ticks) when the plant can be weeded.
      */
     data class Periods(
         val harvest: List<Int> = emptyList(),

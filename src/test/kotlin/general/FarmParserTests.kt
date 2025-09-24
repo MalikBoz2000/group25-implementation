@@ -1,10 +1,15 @@
 package general
 
+import de.unisaarland.cs.se.selab.enums.ActionType
+import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.parser.FarmParser
 import de.unisaarland.cs.se.selab.parser.MapParser
 import de.unisaarland.cs.se.selab.parser.SimulationData
-import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
+import utils.TestingUtils
+import utils.model.FarmModel
+import utils.model.MachineModel
+import utils.model.SowingPlanModel
 import java.nio.file.Files
 import java.nio.file.Paths
 import kotlin.test.assertFalse
@@ -17,8 +22,9 @@ import kotlin.test.assertTrue
  * Each test checks for specific scenarios, including valid and invalid configurations.
  */
 class FarmParserTests {
-    private fun quickParse(json: String, map: String = "map_medium"): Boolean {
-        val path = Paths.get("src/systemtest/resources/testConfig/$map.json") ?: return false
+
+    private fun quickParse(json: String, map: String = "testConfig/map_medium", tick: Int = 10): Boolean {
+        val path = Paths.get("src/systemtest/resources/$map.json") ?: return false
 
         val mapJson = Files.readString(path)
 
@@ -27,1434 +33,394 @@ class FarmParserTests {
         val mapParser = MapParser(simulationData)
         assertTrue(mapParser.parse(mapJson))
 
-        val parser = FarmParser(simulationData)
+        val parser = FarmParser(simulationData, tick)
         return parser.parse(json)
     }
 
-    @Nested
-    inner class FarmFocusedTests {
-        @Test
-        fun `valid single farm`() {
-            val json = """
-            {
-              "farms": [
-                {
-                  "id": 0,
-                  "name": "Very Cool Farm",
-                  "farmsteads": [6],
-                  "fields": [2],
-                  "plantations": [5],
-                  "machines": [
-                    {
-                      "id": 0,
-                      "name": "Tractor",
-                      "actions": ["SOWING", "IRRIGATING"],
-                      "plants": ["PUMPKIN", "WHEAT"],
-                      "duration": 4,
-                      "location": 6
-                    }
-                  ],
-                  "sowingPlans": []
-                }
-              ]
-            }
-            """.trimIndent()
-            assertTrue(quickParse(json), "FarmParser should parse a single valid farm successfully")
-        }
+    val baseMachine = MachineModel(
+        name = "Tractor",
+        actions = listOf(ActionType.SOWING, ActionType.IRRIGATING),
+        plants = listOf(
+            PlantType.PUMPKIN,
+            PlantType.WHEAT
+        ),
+        location = 6
+    )
 
-        @Test
-        fun `empty farm array`() {
-            val json = """
-            { "farms": [] }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse with empty farms array")
-        }
+    val baseSowingPlan = SowingPlanModel(
+        tick = 5,
+        plant = PlantType.PUMPKIN,
+        fields = listOf(2, 3)
+    )
 
-        @Test
-        fun `missing farms array`() {
-            val json = "{}"
-            assertFalse(quickParse(json), "FarmParser should not parse without farms array")
-        }
+    val baseFarm = FarmModel(
+        id = 0,
+        name = "Very Cool Farm",
+        farmsteads = listOf(6),
+        fields = listOf(2),
+        plantations = listOf(5),
+        machines = listOf(baseMachine)
+    )
 
-        @Test
-        fun `multiple farms in array`() {
-            val json = """
-            {
-              "farms": [
-                {
-                  "id": 0,
-                  "name": "Very Cool Farm",
-                  "farmsteads": [6],
-                  "fields": [2],
-                  "plantations": [5],
-                  "machines": [
-                    {
-                      "id": 0,
-                      "name": "Tractor",
-                      "actions": ["SOWING", "IRRIGATING"],
-                      "plants": ["PUMPKIN", "WHEAT"],
-                      "duration": 4,
-                      "location": 6
-                    }
-                  ],
-                  "sowingPlans": []
-                },
-                {
-                  "id": 1,
-                  "name": "Even Cooler Farm",
-                  "farmsteads": [37],
-                  "fields": [26],
-                  "plantations": [18],
-                  "machines": [
-                    {
-                      "id": 10,
-                      "name": "Tractor Pro",
-                      "actions": ["SOWING", "IRRIGATING"],
-                      "plants": ["PUMPKIN", "WHEAT"],
-                      "duration": 3,
-                      "location": 37
-                    }
-                  ],
-                  "sowingPlans": []
-                }
-              ]
-            }
-            """.trimIndent()
-            assertTrue(quickParse(json), "FarmParser should parse multiple farms successfully")
-        }
-
-        @Test
-        fun `missing name single farm`() {
-            val json = """
-            {
-              "farms": [
-                {
-                  "id": 0,
-                  "farmsteads": [6],
-                  "fields": [2],
-                  "plantations": [5],
-                  "machines": [
-                    {
-                      "id": 0,
-                      "name": "Tractor",
-                      "actions": ["SOWING", "IRRIGATING"],
-                      "plants": ["PUMPKIN", "WHEAT"],
-                      "duration": 4,
-                      "location": 6
-                    }
-                  ],
-                  "sowingPlans": []
-                }
-              ]
-            }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse a farm without name")
-        }
-
-        @Test
-        fun `incorrect data type farm id`() {
-            val json = """
-            {
-              "farms": [
-                {
-                  "id": "one",
-                  "farmsteads": [6],
-                  "fields": [2],
-                  "plantations": [5],
-                  "machines": [
-                    {
-                      "id": 0,
-                      "name": "Tractor",
-                      "actions": ["SOWING", "IRRIGATING"],
-                      "plants": ["PUMPKIN", "WHEAT"],
-                      "duration": 4,
-                      "location": 6
-                    }
-                  ],
-                  "sowingPlans": []
-                }
-              ]
-            }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse a farm with an incorrect data type")
-        }
-
-        @Test
-        fun `negative farm id`() {
-            val json = """
-            {
-              "farms": [
-                {
-                  "id": -69,
-                  "name": "Very Cool Farm",
-                  "farmsteads": [6],
-                  "fields": [2],
-                  "plantations": [5],
-                  "machines": [
-                    {
-                      "id": 0,
-                      "name": "Tractor",
-                      "actions": ["SOWING", "IRRIGATING"],
-                      "plants": ["PUMPKIN", "WHEAT"],
-                      "duration": 4,
-                      "location": 6
-                    }
-                  ],
-                  "sowingPlans": []
-                }
-              ]
-            }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse a farm with a negative id")
-        }
-
-        @Test
-        fun `negative tile ids`() {
-            val json = """
-            {
-              "farms": [
-                {
-                  "id": 0,
-                  "name": "Very Cool Farm",
-                  "farmsteads": [6],
-                  "fields": [-2],
-                  "plantations": [5],
-                  "machines": [
-                    {
-                      "id": 0,
-                      "name": "Tractor",
-                      "actions": ["SOWING", "IRRIGATING"],
-                      "plants": ["PUMPKIN", "WHEAT"],
-                      "duration": 4,
-                      "location": 6
-                    }
-                  ],
-                  "sowingPlans": []
-                }
-              ]
-            }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse a farm with negative tile ids")
-        }
-
-        @Test
-        fun `non-existent tile ids`() {
-            val json = """
-            {
-              "farms": [
-                {
-                  "id": 0,
-                  "name": "Very Cool Farm",
-                  "farmsteads": [6],
-                  "fields": [29424],
-                  "plantations": [5],
-                  "machines": [
-                    {
-                      "id": 0,
-                      "name": "Tractor",
-                      "actions": ["SOWING", "IRRIGATING"],
-                      "plants": ["PUMPKIN", "WHEAT"],
-                      "duration": 4,
-                      "location": 6
-                    }
-                  ],
-                  "sowingPlans": []
-                }
-              ]
-            }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse a farm with non-existent tile ids")
-        }
-
-        @Test
-        fun `no farmstead`() {
-            val json = """
-            {
-              "farms": [
-                {
-                  "id": 0,
-                  "name": "Very Cool Farm",
-                  "farmsteads": [],
-                  "fields": [2],
-                  "plantations": [5],
-                  "machines": [
-                    {
-                      "id": 0,
-                      "name": "Tractor",
-                      "actions": ["SOWING", "IRRIGATING"],
-                      "plants": ["PUMPKIN", "WHEAT"],
-                      "duration": 4,
-                      "location": 6
-                    }
-                  ],
-                  "sowingPlans": []
-                }
-              ]
-            }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse a farm without a farmstead")
-        }
-
-        @Test
-        fun `no fields or plantations`() {
-            val json = """
-            {
-              "farms": [
-                {
-                  "id": 0,
-                  "name": "Very Cool Farm",
-                  "farmsteads": [6],
-                  "fields": [],
-                  "plantations": [],
-                  "machines": [
-                    {
-                      "id": 0,
-                      "name": "Tractor",
-                      "actions": ["SOWING", "IRRIGATING"],
-                      "plants": ["PUMPKIN", "WHEAT"],
-                      "duration": 4,
-                      "location": 6
-                    }
-                  ],
-                  "sowingPlans": []
-                }
-              ]
-            }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse a farm without atleast one field or plantation")
-        }
-
-        @Test
-        fun `only a field present`() {
-            val json = """
-            {
-              "farms": [
-                {
-                  "id": 0,
-                  "name": "Very Cool Farm",
-                  "farmsteads": [6],
-                  "fields": [2],
-                  "plantations": [],
-                  "machines": [
-                    {
-                      "id": 0,
-                      "name": "Tractor",
-                      "actions": ["SOWING", "IRRIGATING"],
-                      "plants": ["PUMPKIN", "WHEAT"],
-                      "duration": 4,
-                      "location": 6
-                    }
-                  ],
-                  "sowingPlans": []
-                }
-              ]
-            }
-            """.trimIndent()
-            assertTrue(quickParse(json), "FarmParser should parse a farm with only a field present")
-        }
-
-        @Test
-        fun `only a plantation present`() {
-            val json = """
-            {
-              "farms": [
-                {
-                  "id": 0,
-                  "name": "Very Cool Farm",
-                  "farmsteads": [6],
-                  "fields": [],
-                  "plantations": [5],
-                  "machines": [
-                    {
-                      "id": 0,
-                      "name": "Tractor",
-                      "actions": ["SOWING", "IRRIGATING"],
-                      "plants": ["PUMPKIN", "WHEAT"],
-                      "duration": 4,
-                      "location": 6
-                    }
-                  ],
-                  "sowingPlans": []
-                }
-              ]
-            }
-            """.trimIndent()
-            assertTrue(quickParse(json), "FarmParser should parse a farm with only a plantation present")
-        }
-
-        @Test
-        fun `no duplicated farm ids`() {
-            val json = """
-            {
-              "farms": [
-                {
-                  "id": 0,
-                  "name": "Very Cool Farm",
-                  "farmsteads": [6],
-                  "fields": [],
-                  "plantations": [5],
-                  "machines": [
-                    {
-                      "id": 0,
-                      "name": "Tractor",
-                      "actions": ["SOWING", "IRRIGATING"],
-                      "plants": ["PUMPKIN", "WHEAT"],
-                      "duration": 4,
-                      "location": 6
-                    }
-                  ],
-                  "sowingPlans": []
-                },
-                {
-                  "id": 0,
-                  "name": "Very Cool Farm",
-                  "farmsteads": [6],
-                  "fields": [],
-                  "plantations": [5],
-                  "machines": [
-                    {
-                      "id": 0,
-                      "name": "Tractor",
-                      "actions": ["SOWING", "IRRIGATING"],
-                      "plants": ["PUMPKIN", "WHEAT"],
-                      "duration": 4,
-                      "location": 6
-                    }
-                  ],
-                  "sowingPlans": []
-                }
-              ]
-            }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse farms with duplicated ids")
-        }
-
-        @Test
-        fun `no duplicated farm names`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 4,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": []
-            },
-            {
-              "id": 1,
-              "name": "Very Cool Farm",
-              "farmsteads": [37],
-              "fields": [26],
-              "plantations": [18],
-              "machines": [
-                {
-                  "id": 10,
-                  "name": "Tractor Pro",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 3,
-                  "location": 37
-                }
-              ],
-              "sowingPlans": []
-            }
-          ]
-        }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse farms with duplicated names")
-        }
-
-        @Test
-        fun `empty farm name`() {
-            val json = """
-            {
-              "farms": [
-                {
-                  "id": 0,
-                  "name": "",
-                  "farmsteads": [6],
-                  "fields": [],
-                  "plantations": [5],
-                  "machines": [
-                    {
-                      "id": 0,
-                      "name": "Tractor",
-                      "actions": ["SOWING", "IRRIGATING"],
-                      "plants": ["PUMPKIN", "WHEAT"],
-                      "duration": 4,
-                      "location": 6
-                    }
-                  ],
-                  "sowingPlans": []
-                }
-              ]
-            }
-            """.trimIndent()
-            assertTrue(quickParse(json), "FarmParser should parse a farm with an empty name")
-        }
-
-        @Test
-        fun `null farm name`() {
-            val json = """
-            {
-              "farms": [
-                {
-                  "id": 0,
-                  "name": null,
-                  "farmsteads": [6],
-                  "fields": [],
-                  "plantations": [5],
-                  "machines": [
-                    {
-                      "id": 0,
-                      "name": "Tractor",
-                      "actions": ["SOWING", "IRRIGATING"],
-                      "plants": ["PUMPKIN", "WHEAT"],
-                      "duration": 4,
-                      "location": 6
-                    }
-                  ],
-                  "sowingPlans": []
-                }
-              ]
-            }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse a farm with an empty name")
-        }
-
-        @Test
-        fun `no ownership in a tile`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [37],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 4,
-                  "location": 37
-                }
-              ],
-              "sowingPlans": []
-            }
-          ]
-        }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse a farm with a tile that it does not own")
-        }
+    @Test
+    fun `no duplicated farm ids`() {
+        val json = TestingUtils.farmsJson(baseFarm, baseFarm)
+        assertFalse(quickParse(json), "FarmParser should not parse farms with duplicated ids")
     }
 
-    @Nested
-    inner class MachineFocusedTests {
-        @Test
-        fun `no machines`() {
-            val json = """
-            {
-              "farms": [
-                {
-                  "id": 0,
-                  "farmsteads": [6],
-                  "fields": [2],
-                  "plantations": [5],
-                  "machines": [],
-                  "sowingPlans": []
-                }
-              ]
-            }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse a farm without machines")
-        }
-
-        @Test
-        fun `multiple machines`() {
-            val json = """
-            {
-              "farms": [
-                {
-                  "id": 0,
-                  "farmsteads": [6],
-                  "fields": [2],
-                  "plantations": [5],
-                  "machines": [
-                    {
-                      "id": 0,
-                      "name": "Tractor",
-                      "actions": ["SOWING", "IRRIGATING"],
-                      "plants": ["PUMPKIN", "WHEAT"],
-                      "duration": 4,
-                      "location": 6
-                    },
-                    {
-                      "id": 1,
-                      "name": "Tractor Pro",
-                      "actions": ["SOWING", "HARVEST", "IRRIGATING"],
-                      "plants": ["POTATO", "WHEAT"],
-                      "duration": 3,
-                      "location": 6
-                    }
-                  ],
-                  "sowingPlans": []
-                }
-              ]
-            }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse a farm without machines")
-        }
-
-        @Test
-        fun `no duplicated machines names`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 4,
-                  "location": 6
-                },
-                {
-                  "id": 10,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 3,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": []
-            }
-          ]
-        }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse machines with duplicated names")
-        }
-
-        @Test
-        fun `no duplicated machines ids`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 4,
-                  "location": 6
-                },
-                {
-                  "id": 0,
-                  "name": "Tractor Pro",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 3,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": []
-            }
-          ]
-        }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse machines with duplicated ids")
-        }
-
-        @Test
-        fun `non-existent ActionTypes in machines`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "SOMETHING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 4,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": []
-            }
-          ]
-        }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse machines with invalid ActionTypes")
-        }
-
-        @Test
-        fun `non-existent PlantTypes in machines`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "ORANGE", "WHEAT"],
-                  "duration": 4,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": []
-            }
-          ]
-        }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse machines with invalid PlantTypes")
-        }
-
-        @Test
-        fun `negative id in machine`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": -1,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 4,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": []
-            }
-          ]
-        }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse machines with a negative id")
-        }
-
-        @Test
-        fun `empty name in machine`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 4,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": []
-            }
-          ]
-        }
-            """.trimIndent()
-            assertTrue(quickParse(json), "FarmParser should not parse machines with an empty name")
-        }
-
-        @Test
-        fun `null name in machine`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": null,
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 4,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": []
-            }
-          ]
-        }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse machines with a null name")
-        }
-
-        @Test
-        fun `single action in machine`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 4,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": []
-            }
-          ]
-        }
-            """.trimIndent()
-            assertTrue(quickParse(json), "FarmParser should parse machines with a single action")
-        }
-
-        @Test
-        fun `no actions in machine`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": [],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 4,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": []
-            }
-          ]
-        }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse machines without actions")
-        }
-
-        @Test
-        fun `no plants in machine`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": [],
-                  "duration": 4,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": []
-            }
-          ]
-        }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse machines without plants")
-        }
-
-        @Test
-        fun `negative duration in machine`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": -1,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": []
-            }
-          ]
-        }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse machines with a negative duration")
-        }
-
-        @Test
-        fun `zero duration in machine`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 0,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": []
-            }
-          ]
-        }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse machines with a duration of zero")
-        }
-
-        @Test
-        fun `over threshold duration in machine`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 15,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": []
-            }
-          ]
-        }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse machines with a duration over 14")
-        }
-
-        @Test
-        fun `max duration in machine`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 14,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": []
-            }
-          ]
-        }
-            """.trimIndent()
-            assertTrue(quickParse(json), "FarmParser should parse machines with a maximum duration")
-        }
-
-        @Test
-        fun `invalid shed in machine`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 4,
-                  "location": 2
-                }
-              ],
-              "sowingPlans": []
-            }
-          ]
-        }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse machines located in invalid sheds")
-        }
+    @Test
+    fun `no duplicated farm names`() {
+        val farm1 = baseFarm.copy(id = 1)
+        val json = TestingUtils.farmsJson(baseFarm, farm1)
+        assertFalse(quickParse(json), "FarmParser should not parse farms with duplicated names")
     }
 
-    @Nested
-    inner class SowingPlanFocusedTests {
+    @Test
+    fun `duplicated machine ids across farms`() {
+        val farm1 = baseFarm.copy(
+            id = 1,
+            name = "Even Cooler Farm",
+            farmsteads = listOf(37),
+            fields = listOf(26),
+            plantations = listOf(18)
+        )
+        val json = TestingUtils.farmsJson(baseFarm, farm1)
+        assertFalse(quickParse(json), "FarmParser should not parse if duplicated machine ids across farms")
+    }
 
-        @Test
-        fun `single sowing plan with fields`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 4,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": [
-                {
-                    "id": 0,
-                    "tick": 5,
-                    "plant": "PUMPKIN",
-                    "fields": [2, 3]
-                }
-              ]
-            }
-          ]
-        }
-            """.trimIndent()
-            assertTrue(quickParse(json), "FarmParser should parse a single valid sowing plan with fields successfully")
-        }
+    @Test
+    fun `duplicated machine names across farms`() {
+        val farm1 = baseFarm.copy(
+            id = 1,
+            name = "Even Cooler Farm",
+            farmsteads = listOf(37),
+            fields = listOf(26),
+            plantations = listOf(18),
+            machines = listOf(baseMachine.copy(id = 1, location = 37))
+        )
+        val json = TestingUtils.farmsJson(baseFarm, farm1)
+        assertFalse(quickParse(json), "FarmParser should not parse if duplicated machine names across farms")
+    }
 
-        @Test
-        fun `single sowing plan with location and radius`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 4,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": [
-                {
-                    "id": 0,
-                    "tick": 5,
-                    "plant": "PUMPKIN",
-                    "location": 2,
-                    "radius": 1
-                }
-              ]
-            }
-          ]
-        }
-            """.trimIndent()
-            assertTrue(quickParse(json), "FarmParser should parse a valid sowing plan with location and radius")
-        }
+    @Test
+    fun `valid single farm`() {
+        val json = TestingUtils.farmsJson(baseFarm)
+        assertTrue(quickParse(json), "FarmParser should parse a single valid farm successfully")
+    }
 
-        @Test
-        fun `mixed sowing plans`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 4,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": [
-                {
-                    "id": 0,
-                    "tick": 5,
-                    "plant": "PUMPKIN",
-                    "location": 2,
-                    "radius": 1
-                },
-                {
-                    "id": 1,
-                    "tick": 5,
-                    "plant": "PUMPKIN",
-                    "fields": [2, 3]
-                }
-              ]
-            }
-          ]
-        }
-            """.trimIndent()
-            assertTrue(quickParse(json), "FarmParser should parse a valid sowing plan with a mix of both types")
-        }
+    @Test
+    fun `empty farm array`() {
+        val json = TestingUtils.farmsJson()
+        assertFalse(quickParse(json), "FarmParser should not parse with empty farms array")
+    }
 
-        @Test
-        fun `duplicated ids sowing plans`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 4,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": [
-                {
-                    "id": 0,
-                    "tick": 5,
-                    "plant": "PUMPKIN",
-                    "location": 2,
-                    "radius": 1
-                },
-                {
-                    "id": 0,
-                    "tick": 5,
-                    "plant": "PUMPKIN",
-                    "fields": [2, 3]
-                }
-              ]
-            }
-          ]
-        }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse sowing plans with duplicated ids")
-        }
+    @Test
+    fun `missing farms array`() {
+        val json = "{}"
+        assertFalse(quickParse(json), "FarmParser should not parse without farms array")
+    }
 
-        @Test
-        fun `non-existent PlantType sowing plans`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 4,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": [
-                {
-                    "id": 0,
-                    "tick": 5,
-                    "plant": "SOMETHING",
-                    "location": 2,
-                    "radius": 1
-                }
-              ]
-            }
-          ]
-        }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse sowing plans with non-existent PlantTypes")
-        }
+    @Test
+    fun `multiple farms in array`() {
+        val farm1 = baseFarm.copy(
+            id = 1,
+            name = "Even Cooler Farm",
+            farmsteads = listOf(37),
+            fields = listOf(26),
+            plantations = listOf(18),
+            machines = listOf(baseMachine.copy(id = 1, name = "Tractor Pro", location = 37))
+        )
+        val json = TestingUtils.farmsJson(baseFarm, farm1)
+        assertTrue(quickParse(json), "FarmParser should parse multiple farms successfully")
+    }
 
-        @Test
-        fun `invalid PlantType sowing plans`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 4,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": [
-                {
-                    "id": 0,
-                    "tick": 5,
-                    "plant": "APPLE",
-                    "location": 2,
-                    "radius": 1
-                }
-              ]
-            }
-          ]
-        }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse sowing plans with invalid PlantTypes")
-        }
+    @Test
+    fun `missing name single farm`() {
+        val json = TestingUtils.farmsJson(baseFarm.copy(name = null))
+        assertFalse(quickParse(json), "FarmParser should not parse a farm without name")
+    }
 
-        @Test
-        fun `null PlantType sowing plans`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 4,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": [
-                {
-                    "id": 0,
-                    "tick": 5,
-                    "plant": null,
-                    "location": 2,
-                    "radius": 1
-                }
-              ]
-            }
-          ]
-        }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse sowing plans with a null PlantType")
-        }
+    @Test
+    fun `incorrect data type farm id`() {
+        val json = TestingUtils.farmsJson(baseFarm)
+            .replace("\"id\": 0,", "\"id\": \"one\",")
+        assertFalse(quickParse(json), "FarmParser should not parse a farm with an incorrect data type")
+    }
 
-        @Test
-        fun `negative tick sowing plans`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 4,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": [
-                {
-                    "id": 0,
-                    "tick": -1,
-                    "plant": "POTATO",
-                    "location": 2,
-                    "radius": 1
-                }
-              ]
-            }
-          ]
-        }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser should not parse sowing plans with a negative tick")
-        }
+    @Test
+    fun `negative farm id`() {
+        val json = TestingUtils.farmsJson(baseFarm.copy(id = -1))
+        assertFalse(quickParse(json), "FarmParser should not parse a farm with a negative id")
+    }
 
-        @Test
-        fun `non-field center with sowable neighbors`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 4,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": [
-                {
-                    "id": 0,
-                    "tick": 1,
-                    "plant": "PUMPKIN",
-                    "location": 12,
-                    "radius": 2
-                }
-              ]
-            }
-          ]
-        }
-            """.trimIndent()
-            assertTrue(quickParse(json), "FarmParser should parse plans with a non-field center with sowable neighbors")
-        }
+    @Test
+    fun `negative tile ids`() {
+        val json = TestingUtils.farmsJson(baseFarm.copy(fields = listOf(-6)))
+        assertFalse(quickParse(json), "FarmParser should not parse a farm with negative tile ids")
+    }
 
-        @Test
-        fun `non-field center with non-sowable neighbors`() {
-            val json = """
-        {
-          "farms": [
-            {
-              "id": 0,
-              "name": "Very Cool Farm",
-              "farmsteads": [6],
-              "fields": [2],
-              "plantations": [5],
-              "machines": [
-                {
-                  "id": 0,
-                  "name": "Tractor",
-                  "actions": ["SOWING", "IRRIGATING"],
-                  "plants": ["PUMPKIN", "WHEAT"],
-                  "duration": 4,
-                  "location": 6
-                }
-              ],
-              "sowingPlans": [
-                {
-                    "id": 0,
-                    "tick": 1,
-                    "plant": "POTATO",
-                    "location": 12,
-                    "radius": 2
-                }
-              ]
-            }
-          ]
-        }
-            """.trimIndent()
-            assertFalse(quickParse(json), "FarmParser shouldn't parse a P. w/ non-field center with non-sowable adj.")
-        }
+    @Test
+    fun `non-existent tile ids`() {
+        val json = TestingUtils.farmsJson(baseFarm.copy(fields = listOf(29424)))
+        assertFalse(quickParse(json), "FarmParser should not parse a farm with non-existent tile ids")
+    }
+
+    @Test
+    fun `no farmstead`() {
+        val json = TestingUtils.farmsJson(baseFarm.copy(farmsteads = emptyList()))
+        assertFalse(quickParse(json), "FarmParser should not parse a farm without a farmstead")
+    }
+
+    @Test
+    fun `no fields or plantations`() {
+        val json = TestingUtils.farmsJson(baseFarm.copy(fields = emptyList(), plantations = emptyList()))
+        assertFalse(quickParse(json), "FarmParser should not parse a farm without atleast one field or plantation")
+    }
+
+    @Test
+    fun `only a field present`() {
+        val json = TestingUtils.farmsJson(baseFarm.copy(plantations = emptyList()))
+        assertTrue(quickParse(json), "FarmParser should parse a farm with only a field present")
+    }
+
+    @Test
+    fun `only a plantation present`() {
+        val json = TestingUtils.farmsJson(baseFarm.copy(fields = emptyList()))
+        assertTrue(quickParse(json), "FarmParser should parse a farm with only a plantation present")
+    }
+
+    @Test
+    fun `empty farm name`() {
+        val json = TestingUtils.farmsJson(baseFarm.copy(name = ""))
+        assertTrue(quickParse(json), "FarmParser should parse a farm with an empty name")
+    }
+
+    @Test
+    fun `no ownership in a tile`() {
+        val json = TestingUtils.farmsJson(baseFarm.copy(farmsteads = listOf(37)))
+        assertFalse(quickParse(json), "FarmParser should not parse a farm with a tile that it does not own")
+    }
+
+    @Test
+    fun `shared tiles across farms`() {
+        val farm1 = baseFarm.copy(
+            id = 1,
+            name = "Even Cooler Farm",
+            farmsteads = listOf(6),
+            fields = listOf(26),
+            plantations = listOf(18),
+            machines = listOf(baseMachine.copy(id = 1, name = "Tractor Pro", location = 37))
+        )
+        val json = TestingUtils.farmsJson(baseFarm, farm1)
+        assertFalse(quickParse(json), "FarmParser should not parse if multiple farms share the same tiles")
+    }
+
+    @Test
+    fun `no machines`() {
+        val json = TestingUtils.farmsJson(baseFarm.copy(machines = emptyList()))
+        assertFalse(quickParse(json), "FarmParser should not parse a farm without machines")
+    }
+
+    @Test
+    fun `multiple machines`() {
+        val machine1 = baseMachine.copy(id = 1, name = "Tractor Pro")
+        val json = TestingUtils.farmsJson(baseFarm.copy(machines = listOf(baseMachine, machine1)))
+        assertTrue(quickParse(json), "FarmParser should parse a farm with multiple unique machines")
+    }
+
+    @Test
+    fun `no duplicated machines names`() {
+        val machine1 = baseMachine.copy(id = 1)
+        val json = TestingUtils.farmsJson(baseFarm.copy(machines = listOf(baseMachine, machine1)))
+        assertFalse(quickParse(json), "FarmParser should not parse machines with duplicated names")
+    }
+
+    @Test
+    fun `no duplicated machines ids`() {
+        val machine1 = baseMachine.copy(name = "Tractor Pro")
+        val json = TestingUtils.farmsJson(baseFarm.copy(machines = listOf(baseMachine, machine1)))
+        assertFalse(quickParse(json), "FarmParser should not parse machines with duplicated ids")
+    }
+
+    @Test
+    fun `non-existent ActionTypes in machines`() {
+        val machine1 = baseMachine.copy(actions = listOf(ActionType.CUTTING))
+        val json = TestingUtils.farmsJson(baseFarm.copy(machines = listOf(machine1)))
+            .replace("\"CUTTING\"", "[\"Something\"]")
+        assertFalse(quickParse(json), "FarmParser should not parse machines with invalid ActionTypes")
+    }
+
+    @Test
+    fun `non-existent PlantTypes in machines`() {
+        val machine1 = baseMachine.copy(plants = listOf(PlantType.PUMPKIN))
+        val json = TestingUtils.farmsJson(baseFarm.copy(machines = listOf(machine1)))
+            .replace("\"PUMPKIN\"", "[\"Something\"]")
+        assertFalse(quickParse(json), "FarmParser should not parse machines with invalid PlantTypes")
+    }
+
+    @Test
+    fun `negative id in machine`() {
+        val json = TestingUtils.farmsJson(baseFarm.copy(id = -1))
+        assertFalse(quickParse(json), "FarmParser should not parse machines with a negative id")
+    }
+
+    @Test
+    fun `empty name in machine`() {
+        val machine1 = baseMachine.copy(name = "")
+        val json = TestingUtils.farmsJson(baseFarm.copy(machines = listOf(machine1)))
+        assertTrue(quickParse(json), "FarmParser should not parse machines with an empty name")
+    }
+
+    @Test
+    fun `null name in machine`() {
+        val machine1 = baseMachine.copy(name = null)
+        val json = TestingUtils.farmsJson(baseFarm.copy(machines = listOf(machine1)))
+        assertFalse(quickParse(json), "FarmParser should not parse machines with a null name")
+    }
+
+    @Test
+    fun `single action in machine`() {
+        val machine1 = baseMachine.copy(actions = listOf(ActionType.SOWING))
+        val json = TestingUtils.farmsJson(baseFarm.copy(machines = listOf(machine1)))
+        assertTrue(quickParse(json), "FarmParser should parse machines with a single action")
+    }
+
+    @Test
+    fun `no actions in machine`() {
+        val machine1 = baseMachine.copy(actions = emptyList())
+        val json = TestingUtils.farmsJson(baseFarm.copy(machines = listOf(machine1)))
+        assertFalse(quickParse(json), "FarmParser should not parse machines without actions")
+    }
+
+    @Test
+    fun `no plants in machine`() {
+        val machine1 = baseMachine.copy(plants = emptyList())
+        val json = TestingUtils.farmsJson(baseFarm.copy(machines = listOf(machine1)))
+        assertFalse(quickParse(json), "FarmParser should not parse machines without plants")
+    }
+
+    @Test
+    fun `negative duration in machine`() {
+        val machine1 = baseMachine.copy(duration = -1)
+        val json = TestingUtils.farmsJson(baseFarm.copy(machines = listOf(machine1)))
+        assertFalse(quickParse(json), "FarmParser should not parse machines with a negative duration")
+    }
+
+    @Test
+    fun `zero duration in machine`() {
+        val machine1 = baseMachine.copy(duration = 0)
+        val json = TestingUtils.farmsJson(baseFarm.copy(machines = listOf(machine1)))
+        assertFalse(quickParse(json), "FarmParser should not parse machines with a duration of zero")
+    }
+
+    @Test
+    fun `over threshold duration in machine`() {
+        val machine1 = baseMachine.copy(duration = 15)
+        val json = TestingUtils.farmsJson(baseFarm.copy(machines = listOf(machine1)))
+        assertFalse(quickParse(json), "FarmParser should not parse machines with a duration over 14")
+    }
+
+    @Test
+    fun `max duration in machine`() {
+        val machine1 = baseMachine.copy(duration = 14)
+        val json = TestingUtils.farmsJson(baseFarm.copy(machines = listOf(machine1)))
+        assertTrue(quickParse(json), "FarmParser should parse machines with a maximum duration")
+    }
+
+    @Test
+    fun `invalid shed in machine`() {
+        val machine1 = baseMachine.copy(location = 2)
+        val json = TestingUtils.farmsJson(baseFarm.copy(machines = listOf(machine1)))
+        assertFalse(quickParse(json), "FarmParser should not parse machines located in invalid sheds")
+    }
+
+    @Test
+    fun `single sowing plan with fields`() {
+        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(baseSowingPlan)))
+        assertTrue(quickParse(json), "FarmParser should parse a single valid sowing plan with fields successfully")
+    }
+
+    @Test
+    fun `single sowing plan with location and radius`() {
+        val spRadius = baseSowingPlan.copy(fields = null, location = 2, radius = 2)
+        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(spRadius)))
+        assertTrue(quickParse(json), "FarmParser should parse a valid sowing plan with location and radius")
+    }
+
+    @Test
+    fun `mixed sowing plans`() {
+        val spRadius = baseSowingPlan.copy(id = 1, fields = null, location = 2, radius = 2)
+        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(baseSowingPlan, spRadius)))
+        assertTrue(quickParse(json), "FarmParser should parse a valid sowing plan with a mix of both types")
+    }
+
+    @Test
+    fun `duplicated ids sowing plans`() {
+        val spRadius = baseSowingPlan.copy(fields = null, location = 2, radius = 2)
+        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(baseSowingPlan, spRadius)))
+        assertFalse(quickParse(json), "FarmParser should not parse sowing plans with duplicated ids")
+    }
+
+    @Test
+    fun `non-existent PlantType sowing plans`() {
+        val newSp = baseSowingPlan.copy(plant = PlantType.POTATO)
+        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(newSp)))
+            .replace("\"POTATO\"", "\"Something\"")
+        assertFalse(quickParse(json), "FarmParser should not parse sowing plans with non-existent PlantTypes")
+    }
+
+    @Test
+    fun `duplicated ids SP across farms`() {
+        val copy = baseFarm.copy(sowingPlans = listOf(baseSowingPlan))
+        val json = TestingUtils.farmsJson(copy, copy)
+        assertFalse(quickParse(json), "FarmParser should not parse sowing plans with duplicated ids")
+    }
+
+    @Test
+    fun `invalid PlantType sowing plans`() {
+        val newSp = baseSowingPlan.copy(plant = PlantType.APPLE)
+        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(newSp)))
+        assertFalse(quickParse(json), "FarmParser should not parse sowing plans with invalid PlantTypes")
+    }
+
+    @Test
+    fun `null PlantType sowing plans`() {
+        val newSp = baseSowingPlan.copy(plant = null)
+        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(newSp)))
+        assertFalse(quickParse(json), "FarmParser should not parse sowing plans with a null PlantType")
+    }
+
+    @Test
+    fun `negative tick sowing plans`() {
+        val newSp = baseSowingPlan.copy(tick = -1)
+        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(newSp)))
+        assertFalse(quickParse(json), "FarmParser should not parse sowing plans with a negative tick")
+    }
+
+    @Test
+    fun `no fields but sowing plans`() {
+        val newSp = baseSowingPlan.copy()
+        val json = TestingUtils.farmsJson(baseFarm.copy(fields = emptyList(), sowingPlans = listOf(newSp)))
+        assertFalse(quickParse(json), "FarmParser should not parse sowing plans with a negative tick")
+    }
+
+    @Test
+    fun `has farmstead but shed is false`() {
+        val json = TestingUtils.farmsJson(baseFarm.copy(farmsteads = listOf(14, 6)))
+        assertTrue(quickParse(json), "FarmParser should not parse single farmstead where shed is false")
+    }
+
+    @Test
+    fun `non-field center with sowable neighbors`() {
+        val newSp = baseSowingPlan.copy(fields = null, location = 12, radius = 2)
+        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(newSp)))
+        assertTrue(quickParse(json), "FarmParser should parse plans with a non-field center with sowable neighbors")
+    }
+
+    @Test
+    fun `non-field center with non-sowable neighbors`() {
+        val newSp = baseSowingPlan.copy(fields = null, location = 12, radius = 2, plant = PlantType.POTATO)
+        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(newSp)))
+        assertFalse(quickParse(json), "FarmParser shouldn't parse a P. w/ non-field center with non-sowable adj.")
     }
 }

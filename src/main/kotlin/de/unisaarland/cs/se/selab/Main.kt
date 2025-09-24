@@ -29,7 +29,7 @@ fun main(args: Array<String>) {
     val farmsFile = allArgs["--farms"] ?: error("Missing required argument: --farms <path>")
     val scenarioFile = allArgs["--scenario"] ?: error("Missing required argument: --scenario <path>")
     val maxTicks = allArgs["--max_ticks"]?.toIntOrNull() ?: error("Missing required argument: --max_ticks <amount>")
-    require(maxTicks in 1..Config.MAX_TICKS_POSSIBLE) { "max_ticks must be between 1 and 1000" }
+    require(maxTicks in 0..Config.MAX_TICKS_POSSIBLE) { "max_ticks must be between 0 and 1000" }
     val logLevel = allArgs["--log_level"] ?: error("Missing required argument: --log_level <level>")
     require(LogLevel.exists(logLevel)) { "log_level does not exist" }
 
@@ -45,7 +45,7 @@ fun main(args: Array<String>) {
 
     Logger.init(outWriter, LogLevel.valueOf(logLevel.uppercase()))
 
-    val mainParser = Parser()
+    val mainParser = Parser(maxTicks)
     val dataResult = mainParser.parse(fileNames)
     val data = dataResult.getOrElse { return }
 
