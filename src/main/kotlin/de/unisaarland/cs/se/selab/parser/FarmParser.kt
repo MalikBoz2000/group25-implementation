@@ -87,7 +87,7 @@ class FarmParser(private var data: SimulationData, private val maxTick: Int) {
 
         val hasFieldOrPlantation = fieldIds.isEmpty() || plantationIds.isEmpty()
         if (hasFieldOrPlantation && !hasShed(farmsteadIds)) {
-            errors.add("Farm must contain at least one field or plantation/ Farmstead empty or no shed")
+            errors.add("Farm must contain at least one field or plantation/Farmstead empty or no shed")
         }
 
         if (machineArray.isEmpty) {
