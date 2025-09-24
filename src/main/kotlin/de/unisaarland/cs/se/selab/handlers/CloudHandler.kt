@@ -25,9 +25,17 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
             processCloud(cloud)
         }
         // After all the cloud Movements have been done !
-        cloudsById.values.sortedBy { it.location.id }.forEach { cloud ->
+        val cloudListAfterMove = cloudsById.values.sortedBy { it.location.id }
+        cloudListAfterMove.forEach { cloud ->
             reduceSunlight(cloud.location, Config.SUNLIGHT_AT_CLOUD_END)
-            Logger.logCloudPosition(cloud, cloud.location, cloud.location.sunlight)
+        }
+
+        val fieldAndPlantation = cloudListAfterMove.filter { cloud ->
+            cloud.location.category == TileCategory.FIELD || cloud.location.category == TileCategory.PLANTATION
+        }
+
+        fieldAndPlantation.forEach { cloud ->
+            Logger.logCloudPosition(cloud, cloud.location, cloud.waterAmount)
         }
     }
 
@@ -136,8 +144,11 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
             val neededRain = tile.maxSoilMoisture - tile.soilMoisture
             min(neededRain, cloud.waterAmount)
         }
-        cloud.waterAmount -= rainAmount
-        tile.soilMoisture += rainAmount
+        if (tile.soilMoisture != -1) {
+            cloud.waterAmount -= rainAmount
+            tile.soilMoisture += rainAmount
+        }
+
         return rainAmount
     }
     private fun shouldDissipate(cloud: Cloud): Boolean {
