@@ -23,9 +23,9 @@ class Parser {
      * @param filenames List of file paths. Must contain exactly 3 files.
      * @return true if all files were successfully parsed, false otherwise.
      */
-    fun parse(filenames: List<String>): Result<SimulationData> {
+    fun parse(filenames: List<String>): SimulationData? {
         if (filenames.size != 3) {
-            return Result.failure(IllegalArgumentException("There should be 3 filenames"))
+            return null
         }
 
         val mapFile = filenames[0]
@@ -36,7 +36,7 @@ class Parser {
         val mapParser = MapParser(simulationData)
         if (!mapParser.parse(File(mapFile).readText())) {
             Logger.logInitializeInfoInvalid(File(filenames[0]).name)
-            return Result.failure(Exception("Map parsing failed for $mapFile"))
+            return null
         }
         Logger.logInitializeInfoValid(File(filenames[0]).name)
 
@@ -44,7 +44,7 @@ class Parser {
         val farmParser = FarmParser(simulationData)
         if (!farmParser.parse(File(farmFile).readText())) {
             Logger.logInitializeInfoInvalid(File(filenames[1]).name)
-            return Result.failure(Exception("Farm parsing failed for $farmFile"))
+            return null
         }
         Logger.logInitializeInfoValid(File(filenames[1]).name)
 
@@ -52,11 +52,11 @@ class Parser {
         val scenarioParser = ScenarioParser(simulationData)
         if (!scenarioParser.parse(File(scenarioFile).readText())) {
             Logger.logInitializeInfoInvalid(File(filenames[2]).name)
-            return Result.failure(Exception("Scenario parsing failed for $scenarioFile"))
+            return null
         }
         Logger.logInitializeInfoValid(File(filenames[2]).name)
 
         // All files parsed successfully
-        return Result.success(simulationData)
+        return simulationData
     }
 }

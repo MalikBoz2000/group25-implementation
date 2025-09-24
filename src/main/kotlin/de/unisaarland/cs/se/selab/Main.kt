@@ -46,8 +46,7 @@ fun main(args: Array<String>) {
     Logger.init(outWriter, LogLevel.valueOf(logLevel.uppercase()))
 
     val mainParser = Parser()
-    val dataResult = mainParser.parse(fileNames)
-    val data = dataResult.getOrElse { return }
+    val data = mainParser.parse(fileNames) ?: return
 
     val simulation = Simulation(data, maxTicks, startYearTick)
     simulation.run()
