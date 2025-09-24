@@ -123,7 +123,7 @@ class FarmParser(private var data: SimulationData, private val maxTick: Int) {
 
         val (machines, sowingPlans) = parseMachinesPlans(farm) ?: return null
         if (!validateMachinesLocation(machines, allFarmTiles)) return null
-        if (!canPlanBeSowed(machines, sowingPlans)) return null
+        if (!canPlanBeSowed(machines, sowingPlans, allFarmTiles)) return null
 
         return Farm(id, name, allFarmTiles, machines, sowingPlans, mutableMapOf())
     }
@@ -323,15 +323,24 @@ class FarmParser(private var data: SimulationData, private val maxTick: Int) {
     /**
      * make sure at least one machine can perform the sowingPlan
      */
-    private fun canPlanBeSowed(machines: MutableList<Machine>, plans: MutableMap<Int, MutableList<SowingPlan>>):
-        Boolean {
+    private fun canPlanBeSowed(
+        machines: MutableList<Machine>,
+        plans: MutableMap<Int, MutableList<SowingPlan>>,
+        tiles: MutableList<Tile>
+    ): Boolean {
         val plantsCanSow = machines
             .filter { it.possibleActions.contains(ActionType.SOWING) }
             .flatMap { it.possiblePlants }
             .toSet()
+        val fieldsOfFarm = tiles.filter { it.category == TileCategory.FIELD }
+
         plans.flatMap { it.value }
             .forEach { plan ->
-                if (plan.plant !in plantsCanSow) {
+                if (plan.plant !in plantsCanSow || !fieldsOfFarm.containsAll(plan.fields)) {
+                    return false
+                }
+
+                if (!plan.fields.any { it.possiblePlants?.contains(plan.plant) == true }) {
                     return false
                 }
             }
