@@ -232,7 +232,6 @@ class MachineHandler(private val pathfinder: PathFinder) {
             remainingDur - machine.durationPerAction >= 0 &&
             machine.possiblePlants.contains(task.plantType) &&
             machine.possibleActions.contains(task.actionType) &&
-            task.tile.plant?.type == task.plantType &&
             !path.isEmpty()
     }
 
