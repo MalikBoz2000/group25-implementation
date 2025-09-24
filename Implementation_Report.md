@@ -47,10 +47,11 @@ For each student, this section should provide a detailed day-by-day timeline of 
 
 ### Kaif
 
-- **Day 1:** implemented the skeletons for all the assigned classes, began working on the Logger implementation and completed it by the end of the day.
-- **Day 2:** started developing the core logic for the FarmParser, addressed and resolved all Detekt-related issues associated with the FarmParser.
-- **Day 3:** refined and extended the FarmParser by adding additional validation checks and began working on the CloudHandler implementation.
-- **Day 4:** completed the CloudHandler implementation and fixed all related Detekt issues.
+- **Day 1:** Implemented the skeletons for all the assigned classes, began working on the Logger implementation and completed it by the end of the day.
+- **Day 2:** Started developing the core logic for the FarmParser, addressed and resolved all Detekt-related issues associated with the FarmParser.
+- **Day 3:** Refined and extended the FarmParser by adding additional validation checks and began working on the CloudHandler implementation.
+- **Day 4:** Completed the CloudHandler implementation and fixed all related Detekt issues.
+- **Day 5:** Further improved the logic and fixed bugs in FarmParser and CloudHandler. Fixed inconsistencies in Logger
 
 
 ### Li
