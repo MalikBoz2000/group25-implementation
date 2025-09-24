@@ -23,7 +23,7 @@ import kotlin.test.assertTrue
  */
 class FarmParserTests {
 
-    private fun quickParse(json: String, map: String = "testConfig/map_medium", tick: Int = 10): Boolean {
+    private fun quickParse(json: String, map: String = "testConfig/map_medium"): Boolean {
         val path = Paths.get("src/systemtest/resources/$map.json") ?: return false
 
         val mapJson = Files.readString(path)
@@ -33,7 +33,7 @@ class FarmParserTests {
         val mapParser = MapParser(simulationData)
         assertTrue(mapParser.parse(mapJson))
 
-        val parser = FarmParser(simulationData, tick)
+        val parser = FarmParser(simulationData)
         return parser.parse(json)
     }
 

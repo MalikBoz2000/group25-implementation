@@ -23,7 +23,7 @@ import org.json.JSONObject
 /**
  *  Parser for scenario file
  */
-class ScenarioParser(private val data: SimulationData = SimulationData(), private val maxTick: Int) {
+class ScenarioParser(private val data: SimulationData = SimulationData()) {
     private val cloudsById: MutableMap<Int, Cloud> = mutableMapOf()
     private val incidentsById: MutableMap<Int, Incident> = mutableMapOf()
     private val cloudsLocations: MutableSet<Int> = mutableSetOf()
@@ -128,7 +128,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData(), privat
 
         val machine = data.machinesById[machineId]
         val tile = data.tilesById[location]
-        if (tile == null || machine == null || tick > maxTick) {
+        if (tile == null || machine == null) {
             return Result.failure(ParserException("Incident property invalid"))
         }
 

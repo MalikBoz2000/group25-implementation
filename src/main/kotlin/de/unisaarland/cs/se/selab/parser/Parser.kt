@@ -12,7 +12,7 @@ import java.io.File
  *
  * The files should be provided in the following order: map, farms, scenario.
  */
-class Parser(private val maxTick: Int) {
+class Parser {
 
     /** Simulation data object where all parsed information is stored. */
     private val simulationData = SimulationData()
@@ -41,7 +41,7 @@ class Parser(private val maxTick: Int) {
         Logger.logInitializeInfoValid(File(filenames[0]).name)
 
         // Parse and validate Farms
-        val farmParser = FarmParser(simulationData, maxTick)
+        val farmParser = FarmParser(simulationData)
         if (!farmParser.parse(File(farmFile).readText())) {
             Logger.logInitializeInfoInvalid(File(filenames[1]).name)
             return Result.failure(Exception("Farm parsing failed for $farmFile"))
@@ -49,7 +49,7 @@ class Parser(private val maxTick: Int) {
         Logger.logInitializeInfoValid(File(filenames[1]).name)
 
         // Parse and validate Scenario
-        val scenarioParser = ScenarioParser(simulationData, maxTick)
+        val scenarioParser = ScenarioParser(simulationData)
         if (!scenarioParser.parse(File(scenarioFile).readText())) {
             Logger.logInitializeInfoInvalid(File(filenames[2]).name)
             return Result.failure(Exception("Scenario parsing failed for $scenarioFile"))
