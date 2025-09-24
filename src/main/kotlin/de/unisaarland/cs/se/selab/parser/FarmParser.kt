@@ -65,19 +65,7 @@ class FarmParser(private var data: SimulationData, private val maxTick: Int) {
     }
     private fun validateAndCreateFarm(farm: JSONObject): Farm? {
         val errors = mutableListOf<String>()
-        val requiredKeysFarm = setOf(
-            "id",
-            "name",
-            "farmsteads",
-            "fields",
-            "plantations",
-            "machines",
-            "sowingPlans"
-        )
-        if (!farm.keySet().containsAll(requiredKeysFarm)) {
-            errors.add("Missing Required Farm Keys")
-        }
-
+        validateFarmKeys(farm, errors)
         val id = farm.getInt("id")
         val name = farm.getString("name")
         if (id < 0 || data.farmsById.containsKey(id)) {
@@ -97,8 +85,8 @@ class FarmParser(private var data: SimulationData, private val maxTick: Int) {
         val plantationIds = farm.optJSONArray("plantations")?.mapNotNull { it as? Int }.orEmpty()
         val machineArray = farm.optJSONArray(MACHINES) ?: JSONArray() // empty
 
-        val hasFieldOrPlantation = !fieldIds.isEmpty() || !plantationIds.isEmpty()
-        if (hasFieldOrPlantation && hasShed(farmsteadIds)) {
+        val hasFieldOrPlantation = fieldIds.isEmpty() || plantationIds.isEmpty()
+        if (hasFieldOrPlantation && !hasShed(farmsteadIds)) {
             errors.add("Farm must contain at least one field or plantation/ Farmstead empty or no shed")
         }
 
@@ -133,6 +121,12 @@ class FarmParser(private var data: SimulationData, private val maxTick: Int) {
         return tiles.any { tileId ->
             val tile = data.tilesById[tileId]
             tile?.category == TileCategory.FARMSTEAD && tile.shed
+        }
+    }
+    private fun validateFarmKeys(farm: JSONObject, errors: MutableList<String>) {
+        val requiredKeysFarm = setOf("id", "name", "farmsteads", "fields", "plantations", "machines", "sowingPlans")
+        if (!farm.keySet().containsAll(requiredKeysFarm)) {
+            errors.add("Missing Required Farm Keys")
         }
     }
 
