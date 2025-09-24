@@ -125,16 +125,15 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
         val effect = incident.optInt(JsonKeys.EFFECT)
         val machineId = incident.optInt(JsonKeys.MACHINE_ID)
         val amount = incident.optInt(JsonKeys.AMOUNT)
-
         val machine = data.machinesById[machineId]
         val tile = data.tilesById[location]
-        if (tile == null || machine == null) {
+        if ((type == JsonKeys.BROKEN_MACHINE && machine == null) || tile == null) {
             return Result.failure(ParserException("Incident property invalid"))
         }
-
         val newIncident = when (type) {
             JsonKeys.BROKEN_MACHINE -> {
-                BrokenMachine(id, tick, 0, machine.currentLocation, machine, duration, IncidentType.BROKEN_MACHINE)
+                val f = machine ?: return Result.failure(ParserException("Incident property invalid"))
+                BrokenMachine(id, tick, 0, f.currentLocation, f, duration, IncidentType.BROKEN_MACHINE)
             }
             JsonKeys.DROUGHT -> {
                 Drought(id, tick, tile, radius, data.tilesByCoordinates, IncidentType.DROUGHT)
@@ -162,8 +161,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
                     IncidentType.CLOUD_CREATION,
                     data.cloudsById,
                     data.tilesByCoordinates,
-                    duration,
-                    amount
+                    duration, amount
                 )
             }
             JsonKeys.CITY_EXPANSION -> {

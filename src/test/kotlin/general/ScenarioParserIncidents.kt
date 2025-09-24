@@ -24,7 +24,7 @@ class ScenarioParserIncidents {
         val mapParser = MapParser(data)
         assertTrue(mapParser.parse(mapJson))
 
-        val parser = ScenarioParser(data, Int.MAX_VALUE)
+        val parser = ScenarioParser(data)
         return parser.parse(json)
     }
 
