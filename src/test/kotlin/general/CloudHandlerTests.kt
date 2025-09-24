@@ -1,0 +1,199 @@
+package general
+
+import de.unisaarland.cs.se.selab.core.Config
+import de.unisaarland.cs.se.selab.enums.Direction
+import de.unisaarland.cs.se.selab.enums.Shape
+import de.unisaarland.cs.se.selab.enums.TileCategory
+import de.unisaarland.cs.se.selab.environment.Cloud
+import de.unisaarland.cs.se.selab.handlers.CloudHandler
+import de.unisaarland.cs.se.selab.tile.Coordinates
+import de.unisaarland.cs.se.selab.tile.Tile
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
+import kotlin.test.assertNotEquals
+
+class CloudHandlerTests {
+
+    // Make the reference immutable, only mutate the map itself
+    private val cloudsById: MutableMap<Int, Cloud> = mutableMapOf()
+    private lateinit var cloudHandler: CloudHandler
+
+    @BeforeEach
+    fun setUp() {
+        cloudsById.clear() // reset map for each test
+        cloudHandler = CloudHandler(cloudsById)
+    }
+
+    private fun createTestTile(
+        id: Int,
+        category: TileCategory = TileCategory.MEADOW,
+        coordinates: Coordinates,
+        airflow: Direction? = null,
+        soilMoisture: Int = 0,
+        maxSoilMoisture: Int = 1000,
+        sunlight: Int = 100
+    ): Tile {
+        return Tile(
+            id = id,
+            coordinates = coordinates,
+            category = category,
+            shape = Shape.SQUARE,
+            airflowDirection = airflow,
+            soilMoisture = soilMoisture,
+            maxSoilMoisture = maxSoilMoisture,
+            sunlight = sunlight
+        )
+    }
+
+    // Move tests
+    @Test
+    fun `cloud moves in the direction of airflow`() {
+        val tile23 = createTestTile(id = 23, TileCategory.FOREST, Coordinates(10, 4), airflow = Direction.NW)
+        val tile22 = createTestTile(id = 22, TileCategory.FOREST, Coordinates(8, 4), airflow = Direction.W)
+
+        val cloud = Cloud(3, tile23, 4000, 0, -1)
+        cloudsById[3] = cloud
+
+        cloudHandler.updateClouds()
+        assertNotEquals(tile22, cloud.location)
+    }
+
+    @Test
+    fun `cloud should not move as no airflow`() {
+        val tile23 = createTestTile(id = 23, TileCategory.FOREST, Coordinates(10, 4))
+        val tile22 = createTestTile(id = 22, TileCategory.FOREST, Coordinates(8, 4), airflow = Direction.W)
+        tile23.neighbors[Direction.NW] = tile22
+
+        val cloud = Cloud(3, tile23, 4000, 0, -1)
+        cloudsById[3] = cloud
+
+        cloudHandler.updateClouds()
+        assertTrue(tile23 == cloud.location)
+    }
+
+    @Test
+    fun `cloud stops moving after the 10-move limit`() {
+        val finalTiles = (0..11).map { i ->
+            createTestTile(
+                id = i,
+                coordinates = Coordinates(0, i + 2),
+                airflow = if (i <= 10) Direction.N else null
+            )
+        }
+
+        for (i in 0..10) {
+            finalTiles[i].neighbors[Direction.N] = finalTiles[i + 1]
+        }
+
+        val startTile = finalTiles.first()
+        val expectedEndTile = finalTiles[10]
+
+        val cloud = Cloud(id = 1, location = startTile, waterAmount = 1000, duration = 0, maxDuration = -1)
+        cloudsById[1] = cloud
+
+        cloudHandler.updateClouds()
+
+        assertEquals(expectedEndTile, cloud.location)
+        assertEquals(10, cloud.moveCount)
+    }
+
+    @Test
+    fun `cloud does not move when path is immediately blocked`() {
+        val startTile = createTestTile(id = 1, coordinates = Coordinates(0, 0), airflow = Direction.N)
+        val cloud = Cloud(id = 1, location = startTile, waterAmount = 1000, duration = 0, maxDuration = -1)
+        cloudsById[1] = cloud
+
+        cloudHandler.updateClouds()
+
+        assertEquals(startTile, cloud.location)
+    }
+
+    @Test
+    fun `cloud stops moving when hole in that direction`() {
+        val tileB = createTestTile(id = 2, coordinates = Coordinates(1, 1), airflow = Direction.NW)
+        val cloud = Cloud(id = 1, location = tileB, waterAmount = 1000, duration = 0, maxDuration = -1)
+        cloudsById[1] = cloud
+
+        cloudHandler.updateClouds()
+
+        assertEquals(tileB, cloud.location)
+    }
+
+    @Test
+    fun `cloud moves once and reduces sunlight on old tile`() {
+        val tile1 = createTestTile(id = 1, coordinates = Coordinates(0, 0), airflow = Direction.E, sunlight = 100)
+        val tile2 = createTestTile(id = 2, coordinates = Coordinates(1, 0), sunlight = 100)
+        tile1.neighbors[Direction.E] = tile2
+
+        val cloud = Cloud(id = 1, location = tile1, waterAmount = 4000, duration = 0, maxDuration = -1)
+        cloudsById[1] = cloud
+
+        cloudHandler.updateClouds()
+
+        assertEquals(100 - Config.SUNLIGHT_AT_CLOUD_MOVE, tile1.sunlight)
+        assertEquals(100 - Config.SUNLIGHT_AT_CLOUD_END, tile2.sunlight)
+    }
+
+    @Test
+    fun `cloud reduces sunlight multiple times when moving several steps`() {
+        val tile1 = createTestTile(1, coordinates = Coordinates(0, 0), airflow = Direction.E, sunlight = 100)
+        val tile2 = createTestTile(2, coordinates = Coordinates(1, 0), airflow = Direction.E, sunlight = 100)
+        val tile3 = createTestTile(3, coordinates = Coordinates(2, 0), sunlight = 100)
+        tile1.neighbors[Direction.E] = tile2
+        tile2.neighbors[Direction.E] = tile3
+
+        val cloud = Cloud(id = 1, location = tile1, waterAmount = 4000, duration = 0, maxDuration = -1)
+        cloudsById[1] = cloud
+
+        cloudHandler.updateClouds()
+
+        assertEquals(100 - Config.SUNLIGHT_AT_CLOUD_MOVE, tile1.sunlight)
+        assertEquals(100 - Config.SUNLIGHT_AT_CLOUD_MOVE, tile2.sunlight)
+        assertEquals(100 - Config.SUNLIGHT_AT_CLOUD_END, tile3.sunlight)
+        assertEquals(tile3, cloud.location)
+    }
+
+    @Test
+    fun `cloud dissipated this tick does not reduce sunlight at end`() {
+        val start = createTestTile(1, coordinates = Coordinates(0, 0), airflow = Direction.E, sunlight = 100)
+        val village = createTestTile(
+            2,
+            coordinates = Coordinates(1, 0),
+            category = TileCategory.VILLAGE,
+            sunlight = 100
+        )
+        start.neighbors[Direction.E] = village
+        val cloud = Cloud(1, start, waterAmount = 4000, duration = 0, maxDuration = -1)
+        cloudsById[1] = cloud
+
+        cloudHandler.updateClouds()
+
+        assertEquals(100, village.sunlight)
+        assertTrue(!cloudsById.containsKey(1))
+    }
+
+    @Test
+    fun `cloud stops after 10 moves and does not apply 11th`() {
+        val tiles = (0..14).map { i ->
+            createTestTile(
+                i,
+                coordinates = Coordinates(i, 0),
+                airflow = if (i < 14) Direction.E else null,
+                sunlight = 100
+            )
+        }
+        for (i in 0 until 14) {
+            tiles[i].neighbors[Direction.E] = tiles[i + 1]
+        }
+
+        val cloud = Cloud(1, location = tiles[0], waterAmount = 4000, duration = 0, maxDuration = -1)
+        cloudsById[1] = cloud
+
+        cloudHandler.updateClouds()
+
+        assertEquals(tiles[10], cloud.location)
+        assertEquals(10, cloud.moveCount)
+    }
+}

@@ -113,11 +113,7 @@
       "coordinates": { "x": 7, "y": 1 },
       "category": "VILLAGE"
     },
-    {
-      "id": 14,
-      "coordinates": { "x": 5, "y": 3 },
-      "category": "VILLAGE"
-    },
+
     {
       "id": 15,
       "coordinates": { "x": 7, "y": 3 },
@@ -130,6 +126,11 @@
       "coordinates": {"x": 4, "y": 4},
       "category": "FOREST",
       "airflow": false
+    },
+    {
+      "id": 14,
+      "coordinates": { "x": 5, "y": 3 },
+      "category": "VILLAGE"
     }
   ]
 }
