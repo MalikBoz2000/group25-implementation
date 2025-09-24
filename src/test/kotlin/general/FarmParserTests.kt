@@ -23,7 +23,7 @@ import kotlin.test.assertTrue
  */
 class FarmParserTests {
 
-    private fun quickParse(json: String, map: String = "testConfig/map_medium"): Boolean {
+    private fun quickParse(json: String, map: String = "testConfig/map_medium", tick: Int = 10): Boolean {
         val path = Paths.get("src/systemtest/resources/$map.json") ?: return false
 
         val mapJson = Files.readString(path)
@@ -33,7 +33,7 @@ class FarmParserTests {
         val mapParser = MapParser(simulationData)
         assertTrue(mapParser.parse(mapJson))
 
-        val parser = FarmParser(simulationData)
+        val parser = FarmParser(simulationData, tick)
         return parser.parse(json)
     }
 
@@ -395,6 +395,19 @@ class FarmParserTests {
         val newSp = baseSowingPlan.copy(tick = -1)
         val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(newSp)))
         assertFalse(quickParse(json), "FarmParser should not parse sowing plans with a negative tick")
+    }
+
+    @Test
+    fun `no fields but sowing plans`() {
+        val newSp = baseSowingPlan.copy()
+        val json = TestingUtils.farmsJson(baseFarm.copy(fields = emptyList(), sowingPlans = listOf(newSp)))
+        assertFalse(quickParse(json), "FarmParser should not parse sowing plans with a negative tick")
+    }
+
+    @Test
+    fun `has farmstead but shed is false`() {
+        val json = TestingUtils.farmsJson(baseFarm.copy(farmsteads = listOf(14, 6)))
+        assertTrue(quickParse(json), "FarmParser should not parse single farmstead where shed is false")
     }
 
     @Test
