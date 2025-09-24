@@ -35,7 +35,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
         }
 
         fieldAndPlantation.forEach { cloud ->
-            Logger.logCloudPosition(cloud, cloud.location, cloud.waterAmount)
+            Logger.logCloudPosition(cloud, cloud.location, cloud.location.sunlight)
         }
     }
 
