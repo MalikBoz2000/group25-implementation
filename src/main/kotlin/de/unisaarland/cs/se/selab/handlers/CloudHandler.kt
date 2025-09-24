@@ -201,7 +201,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
             waterAmount = newWater,
             duration = 0,
             maxDuration = finalNewMaxDuration,
-            moveCount = min(original.moveCount, other.moveCount)
+            moveCount = maxOf(original.moveCount, other.moveCount)
         )
     }
 }
