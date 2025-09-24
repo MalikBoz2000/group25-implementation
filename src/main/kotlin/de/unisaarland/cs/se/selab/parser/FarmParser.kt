@@ -97,7 +97,8 @@ class FarmParser(private var data: SimulationData, private val maxTick: Int) {
         val plantationIds = farm.optJSONArray("plantations")?.mapNotNull { it as? Int }.orEmpty()
         val machineArray = farm.optJSONArray(MACHINES) ?: JSONArray() // empty
 
-        if (fieldIds.isEmpty() && plantationIds.isEmpty() && hasShed(farmsteadIds)) {
+        val hasFieldOrPlantation = !fieldIds.isEmpty() || !plantationIds.isEmpty()
+        if (hasFieldOrPlantation && hasShed(farmsteadIds)) {
             errors.add("Farm must contain at least one field or plantation/ Farmstead empty or no shed")
         }
 
@@ -107,10 +108,9 @@ class FarmParser(private var data: SimulationData, private val maxTick: Int) {
 
         // Validate and collect all tiles belonging to the farm
         val allFarmTiles = mutableListOf<Tile>()
-        if (!validateFarmsteadsExist(id, farmsteadIds, allFarmTiles)) {
-            errors.add("Invalid farmstead tiles")
-        }
-        if (!validateFieldsExist(id, fieldIds, allFarmTiles)) {
+        if (!validateFarmsteadsExist(id, farmsteadIds, allFarmTiles) &&
+            !validateFieldsExist(id, fieldIds, allFarmTiles)
+        ) {
             errors.add("Invalid field tiles")
         }
         if (!validatePlantationsExist(id, plantationIds, allFarmTiles)) {
