@@ -264,7 +264,7 @@ class CloudHandlerTests {
     }
 
     @Test
-    fun `Rain`() {
+    fun `Rain does not increase soil moisture`() {
         val tile23 =
             createTestTile(
                 id = 23,
