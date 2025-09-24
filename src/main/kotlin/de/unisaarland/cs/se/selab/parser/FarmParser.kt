@@ -85,8 +85,8 @@ class FarmParser(private var data: SimulationData, private val maxTick: Int) {
         val plantationIds = farm.optJSONArray("plantations")?.mapNotNull { it as? Int }.orEmpty()
         val machineArray = farm.optJSONArray(MACHINES) ?: JSONArray() // empty
 
-        val hasFieldOrPlantation = fieldIds.isEmpty() || plantationIds.isEmpty()
-        if (hasFieldOrPlantation) {
+        val hasFieldOrPlantation = !fieldIds.isEmpty() || !plantationIds.isEmpty()
+        if (!hasFieldOrPlantation) {
             errors.add("Farm must contain at least one field or plantation/Farmstead empty or no shed")
         }
         if (!hasShed(farmsteadIds)) {
@@ -114,12 +114,12 @@ class FarmParser(private var data: SimulationData, private val maxTick: Int) {
 
         val (machines, sowingPlans) = parseMachinesPlans(farm) ?: return null
         if (!validateMachinesLocation(machines, allFarmTiles)) return null
-        if (!canPlanBeSowed(machines, sowingPlans, allFarmTiles)) return null
+        if (!canPlanBeSowed(machines, sowingPlans)) return null
 
         return Farm(id, name, allFarmTiles, machines, sowingPlans, mutableMapOf())
     }
 
-// check if the farm has farmsteads and it has shed
+    // check if the farm has farmsteads and it has shed
     private fun hasShed(tiles: List<Int>): Boolean {
         return tiles.any { tileId ->
             val tile = data.tilesById[tileId]
@@ -320,24 +320,15 @@ class FarmParser(private var data: SimulationData, private val maxTick: Int) {
     /**
      * make sure at least one machine can perform the sowingPlan
      */
-    private fun canPlanBeSowed(
-        machines: MutableList<Machine>,
-        plans: MutableMap<Int, MutableList<SowingPlan>>,
-        tiles: MutableList<Tile>
-    ): Boolean {
+    private fun canPlanBeSowed(machines: MutableList<Machine>, plans: MutableMap<Int, MutableList<SowingPlan>>):
+        Boolean {
         val plantsCanSow = machines
             .filter { it.possibleActions.contains(ActionType.SOWING) }
             .flatMap { it.possiblePlants }
             .toSet()
-        val fieldsOfFarm = tiles.filter { it.category == TileCategory.FIELD }
-
         plans.flatMap { it.value }
             .forEach { plan ->
-                if (plan.plant !in plantsCanSow || !fieldsOfFarm.containsAll(plan.fields)) {
-                    return false
-                }
-
-                if (!plan.fields.any { it.possiblePlants?.contains(plan.plant) == true }) {
+                if (plan.plant !in plantsCanSow) {
                     return false
                 }
             }
