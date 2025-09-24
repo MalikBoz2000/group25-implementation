@@ -22,7 +22,7 @@ class PathFinder(val tilesByCoordinates: Map<Coordinates, Tile>) {
         if (!isValid(start)) return emptyList()
 
         val queue = LinkedList<MutableList<Tile>>()
-        val visited = mutableSetOf<Tile>()
+        val visited = mutableListOf<Tile>()
 
         queue.add(mutableListOf(start))
         visited.add(start)
