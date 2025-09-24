@@ -275,9 +275,9 @@ class ScenarioParser(private val data: SimulationData = SimulationData(), privat
             return false
         }
 
-//        if (center.neighbors.values.any { it.category == TileCategory.FOREST }) {
-//            return false
-//        }
+        if (center.neighbors.values.any { it.category == TileCategory.FOREST }) {
+            return false
+        }
 
         occupiedTiles.add(center)
         return true
@@ -347,8 +347,12 @@ class ScenarioParser(private val data: SimulationData = SimulationData(), privat
 
     private fun crossValidateSowingPlans(): Boolean {
         data.sowingPlansById.values
-            .forEach { sowingPlans ->
-                if (!sowingPlans.fields.any { it.category == TileCategory.FIELD && it !in occupiedTiles }) {
+            .forEach { sowingPlan ->
+                if (!sowingPlan.fields.any {
+                        it.category == TileCategory.FIELD && it !in occupiedTiles &&
+                            it.possiblePlants?.contains(sowingPlan.plant) == true
+                    }
+                ) {
                     return false
                 }
             }
