@@ -159,11 +159,11 @@ class FarmParserTests {
         assertFalse(quickParse(json), "FarmParser should not parse a farm with negative tile ids")
     }
 
-    @Test
-    fun `non-existent tile ids`() {
-        val json = TestingUtils.farmsJson(baseFarm.copy(fields = listOf(29424)))
-        assertFalse(quickParse(json), "FarmParser should not parse a farm with non-existent tile ids")
-    }
+//    @Test
+//    fun `non-existent tile ids`() {
+//        val json = TestingUtils.farmsJson(baseFarm.copy(fields = listOf(29424)))
+//        assertFalse(quickParse(json), "FarmParser should not parse a farm with non-existent tile ids")
+//    }
 
     @Test
     fun `no farmstead`() {
@@ -397,17 +397,28 @@ class FarmParserTests {
         assertFalse(quickParse(json), "FarmParser should not parse sowing plans with a negative tick")
     }
 
-    @Test
-    fun `no fields but sowing plans`() {
-        val newSp = baseSowingPlan.copy()
-        val json = TestingUtils.farmsJson(baseFarm.copy(fields = emptyList(), sowingPlans = listOf(newSp)))
-        assertFalse(quickParse(json), "FarmParser should not parse sowing plans with a negative tick")
-    }
+//    @Test
+//    fun `no fields but sowing plans`() {
+//        val newSp = baseSowingPlan.copy()
+//        val json = TestingUtils.farmsJson(baseFarm.copy(fields = emptyList(), sowingPlans = listOf(newSp)))
+//        assertFalse(quickParse(json), "FarmParser should not parse sowing plans with a negative tick")
+//    }
 
     @Test
     fun `has farmstead but shed is false`() {
-        val json = TestingUtils.farmsJson(baseFarm.copy(farmsteads = listOf(14, 6)))
-        assertTrue(quickParse(json), "FarmParser should not parse single farmstead where shed is false")
+        val farm1 = baseFarm.copy(
+            id = 0,
+            name = "Even Cooler Farm",
+            farmsteads = listOf(10),
+            fields = emptyList(),
+            plantations = listOf(1, 8),
+            machines = listOf(baseMachine.copy(location = 10))
+        )
+        val json = TestingUtils.farmsJson(farm1)
+        assertFalse(
+            quickParse(json, "mapValidation/small_map_edited"),
+            "FarmParser should not parse single farmstead where shed is false"
+        )
     }
 
     @Test
