@@ -97,7 +97,7 @@ class FarmParser(private var data: SimulationData, private val maxTick: Int) {
             errors.add("Farm must own at least one machine")
         } // A Farm must own at least 1 Machine
 
-        // Validate and collect all tiles belonging to the farm
+        // Validate and collect all tiles belonging to the farm.
         val allFarmTiles = mutableListOf<Tile>()
         if (!validateFarmsteadsExist(id, farmsteadIds, allFarmTiles) ||
             !validateFieldsExist(id, fieldIds, allFarmTiles)
