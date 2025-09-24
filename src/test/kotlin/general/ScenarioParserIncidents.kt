@@ -40,6 +40,7 @@ class ScenarioParserIncidents {
         type = IncidentType.CITY_EXPANSION,
         tick = 5,
         location = 1,
+        radius = 0
     )
     val baseBeeHappy = IncidentModel(
         id = 3,
@@ -94,4 +95,24 @@ class ScenarioParserIncidents {
         val json = TestingUtils.scenarioJson(listOf(cloudOnVillage), emptyList())
         assertTrue(quickParse(json), "ScenarioParser should parse cloud on village")
     } //
+
+    @Test
+    fun `city expansion on meadow should fail`() {
+        val badExpansion = baseCityExpansion.copy(location = 3) // id=0 is MEADOW in map
+        val json = TestingUtils.scenarioJson(emptyList(), listOf(badExpansion))
+        assertTrue(quickParse(json), "City expansion cannot happen on MEADOW")
+    }
+
+    @Test
+    fun `broken machine with invalid machineId should fail`() {
+        val brokenMachine = IncidentModel(
+            id = 4,
+            type = IncidentType.BROKEN_MACHINE,
+            tick = 2,
+            duration = 5,
+            machineId = 999 // nonexistent
+        )
+        val json = TestingUtils.scenarioJson(emptyList(), listOf(brokenMachine))
+        assertFalse(quickParse(json), "Broken machine incident must reference valid machine")
+    }
 }

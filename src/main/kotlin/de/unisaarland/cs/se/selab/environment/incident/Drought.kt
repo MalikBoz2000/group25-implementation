@@ -90,7 +90,6 @@ class Drought(
         tile.soilMoisture = 0
         tile.plant?.currentHarvestEstimate = 0
         plantation.disabled = true
-        tile.plant = null
         return true
     }
 }
