@@ -167,7 +167,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
         return nextTile
     }
 
-    private fun reduceSunlight(tile: Tile, amount: Int) {
+    private fun reduceSunlight(tile: Tile, amount: Int) { // fixed
         tile.sunlight = (tile.sunlight - amount).coerceAtLeast(0)
         if (tile.category == TileCategory.PLANTATION ||
             tile.category == TileCategory.FIELD
