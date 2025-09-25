@@ -15,8 +15,8 @@ class ValidScenario : ExampleSystemTestExtension() {
     override val map = "testConfig/map_seq_3.json"
 
     override val logLevel = "DEBUG"
-    override val maxTicks = 0
-    override val startYearTick = 1
+    override val maxTicks = 1
+    override val startYearTick = 7
 
     override suspend fun run() {
         assertNextLine(
