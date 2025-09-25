@@ -283,7 +283,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
                 .filter { it.value.size > 1 }
                 .keys
                 .toList()
-            if (duplicatedTiles.any { it.category == TileCategory.VILLAGE || it in occupiedTiles }) {
+            if (duplicatedTiles.any { it.category != TileCategory.VILLAGE || it !in occupiedTiles }) {
                 return false
             }
         }
