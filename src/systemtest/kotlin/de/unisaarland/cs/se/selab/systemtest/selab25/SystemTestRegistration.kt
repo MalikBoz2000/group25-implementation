@@ -75,7 +75,7 @@ object SystemTestRegistration {
         testSuite.registerTest(MapOf3TilesAirflowTrue())
         testSuite.registerTest(SoilMoistureMap())
 
-        // MapParser specific tests
+        // MapParser specific tests - Invalid
         testSuite.registerTest(Tiles17CheckingWrongCases())
         testSuite.registerTest(VillageAdjoinForest())
         testSuite.registerTest(Small6())
