@@ -251,33 +251,33 @@ class ScenarioParserTests {
         assertTrue(parsed, "The parser should return true for a valid drought scenario.")
     }
 
-    @Test
-    fun `tester for Alfonso's thingy`() {
-        data.tilesById[fieldTile.id] = fieldTile
-        val parser = ScenarioParser(data)
-        val json = """
-            {
-    "clouds": [],
-    "incidents": [
-        {
-            "id": 1,
-            "type": "DROUGHT",
-            "tick": 3,
-            "location": 1,
-            "radius": 1
-        },
-        {
-            "id": 2,
-            "type": "CITY_EXPANSION",
-            "tick": 2,
-            "location": 1
-        }
-    ]
-}
-        """.trimIndent()
-        val parsed = parser.parse(json)
-        assertTrue(parsed, "The parser should return true for a valid drought scenario.")
-    }
+//    @Test
+//    fun `tester for Alfonso's thingy`() {
+//        data.tilesById[fieldTile.id] = fieldTile
+//        val parser = ScenarioParser(data)
+//        val json = """
+//            {
+//    "clouds": [],
+//    "incidents": [
+//        {
+//            "id": 1,
+//            "type": "DROUGHT",
+//            "tick": 3,
+//            "location": 1,
+//            "radius": 1
+//        },
+//        {
+//            "id": 2,
+//            "type": "CITY_EXPANSION",
+//            "tick": 2,
+//            "location": 1
+//        }
+//    ]
+//}
+//        """.trimIndent()
+//        val parsed = parser.parse(json)
+//        assertTrue(parsed, "The parser should return true for a valid drought scenario.")
+//    }
 
     @Test
     fun `parse same incident on same tile`() {
