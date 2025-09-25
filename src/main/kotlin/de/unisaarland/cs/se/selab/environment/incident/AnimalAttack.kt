@@ -44,14 +44,15 @@ class AnimalAttack(
         val forests = coordinateToTile.filter { it.category == TileCategory.FOREST }
         if (forests.isEmpty()) return
 
-        val attackedTiles = mutableSetOf<Tile>()
+        val attackedTiles = mutableListOf<Tile>()
 
         forests.forEach { forest ->
             val adjacentCoords = forest.coordinates.getAdjacents(1) + forest.coordinates
             val nearbyTiles = adjacentCoords.mapNotNull { tilesByCoordinates[it] }
 
             nearbyTiles.forEach { tile ->
-                if (canBeAttacked(tile) && attackedTiles.add(tile)) {
+                if (canBeAttacked(tile) && tile !in attackedTiles) {
+                    attackedTiles += tile
                     applyAttackEffects(tile)
                 }
             }

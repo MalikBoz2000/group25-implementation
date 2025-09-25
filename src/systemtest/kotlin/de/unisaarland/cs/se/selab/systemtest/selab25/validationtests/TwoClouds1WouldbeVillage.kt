@@ -5,13 +5,13 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
 /**
  * System test for simple cloud movement eastwards
  */
-class ScenarioParserTest : ExampleSystemTestExtension() {
+class TwoClouds1WouldbeVillage : ExampleSystemTestExtension() {
     override val name = "Cloud creation Invalid"
     override val description = "Checks  "
 
     override val map = "testConfig/small_map_scenario.json"
     override val farms = "farm_json/farm_small_map_scenario.json"
-    override val scenario = "scenariosJSONS/TwoClouds1Village.json"
+    override val scenario = "scenariosJSONS/2Clouds1WouldbeVillage.json"
 
     override val logLevel = "DEBUG"
     override val maxTicks = 0
@@ -25,7 +25,7 @@ class ScenarioParserTest : ExampleSystemTestExtension() {
             "[INFO] Initialization Info: farm_small_map_scenario.json successfully parsed and validated."
         )
         assertNextLine(
-            "[INFO] Initialization Info: TwoClouds1Village.json successfully parsed and validated."
+            "[INFO] Initialization Info: 2Clouds1WouldbeVillage.json successfully parsed and validated."
         )
         skipLines()
     }

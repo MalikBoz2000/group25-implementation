@@ -24,8 +24,7 @@ class CitiesDontHaveDroughtsTest : ExampleSystemTestExtension() {
             "[INFO] Initialization Info: farm_small_map_scenario.json successfully parsed and validated."
         )
         assertNextLine(
-            "[INFO] Initialization Info: TwoClouds1Village.json successfully parsed and validated."
+            "[IMPORTANT] Initialization Info: ccInvalidatesDrought.json is invalid."
         )
-        skipLines()
     }
 }

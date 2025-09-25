@@ -5,7 +5,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
 /**
  * System test for simple cloud movement eastwards
  */
-class ScenarioCloudCreationTest : ExampleSystemTestExtension() {
+class TwoClouds1VillageScenarioTest : ExampleSystemTestExtension() {
     override val name = "Cloud creation Invalid"
     override val description = "Checks  "
 

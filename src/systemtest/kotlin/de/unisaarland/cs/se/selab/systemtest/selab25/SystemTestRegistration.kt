@@ -3,7 +3,15 @@ package de.unisaarland.cs.se.selab.systemtest.selab25
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovement
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.NoSowingPlan
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.*
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CitiesDontHaveDroughtsTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudMovementTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.MoistureReduction
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.NegativeIdTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.SameTileIdTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.TwoClouds1VillageScenarioTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.TwoClouds1WouldbeVillage
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidMapFarmTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidScenario
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small10
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small11
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small12
@@ -48,12 +56,12 @@ object SystemTestRegistration {
 //        testSuite.registerTest(ApplySunlightDamage())
 //
         testSuite.registerTest(ValidScenario()) // Valid Scenario
-        testSuite.registerTest(ValidCloudMove())
         testSuite.registerTest(MoistureReduction())
         testSuite.registerTest(CloudMovementTest())
         testSuite.registerTest(NoSowingPlan())
-        testSuite.registerTest(ScenarioCloudCreationTest())
-        testSuite.registerTest(ScenarioParserTest())
+        testSuite.registerTest(TwoClouds1VillageScenarioTest())
+        testSuite.registerTest(TwoClouds1WouldbeVillage())
+        testSuite.registerTest(CitiesDontHaveDroughtsTest())
 
         // MapParser specific tests - Valid
         testSuite.registerTest(Small1())

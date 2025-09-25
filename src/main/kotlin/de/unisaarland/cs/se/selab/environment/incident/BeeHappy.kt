@@ -44,7 +44,7 @@ class BeeHappy(
         val meadows = coordinateToTile.filter { it.category == TileCategory.MEADOW }
         if (meadows.isEmpty()) return // in case no meadow exists
 
-        val beeHappyTiles = mutableSetOf<Tile>() // a set so we don't have duplicates of tiles
+        val beeHappyTiles = mutableListOf<Tile>() // a set so we don't have duplicates of tiles
         // in incidentsApplied list that are affected by diff meadows
         // in the same tick
 
@@ -53,7 +53,8 @@ class BeeHappy(
             val nearbyTiles = nearbyCoords.mapNotNull { tilesByCoordinates[it] }
 
             nearbyTiles.forEach { tile ->
-                if (canBeBoosted(tile, Simulation.getYearTick()) && beeHappyTiles.add(tile)) {
+                if (canBeBoosted(tile, Simulation.getYearTick()) && tile !in beeHappyTiles) {
+                    beeHappyTiles += tile
                     tile.incidentsApplied.add(this) // true if the element has been added, false if the
                     // element is already contained in the set.
                 }
