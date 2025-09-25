@@ -41,17 +41,16 @@ class EnvironmentHandler(private val tilesById: MutableMap<Int, Tile>) {
         val counts = LowMoistureCounts()
 
         // iterate and delegate per-tile work
-        tilesById.values.forEach { tile ->
-            processTile(tile, counts)
-        }
+        tilesById.values
+            .filter { it.category == TileCategory.PLANTATION || it.category == TileCategory.FIELD }
+            .forEach { tile ->
+                processTile(tile, counts)
+            }
 
         Logger.logSoilMoistureBelowMinimum(counts.fields, counts.plantations)
     }
 
     private fun processTile(tile: Tile, counts: LowMoistureCounts) {
-        // Early exit for irrelevant tiles -> reduces nesting
-        if (tile.category !in setOf(TileCategory.FIELD, TileCategory.PLANTATION)) return
-
         val plant = tile.plant
         val hasGrowingPlants = plant?.currentHarvestEstimate?.let { it > 0 } == true
 

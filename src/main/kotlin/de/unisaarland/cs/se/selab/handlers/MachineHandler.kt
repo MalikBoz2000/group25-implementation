@@ -233,7 +233,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
             remainingDur - machine.durationPerAction >= 0 &&
             machine.possiblePlants.contains(task.plantType) &&
             machine.possibleActions.contains(task.actionType) &&
-            !path.isEmpty()
+            !path
     }
 
     /**
@@ -414,7 +414,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
         val pathToHome = pathfinder.findPath(machine.currentLocation, homeShed) { tile ->
             canTraverse(tile, machine)
         }
-        if (pathToHome.isNotEmpty()) {
+        if (pathToHome) {
             return homeShed
         }
 
@@ -424,7 +424,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
             .filter {
                 pathfinder.findPath(machine.currentLocation, it) { tile ->
                     canTraverse(tile, machine)
-                }.isNotEmpty()
+                }
             }
 
         return reachableOtherSheds.minByOrNull { it.id }
