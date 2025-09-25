@@ -9,7 +9,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogType
  */
 class ExampleSystemTest : ExampleSystemTestExtension() {
     override val name = "ExampleTest"
-    override val description = "Tests statistics after 0 ticks."
+    override val description = "Tests scenario parser."
 
     // Paths are relative from the `src/systemtest/resources` directory.
     override val farms = "example/farms.json"

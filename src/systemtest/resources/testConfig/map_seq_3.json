@@ -108,6 +108,20 @@
       "coordinates": { "x": 2, "y": 0 },
       "category": "ROAD",
       "airflow": false
+    },
+    {
+      "id": 30,
+      "coordinates": { "x": 11, "y": 5},
+      "category": "FARMSTEAD",
+      "airflow": false,
+      "farm": 2,
+      "shed": true
+    },
+    {
+      "id": 120,
+      "coordinates": { "x": -4, "y": 4},
+      "category": "ROAD",
+      "airflow": false
     }
   ]
 }
