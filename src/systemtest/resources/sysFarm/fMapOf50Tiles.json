@@ -1,0 +1,112 @@
+{
+  "farms": [
+    {
+      "id": 0,
+      "name": "Farm 0",
+      "farmsteads": [4],
+      "fields": [0, 2],
+      "plantations": [1, 3],
+      "machines": [
+        {
+          "id": 100,
+          "name": "Tractor Alpha",
+          "actions": ["SOWING", "HARVESTING"],
+          "plants": ["POTATO", "WHEAT", "APPLE", "GRAPE"],
+          "duration": 7,
+          "location": 4
+        }
+      ],
+      "sowingPlans": []
+    },
+    {
+      "id": 1,
+      "name": "Farm 1",
+      "farmsteads": [12],
+      "fields": [8, 10],
+      "plantations": [9, 11],
+      "machines": [
+        {
+          "id": 101,
+          "name": "Tractor Beta",
+          "actions": ["SOWING", "HARVESTING"],
+          "plants": ["OAT", "PUMPKIN", "CHERRY", "ALMOND"],
+          "duration": 7,
+          "location": 12
+        }
+      ],
+      "sowingPlans": []
+    },
+    {
+      "id": 2,
+      "name": "Farm 2",
+      "farmsteads": [],
+      "fields": [17, 23],
+      "plantations": [18, 24],
+      "machines": [
+        {
+          "id": 102,
+          "name": "Tractor Gamma",
+          "actions": ["SOWING", "HARVESTING"],
+          "plants": ["POTATO", "OAT", "APPLE", "GRAPE"],
+          "duration": 7,
+          "location": 100
+        }
+      ],
+      "sowingPlans": []
+    },
+    {
+      "id": 3,
+      "name": "Farm 3",
+      "farmsteads": [29],
+      "fields": [25, 27],
+      "plantations": [26, 28],
+      "machines": [
+        {
+          "id": 103,
+          "name": "Tractor Delta",
+          "actions": ["SOWING", "HARVESTING"],
+          "plants": ["PUMPKIN", "WHEAT", "APPLE", "CHERRY"],
+          "duration": 7,
+          "location": 29
+        }
+      ],
+      "sowingPlans": []
+    },
+    {
+      "id": 4,
+      "name": "Farm 4",
+      "farmsteads": [38],
+      "fields": [34, 36],
+      "plantations": [35, 37],
+      "machines": [
+        {
+          "id": 104,
+          "name": "Tractor Epsilon",
+          "actions": ["SOWING", "HARVESTING"],
+          "plants": ["OAT", "WHEAT", "ALMOND", "GRAPE"],
+          "duration": 7,
+          "location": 38
+        }
+      ],
+      "sowingPlans": []
+    },
+    {
+      "id": 5,
+      "name": "Farm 5",
+      "farmsteads": [44],
+      "fields": [42, 46],
+      "plantations": [43, 47],
+      "machines": [
+        {
+          "id": 105,
+          "name": "Tractor Zeta",
+          "actions": ["SOWING", "HARVESTING"],
+          "plants": ["PUMPKIN", "WHEAT", "APPLE", "CHERRY"],
+          "duration": 7,
+          "location": 44
+        }
+      ],
+      "sowingPlans": []
+    }
+  ]
+}

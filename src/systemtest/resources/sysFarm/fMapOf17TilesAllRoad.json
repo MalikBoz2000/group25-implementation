@@ -1,0 +1,22 @@
+{
+  "farms": [
+    {
+      "id": 0,
+      "name": "Placeholder Farm",
+      "farmsteads": [],
+      "fields": [],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 100,
+          "name": "Dummy Machine",
+          "actions": ["SOWING"],
+          "plants": ["POTATO"],
+          "duration": 7,
+          "location": 0
+        }
+      ],
+      "sowingPlans": []
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "farms": [
+    {
+      "id": 0,
+      "name": "Southern Fields",
+      "farmsteads": [6, 14, 22],
+      "fields": [2, 3, 4, 15, 21],
+      "plantations": [5, 8, 11, 29],
+      "machines": [
+        {
+          "id": 101,
+          "name": "FieldPro Tractor",
+          "actions": ["SOWING", "WEEDING"],
+          "plants": ["PUMPKIN", "WHEAT", "POTATO"],
+          "duration": 4,
+          "location": 6
+        },
+        {
+          "id": 102,
+          "name": "GrainHarvester 5000",
+          "actions": ["HARVESTING"],
+          "plants": ["OAT", "WHEAT"],
+          "duration": 8,
+          "location": 22
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 201,
+          "tick": 7,
+          "plant": "PUMPKIN",
+          "fields": [2, 3]
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Northern Holdings",
+      "farmsteads": [37],
+      "fields": [19, 26],
+      "plantations": [18, 23, 25, 27],
+      "machines": [
+        {
+          "id": 105,
+          "name": "CombineMaster X",
+          "actions": ["SOWING", "HARVESTING"],
+          "plants": ["WHEAT", "OAT"],
+          "duration": 7,
+          "location": 37
+        }
+      ],
+      "sowingPlans": []
+    }
+  ]
+}

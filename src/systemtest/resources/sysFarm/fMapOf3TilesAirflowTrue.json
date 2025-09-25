@@ -1,0 +1,22 @@
+{
+  "farms": [
+    {
+      "id": 0,
+      "name": "Farm 0",
+      "farmsteads": [0],
+      "fields": [3, 2, 4],
+      "plantations": [1],
+      "machines": [
+        {
+          "id": 100,
+          "name": "Tractor Delta",
+          "actions": ["SOWING", "HARVESTING"],
+          "plants": ["WHEAT", "PUMPKIN", "APPLE"],
+          "duration": 7,
+          "location": 0
+        }
+      ],
+      "sowingPlans": []
+    }
+  ]
+}

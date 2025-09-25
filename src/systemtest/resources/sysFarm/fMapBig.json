@@ -1,0 +1,58 @@
+{
+  "farms": [
+    {
+      "id": 0,
+      "name": "Farm 0",
+      "farmsteads": [0],
+      "fields": [3, 5, 7, 25, 27, 34, 38],
+      "plantations": [4, 6, 8],
+      "machines": [
+        {
+          "id": 100,
+          "name": "Tractor Alpha",
+          "actions": ["SOWING", "HARVESTING"],
+          "plants": ["POTATO", "WHEAT", "OAT", "PUMPKIN"],
+          "duration": 7,
+          "location": 0
+        }
+      ],
+      "sowingPlans": []
+    },
+    {
+      "id": 1,
+      "name": "Farm 1",
+      "farmsteads": [1],
+      "fields": [9, 11, 13],
+      "plantations": [10, 12, 14, 26, 28, 36],
+      "machines": [
+        {
+          "id": 101,
+          "name": "Tractor Beta",
+          "actions": ["SOWING", "HARVESTING"],
+          "plants": ["POTATO", "WHEAT", "OAT", "PUMPKIN"],
+          "duration": 7,
+          "location": 1
+        }
+      ],
+      "sowingPlans": []
+    },
+    {
+      "id": 2,
+      "name": "Farm 2",
+      "farmsteads": [2],
+      "fields": [15, 17, 23, 29, 30, 31, 35],
+      "plantations": [16, 18, 19],
+      "machines": [
+        {
+          "id": 102,
+          "name": "Tractor Gamma",
+          "actions": ["SOWING", "HARVESTING"],
+          "plants": ["POTATO", "WHEAT", "OAT", "PUMPKIN"],
+          "duration": 7,
+          "location": 2
+        }
+      ],
+      "sowingPlans": []
+    }
+  ]
+}
