@@ -113,7 +113,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
             }
         }
 
-        // Rain Check after moving/merging
+        // Rain Check after moving/merging.
         if (canRain(cloudAfterMove, cloudAfterMove.location)) {
             val amountRained = rain(cloudAfterMove, cloudAfterMove.location)
             logCloudRain(cloudAfterMove, cloudAfterMove.location, amountRained)
