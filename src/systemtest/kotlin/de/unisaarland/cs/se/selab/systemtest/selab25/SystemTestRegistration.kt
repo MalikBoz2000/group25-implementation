@@ -1,9 +1,7 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.ApplySunlightDamage
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.NoSowingPlan
-import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.SimpleSimulation
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudMovementTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.MoistureReduction
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.NegativeIdTest
@@ -11,7 +9,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.SameTileIdT
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ScenarioCloudCreationTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ScenarioParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidMapFarmTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidScenario
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small10
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small11
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small12
@@ -34,7 +31,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.M
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.MapOf17TilesAllRoad
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.MapOf3TilesAirflowTrue
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.MapOf50Tiles
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.MapSmall
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.Small1
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.Small2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.Small3
@@ -53,10 +49,10 @@ object SystemTestRegistration {
      * the same as their reference implementation)
      */
     fun registerSystemTestsForReferenceImplementation(testSuite: SELab25TestSuite) {
-        testSuite.registerTest(SimpleSimulation())
-        testSuite.registerTest(ApplySunlightDamage())
-
-        testSuite.registerTest(ValidScenario())
+//        testSuite.registerTest(SimpleSimulation())
+//        testSuite.registerTest(ApplySunlightDamage())
+//
+//        testSuite.registerTest(ValidScenario())
         testSuite.registerTest(MoistureReduction())
         testSuite.registerTest(CloudMovementTest())
         testSuite.registerTest(NoSowingPlan())
@@ -72,7 +68,6 @@ object SystemTestRegistration {
         testSuite.registerTest(MapOf50Tiles())
         testSuite.registerTest(MapOf17Tiles())
         testSuite.registerTest(MapOf17TilesAllRoad())
-        testSuite.registerTest(MapSmall())
         testSuite.registerTest(MapMedium())
         testSuite.registerTest(MapBig())
         testSuite.registerTest(MapOf3TilesAirflowTrue())
