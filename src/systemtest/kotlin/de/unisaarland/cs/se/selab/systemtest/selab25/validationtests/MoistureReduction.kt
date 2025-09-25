@@ -28,6 +28,7 @@ class MoistureReduction : ExampleSystemTestExtension() {
 
         // Simulation start
         assertNextLine("[INFO] Simulation Info: Simulation started at tick 1 within the year.")
+
         assertNextLine("[INFO] Simulation Info: Tick 0 started at tick 1 within the year.")
 
         //  soil moisture below threshold log
