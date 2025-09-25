@@ -10,7 +10,7 @@ The "implemented components" column should only include major contributions to t
 | Anshul | MachineHandler (tickActions(), performAction(), getOtherTasks(), getPrioritizedMachine()), ActionType, Action, Harvest, Cutting, Weeding, Mowing, Sowing, Irrigating | Environment Handler (updation of Moisture, updation of global sunlight), CloudHandler (Integration Tests) | Code Review & Debugging for Farms and Scenario Parser|
 | Afonso | MachineHandler, PathFinder, Main, Config, Simulation, Coordinates, PlantType                                                                                         | FarmParser, ScenarioParser                                                                               | Debugging certain elements and creation of internal QoL tool for testing. |
 | Kaif   | Cloud, CloudHandler, Logger, FarmParser                                                                                                                              |                                                                                                          |                                                                       |
-| Li     |                                                                                                                                                                      |                                                                                                          |                                                                       |
+| Li     | Scenario Parser, FarmParser(parse and validate machines and sowingPlans), HarvestHandler                                                                             |                                                                                                          |                                                                       |
 | Malik  | IncidentHandler, Incident, CityExpansion, AnimalAttack, BeeHappy, BrokenMachine, CloudCreation, Drought                                                              | MapParser , FarmParser (Unit , Integration and some System tests )                                       | Helping in writing tests in scenarioParser and find edge cases        |
 |        |                                                                                                                                                                      |                                                                                                          |                                                                       |
 | Sunny  | Parser, MapParser, EnvironmentHandler, MachineHandler (move() , unloadStorage() , returnToHome(), findShedToReturn()), CloudHandler (merge(), canMove()), SowingPlan | CloudHandler (movement, rain, dissipate, sunlight update)                                         |                                                                       |
@@ -26,6 +26,7 @@ The "implemented components" column should only include major contributions to t
 - Afonso: Implemented all the classes from the plan, but tested FarmParser and ScenarioParser with their respective Bug fixes. I also created a System to help creating JSON strings for parser tests.
 - Malik: Implemented IncidentHandler and all incidents and started writing unit , integration and system tests for parser
 - Sunny: Implemented EnvironmentHandler previously assigned to Kaif. Will be writing tests for IncidentHandler.
+- Li: Implemented Scenario Parser and partial FarmParser, implemented HarvestHandler.
 ---
 
 ## Detailed Timeline 
@@ -61,8 +62,11 @@ For each student, this section should provide a detailed day-by-day timeline of 
 
 ### Li
 
-- **Day 1:**
-- ...
+- **Day 1:** Implemented the skeleton of ScenarioParser
+- **Day 2:** Implemented the rest part of FarmParser and added more validation for ScenarioParser
+- **Day 3:** Added more validation logic for FarmParser and ScenarioParser
+- **Day 4:** Implemented HarvestHandler
+- **Day 5:** Changed the Parser according to the test results
 - 
 ### Malik
 
@@ -89,7 +93,7 @@ For each student, this section should provide a detailed day-by-day timeline of 
 
 ## Usage of Generative AI
 
-Choose the correct option that applies to each individual student (if you diverted from your initial statement in the implementation plan, make sure to explicitely state it here):
+Choose the correct option that applies to each individual student (if you diverted from your initial statement in the implementation plan, make sure to explicitly state it here):
 
 **Anshul:**
 
@@ -119,6 +123,13 @@ Kaif used the following tools in the implementation phase:
 ChatGPT: to refine logic and check with the specifications and syntax correction, Gemini: to resolve detekt errors, syntax suggestions and corrections
 
 **Li:**
+
+**Option 2:**
+
+Li used the following tools in the implementation phase:
+
+
+ChatGPT/Gemini: Ask for some general Kotlin syntactical suggestions and clarify the usage of some functions.
 
 **Malik:** 
 
