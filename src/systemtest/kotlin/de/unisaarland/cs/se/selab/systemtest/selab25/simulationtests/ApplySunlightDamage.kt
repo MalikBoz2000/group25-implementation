@@ -22,7 +22,7 @@ class ApplySunlightDamage : ExampleSystemTestExtension() {
         skipLines(3)
         assertNextLine("[INFO] Simulation Info: Simulation started at tick 1 within the year.")
         assertNextLine("[INFO] Simulation Info: Tick 0 started at tick 1 within the year.")
-//      assertNextLine("[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.")
+        assertNextLine("[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.")
         assertNextLine("[IMPORTANT] Farm: Farm 0 starts its actions.")
         assertNextLine("[IMPORTANT] Farm: Farm 0 finished its actions.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 1530000 g of APPLE.")
