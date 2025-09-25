@@ -2,7 +2,7 @@
   "tiles": [
     {
       "id": 3,
-      "coordinates": { "x": 1, "y": 5 },
+      "coordinates": { "x": -5, "y": 5 },
       "category": "MEADOW",
       "airflow": false
     },
@@ -47,7 +47,7 @@
       "airflow": true,
       "direction": "270",
       "farm": 2,
-      "capacity": 200 ,
+      "capacity": 1000 ,
       "plant": "CHERRY"
     },
     {
@@ -57,7 +57,7 @@
       "airflow": true,
       "direction": "270",
       "farm": 2,
-      "capacity": 200 ,
+      "capacity": 1000 ,
       "plant": "CHERRY"
     },
     {

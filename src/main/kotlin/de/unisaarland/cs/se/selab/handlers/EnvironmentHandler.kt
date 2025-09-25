@@ -67,7 +67,7 @@ class EnvironmentHandler(private val tilesById: MutableMap<Int, Tile>) {
         if (!hasGrowingPlants) return
 
         // Check required moisture (plant is non-null here)
-        val requiredMoisture = plant.type.requiredMoisture
+        val requiredMoisture = plant!!.type.requiredMoisture
         if (tile.soilMoisture < requiredMoisture) {
             when (tile.category) {
                 TileCategory.FIELD -> counts.fields++
