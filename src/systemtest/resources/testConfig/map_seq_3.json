@@ -1,6 +1,12 @@
 {
   "tiles": [
     {
+      "id": 3,
+      "coordinates": { "x": 1, "y": 5 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
       "id": 23,
       "coordinates": { "x": 9, "y": 5 },
       "category": "FOREST",
