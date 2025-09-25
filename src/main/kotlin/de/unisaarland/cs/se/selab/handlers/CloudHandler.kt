@@ -18,11 +18,20 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
      * Handles movement, rain, merging, and dissipation in ascending order of cloud Ids.
      */
     fun updateClouds() {
-        val sortedCloudIds = cloudsById.keys.sorted()
+        val cloudQueue = ArrayDeque(cloudsById.keys.sorted())
 
-        for (cloudId in sortedCloudIds) { // Check if the cloud exists
+        while (cloudQueue.isNotEmpty()) { // Check if the cloud exists
+            val cloudId = cloudQueue.removeFirst()
             val cloud = cloudsById[cloudId] ?: continue
-            processCloud(cloud)
+            val newCloudId = processCloud(cloud)
+            if (newCloudId != null) {
+                val newCloudIndex = cloudQueue.indexOfFirst { it > newCloudId }
+                if (newCloudIndex == -1) {
+                    cloudQueue.addLast(newCloudId)
+                } else {
+                    cloudQueue.add(newCloudIndex, newCloudId)
+                }
+            }
         }
         // After all the cloud Movements have been done !
         val cloudListAfterMove = cloudsById.values.sortedBy { it.location.id }
@@ -42,7 +51,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
     /**
      * Helper function for cloud's turn
      */
-    private fun processCloud(cloud: Cloud) {
+    private fun processCloud(cloud: Cloud): Int? {
         // Check if there is still duration left for the cloud
         cloud.duration++
         cloud.moveCount = 0
@@ -50,13 +59,16 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
         var currentCloud: Cloud? = cloud
         while (currentCloud != null && currentCloud.moveCount < Config.MAX_MOVES_CLOUD) { // Should be 10
             val possibleNewCloud = handleCloudStep(currentCloud) // cloud dissipated or got stuck, so its turn is over.
-            if (possibleNewCloud != currentCloud) return
+            if (possibleNewCloud != currentCloud) {
+                return possibleNewCloud?.id
+            }
             currentCloud = possibleNewCloud
         }
         if (currentCloud != null && shouldDissipate(currentCloud)) {
             dissipate(currentCloud)
             Logger.logDissipation(currentCloud, currentCloud.location)
         }
+        return null
     }
 
     /**
