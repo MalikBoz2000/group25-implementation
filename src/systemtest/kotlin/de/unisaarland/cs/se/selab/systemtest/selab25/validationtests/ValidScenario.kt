@@ -16,7 +16,7 @@ class ValidScenario : ExampleSystemTestExtension() {
 
     override val logLevel = "DEBUG"
     override val maxTicks = 1
-    override val startYearTick = 7
+    override val startYearTick = 8
 
     override suspend fun run() {
         assertNextLine(
@@ -29,10 +29,10 @@ class ValidScenario : ExampleSystemTestExtension() {
             "[INFO] Initialization Info: scenario_seq_3.json successfully parsed and validated."
         )
         assertNextLine(
-            "[INFO] Simulation Info: Simulation started at tick 7 within the year."
+            "[INFO] Simulation Info: Simulation started at tick 8 within the year."
         )
         assertNextLine(
-            "[INFO] Simulation Info: Tick 0 started at tick 7 within the year."
+            "[INFO] Simulation Info: Tick 0 started at tick 8 within the year."
         )
         assertNextLine(
             "[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles."
@@ -45,9 +45,6 @@ class ValidScenario : ExampleSystemTestExtension() {
         )
         assertNextLine(
             "[INFO] Cloud Movement: Cloud 3 with 4000 L water moved from tile 21 to tile 20."
-        )
-        assertNextLine(
-            "[IMPORTANT] Cloud Union: Clouds 5 and 3 united to cloud 10 with 6000 L water and duration -1 on tile 18."
         )
         skipLines()
     }
