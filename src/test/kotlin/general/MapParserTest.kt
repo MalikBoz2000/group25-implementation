@@ -76,6 +76,19 @@ class MapParserTest {
     }
 
     @Test
+    fun `soil moisture map `() {
+        val path = Paths.get("src/systemtest/resources/soilMoistureValidation/soilMoistureMap.json")
+        val jsonString = Files.readString(path)
+
+        val simulationData = SimulationData()
+        val parser = MapParser(simulationData)
+
+        val result = parser.parse(jsonString)
+
+        assertTrue(result, "MapParser should parse a valid map successfully")
+    }
+
+    @Test
     fun `parses 17 tile map of ROAD and some VILAAGE and FOREST`() {
         val path = Paths.get("src/systemtest/resources/example/mapParserTests/mapOf_17_Tiles_all_ROAD.json")
         val jsonString = Files.readString(path)
