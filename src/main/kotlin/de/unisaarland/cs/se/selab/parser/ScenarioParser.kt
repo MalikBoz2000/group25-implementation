@@ -125,36 +125,50 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
         val amount = incident.optInt(JsonKeys.AMOUNT)
         val machine = data.machinesById[machineId]
         val tile = data.tilesById[location]
-        if ((type == JsonKeys.BROKEN_MACHINE && machine == null) || tile == null) {
-            return null
-        }
-        val newIncident = when (type) {
+
+        return when (type) {
             JsonKeys.BROKEN_MACHINE -> {
-                val f = machine ?: return null
-                BrokenMachine(id, tick, f.currentLocation, f, duration, IncidentType.BROKEN_MACHINE)
+                if (tile != null || machine == null) {
+                    null
+                } else {
+                    BrokenMachine(id, tick, machine.currentLocation, machine, duration, IncidentType.BROKEN_MACHINE)
+                }
             }
             JsonKeys.DROUGHT -> {
-                Drought(id, tick, tile, radius, data.tilesByCoordinates, IncidentType.DROUGHT)
+                tile?.let { Drought(id, tick, tile, radius, data.tilesByCoordinates, IncidentType.DROUGHT) }
             }
             JsonKeys.ANIMAL_ATTACK -> {
-                AnimalAttack(id, tick, tile, radius, IncidentType.ANIMAL_ATTACK, data.tilesByCoordinates)
+                tile?.let { AnimalAttack(id, tick, tile, radius, IncidentType.ANIMAL_ATTACK, data.tilesByCoordinates) }
             }
             JsonKeys.BEE_HAPPY -> {
-                BeeHappy(id, tick, tile, radius, IncidentType.BEE_HAPPY, effect.toDouble(), data.tilesByCoordinates)
+                tile?.let {
+                    BeeHappy(
+                        id,
+                        tick,
+                        tile,
+                        radius,
+                        IncidentType.BEE_HAPPY,
+                        effect.toDouble(),
+                        data.tilesByCoordinates
+                    )
+                }
             }
             JsonKeys.CLOUD_CREATION -> {
-                CloudCreation(
-                    id, tick, tile, radius, IncidentType.CLOUD_CREATION,
-                    data.cloudsById, data.tilesByCoordinates, duration, amount
-                )
+                tile?.let {
+                    CloudCreation(
+                        id, tick, tile, radius, IncidentType.CLOUD_CREATION,
+                        data.cloudsById, data.tilesByCoordinates, duration, amount
+                    )
+                }
             }
             JsonKeys.CITY_EXPANSION -> {
-                createCityExpansion(id, tick, tile)
+                tile?.let { createCityExpansion(id, tick, tile) }
             }
 
-            else -> { return null }
+            else -> {
+                null
+            }
         }
-        return newIncident
     }
     private fun createCityExpansion(id: Int, tick: Int, tile: Tile): CityExpansion? {
         if (tile.category != TileCategory.ROAD && tile.category != TileCategory.FIELD) return null
