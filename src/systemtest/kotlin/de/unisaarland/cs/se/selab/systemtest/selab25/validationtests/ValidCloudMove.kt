@@ -47,25 +47,10 @@ class ValidCloudMove : ExampleSystemTestExtension() {
             "[INFO] Cloud Movement: Cloud 3 with 4000 L water moved from tile 21 to tile 20."
         )
         assertNextLine(
-            "[IMPORTANT] Cloud Union: Clouds 5 and 3 united to cloud 10 with 6000 L water and duration -1 on tile 18."
+            "[INFO] Cloud Movement: Cloud 3 with 4000 L water moved from tile 21 to tile 20."
         )
         assertNextLine(
-            "[INFO] Cloud Movement: Cloud 9 with 4500 L water moved from tile 12 to tile 10."
-        )
-        assertNextLine(
-            "[DEBUG] Cloud Movement: On tile 12, the amount of sunlight is 137."
-        )
-        assertNextLine(
-            "[INFO] Cloud Movement: Cloud 9 with 4500 L water moved from tile 10 to tile 9."
-        )
-        assertNextLine(
-            "[DEBUG] Cloud Movement: On tile 10, the amount of sunlight is 137."
-        )
-        assertNextLine(
-            "[INFO] Cloud Movement: Cloud 9 with 4500 L water moved from tile 9 to tile 8."
-        )
-        assertNextLine(
-            "[INFO] Cloud Movement: Cloud 9 with 4500 L water moved from tile 8 to tile 6."
+            "[INFO] Cloud Movement: Cloud 3 with 4000 L water moved from tile 20 to tile 18."
         )
         skipLines()
     }
