@@ -133,7 +133,6 @@ class ScenarioParserIncidents {
         val newDrought = baseDrought.copy(location = 14, radius = 1, tick = 3)
         val newCity = baseCityExpansion.copy(location = 14, tick = 2)
         val json = TestingUtils.scenarioJson(emptyList(), listOf(newDrought, newCity))
-        println(json)
         assertTrue(quickParse(json), "Drought can happen when city has taken place but other F/P tiles there ")
     }
 
@@ -216,7 +215,6 @@ class ScenarioParserIncidents {
         val newCity = baseCityExpansion.copy(location = 14, tick = 2, id = 1)
         val newDrought = baseDrought.copy(location = 14, tick = 2, id = 2, radius = 0)
         val json = TestingUtils.scenarioJson(emptyList(), listOf(newCity, newDrought))
-        println(json)
         assertFalse(quickParse(json), "City should not invalidate another incident in same tick")
     }
 
@@ -243,7 +241,6 @@ class ScenarioParserIncidents {
     @Test
     fun `BeeHappy has meadow in radius`() {
         val json = TestingUtils.scenarioJson(emptyList(), listOf(baseBeeHappy.copy(location = 8)))
-        println(json)
         assertTrue(quickParse(json), "Bee Happy has a meadow in radius")
     }
 
@@ -367,20 +364,19 @@ class ScenarioParserIncidents {
         // Assert
         assertTrue(parsed, "Parser should accept a valid BrokenMachine incident")
         assertTrue(data.incidentsById[1] is BrokenMachine, "Incident should be BrokenMachine")
-        val bM = data.incidentsById[1] as BrokenMachine
-        assertEquals(newMachine, bM.machine, "BrokenMachine should reference the provided machine")
-        assertEquals(tile, bM.location(), "BrokenMachine location should be machine.currentLocation")
-        assertEquals(3, bM.duration, "BrokenMachine duration should be set correctly")
-        assertEquals(5, bM.tick(), "BrokenMachine tick should be parsed correctly")
+        val bM = data.incidentsById[1] as? BrokenMachine?
+        assertEquals(newMachine, bM?.machine, "BrokenMachine should reference the provided machine")
+        assertEquals(tile, bM?.location(), "BrokenMachine location should be machine.currentLocation")
+        assertEquals(3, bM?.duration, "BrokenMachine duration should be set correctly")
+        assertEquals(5, bM?.tick(), "BrokenMachine tick should be parsed correctly")
     }
 
     // cloud
     @Test
     fun `parse cloud on village`() {
         val json = TestingUtils.scenarioJson(listOf(baseCloud.copy(location = 6)), emptyList())
-        println(json)
         assertTrue(quickParse(json), "ScenarioParser should parse cloud on village")
-    } //
+    }
 //    @Test
 //    fun `broken machine with invalid machineId should fail`() {
 //        val brokenMachine = IncidentModel(
