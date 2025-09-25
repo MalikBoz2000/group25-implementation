@@ -49,6 +49,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
     fun tickActions(farm: Farm, allActions: MutableList<Task>, tick: Int) {
         val highPriorityTasks = allActions.filter { it.getPriority() <= 3 }.toMutableList()
         val remMachines = tickActionsHigh(farm, highPriorityTasks, tick) // remaining machines that can be assigned
+        // to do: don't operate on same tiles again
         val lowPriorityTasks = allActions.filter { it.getPriority() > 3 }.toMutableList()
         tickActionsLow(farm, lowPriorityTasks, tick, remMachines)
     }

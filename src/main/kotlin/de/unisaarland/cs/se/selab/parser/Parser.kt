@@ -56,6 +56,7 @@ class Parser {
         }
         Logger.logInitializeInfoValid(File(filenames[2]).name)
 
+        simulationData.initializeMaxCloudId()
         // All files parsed successfully
         return simulationData
     }

@@ -22,8 +22,11 @@ data class SimulationData(
     val incidentsById: MutableMap<Int, Incident> = mutableMapOf(),
     val incidentsByTick: MutableMap<Int, MutableList<Incident>> = mutableMapOf(),
 ) {
-    init {
-        // initialize maxCloudsId from existing clouds
+
+    /**
+     * Initializes the `maxCloudsId` field
+     */
+    fun initializeMaxCloudId() {
         maxCloudsId = (cloudsById.keys.maxOrNull() ?: -1) + 1
     }
 
