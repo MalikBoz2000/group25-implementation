@@ -18,6 +18,12 @@
       "amount": 100
     },
     {
+      "id": 3,
+      "type": "CITY_EXPANSION",
+      "tick": 3,
+      "location": 14
+    },
+    {
       "id": 2,
       "type": "CLOUD_CREATION",
       "tick": 5,
@@ -25,12 +31,6 @@
       "radius": 1,
       "duration": 5,
       "amount": 100
-    },
-    {
-      "id": 3,
-      "type": "CITY_EXPANSION",
-      "tick": 3,
-      "location": 14
     }
   ]
 }
