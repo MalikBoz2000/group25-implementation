@@ -80,6 +80,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
         cloud.moveCount++
 
         // Rain check before moving
+
         if (canRain(cloud, currentTile)) {
             val amountRained = rain(cloud, currentTile)
             logCloudRain(cloud, currentTile, amountRained)
@@ -98,6 +99,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
         when {
             otherCloud != null -> {
                 val newCloud = merge(cloud, otherCloud)
+                Logger.logCloudMovement(cloud, cloud.waterAmount, cloud.location, otherCloud.location)
                 Logger.logCloudUnion(
                     otherCloud,
                     cloud,
@@ -125,17 +127,6 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
             }
         }
 
-        // Rain Check after moving/merging.
-        if (canRain(cloudAfterMove, cloudAfterMove.location)) {
-            val amountRained = rain(cloudAfterMove, cloudAfterMove.location)
-            logCloudRain(cloudAfterMove, cloudAfterMove.location, amountRained)
-            if (cloudAfterMove.waterAmount == 0) {
-                dissipate(cloudAfterMove)
-                Logger.logDissipation(cloudAfterMove, cloudAfterMove.location)
-                return null
-            }
-        }
-
         return cloudAfterMove
     }
 
@@ -143,7 +134,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
      * Checks if a cloud can rain or not
      */
     private fun canRain(cloud: Cloud, tile: Tile): Boolean {
-        if (cloud.waterAmount < Config.AMOUNT_FOR_RAIN) {
+        if (cloud.waterAmount < Config.AMOUNT_FOR_RAIN || cloud.location.category == TileCategory.VILLAGE) {
             return false
         }
         return tile.maxSoilMoisture == -1 || tile.soilMoisture < tile.maxSoilMoisture
