@@ -1,0 +1,40 @@
+{
+  "farms": [
+    {
+      "id": 0,
+      "name": "Farm_0",
+      "farmsteads": [10],
+      "fields": [],
+      "plantations": [1, 8, 15, 18, 17],
+      "machines": [
+        {
+          "id": 0,
+          "name": "PlantationHarvester",
+          "actions": ["HARVESTING"],
+          "plants": ["APPLE", "CHERRY", "GRAPE"],
+          "duration": 7,
+          "location": 10
+        }
+      ],
+      "sowingPlans": []
+    },
+    {
+      "id": 1,
+      "name": "Farm_1",
+      "farmsteads": [5],
+      "fields": [2, 7, 12, 14],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 1,
+          "name": "FieldSeeder",
+          "actions": ["SOWING"],
+          "plants": ["WHEAT", "PUMPKIN", "OAT", "POTATO"],
+          "duration": 4,
+          "location": 5
+        }
+      ],
+      "sowingPlans": []
+    }
+  ]
+}

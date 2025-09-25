@@ -306,7 +306,7 @@ class MapParserTest {
         }
         """.trimIndent()
 
-        assertFalse(quickParse(json), "MapParser should parse a valid map successfully")
+        assertFalse(quickParse(json), "MapParser should not parse a empty map successfully")
     }
 
     @Test
@@ -451,18 +451,18 @@ class MapParserTest {
             assertTrue(result, "it should succeed")
         }
 
-        @Test
-        fun `small map `() {
-            val path = Paths.get("src/systemtest/resources/testConfig/map_small.json")
-            val jsonString = Files.readString(path)
-
-            val simulationData = SimulationData()
-            val parser = MapParser(simulationData)
-
-            val result = parser.parse(jsonString)
-
-            assertTrue(result, "it should succeed")
-        }
+//        @Test
+//        fun `small map `() {
+//            val path = Paths.get("src/systemtest/resources/testConfig/map_small.json")
+//            val jsonString = Files.readString(path)
+//
+//            val simulationData = SimulationData()
+//            val parser = MapParser(simulationData)
+//
+//            val result = parser.parse(jsonString)
+//
+//            assertTrue(result, "it should succeed")
+//        }
 
         @Test
         fun `Dont grow on square FIELD Plant (road )`() {

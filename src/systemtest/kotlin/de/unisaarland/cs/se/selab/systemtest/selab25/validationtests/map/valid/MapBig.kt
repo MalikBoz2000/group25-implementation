@@ -1,18 +1,18 @@
-package de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map
+package de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
 
 /**
  * Example system test
  */
-class MapOf3TilesAirflowTrue : ExampleSystemTestExtension() {
-    override val name = "MapOf3TilesAirflowTrue"
-    override val description = "Tests a valid map_Of_3Tiles_airflow_true"
+class MapBig : ExampleSystemTestExtension() {
+    override val name = "MapBig"
+    override val description = "Tests a valid map: map_big"
 
     // Paths are relative from the `src/systemtest/resources` directory.
     override val farms = "example/farms.json"
     override val scenario = "example/scenario.json"
-    override val map = "example/mapParserTests/map_Of_3Tiles_airflow_true.json"
+    override val map = "testConfig/map_big.json"
 
     override val logLevel = "DEBUG"
     override val maxTicks = 0
@@ -20,7 +20,7 @@ class MapOf3TilesAirflowTrue : ExampleSystemTestExtension() {
 
     override suspend fun run() {
         assertNextLine(
-            "[INFO] Initialization Info: map_Of_3Tiles_airflow_true.json successfully parsed and validated."
+            "[INFO] Initialization Info: map_big.json successfully parsed and validated."
         )
         skipLines()
     }

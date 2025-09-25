@@ -1,0 +1,10 @@
+{
+  "tiles": [
+    {
+      "id": -6,
+      "coordinates": { "x": 7, "y": 3 },
+      "category": "ROAD",
+      "airflow": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "tiles": [
+    {
+      "id": 4,
+      "coordinates": { "x": 1, "y": 1 },
+      "farm": 0,
+      "category": "ROAD",
+      "airflow": false
+    }
+
+  ]
+}
