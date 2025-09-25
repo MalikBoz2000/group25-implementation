@@ -273,7 +273,7 @@ class ScenarioParserTests {
 //            "location": 1
 //        }
 //    ]
-//}
+// }
 //        """.trimIndent()
 //        val parsed = parser.parse(json)
 //        assertTrue(parsed, "The parser should return true for a valid drought scenario.")
