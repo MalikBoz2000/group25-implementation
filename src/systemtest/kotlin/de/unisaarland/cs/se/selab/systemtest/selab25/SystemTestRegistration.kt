@@ -2,6 +2,7 @@ package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.ApplySunlightDamage
+import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.NoSowingPlan
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.SimpleSimulation
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudMovementTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.MoistureReduction
@@ -36,6 +37,7 @@ object SystemTestRegistration {
     fun registerSystemTestsForReferenceImplementation(testSuite: SELab25TestSuite) {
         testSuite.registerTest(SimpleSimulation())
         testSuite.registerTest(ApplySunlightDamage())
+        testSuite.registerTest(NoSowingPlan())
 
 
         testSuite.registerTest(ValidScenario())
