@@ -61,13 +61,53 @@
       "airflow": true,
       "direction": "225",
       "farm": 2,
-      "capacity": 200 ,
+      "capacity": 200,
       "plant": "CHERRY"
     },
     {
       "id": 16,
       "coordinates": { "x": -3, "y": 5 },
       "category": "VILLAGE"
+    },
+    {
+      "id": 12,
+      "coordinates": { "x": 8, "y": 0 },
+      "category": "FIELD",
+      "airflow": true,
+      "direction": "270",
+      "farm": 2,
+      "capacity": 1000,
+      "possiblePlants": []
+    },
+    {
+      "id": 10,
+      "coordinates": { "x": 6, "y": 0 },
+      "category": "FIELD",
+      "airflow": true,
+      "direction": "225",
+      "farm": 2,
+      "capacity": 1000,
+      "possiblePlants": []
+    },
+    {
+      "id": 9,
+      "coordinates": { "x": 5, "y": 1 },
+      "category": "ROAD",
+      "airflow": true,
+      "direction": "315"
+    },
+    {
+      "id": 8,
+      "coordinates": { "x": 4, "y": 0 },
+      "category": "ROAD",
+      "airflow": true,
+      "direction": "270"
+    },
+    {
+      "id": 6,
+      "coordinates": { "x": 2, "y": 0 },
+      "category": "ROAD",
+      "airflow": false
     }
   ]
 }
