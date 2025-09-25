@@ -172,7 +172,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
         if (tile.category == TileCategory.PLANTATION ||
             tile.category == TileCategory.FIELD
         ) {
-            if (amount != Config.SUNLIGHT_AT_CLOUD_MOVE) Logger.logCloudMovementSunlight(tile, tile.sunlight) // fixed
+            if (amount != Config.SUNLIGHT_AT_CLOUD_END) Logger.logCloudMovementSunlight(tile, tile.sunlight) // fixed
         }
     }
 
