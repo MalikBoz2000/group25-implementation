@@ -19,7 +19,7 @@ data class Coordinates(val x: Int, val y: Int) {
      * @param radius The radius within which to find adjacent coordinates. Must be equal or greater than 1.
      * @return A set of adjacent [Coordinates] within the specified radius.
      */
-    fun getAdjacents(radius: Int): Set<Coordinates> {
+    fun getAdjacents(radius: Int): List<Coordinates> {
         require(hasParity()) { "Coordinates must have the same parity" }
 
         return getAdjacents(this, radius)
@@ -32,17 +32,17 @@ data class Coordinates(val x: Int, val y: Int) {
      * @param radiusLeft The remaining radius to explore.
      * @return A set of adjacent [Coordinates].
      */
-    private fun getAdjacents(coord: Coordinates, radiusLeft: Int): Set<Coordinates> {
+    private fun getAdjacents(coord: Coordinates, radiusLeft: Int): List<Coordinates> {
         if (radiusLeft == 1) return coord.getAdjacents()
-        if (radiusLeft == 0) return emptySet()
+        if (radiusLeft == 0) return emptyList()
 
         val adjacents = getAdjacents()
-        val result = mutableSetOf<Coordinates>()
+        val result = mutableListOf<Coordinates>()
 
         for (adj in adjacents) {
             result.addAll(getAdjacents(adj, radiusLeft - 1))
         }
-        return result - this
+        return result.distinct() - this
     }
 
     /**
@@ -50,9 +50,9 @@ data class Coordinates(val x: Int, val y: Int) {
      *
      * @return A set of immediately adjacent [Coordinates].
      */
-    private fun getAdjacents(): Set<Coordinates> {
+    private fun getAdjacents(): List<Coordinates> {
         if (x % 2 == 0 && y % 2 == 0) {
-            return setOf(
+            return listOf(
                 Coordinates(x + 2, y),
                 Coordinates(x - 2, y),
                 Coordinates(x, y + 2),
@@ -64,7 +64,7 @@ data class Coordinates(val x: Int, val y: Int) {
                 Coordinates(x - 1, y - 1)
             )
         } else {
-            return setOf(
+            return listOf(
                 Coordinates(x + 1, y + 1),
                 Coordinates(x - 1, y - 1),
                 Coordinates(x + 1, y - 1),
