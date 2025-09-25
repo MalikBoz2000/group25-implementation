@@ -6,8 +6,8 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * System test for simple cloud movement eastwards
  */
 class TwoClouds1WouldbeVillage : ExampleSystemTestExtension() {
-    override val name = "Cloud creation Invalid"
-    override val description = "Checks  "
+    override val name = "Two Clouds1 would be Village"
+    override val description = "Checks if 2 clouds have the same village in a radius."
 
     override val map = "testConfig/small_map_scenario.json"
     override val farms = "farm_json/farm_small_map_scenario.json"
