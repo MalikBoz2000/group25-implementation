@@ -1,0 +1,15 @@
+{
+  "tiles": [
+    {
+      "id": 13,
+      "coordinates": {
+        "x": 7,
+        "y": 3
+      },
+      "category": "MEADOW",
+      "possiblePlants":  ["POTATO"],
+      "airflow": true,
+      "direction": "315"
+    }
+  ]
+}

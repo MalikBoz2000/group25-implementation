@@ -1,0 +1,10 @@
+{
+  "tiles": [
+    {
+      "id": -7,
+      "coordinates": { "x": 3, "y": 3 },
+      "category": "FOREST",
+      "airflow": false
+    }
+  ]
+}

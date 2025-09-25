@@ -1,0 +1,13 @@
+{
+  "tiles": [
+    {
+      "id": 0,
+      "coordinates": { "x": 0, "y": 0 },
+      "category": "FIELD",
+      "farm": 1,
+      "capacity": -5000,
+      "possiblePlants": ["WHEAT"],
+      "airflow": false
+    }
+  ]
+}

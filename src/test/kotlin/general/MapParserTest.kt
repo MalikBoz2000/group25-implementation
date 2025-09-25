@@ -306,7 +306,7 @@ class MapParserTest {
         }
         """.trimIndent()
 
-        assertFalse(quickParse(json), "MapParser should parse a valid map successfully")
+        assertFalse(quickParse(json), "MapParser should not parse a empty map successfully")
     }
 
     @Test
