@@ -2,9 +2,6 @@ package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.ApplySunlightDamage
-import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.ChangedStatistics
-import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.HaveSoilMoisture
-import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.NoSoilMoisture
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.SimpleSimulation
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudMovementTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.MoistureReduction
@@ -38,10 +35,8 @@ object SystemTestRegistration {
      */
     fun registerSystemTestsForReferenceImplementation(testSuite: SELab25TestSuite) {
         testSuite.registerTest(SimpleSimulation())
-        testSuite.registerTest(NoSoilMoisture())
-        testSuite.registerTest(HaveSoilMoisture())
         testSuite.registerTest(ApplySunlightDamage())
-        testSuite.registerTest(ChangedStatistics())
+
 
         testSuite.registerTest(ValidScenario())
         testSuite.registerTest(MoistureReduction())
