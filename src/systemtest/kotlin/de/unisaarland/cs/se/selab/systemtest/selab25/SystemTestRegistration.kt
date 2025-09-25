@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovement
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.NoSowingPlan
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudMovementTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.MoistureReduction
@@ -90,6 +91,9 @@ object SystemTestRegistration {
         testSuite.registerTest(Small17())
         testSuite.registerTest(Small18())
         testSuite.registerTest(Small19())
+
+        // cloud tests
+        testSuite.registerTest(CloudMovement())
 
         // These have passed server tests previously
         testSuite.registerTest(ExampleSystemTest())

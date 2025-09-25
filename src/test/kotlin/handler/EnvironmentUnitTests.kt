@@ -372,7 +372,7 @@ class EnvironmentUnitTests {
             assertEquals(
                 expectedMoisture,
                 tile?.soilMoisture,
-                "Wrong result for tile of category ${tile?.category} that grows ${tile?.plant?.type ?: "nothing"}"
+                "Wrong result for tile of $i."
             )
         }
     }
