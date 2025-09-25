@@ -10,6 +10,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.NegativeIdT
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.SameTileIdTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.TwoClouds1VillageScenarioTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.TwoClouds1WouldbeVillage
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidCloudMove
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidMapFarmTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidScenario
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small10
@@ -56,6 +57,7 @@ object SystemTestRegistration {
 //        testSuite.registerTest(ApplySunlightDamage())
 //
         testSuite.registerTest(ValidScenario()) // Valid Scenario
+        testSuite.registerTest(ValidCloudMove())
         testSuite.registerTest(MoistureReduction())
         testSuite.registerTest(CloudMovementTest())
         testSuite.registerTest(NoSowingPlan())
