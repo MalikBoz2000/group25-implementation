@@ -2,7 +2,6 @@ package de.unisaarland.cs.se.selab.core
 
 import de.unisaarland.cs.se.selab.tile.Coordinates
 import de.unisaarland.cs.se.selab.tile.Tile
-import java.util.LinkedList
 
 /**
  * PathFinder class to find paths between two [Tile] or [Coordinates] on the map
@@ -21,15 +20,14 @@ class PathFinder(val tilesByCoordinates: Map<Coordinates, Tile>) {
     fun findPath(start: Tile, end: Tile, isValid: (Tile) -> Boolean): Boolean {
         if (!isValid(start)) return false
 
-        val queue = LinkedList<MutableList<Tile>>()
+        val queue = ArrayDeque<Tile>()
         val visited = mutableListOf<Tile>()
 
-        queue.add(mutableListOf(start))
+        queue.add(start)
         visited.add(start)
 
         while (queue.isNotEmpty()) {
-            val path = queue.poll()
-            val current = path.last()
+            val current = queue.removeFirst()
 
             if (current == end) return true
 
@@ -37,7 +35,7 @@ class PathFinder(val tilesByCoordinates: Map<Coordinates, Tile>) {
                 .filter { it !in visited && isValid(it) }
                 .forEach {
                     visited.add(it)
-                    queue.add(path.toMutableList().apply { add(it) })
+                    queue.add(it)
                 }
         }
         return false
