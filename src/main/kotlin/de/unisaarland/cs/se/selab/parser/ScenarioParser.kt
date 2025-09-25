@@ -279,11 +279,15 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
         incidentsByTick.values.forEach { incidents ->
             val duplicatedTiles = incidents.filterIsInstance<CloudCreation>()
                 .flatMap { getAreas(it.location(), it.radius) }
-                .groupBy { it }
+                .groupBy { it.id }
                 .filter { it.value.size > 1 }
                 .keys
                 .toList()
-            if (duplicatedTiles.any { it.category != TileCategory.VILLAGE || it !in occupiedTiles }) {
+            if (duplicatedTiles.any { id ->
+                    val tile = data.tilesById[id] ?: return@any true
+                    tile.category != TileCategory.VILLAGE && tile !in occupiedTiles
+                }
+            ) {
                 return false
             }
         }
