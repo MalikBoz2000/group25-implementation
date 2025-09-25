@@ -11,6 +11,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.MoistureRed
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.NegativeIdTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.SameTileIdTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidMapFarmTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidScenario
 
 /**
  * Used for test registration
@@ -35,6 +36,7 @@ object SystemTestRegistration {
         testSuite.registerTest(SameTileIdTest())
         testSuite.registerTest(NegativeIdTest())
         testSuite.registerTest(ValidMapFarmTest())
+        testSuite.registerTest(ValidScenario())
     }
 
     /**
