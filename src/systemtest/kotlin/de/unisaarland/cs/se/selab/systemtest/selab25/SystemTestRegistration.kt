@@ -1,6 +1,11 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.ApplySunlightDamage
+import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.ChangedStatistics
+import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.HaveSoilMoisture
+import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.NoSoilMoisture
+import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.SimpleSimulation
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.MoistureReduction
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.NegativeIdTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.SameTileIdTest
@@ -17,11 +22,11 @@ object SystemTestRegistration {
      * the same as their reference implementation)
      */
     fun registerSystemTestsForReferenceImplementation(testSuite: SELab25TestSuite) {
-        testSuite.registerTest(ExampleSystemTest())
-        testSuite.registerTest(SameTileIdTest())
-        testSuite.registerTest(NegativeIdTest())
-        testSuite.registerTest(ValidMapFarmTest())
-        testSuite.registerTest(MoistureReduction())
+        testSuite.registerTest(SimpleSimulation())
+        testSuite.registerTest(NoSoilMoisture())
+        testSuite.registerTest(HaveSoilMoisture())
+        testSuite.registerTest(ApplySunlightDamage())
+        testSuite.registerTest(ChangedStatistics())
     }
 
     /**
@@ -32,6 +37,9 @@ object SystemTestRegistration {
      */
     fun registerSystemTestsMutantValidation(testSuite: SELab25TestSuite) {
         testSuite.registerTest(ExampleSystemTest())
+        testSuite.registerTest(SameTileIdTest())
+        testSuite.registerTest(NegativeIdTest())
+        testSuite.registerTest(ValidMapFarmTest())
     }
 
     /**
@@ -40,5 +48,6 @@ object SystemTestRegistration {
      */
     fun registerSystemTestsMutantSimulation(testSuite: SELab25TestSuite) {
         testSuite.registerTest(ExampleSystemTest())
+        testSuite.registerTest(MoistureReduction())
     }
 }
