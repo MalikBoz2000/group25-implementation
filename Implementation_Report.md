@@ -5,16 +5,16 @@
 The following table summarizes the actual contributions of each group member, including deviations from the planned responsibilities. 
 The "implemented components" column should only include major contributions to the respective components (i.e., no bugfixes or small additions to existing components).
 
-| Member    | Implemented Components                                                                                  | Testing Contributions                                                                      | Additional Work                                                           |
-|-----------|---------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|---------------------------------------------------------------------------|
-| Ansshoool | [Describe implemented components here]                                                                  | [Describe testing contributions here]                                                      | [Describe additional work here]                                           |
-| Afonso    | MachineHandler, PathFinder, Main, Config, Simulation, Coordinates, PlantType                            | FarmParser, ScenarioParser                                                                 | Debugging certain elements and creation of internal QoL tool for testing. |
-| Kaif      | Cloud, CloudHandler, Logger, FarmParser                                                                 |                                                                                            |                                                                           |
-| Li        |                                                                                                         |                                                                                            |                                                                           |
-| Malik     | IncidentHandler, Incident, CityExpansion, AnimalAttack, BeeHappy, BrokenMachine, CloudCreation, Drought | MapParser , FarmParser (Unit , Integration and some System tests )                         | Helping in writing tests in scenarioParser and find edge cases            |
-|           |                                                                                                         |                                                                                            |                                                                           |
-| Sunny     |                                                                                                         |                                                                                            |                                                                           |
-| Nahyan    | Tile, Farm, FarmHandler, Plant, FieldPlant, PlantationPlant                                             | ScenarioParser (Unit + Integration), Harvest, Cutting, Weeding, Mowing, Sowing, Irrigating |                                                                           |
+| Member | Implemented Components                                                                                  | Testing Contributions                                                                      | Additional Work                                                       |
+|--------|---------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
+| Anshul | MachineHandler (tickActions(), performAction(), getOtherTasks(), getPrioritizedMachine()), ActionType, Action, Harvest, Cutting, Weeding, Mowing, Sowing, Irrigating | Environment Handler (updation of Moisture, updation of global sunlight), CloudHandler (Integration Tests) | Code Review & Debugging for Farms and Scenario Parser|
+| Afonso | MachineHandler, PathFinder, Main, Config, Simulation, Coordinates, PlantType                            | FarmParser, ScenarioParser                                                                 | Debugging certain elements and creation of internal QoL tool for testing. |
+| Kaif   | Cloud, CloudHandler, Logger, FarmParser                                                                 |                                                                                            |                                                                       |
+| Li     |                                                                                                         |                                                                                            |                                                                       |
+| Malik  | IncidentHandler, Incident, CityExpansion, AnimalAttack, BeeHappy, BrokenMachine, CloudCreation, Drought | MapParser , FarmParser (Unit , Integration and some System tests )                         | Helping in writing tests in scenarioParser and find edge cases        |
+|        |                                                                                                         |                                                                                            |                                                                       |
+| Sunny  |                                                                                                         |                                                                                            |                                                                       |
+| Nahyan | Tile, Farm, FarmHandler, Plant, FieldPlant, PlantationPlant                                             | ScenarioParser (Unit + Integration), Harvest, Cutting, Weeding, Mowing, Sowing, Irrigating |                                                                       |
 
 ---
 
@@ -32,10 +32,14 @@ The "implemented components" column should only include major contributions to t
 For each student, this section should provide a detailed day-by-day timeline of their activities and progress.
 
 
-### Anshooool
+### Anshul
 
-- **Day 1:**
-- ...
+- **Day 1:** Created skeleton for machineHandler, implemented the actionType, execute of all actions
+- **Day 2:** Refined logic for execute and implemented methods of MachineHandler (tickActions, performAction, getOtherTasks, getPrioritizedMachine)
+- **Day 3:** Removed the priority queues completely and rewrote the tickActions using MutableLists. Distributed the scheduling to two functions.
+- **Day 4:** Created the maps map_small, map_medium and map_large for testing purposes, improved the visualisation tool with more info about tiles, identified the farm parser logging issues.
+- **Day 5:** Helped in debugging the farm parser and the scenario parser by going into each function and finding the invalid checks/ crashes. Wrote unit tests for Environment Handler and integration tests for cloud handler.
+
 
 ### Afonso
 
@@ -85,12 +89,7 @@ Choose the correct option that applies to each individual student (if you divert
 
 **Anshoooooooool:**
 *Option 1:*
-We did not use generative AI in the implementation phase (neither for code-completion, rewriting code, nor testing).
-
-*Option 2:*
-(insert tool names properly; if applicable add links or add version numbers of the used tools)
-Alice used the following tools in the implementation phase:
-Tool-1 for code completion and tool Tool-2 for ... . In addition, she used Tool-3 for ...
+Generated some parts of maps for testing using chatgpt. Also, used it to find syntactic sugar for code. Gemini, for searching individual cases in the specification.
 
 **Afonso:** ChatGPT/Gemini: Check specific cases in the specification, Copilot: Auto-completion and documentation.
 

@@ -87,7 +87,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
             id,
             locationTile,
             amount,
-            duration,
+            0,
             duration,
         )
     }

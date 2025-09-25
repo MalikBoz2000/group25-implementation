@@ -1,7 +1,6 @@
 package de.unisaarland.cs.se.selab.environment.incident
 
 import de.unisaarland.cs.se.selab.Logger
-import de.unisaarland.cs.se.selab.core.Config
 import de.unisaarland.cs.se.selab.enums.IncidentType
 import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.environment.Cloud
@@ -54,33 +53,40 @@ class CloudCreation(
         val createdCloudOnTile = mutableSetOf<Tile>()
         // there cannot be multiple clouds created on one tile at the same tick
 
-        // starting ID
-        var newCloudId = SimulationData.getNewMaxCloudId()
-
         validTiles.sortedBy { it.id }.forEach { tile ->
             val existingCloud = cloudsById.values.find { it.location == tile }
             if (existingCloud != null) {
-                existingCloud.waterAmount += this.amount
+                var newCloudId = SimulationData.getNewMaxCloudId()
+                val newCloud1 = Cloud(newCloudId, tile, this.amount, 0, this.duration, 0)
 
-                if (this.duration == -1 && existingCloud.duration == -1) {
+                // the below is an actual cloud to add
+                newCloudId = SimulationData.getNewMaxCloudId()
+                val newCloud2 = Cloud(newCloudId, tile, this.amount, 0, this.duration, 0)
+                newCloud2.waterAmount = newCloud1.waterAmount + existingCloud.waterAmount
+                // removing the old cloud from the map
+                cloudsById.remove(existingCloud.id)
+                // adding the merged cloud to the map
+                cloudsById[newCloud2.id] = newCloud2
+                if (newCloud1.duration == -1 && existingCloud.duration == -1) {
                     // both are unlimited
-                    existingCloud.duration = -1
-                } else if (this.duration == -1) {
+                    newCloud2.duration = -1
+                } else if (newCloud1.duration == -1) {
                     // new cloud duration is unlimited so we keep the old duration
+                    newCloud2.duration = existingCloud.duration
                 } else if (existingCloud.duration == -1) {
                     // old cloud duration is unlimited
-                    existingCloud.duration = this.duration
+                    newCloud2.duration = newCloud1.duration
                 } else {
                     // both are limited we take the minimum
-                    existingCloud.duration = minOf(this.duration, existingCloud.duration)
+                    newCloud2.duration = minOf(newCloud1.duration, existingCloud.duration)
                 }
             } else {
-                val newCloud = Cloud(newCloudId, tile, this.amount, this.duration, Config.MAX_MOVES_CLOUD, 0)
+                val newCloudId = SimulationData.getNewMaxCloudId()
+                val newCloud = Cloud(newCloudId, tile, this.amount, 0, this.duration, 0)
                 cloudsById[newCloudId] = newCloud
-                newCloudId++
             }
             createdCloudOnTile.add(tile)
         }
-        Logger.logIncident(this, createdCloudOnTile.toMutableList())
+        Logger.logIncident(this, createdCloudOnTile.sortedBy { it.id }.toMutableList())
     }
 }
