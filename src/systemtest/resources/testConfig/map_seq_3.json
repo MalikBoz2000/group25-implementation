@@ -67,7 +67,7 @@
       "airflow": true,
       "direction": "225",
       "farm": 2,
-      "capacity": 200,
+      "capacity": 1000,
       "plant": "CHERRY"
     },
     {

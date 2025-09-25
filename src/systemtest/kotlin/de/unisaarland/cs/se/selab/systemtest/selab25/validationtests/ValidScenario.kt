@@ -37,6 +37,18 @@ class ValidScenario : ExampleSystemTestExtension() {
         assertNextLine(
             "[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles."
         )
+        assertNextLine(
+            "[INFO] Cloud Movement: Cloud 3 with 4000 L water moved from tile 23 to tile 22."
+        )
+        assertNextLine(
+            "[INFO] Cloud Movement: Cloud 3 with 4000 L water moved from tile 22 to tile 21."
+        )
+        assertNextLine(
+            "[INFO] Cloud Movement: Cloud 3 with 4000 L water moved from tile 21 to tile 20."
+        )
+        assertNextLine(
+            "[IMPORTANT] Cloud Union: Clouds 5 and 3 united to cloud 10 with 6000 L water and duration -1 on tile 18."
+        )
         skipLines()
     }
 }
