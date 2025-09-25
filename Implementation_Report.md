@@ -5,16 +5,16 @@
 The following table summarizes the actual contributions of each group member, including deviations from the planned responsibilities. 
 The "implemented components" column should only include major contributions to the respective components (i.e., no bugfixes or small additions to existing components).
 
-| Member | Implemented Components                                                                                  | Testing Contributions                                                                      | Additional Work                                                       |
-|--------|---------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
+| Member | Implemented Components                                                                                                                                               | Testing Contributions                                                                                    | Additional Work                                                       |
+|--------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
 | Anshul | MachineHandler (tickActions(), performAction(), getOtherTasks(), getPrioritizedMachine()), ActionType, Action, Harvest, Cutting, Weeding, Mowing, Sowing, Irrigating | Environment Handler (updation of Moisture, updation of global sunlight), CloudHandler (Integration Tests) | Code Review & Debugging for Farms and Scenario Parser|
-| Afonso | MachineHandler, PathFinder, Main, Config, Simulation, Coordinates, PlantType                            | FarmParser, ScenarioParser                                                                 | Debugging certain elements and creation of internal QoL tool for testing. |
-| Kaif   | Cloud, CloudHandler, Logger, FarmParser                                                                 |                                                                                            |                                                                       |
-| Li     |                                                                                                         |                                                                                            |                                                                       |
-| Malik  | IncidentHandler, Incident, CityExpansion, AnimalAttack, BeeHappy, BrokenMachine, CloudCreation, Drought | MapParser , FarmParser (Unit , Integration and some System tests )                         | Helping in writing tests in scenarioParser and find edge cases        |
-|        |                                                                                                         |                                                                                            |                                                                       |
-| Sunny  |                                                                                                         |                                                                                            |                                                                       |
-| Nahyan | Tile, Farm, FarmHandler, Plant, FieldPlant, PlantationPlant                                             | ScenarioParser (Unit + Integration), Harvest, Cutting, Weeding, Mowing, Sowing, Irrigating |                                                                       |
+| Afonso | MachineHandler, PathFinder, Main, Config, Simulation, Coordinates, PlantType                                                                                         | FarmParser, ScenarioParser                                                                               | Debugging certain elements and creation of internal QoL tool for testing. |
+| Kaif   | Cloud, CloudHandler, Logger, FarmParser                                                                                                                              |                                                                                                          |                                                                       |
+| Li     |                                                                                                                                                                      |                                                                                                          |                                                                       |
+| Malik  | IncidentHandler, Incident, CityExpansion, AnimalAttack, BeeHappy, BrokenMachine, CloudCreation, Drought                                                              | MapParser , FarmParser (Unit , Integration and some System tests )                                       | Helping in writing tests in scenarioParser and find edge cases        |
+|        |                                                                                                                                                                      |                                                                                                          |                                                                       |
+| Sunny  | Parser, MapParser, EnvironmentHandler, MachineHandler (move() , unloadStorage() , returnToHome(), findShedToReturn()), CloudHandler (merge(), canMove()), SowingPlan | CloudHandler (movement, rain, dissipate, sunlight update)                                         |                                                                       |
+| Nahyan | Tile, Farm, FarmHandler, Plant, FieldPlant, PlantationPlant                                                                                                          | ScenarioParser (Unit + Integration), Harvest, Cutting, Weeding, Mowing, Sowing, Irrigating               |                                                                       |
 
 ---
 
@@ -24,7 +24,8 @@ The "implemented components" column should only include major contributions to t
 - Nahyan: implemented the full FarmHandler class and, additionally, helping in testing MachineHandler and ScenarioParser
 - Kaif: Implemented full Logger, CloudHandler (except two functions (merge() and canMove())) and partial FarmParser.
 - Afonso: Implemented all the classes from the plan, but tested FarmParser and ScenarioParser with their respective Bug fixes. I also created a System to help creating JSON strings for parser tests.
-- Malik: Implemented IncidentHandler and all incidents and started writing unit , integration and system tests for parser  
+- Malik: Implemented IncidentHandler and all incidents and started writing unit , integration and system tests for parser
+- Sunny: Implemented EnvironmentHandler previously assigned to Kaif. Will be writing tests for IncidentHandler.
 ---
 
 ## Detailed Timeline 
@@ -68,12 +69,15 @@ For each student, this section should provide a detailed day-by-day timeline of 
 - **Day 1:** Implemented IncidentHandler and its logic and implemented all incidents logic
 - **Day 2:** fixed all detekt issues for my part and Started writing unit and integration tests for MapParser and created some Maps for tiles to help us in testing valid/invalid 
 - **Day 3:** Wrote some System tests and also continue writing integration tests For MapParser to find where are we failing tests on the server
-  
 - **Day 4:** helped in writing tests and finding edge cases in scenarioParser and FarmParser  
+- 
 ### Sunny
 
-- **Day 1:** 
-- ...
+- **Day 1:** Implemented skeletons for all assigned classes, FarmParser and ScenarioParser. Began developing core logic for Parser and MapParser.
+- **Day 2:** Refined the logic for the MapParser and added additional functions. Completed the core logic for Parser and MapParser, and resolved all associated detekt issues.
+- **Day 3:** Implemented the full logic for EnvironmentHandler, Completed the assigned functions in CloudHandler and began work on the assigned functions in MachineHandler.
+- **Day 4:** Finalized the implementation of MachineHandler. Refined and debugged MapParser with additional conditions and logic based on test results. Refined logging in Parser.
+- **Day 5:** Started writing the tests for CloudHandler. Fixed bugs discovered during testing and resolved remaining Detekt-related issues in CloudHandler.
 
 ### Nahyan
 
@@ -87,21 +91,60 @@ For each student, this section should provide a detailed day-by-day timeline of 
 
 Choose the correct option that applies to each individual student (if you diverted from your initial statement in the implementation plan, make sure to explicitely state it here):
 
-**Anshoooooooool:**
-*Option 1:*
-Generated some parts of maps for testing using chatgpt. Also, used it to find syntactic sugar for code. Gemini, for searching individual cases in the specification.
+**Anshul:**
 
-**Afonso:** ChatGPT/Gemini: Check specific cases in the specification, Copilot: Auto-completion and documentation.
+**Option 2:**
 
-**Kaif:** ChatGPT: to refine logic and check with the specifications and syntax correction, Gemini: to resolve detekt errors, syntax suggestions and corrections
+Anshul used the following tools in the implementation phase:
+
+ChatGPT: Generated some parts of maps for testing. Also, used it to find syntactic sugar for code. 
+Gemini: for searching individual cases in the specification.
+
+**Afonso:**
+
+**Option 2:**
+
+Afonso used the following tools in the implementation phase:
+
+
+ChatGPT/Gemini: Check specific cases in the specification, Copilot: Auto-completion and documentation.
+
+**Kaif:**
+
+**Option 2:**
+
+Kaif used the following tools in the implementation phase:
+
+
+ChatGPT: to refine logic and check with the specifications and syntax correction, Gemini: to resolve detekt errors, syntax suggestions and corrections
 
 **Li:**
 
-**Malik:** ChatGPT: check some kotlin syntax and also help me in checking some cases from specification ,  Copilot: Auto-completion .
+**Malik:** 
 
-**Sunny:**
+**Option 2:**
 
-**Nahyan:** ChatGPT: checked my code against the specication in case I missed any cases. Gemini for Kotlin syntax and syntactic sugar.
+Malik used the following tools in the implementation phase:
+
+
+ChatGPT: check some kotlin syntax and also help me in checking some cases from specification ,  Copilot: Auto-completion .
+
+**Sunny:** 
+
+**Option 2:**
+
+Sunny used the following tools in the implementation phase:
+
+ChatGPT: checked kotlin syntax, how to use schema validation, help in writing comments to fix detekt error, searching specific conditions mentioned in specification.
+
+**Nahyan:**
+
+**Option 2:**
+
+Nahyan used the following tools in the implementation phase:
+
+
+ChatGPT: checked my code against the specication in case I missed any cases. Gemini for Kotlin syntax and syntactic sugar.
 
 
 ...
