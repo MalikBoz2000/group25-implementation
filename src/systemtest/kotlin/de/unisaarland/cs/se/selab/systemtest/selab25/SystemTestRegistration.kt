@@ -27,6 +27,12 @@ object SystemTestRegistration {
         testSuite.registerTest(HaveSoilMoisture())
         testSuite.registerTest(ApplySunlightDamage())
         testSuite.registerTest(ChangedStatistics())
+
+        // These have passed server tests previously
+        testSuite.registerTest(ExampleSystemTest())
+        testSuite.registerTest(SameTileIdTest())
+        testSuite.registerTest(NegativeIdTest())
+        testSuite.registerTest(ValidMapFarmTest())
     }
 
     /**
