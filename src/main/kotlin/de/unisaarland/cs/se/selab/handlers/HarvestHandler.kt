@@ -10,7 +10,6 @@ import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.environment.incident.BeeHappy
 import de.unisaarland.cs.se.selab.tile.Plant
 import de.unisaarland.cs.se.selab.tile.Tile
-import kotlin.math.abs
 import kotlin.math.pow
 
 /**
@@ -39,7 +38,7 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
                 if (lastHarvestEstimate != plant.currentHarvestEstimate) {
                     Logger.logHarvestEstimateTileUpdate(
                         tile,
-                        abs(lastHarvestEstimate - plant.currentHarvestEstimate),
+                        plant.currentHarvestEstimate,
                         plant
                     )
                 }
