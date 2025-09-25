@@ -1,0 +1,51 @@
+package de.unisaarland.cs.se.selab.systemtest.selab25.validationtests
+
+import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
+
+/**
+ * System test for simple cloud movement eastwards
+ */
+class CloudMovementTest : ExampleSystemTestExtension() {
+    override val name = "Cloud Movement East"
+    override val description = "Checks that a cloud moves east according to airflow"
+
+    override val map = "mapValidation/small_map_edited.json"
+    override val farms = "mapValidation/valid_2Farms_ownTiles.json"
+    override val scenario = "cloudValidationMap/cloudScenario.json"
+
+    override val logLevel = "DEBUG"
+    override val maxTicks = 1
+    override val startYearTick = 1
+
+    override suspend fun run() {
+        // Initialization
+        assertNextLine(
+            "[INFO] Initialization Info: small_map_edited.json successfully parsed and validated."
+        )
+        assertNextLine(
+            "[INFO] Initialization Info: valid_2Farms_ownTiles.json successfully parsed and validated."
+        )
+        assertNextLine("[INFO] Initialization Info: cloudScenario.json successfully parsed and validated.")
+
+        // Simulation start
+        assertNextLine("[INFO] Simulation Info: Simulation started at tick 1 within the year.")
+        assertNextLine("[INFO] Simulation Info: Tick 0 started at tick 1 within the year.")
+
+        // Expected cloud movement
+        skipLines(1)
+
+        assertNextLine("[INFO] Cloud Movement: Cloud 0 with 3000 L water moved from tile 1 to tile 2.")
+        assertNextLine("[DEBUG] Cloud Movement: On tile 1, the amount of sunlight is 95.")
+        assertNextLine("[INFO] Cloud Movement: Cloud 0 with 3000 L water moved from tile 2 to tile 3.")
+        assertNextLine("[DEBUG] Cloud Movement: On tile 2, the amount of sunlight is 95.")
+
+        assertNextLine("[INFO] Cloud Movement: Cloud 1 with 3000 L water moved from tile 9 to tile 2.")
+
+        assertNextLine(
+            "[IMPORTANT] Cloud Union: Clouds 0 and 1 united to cloud 2 with 6000 L water " +
+                "and duration 4 on tile 3."
+        )
+
+        skipLines()
+    }
+}
