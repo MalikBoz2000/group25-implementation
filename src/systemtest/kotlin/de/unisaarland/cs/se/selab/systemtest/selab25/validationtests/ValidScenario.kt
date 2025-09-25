@@ -46,6 +46,12 @@ class ValidScenario : ExampleSystemTestExtension() {
         assertNextLine(
             "[INFO] Cloud Movement: Cloud 3 with 4000 L water moved from tile 21 to tile 20."
         )
+        assertNextLine(
+            "[INFO] Cloud Movement: Cloud 3 with 4000 L water moved from tile 20 to tile 18."
+        )
+        assertNextLine(
+            "[IMPORTANT] Cloud Union: Clouds 5 and 3 united to cloud 10 with 6000 L water and duration -1 on tile 18."
+        )
         skipLines()
     }
 }
