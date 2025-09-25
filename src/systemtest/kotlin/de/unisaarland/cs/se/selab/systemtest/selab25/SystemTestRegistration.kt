@@ -3,14 +3,7 @@ package de.unisaarland.cs.se.selab.systemtest.selab25
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovement
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.NoSowingPlan
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudMovementTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.MoistureReduction
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.NegativeIdTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.SameTileIdTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ScenarioCloudCreationTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ScenarioParserTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidMapFarmTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidScenario
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.*
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small10
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small11
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small12
@@ -55,6 +48,7 @@ object SystemTestRegistration {
 //        testSuite.registerTest(ApplySunlightDamage())
 //
         testSuite.registerTest(ValidScenario()) // Valid Scenario
+        testSuite.registerTest(ValidCloudMove())
         testSuite.registerTest(MoistureReduction())
         testSuite.registerTest(CloudMovementTest())
         testSuite.registerTest(NoSowingPlan())
@@ -75,7 +69,7 @@ object SystemTestRegistration {
         testSuite.registerTest(MapOf3TilesAirflowTrue())
         testSuite.registerTest(SoilMoistureMap())
 
-        // MapParser specific tests
+        // MapParser specific tests - Invalid
         testSuite.registerTest(Tiles17CheckingWrongCases())
         testSuite.registerTest(VillageAdjoinForest())
         testSuite.registerTest(Small6())
