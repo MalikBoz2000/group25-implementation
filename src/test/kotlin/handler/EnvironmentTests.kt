@@ -16,6 +16,7 @@ import kotlin.test.assertTrue
 class EnvironmentTests {
 
     val baseTile = Tile(
+        id = 0,
         coordinates = mock(),
         category = TileCategory.FIELD,
         soilMoisture = 150,
@@ -165,7 +166,7 @@ class EnvironmentTests {
             whenever(requiredMoisture).thenReturn(50)
         }
         val mockPlant = mock<Plant>().apply {
-            whenever(currentHarvestEstimate).thenReturn(0)
+            whenever(currentHarvestEstimate).thenReturn(50)
             whenever(type).thenReturn(mockPlantType)
         }
         val tile = baseTile.copy(plant = mockPlant)
@@ -173,7 +174,6 @@ class EnvironmentTests {
         val handler = EnvironmentHandler(mutableMapOf(0 to tile))
         handler.reduceMoistureAll()
 
-        println(tile.soilMoisture)
         assertEquals(50, tile.soilMoisture)
         assertFalse(tile.soilMoisture < mockPlantType.requiredMoisture)
     }
