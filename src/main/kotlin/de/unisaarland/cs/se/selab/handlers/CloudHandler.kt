@@ -49,7 +49,9 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
 
         var currentCloud: Cloud? = cloud
         while (currentCloud != null && currentCloud.moveCount < Config.MAX_MOVES_CLOUD) { // Should be 10
-            currentCloud = handleCloudStep(currentCloud) // cloud dissipated or got stuck, so its turn is over.
+            val possibleNewCloud = handleCloudStep(currentCloud) // cloud dissipated or got stuck, so its turn is over.
+            if (possibleNewCloud != currentCloud) return
+            currentCloud = possibleNewCloud
         }
         if (currentCloud != null && shouldDissipate(currentCloud)) {
             dissipate(currentCloud)
@@ -111,7 +113,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
             }
         }
 
-        // Rain Check after moving/merging
+        // Rain Check after moving/merging.
         if (canRain(cloudAfterMove, cloudAfterMove.location)) {
             val amountRained = rain(cloudAfterMove, cloudAfterMove.location)
             logCloudRain(cloudAfterMove, cloudAfterMove.location, amountRained)

@@ -6,6 +6,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.ChangedStat
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.HaveSoilMoisture
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.NoSoilMoisture
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.SimpleSimulation
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudMovementTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.MoistureReduction
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.NegativeIdTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.SameTileIdTest
@@ -43,6 +44,8 @@ object SystemTestRegistration {
         testSuite.registerTest(ChangedStatistics())
 
         testSuite.registerTest(ValidScenario())
+        testSuite.registerTest(MoistureReduction())
+        testSuite.registerTest(CloudMovementTest())
 
         // MapParser specific tests
         testSuite.registerTest(Small1())
