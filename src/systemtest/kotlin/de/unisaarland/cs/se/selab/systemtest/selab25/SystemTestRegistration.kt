@@ -8,6 +8,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudMoveme
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.MoistureReduction
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.NegativeIdTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.SameTileIdTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ScenarioCloudCreationTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidMapFarmTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidScenario
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.MapBig
@@ -39,10 +40,10 @@ object SystemTestRegistration {
         testSuite.registerTest(ApplySunlightDamage())
         testSuite.registerTest(NoSowingPlan())
 
-
         testSuite.registerTest(ValidScenario())
         testSuite.registerTest(MoistureReduction())
         testSuite.registerTest(CloudMovementTest())
+        testSuite.registerTest(ScenarioCloudCreationTest())
 
         // MapParser specific tests
         testSuite.registerTest(Small1())
