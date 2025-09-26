@@ -16,7 +16,7 @@ data class Coordinates(val x: Int, val y: Int) {
     /**
      * Returns a set of adjacent coordinates within the specified radius.
      *
-     * @param radius The radius within which to find adjacent coordinates. Must be equal or greater than 1.
+     * @param radius The radius within which to find adjacent coordinates.
      * @return A set of adjacent [Coordinates] within the specified radius.
      */
     fun getAdjacents(radius: Int): List<Coordinates> {
@@ -36,7 +36,7 @@ data class Coordinates(val x: Int, val y: Int) {
         if (radiusLeft == 1) return coord.getAdjacents()
         if (radiusLeft == 0) return emptyList()
 
-        val adjacents = getAdjacents()
+        val adjacents = coord.getAdjacents()
         val result = mutableListOf<Coordinates>()
 
         for (adj in adjacents) {
