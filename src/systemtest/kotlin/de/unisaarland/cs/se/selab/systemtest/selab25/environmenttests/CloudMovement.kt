@@ -1,5 +1,6 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests
 
+import de.unisaarland.cs.se.selab.systemtest.api.SystemTestAssertionError
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
 
 /**
@@ -17,6 +18,16 @@ class CloudMovement : ExampleSystemTestExtension() {
     override val logLevel = "DEBUG"
     override val maxTicks = 3
     override val startYearTick = 8
+
+    private suspend fun skipUntilString(startString: String): String {
+        val line: String = getNextLine()
+            ?: throw SystemTestAssertionError("End of log reached when there should be more.")
+        return if (line.startsWith(startString)) {
+            line
+        } else {
+            skipUntilString(startString)
+        }
+    }
 
     override suspend fun run() {
         // Skip the three initialization lines
@@ -39,9 +50,8 @@ class CloudMovement : ExampleSystemTestExtension() {
         assertNextLine("[DEBUG] Cloud Position: Cloud 1 is on tile 21, where the amount of sunlight is 90.")
 
         // Skip farm
-        skipLines(5)
+        skipUntilString("[INFO] Simulation Info: Tick 1 started at tick 9 within the year.")
 
-        assertNextLine("[INFO] Simulation Info: Tick 1 started at tick 9 within the year.")
         assertNextLine("[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.")
 
         assertNextLine("[DEBUG] Cloud Position: Cloud 0 is on tile 2, where the amount of sunlight is 118.")

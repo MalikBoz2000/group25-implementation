@@ -95,12 +95,17 @@ class Simulation(
             .fold(0) { acc, e -> acc + e.value }
             .toMutableMap()
 
-        data.farmsById.values.forEach {
-            val total = (it.harvestStorage.entries + it.machines.flatMap { it.carriedHarvest.entries })
-                .groupingBy { it.key }
-                .fold(0) { acc, e -> acc + e.value }
+        data.farmsById.values.forEach { farm ->
+            val total = (
+                farm.harvestStorage.entries + farm.machines.flatMap { machine ->
+                    machine.carriedHarvest.entries
+                }
+                )
+                .groupingBy { entry -> entry.key }
+                .fold(0) { acc, entry -> acc + entry.value }
                 .toMutableMap()
-            Logger.logSimulationStatsFarmHarvest(it, total.values.sum())
+
+            Logger.logSimulationStatsFarmHarvest(farm, total.values.sum())
         }
 
         PlantType.entries.forEach {
