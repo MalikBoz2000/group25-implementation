@@ -227,6 +227,7 @@ class MapParser(private var data: SimulationData) {
         val plant = PlantationPlant(
             type = plantType,
             currentHarvestEstimate = plantType.initialHarvestEstimate,
+            dead = false,
             lastCut = -1,
             lastMowed = -1,
             disabled = false

@@ -53,8 +53,8 @@ object Logger {
             --map <path>                Path to the map file
             --farms <path>              Path to the farms file
             --scenario <path>           Path to the scenario file
-            --ticks <amount>            Maximum number of ticks to simulate (1-1000)
-            --log_level <level>          Log level (INFO, DEBUG, ERROR)
+            --max_ticks <amount>            Maximum number of ticks to simulate (1-1000)
+            --log_level <level>          Log level (INFO, DEBUG, IMPORTANT)
             --out <path>                Path to the output file
             
             Optional parameters:
@@ -244,7 +244,7 @@ object Logger {
         log(
             LogLevel.DEBUG,
             "Farm: Farm ${farm.id} has the following active sowing plans it " +
-                "intends to pursue in this tick: ${sowingPlanIDs.joinToString(", ") }."
+                "intends to pursue in this tick: ${sowingPlanIDs.sorted().joinToString(",") }."
         )
     }
 
@@ -352,7 +352,7 @@ object Logger {
      * @param tiles The list of tiles affected by the incident.
      */
     fun logIncident(incident: Incident, tiles: MutableList<Tile>) {
-        val formattedIDs = tiles.map { it.id }.joinToString(", ")
+        val formattedIDs = tiles.map { it.id }.sorted().joinToString(",")
         log(
             LogLevel.IMPORTANT,
             "Incident: Incident ${incident.id()} of type ${incident.incidentType()} " +
@@ -370,7 +370,7 @@ object Logger {
         log(
             LogLevel.DEBUG,
             "Harvest Estimate: Required actions on tile ${tile.id} were not " +
-                "performed: ${actions.joinToString(", ") { it.name }}."
+                "performed: ${actions.joinToString(",") { it.name }}."
         )
     }
 

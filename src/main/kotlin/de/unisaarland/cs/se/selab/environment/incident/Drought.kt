@@ -75,8 +75,8 @@ class Drought(
             // val field = tile.plant as? FieldPlant
             tile.fallowUntil = tick() + Config.FALLOW_TIME
         }
-
-        tile.plant = null
+        tile.incidentsApplied.add(this)
+//        tile.plant = null
         return true
     }
 
@@ -88,7 +88,8 @@ class Drought(
         if (plantation?.disabled ?: true) return false
 
         tile.soilMoisture = 0
-        tile.plant?.currentHarvestEstimate = 0
+//        tile.plant?.currentHarvestEstimate = 0
+        tile.incidentsApplied.add(this)
         plantation.disabled = true
         return true
     }

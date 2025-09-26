@@ -73,7 +73,8 @@ class LoggerTests {
     )
     private val plant0 = Plant(
         type = PlantType.CHERRY,
-        currentHarvestEstimate = 0
+        currentHarvestEstimate = 0,
+        false
     )
     private val incident0 = BrokenMachine(
         id = 0,
@@ -220,12 +221,12 @@ class LoggerTests {
     @Test
     fun `log farm sowing plans`() {
         val output = testLog {
-            Logger.logFarmSowingPlans(farm0, listOf(1, 3, 2))
+            Logger.logFarmSowingPlans(farm0, listOf(1, 2, 3))
         }
         assert(
             output.contains(
                 "[DEBUG] Farm: Farm 0 has the following active sowing plans it" +
-                    " intends to pursue in this tick: 1, 3, 2."
+                    " intends to pursue in this tick: 1,2,3."
             )
         )
     }
@@ -294,7 +295,7 @@ class LoggerTests {
         assert(
             output.contains(
                 "[IMPORTANT] Incident: Incident 0 of type BROKEN_MACHINE happened " +
-                    "and affected tiles 0, 1."
+                    "and affected tiles 0,1."
             )
         )
     }
@@ -307,7 +308,7 @@ class LoggerTests {
         assert(
             output.contains(
                 "[DEBUG] Harvest Estimate: Required actions on tile 0 were not performed: " +
-                    "CUTTING, HARVESTING."
+                    "CUTTING,HARVESTING."
             )
         )
     }

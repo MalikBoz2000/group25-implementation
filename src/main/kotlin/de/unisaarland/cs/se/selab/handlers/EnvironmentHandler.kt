@@ -66,6 +66,10 @@ class EnvironmentHandler(private val tilesById: MutableMap<Int, Tile>) {
         // If there is no growing plant, nothing more to check
         if (!hasGrowingPlants) return
 
+        if (tile.soilMoisture == 0) {
+            plant.dead = true
+        }
+
         // Check required moisture (plant is non-null here)
         val requiredMoisture = plant.type.requiredMoisture
         if (tile.soilMoisture < requiredMoisture) {
@@ -114,6 +118,7 @@ class EnvironmentHandler(private val tilesById: MutableMap<Int, Tile>) {
                 !isPlantationDisabledByDrought(tile)
             ) {
                 // Reset to initial harvest estimate based on plant type
+                plant.dead = false
                 plant.currentHarvestEstimate = plant.type.initialHarvestEstimate
             }
         }

@@ -23,6 +23,7 @@ class Harvesting(tile: Tile, private val machine: Machine, private val tick: Int
         plant.currentHarvestEstimate = 0
         if (tile.category == TileCategory.FIELD) {
             tile.fallowUntil = tick + FALLOW_TIME
+            tile.plant = null
         }
         // tick > fallow_until then it is ready for sowing
         // to do: where is the plant removed?

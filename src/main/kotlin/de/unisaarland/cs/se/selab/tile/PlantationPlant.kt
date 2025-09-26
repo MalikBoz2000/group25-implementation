@@ -14,7 +14,8 @@ import de.unisaarland.cs.se.selab.enums.PlantType
 data class PlantationPlant(
     override val type: PlantType,
     override var currentHarvestEstimate: Int,
+    override var dead: Boolean,
     var lastCut: Int = -1,
     var lastMowed: Int = -1,
     var disabled: Boolean = false
-) : Plant(type, currentHarvestEstimate)
+) : Plant(type, currentHarvestEstimate, dead)

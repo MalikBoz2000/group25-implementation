@@ -173,7 +173,7 @@ class EnvironmentUnitTests {
     fun `moisture is reduced by 100 when plant is growing on field`() {
         val moistureBefore = 500
         val expectedReduction = 100
-        val plant = Plant(type = PlantType.POTATO, currentHarvestEstimate = 700)
+        val plant = Plant(type = PlantType.POTATO, currentHarvestEstimate = 700, false)
         val tile23 =
             createTestTile(
                 id = 23,
@@ -193,7 +193,7 @@ class EnvironmentUnitTests {
     fun `moisture is reduced by 100 when plant is growing on plantation`() {
         val moistureBefore = 500
         val expectedReduction = 100
-        val plant = Plant(type = PlantType.APPLE, currentHarvestEstimate = 700)
+        val plant = Plant(type = PlantType.APPLE, currentHarvestEstimate = 700, false)
         val tile23 =
             createTestTile(
                 id = 23,
@@ -247,7 +247,7 @@ class EnvironmentUnitTests {
 
     @Test
     fun `moisture is reduced by 70 when harvest estimate is 0`() {
-        val plant = Plant(type = PlantType.PUMPKIN, currentHarvestEstimate = 0)
+        val plant = Plant(type = PlantType.PUMPKIN, currentHarvestEstimate = 0, false)
         val moistureBefore = 400
         val expectedReduction = 70
         val tile2 =
@@ -268,7 +268,7 @@ class EnvironmentUnitTests {
     @Test
     fun `moisture level doesn't go below zero with plant`() {
         val moistureBefore = 50
-        val plant = Plant(type = PlantType.APPLE, currentHarvestEstimate = 700)
+        val plant = Plant(type = PlantType.APPLE, currentHarvestEstimate = 700, false)
         val tile3 =
             createTestTile(
                 id = 3,
@@ -320,7 +320,7 @@ class EnvironmentUnitTests {
 
     @Test
     fun `moisture level reduction for many tiles`() {
-        val oat = Plant(type = PlantType.OAT, currentHarvestEstimate = 700)
+        val oat = Plant(type = PlantType.OAT, currentHarvestEstimate = 700, false)
         val moistures = listOf(200, 20, 75, 55, 71)
         val field0 =
             baseField.copy(

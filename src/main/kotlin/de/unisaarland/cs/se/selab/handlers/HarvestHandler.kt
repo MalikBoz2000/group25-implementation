@@ -2,12 +2,19 @@ package de.unisaarland.cs.se.selab.handlers
 
 import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.core.Config
+import de.unisaarland.cs.se.selab.core.Config.ORDER_CUTTING
+import de.unisaarland.cs.se.selab.core.Config.ORDER_HARVESTING
+import de.unisaarland.cs.se.selab.core.Config.ORDER_IRRIGATING
+import de.unisaarland.cs.se.selab.core.Config.ORDER_MOWING
+import de.unisaarland.cs.se.selab.core.Config.ORDER_WEEDING
+import de.unisaarland.cs.se.selab.core.Config.SOW_PENALITY
 import de.unisaarland.cs.se.selab.core.Simulation
 import de.unisaarland.cs.se.selab.enums.ActionType
 import de.unisaarland.cs.se.selab.enums.IncidentType
 import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.environment.incident.BeeHappy
+import de.unisaarland.cs.se.selab.tile.FieldPlant
 import de.unisaarland.cs.se.selab.tile.Plant
 import de.unisaarland.cs.se.selab.tile.Tile
 import kotlin.math.pow
@@ -20,7 +27,7 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
      * compute the harvest estimate and log them
      * To be implemented
      */
-    public fun printMissedActionsAndHarvestEstimate() {
+    public fun printMissedActionsAndHarvestEstimate(tick: Int) {
         tilesById.values
             .filter {
                 (it.category == TileCategory.FIELD || it.category == TileCategory.PLANTATION) &&
@@ -34,6 +41,7 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
                 calculateMoistureDamage(plant, tile)
                 calculateMissedActionsDamage(plant, tile)
                 calculateIncidentDamage(plant, tile)
+                calculateLateSowingDamage(plant, tile, tick)
 
                 if (lastHarvestEstimate != plant.currentHarvestEstimate) {
                     Logger.logHarvestEstimateTileUpdate(
@@ -43,6 +51,20 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
                     )
                 }
             }
+    }
+
+    private fun calculateLateSowingDamage(plant: Plant, tile: Tile, tick: Int) {
+        if (tile.category == TileCategory.FIELD) {
+            val fieldPlant = plant as? FieldPlant ?: return
+            if (fieldPlant.lastSowed == tick) {
+                val maxp = fieldPlant.type.periods.sowing.max()
+                if (tick == maxp + 1) {
+                    plant.currentHarvestEstimate = (plant.currentHarvestEstimate * SOW_PENALITY).toInt()
+                } else if (tick == maxp + 2) {
+                    plant.currentHarvestEstimate = (plant.currentHarvestEstimate * SOW_PENALITY * SOW_PENALITY).toInt()
+                }
+            }
+        }
     }
 
     private fun calculateSunlightDamage(plant: Plant, tile: Tile) {
@@ -58,13 +80,30 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
         val moistureBelowRequired = maxOf(0, requiredMoisture - tile.soilMoisture)
 
         val damageAmount = Config.MOISTURE_DAMAGE * (moistureBelowRequired / Config.MOISTURE_DAMAGE_UNIT)
+        if (plant.dead) {
+            plant.currentHarvestEstimate = 0
+            if (tile.category == TileCategory.FIELD) {
+                tile.plant = null
+            }
+            return
+        }
         plant.currentHarvestEstimate = maxOf(0, plant.currentHarvestEstimate - damageAmount)
     }
 
     private fun calculateMissedActionsDamage(plant: Plant, tile: Tile) {
+        val actionOrder = mapOf(
+            ActionType.WEEDING to ORDER_WEEDING,
+            ActionType.CUTTING to ORDER_CUTTING,
+            ActionType.MOWING to ORDER_MOWING,
+            ActionType.IRRIGATING to ORDER_IRRIGATING,
+            ActionType.HARVESTING to ORDER_HARVESTING
+        )
+
         val missedActions = tile.missedActions
+        val sortedMissedActions = missedActions.sortedBy { actionOrder[it] }.toMutableList()
+
         if (missedActions.isNotEmpty()) {
-            Logger.logHarvestEstimateActionsIncomplete(tile, missedActions)
+            Logger.logHarvestEstimateActionsIncomplete(tile, sortedMissedActions)
         } else {
             return
         }
@@ -107,8 +146,19 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
                         plant.currentHarvestEstimate += plant.currentHarvestEstimate * incident.effect().toInt()
                     }
                 }
+
+                IncidentType.DROUGHT -> {
+                    handleDrought(plant, tile)
+                }
                 else -> { return }
             }
+        }
+    }
+
+    private fun handleDrought(plant: Plant, tile: Tile) {
+        plant.currentHarvestEstimate = 0
+        if (tile.category == TileCategory.FIELD) {
+            tile.plant = null
         }
     }
 

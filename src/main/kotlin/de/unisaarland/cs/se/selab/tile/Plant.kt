@@ -12,5 +12,6 @@ import de.unisaarland.cs.se.selab.enums.PlantType
 
 open class Plant(
     open val type: PlantType,
-    open var currentHarvestEstimate: Int
+    open var currentHarvestEstimate: Int,
+    open var dead: Boolean
 )

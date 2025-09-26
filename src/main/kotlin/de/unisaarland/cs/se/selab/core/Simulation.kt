@@ -72,7 +72,7 @@ class Simulation(
 
             incidentHandler.executeIncident(simulationTick)
 
-            harvestHandler.printMissedActionsAndHarvestEstimate()
+            harvestHandler.printMissedActionsAndHarvestEstimate(simulationTick)
 
             simulationTick++
         }

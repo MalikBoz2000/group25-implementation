@@ -103,7 +103,8 @@ class FarmHandler(
     private fun getPlantationTasks(tile: Tile, yearTick: Int): MutableList<Task> {
         val tasks = mutableListOf<Task>()
         val plantation = tile.plant as? PlantationPlant ?: return tasks // plantation plant should exist
-        if (plantation.disabled) return tasks // if plantation is disabled due to drought return empty queue
+        // if plantation is disabled due to drought return empty queue
+        if (plantation.disabled || plantation.dead) return tasks
         if (plantation.lastCut == -1 && yearTick in plantation.type.periods.cutting) {
             tasks.add(
                 Task(ActionType.CUTTING, plantation.type, tile)
@@ -137,7 +138,7 @@ class FarmHandler(
         val field = tile.plant as? FieldPlant ?: return tasks
         // check if a field is disabled due to drought
         val stillFallow = tick <= tile.fallowUntil
-        if (stillFallow) return tasks
+        if (stillFallow || field.dead) return tasks // extra check if it died by moisture zero
         // continue otherwise
         if (field.currentHarvestEstimate != 0 && yearTick in field.type.periods.harvest) {
             tasks.add(Task(ActionType.HARVESTING, field.type, tile))

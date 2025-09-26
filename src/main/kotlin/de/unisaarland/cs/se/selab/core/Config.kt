@@ -148,6 +148,12 @@ object Config {
      */
     const val SOW_PENALITY = 0.8
 
+    const val ORDER_WEEDING = 0
+    const val ORDER_CUTTING = 1
+    const val ORDER_MOWING = 2
+    const val ORDER_IRRIGATING = 3
+    const val ORDER_HARVESTING = 4
+
     /**
      * Fallow time after harvesting.
      */
