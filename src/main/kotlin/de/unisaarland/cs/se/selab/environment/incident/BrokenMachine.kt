@@ -54,12 +54,11 @@ class BrokenMachine(
                 machine.brokenUntil = newUntil
                 changed = true
             }
-
-            if (changed) {
-                Logger.logIncident(this, mutableListOf(machine.currentLocation)) // tile really affected
-            } else {
-                Logger.logIncident(this, mutableListOf()) // incident happened but no change
-            }
+        }
+        if (changed) {
+            Logger.logIncident(this, mutableListOf(machine.currentLocation)) // tile really affected
+        } else {
+            Logger.logIncident(this, mutableListOf()) // incident happened but no change
         }
     }
 }
