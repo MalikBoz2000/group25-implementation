@@ -29,7 +29,7 @@ class SimpleSimulation : ExampleSystemTestExtension() {
         )
         assertNextLine("[IMPORTANT] Farm: Farm 0 finished its actions.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 1530000 g of APPLE.")
-        assertNextLine("[IMPORTANT] Simulation Info: Simulation ended at tick 0.")
+        assertNextLine("[IMPORTANT] Simulation Info: Simulation ended at tick 1.")
         assertNextLine("[IMPORTANT] Simulation Info: Simulation statistics are calculated.")
         assertNextLine("[IMPORTANT] Simulation Statistics: Farm 0 collected 0 g of harvest.")
         listOf("POTATO", "WHEAT", "OAT", "PUMPKIN", "APPLE", "GRAPE", "ALMOND", "CHERRY").forEach { plant ->

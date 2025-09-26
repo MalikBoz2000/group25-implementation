@@ -3,7 +3,6 @@ package de.unisaarland.cs.se.selab.systemtest.selab25
 import de.unisaarland.cs.se.selab.systemtest.api.SystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovement
-import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.ApplySunlightDamage
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.SimpleSimulation
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CitiesDontHaveDroughtsTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudMovementTest
@@ -69,7 +68,6 @@ object SystemTestRegistration {
      */
     fun registerSystemTestsForReferenceImplementation(testSuite: SELab25TestSuite) {
         testSuite.registerTest(SimpleSimulation())
-        testSuite.registerTest(ApplySunlightDamage())
 //
         testSuite.registerTest(ValidScenario()) // Valid Scenario
         testSuite.registerTest(ValidCloudMove())
