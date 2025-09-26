@@ -61,4 +61,25 @@ class BrokenMachine(
             Logger.logIncident(this, mutableListOf()) // incident happened but no change
         }
     }
+
+    /**
+     * Makes a copy of BrokenMachine
+     */
+    fun copy(
+        id: Int = this.id(),
+        tick: Int = this.tick(),
+        location: Tile = this.location(),
+        machine: Machine = this.machine,
+        duration: Int = this.duration,
+        incidentType: IncidentType = this.incidentType()
+    ): BrokenMachine {
+        return BrokenMachine(
+            id = id,
+            tick = tick,
+            location = location,
+            machine = machine,
+            duration = duration,
+            incidentType = incidentType
+        )
+    }
 }
