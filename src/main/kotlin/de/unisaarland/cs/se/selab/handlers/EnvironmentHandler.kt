@@ -41,12 +41,11 @@ class EnvironmentHandler(private val tilesById: MutableMap<Int, Tile>) {
         val counts = LowMoistureCounts()
 
         // iterate and delegate per-tile work
-        tilesById.values
-            .filter { it.category == TileCategory.PLANTATION || it.category == TileCategory.FIELD }
-            .forEach { tile ->
-                processTile(tile, counts)
-            }
-
+        tilesById.values.filter {
+            it.category == TileCategory.PLANTATION || it.category == TileCategory.FIELD
+        }.forEach { tile ->
+            processTile(tile, counts)
+        }
         Logger.logSoilMoistureBelowMinimum(counts.fields, counts.plantations)
     }
 

@@ -84,7 +84,6 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
     private fun calculateSunlightDamage(plant: Plant, tile: Tile) {
         val optimalSunlight = plant.type.optimalSunlight
         val sunlightBeyondComfort = maxOf(0, tile.sunlight - optimalSunlight)
-
         val damageRate = Config.SUNLIGHT_DAMAGE.pow(sunlightBeyondComfort / Config.SUNLIGHT_DAMAGE_UNIT)
         plant.currentHarvestEstimate = (plant.currentHarvestEstimate * damageRate).toInt()
     }
