@@ -65,8 +65,8 @@ object SystemTestRegistration {
      * When you want to run a specific test locally, instead of commenting everything, simply add it to this list.
      * WARNING: Make sure to only push when this list is empty, otherwise server runs will only test these.
      */
-    private val locallyRun = listOf<ExampleSystemTestExtension>(
-        // Put your local tests here
+    private val locallyRun = testList(
+        // Put your local tests here like below
     )
 
     /**
@@ -231,5 +231,9 @@ object SystemTestRegistration {
             }
             assertCurrentLine(expected[i])
         }
+    }
+
+    private fun testList(vararg test: ExampleSystemTestExtension): List<ExampleSystemTestExtension> {
+        return test.toList()
     }
 }
