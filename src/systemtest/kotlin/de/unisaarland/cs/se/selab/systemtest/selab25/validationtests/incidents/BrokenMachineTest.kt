@@ -6,8 +6,8 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * System test for checking if CE makes drought invalid in the same tick if it is executed first
  */
 class BrokenMachineTest : ExampleSystemTestExtension() {
-    override val name = "Checks if BROKEN_MACHINE happens"
-    override val description = "Checks  "
+    override val name = "BROKEN_MACHINE happens"
+    override val description = "Checks if BROKEN_MACHINE happens  "
 
     override val map = "sysMap/small1.json"
     override val farms = "sysFarm/fSmall1.json"

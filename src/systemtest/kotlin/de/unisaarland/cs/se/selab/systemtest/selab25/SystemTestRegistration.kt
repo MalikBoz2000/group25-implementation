@@ -1,7 +1,6 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.api.SystemTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovement
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.SimpleSimulation
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CitiesDontHaveDroughtsTest
@@ -62,6 +61,79 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.S
  * Used for test registration
  */
 object SystemTestRegistration {
+
+    private val tests = mapOf(
+        SimpleSimulation() to TestType.REF,
+        ValidScenario() to TestType.REF,
+        ValidCloudMove() to TestType.REF,
+        ValidCloudMoveTest1() to TestType.MUTANT,
+        ValidCloudMoveTest2() to TestType.REF,
+        ValidCloudSunlight() to TestType.REF,
+        ValidNewCloudMoves() to TestType.REF,
+        MoistureReduction2() to TestType.REF,
+        DissipateNowTest() to TestType.REF,
+        ValidScenario() to TestType.REF,
+        MoistureReduction() to TestType.REF,
+        CloudMovementTest() to TestType.REF,
+        TwoClouds1VillageScenarioTest() to TestType.REF,
+        TwoClouds1WouldbeVillage() to TestType.REF,
+        CitiesDontHaveDroughtsTest() to TestType.REF,
+        CloudTillSunLight() to TestType.REF,
+        CloudTillDissipation() to TestType.REF,
+
+        // MapParser specific tests - Valid
+        Small1() to TestType.MUTANT,
+        Small2() to TestType.MUTANT,
+        Small3() to TestType.MUTANT,
+        Small4() to TestType.MUTANT,
+        Small5() to TestType.MUTANT,
+        MapOf50Tiles() to TestType.MUTANT,
+        MapOf17Tiles() to TestType.MUTANT,
+        MapOf17TilesAllRoad() to TestType.MUTANT,
+        MapMedium() to TestType.MUTANT,
+        MapBig() to TestType.MUTANT,
+        MapOf3TilesAirflowTrue() to TestType.MUTANT,
+        SoilMoistureMap() to TestType.MUTANT,
+
+        // MapParser specific tests - Invalid
+        Tiles17CheckingWrongCases() to TestType.MUTANT,
+        VillageAdjoinForest() to TestType.MUTANT,
+        Small6() to TestType.MUTANT,
+        Small7() to TestType.MUTANT,
+        Small8() to TestType.MUTANT,
+        Small9() to TestType.MUTANT,
+        Small10() to TestType.MUTANT,
+        Small11() to TestType.MUTANT,
+        Small12() to TestType.MUTANT,
+        Small13() to TestType.MUTANT,
+        Small14() to TestType.MUTANT,
+        Small15() to TestType.MUTANT,
+        Small16() to TestType.MUTANT,
+        Small17() to TestType.MUTANT,
+        Small18() to TestType.MUTANT,
+        Small19() to TestType.MUTANT,
+
+        // FarmParser specific tests - Valid
+        FarmsMapBig() to TestType.MUTANT,
+        FarmsMapMedium() to TestType.MUTANT,
+        FarmsMapOf3TilesAirflowTrue() to TestType.MUTANT,
+        FarmsMapOf17Tiles() to TestType.MUTANT,
+
+        // FarmParser specific tests - Invalid
+        FarmsMapOf17TilesAllRoad() to TestType.MUTANT,
+        FarmsMapOf50Tiles() to TestType.MUTANT,
+
+        // Incidents specific tests - Valid
+        BrokenMachineTest() to TestType.REF,
+        // cloud tests
+        CloudMovement() to TestType.REF,
+
+        // These have passed server tests previously
+        SameTileIdTest() to TestType.MUTANT,
+        NegativeIdTest() to TestType.MUTANT,
+        ValidMapFarmTest() to TestType.MUTANT
+    )
+
     /**
      * Register your tests to run against the reference implementation!
      * This can also be used to debug our system test, or to see if we
@@ -69,78 +141,7 @@ object SystemTestRegistration {
      * the same as their reference implementation)
      */
     fun registerSystemTestsForReferenceImplementation(testSuite: SELab25TestSuite) {
-        testSuite.registerTest(SimpleSimulation())
-//
-        testSuite.registerTest(ValidScenario()) // Valid Scenario
-        testSuite.registerTest(ValidCloudMove())
-        testSuite.registerTest(ValidCloudMoveTest1())
-        testSuite.registerTest(ValidCloudMoveTest2())
-        testSuite.registerTest(ValidCloudSunlight())
-        testSuite.registerTest(ValidNewCloudMoves())
-        testSuite.registerTest(MoistureReduction2())
-        testSuite.registerTest(DissipateNowTest())
-
-        testSuite.registerTest(ValidScenario())
-        testSuite.registerTest(MoistureReduction())
-        testSuite.registerTest(CloudMovementTest())
-        testSuite.registerTest(TwoClouds1VillageScenarioTest())
-        testSuite.registerTest(TwoClouds1WouldbeVillage())
-        testSuite.registerTest(CitiesDontHaveDroughtsTest())
-        testSuite.registerTest(CloudTillSunLight())
-        testSuite.registerTest(CloudTillDissipation())
-
-        // MapParser specific tests - Valid
-        testSuite.registerTest(Small1())
-        testSuite.registerTest(Small2())
-        testSuite.registerTest(Small3())
-        testSuite.registerTest(Small4())
-        testSuite.registerTest(Small5())
-        testSuite.registerTest(MapOf50Tiles())
-        testSuite.registerTest(MapOf17Tiles())
-        testSuite.registerTest(MapOf17TilesAllRoad())
-        testSuite.registerTest(MapMedium())
-        testSuite.registerTest(MapBig())
-        testSuite.registerTest(MapOf3TilesAirflowTrue())
-        testSuite.registerTest(SoilMoistureMap())
-
-        // MapParser specific tests - Invalid
-        testSuite.registerTest(Tiles17CheckingWrongCases())
-        testSuite.registerTest(VillageAdjoinForest())
-        testSuite.registerTest(Small6())
-        testSuite.registerTest(Small7())
-        testSuite.registerTest(Small8())
-        testSuite.registerTest(Small9())
-        testSuite.registerTest(Small10())
-        testSuite.registerTest(Small11())
-        testSuite.registerTest(Small12())
-        testSuite.registerTest(Small13())
-        testSuite.registerTest(Small14())
-        testSuite.registerTest(Small15())
-        testSuite.registerTest(Small16())
-        testSuite.registerTest(Small17())
-        testSuite.registerTest(Small18())
-        testSuite.registerTest(Small19())
-
-        // FarmParser specific tests - Valid
-        testSuite.registerTest(FarmsMapBig())
-        testSuite.registerTest(FarmsMapMedium())
-        testSuite.registerTest(FarmsMapOf3TilesAirflowTrue())
-        testSuite.registerTest(FarmsMapOf17Tiles())
-
-        // FarmParser specific tests - Invalid
-        testSuite.registerTest(FarmsMapOf17TilesAllRoad())
-        testSuite.registerTest(FarmsMapOf50Tiles())
-
-        // Incidents specific tests - Valid
-        testSuite.registerTest(BrokenMachineTest())
-        // cloud tests
-        testSuite.registerTest(CloudMovement())
-
-        // These have passed server tests previously
-
-        testSuite.registerTest(SameTileIdTest())
-        testSuite.registerTest(NegativeIdTest())
-        testSuite.registerTest(ValidMapFarmTest())
+        testSuite.registerTests(TestType.REF)
     }
 
     /**
@@ -150,52 +151,7 @@ object SystemTestRegistration {
      * Everything after 'Simulation start' works correctly
      */
     fun registerSystemTestsMutantValidation(testSuite: SELab25TestSuite) {
-        testSuite.registerTest(ExampleSystemTest())
-        testSuite.registerTest(SameTileIdTest())
-        testSuite.registerTest(NegativeIdTest())
-        testSuite.registerTest(ValidMapFarmTest())
-
-        // MapParser specific tests - Valid
-        testSuite.registerTest(Small1())
-        testSuite.registerTest(Small2())
-        testSuite.registerTest(Small3())
-        testSuite.registerTest(Small4())
-        testSuite.registerTest(Small5())
-        testSuite.registerTest(MapOf50Tiles())
-        testSuite.registerTest(MapOf17Tiles())
-        testSuite.registerTest(MapOf17TilesAllRoad())
-        testSuite.registerTest(MapMedium())
-        testSuite.registerTest(MapBig())
-        testSuite.registerTest(MapOf3TilesAirflowTrue())
-        testSuite.registerTest(SoilMoistureMap())
-
-        // MapParser specific tests - Invalid
-        testSuite.registerTest(Tiles17CheckingWrongCases())
-        testSuite.registerTest(VillageAdjoinForest())
-        testSuite.registerTest(Small6())
-        testSuite.registerTest(Small7())
-        testSuite.registerTest(Small8())
-        testSuite.registerTest(Small9())
-        testSuite.registerTest(Small10())
-        testSuite.registerTest(Small11())
-        testSuite.registerTest(Small12())
-        testSuite.registerTest(Small13())
-        testSuite.registerTest(Small14())
-        testSuite.registerTest(Small15())
-        testSuite.registerTest(Small16())
-        testSuite.registerTest(Small17())
-        testSuite.registerTest(Small18())
-        testSuite.registerTest(Small19())
-
-        // FarmParser specific tests - Valid
-        testSuite.registerTest(FarmsMapBig())
-        testSuite.registerTest(FarmsMapMedium())
-        testSuite.registerTest(FarmsMapOf3TilesAirflowTrue())
-        testSuite.registerTest(FarmsMapOf17Tiles())
-
-        // FarmParser specific tests - Invalid
-        testSuite.registerTest(FarmsMapOf17TilesAllRoad())
-        testSuite.registerTest(FarmsMapOf50Tiles())
+        testSuite.registerTests(TestType.MUTANT)
     }
 
     /**
@@ -203,17 +159,52 @@ object SystemTestRegistration {
      * from the 'Simulation start' log onwards
      */
     fun registerSystemTestsMutantSimulation(testSuite: SELab25TestSuite) {
-        testSuite.registerTest(ExampleSystemTest())
-        testSuite.registerTest(MoistureReduction())
+        testSuite.registerTests(TestType.MUTANT_SIM)
     }
 
-    suspend fun SystemTest.assertEventually(expected: String) {
-        while (true) {
-            val line = getNextLine() ?: error("Expected line '$expected' but reached end of input.")
-            if (line == expected) {
-                assertCurrentLine(expected)
-                return
+// ------------------------------------------------------------------------------------
+//
+// This is an utility to make our lifes easier, don't touch it please :)
+//
+// ------------------------------------------------------------------------------------
+    /**
+     * Represents the type of test it is.
+     *
+     * REF only registers for reference test
+     * MUTANT registeres for both reference and mutant tests
+     * MUTANT_SIM registers for all tests.
+     */
+    enum class TestType {
+        REF,
+        MUTANT,
+        MUTANT_SIM
+    }
+
+    fun SELab25TestSuite.registerTests(type: TestType) {
+        if (type == TestType.MUTANT_SIM) {
+            tests.filter { it.value == TestType.MUTANT_SIM }.forEach { this.registerTest(it.key) }
+        } else if (type == TestType.MUTANT) {
+            tests.filter { it.value == TestType.MUTANT_SIM || it.value == TestType.MUTANT }
+                .forEach { this.registerTest(it.key) }
+        } else {
+            tests.forEach { this.registerTest(it.key) }
+        }
+    }
+
+    suspend fun SystemTest.assertEventually(vararg expected: String) {
+        var line: String?
+        do {
+            line = getNextLine() ?: error("Expected '${expected[0]}' but reached end of input.")
+        } while (line != expected[0])
+
+        assertCurrentLine(expected[0])
+
+        for (i in 1 until expected.size) {
+            val nextLine = getNextLine() ?: error("Expected '${expected[i]}' but reached end of input.")
+            require(nextLine == expected[i]) {
+                "Expected '${expected[i]}' but got '$nextLine'"
             }
+            assertCurrentLine(expected[i])
         }
     }
 }
