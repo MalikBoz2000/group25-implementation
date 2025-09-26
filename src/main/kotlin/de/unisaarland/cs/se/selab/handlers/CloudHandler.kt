@@ -9,13 +9,28 @@ import de.unisaarland.cs.se.selab.tile.Tile
 import kotlin.math.min
 
 /**
- * Handler for clouds
+ * Handler class responsible for managing all cloud-related simulation logic.
+ *
+ * Responsibilities:
+ * - Updating cloud states during each tick.
+ * - Handles cloud movement in order Rain, Move and Dissipation
+ * Clouds are always processed in ascending order of their IDs.
+ * When two clouds merge, a new cloud is created with a new ID
+ * (the next available maximum ID). This cloud is then scheduled
+ * for further processing within the same tick after all smaller-ID clouds.
  */
 class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
 
     /**
-     * Main function point for updating all cloud states during a tick.
-     * Handles movement, rain, merging, and dissipation in ascending order of cloud Ids.
+     * Entry point for updating cloud states during a simulation tick.
+     * Processing order:
+     * - Clouds are placed into a queue sorted by ID.
+     * - Each cloud is processed in turn, with newly created clouds
+     *   (via merging) inserted into the queue at the appropriate position.
+     * - After movement and raining, sunlight reduction is applied
+     *   to affected tiles.
+     * - At the end, cloud positions and sunlight values are logged
+     *   for FIELD and PLANTATION tiles.
      */
     fun updateClouds() {
         val cloudQueue = ArrayDeque(cloudsById.keys.sorted())
@@ -49,7 +64,8 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
     }
 
     /**
-     * Helper function for cloud's turn
+     * Processes a single cloud for this tick.
+     * @return new cloud ID if merged, null otherwise
      */
     private fun processCloud(cloud: Cloud): Int? {
         // Check if there is still duration left for the cloud
@@ -72,8 +88,9 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
     }
 
     /**
-     * Helper function to handle a Cloud's Steps
-     * return's an active cloud, or null if the cloud's turn should end.
+     * Executes one step of a cloud:
+     * - Rain → Move → Merge / Stuck / Normal move → Rain again.
+     * @return resulting cloud, or null if dissipated
      */
     private fun handleCloudStep(cloud: Cloud): Cloud? {
         val currentTile = cloud.location
@@ -130,8 +147,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
         return cloudAfterMove
     }
 
-    /**
-     * Checks if a cloud can rain or not
+    /** Checks if cloud can rain on current tile.
      */
     private fun canRain(cloud: Cloud, tile: Tile): Boolean {
         if (cloud.waterAmount < Config.AMOUNT_FOR_RAIN || cloud.location.category == TileCategory.VILLAGE) {
@@ -140,6 +156,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
         return tile.maxSoilMoisture == -1 || tile.soilMoisture < tile.maxSoilMoisture
     }
 
+    /** True if cloud should dissipate (empty, expired, or on village). */
     private fun rain(cloud: Cloud, tile: Tile): Int {
         val rainAmount = if (tile.maxSoilMoisture == -1) {
             cloud.waterAmount
@@ -154,15 +171,19 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
 
         return rainAmount
     }
+
+    /** Removes cloud from map. */
     private fun shouldDissipate(cloud: Cloud): Boolean {
         val expired = if (cloud.maxDuration != -1) cloud.duration >= cloud.maxDuration else false
         return cloud.waterAmount == 0 || expired || cloud.location.category == TileCategory.VILLAGE
     }
 
+    /** Removes cloud from map. */
     private fun dissipate(cloud: Cloud) {
         cloudsById.remove(cloud.id)
     }
 
+    /** Returns next tile based on airflow. */
     private fun canMove(cloud: Cloud): Tile? {
         val dir = cloud.location.airflowDirection ?: return null
         val nextTile = cloud.location.neighbors[dir]
@@ -172,6 +193,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
         return nextTile
     }
 
+    /** Reduces tile sunlight, logs for fields/plantations. */
     private fun reduceSunlight(tile: Tile, amount: Int) { // fixed
         tile.sunlight = (tile.sunlight - amount).coerceAtLeast(0)
         if (tile.category == TileCategory.PLANTATION ||
@@ -181,14 +203,22 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
         }
     }
 
+    /** Finds another cloud on target tile. */
     private fun getAdjacentCloud(target: Tile): Cloud? {
         return cloudsById.values.find { it.location == target }
     }
 
+    /** Moves cloud to a new tile. */
     private fun move(cloud: Cloud, targetTile: Tile) {
         cloud.location = targetTile
     }
 
+    /**
+     * Merges two clouds into a new one.
+     * - New ID = max ID + 1
+     * - Water = sum
+     * - Duration = min of remaining durations
+     */
     private fun merge(original: Cloud, other: Cloud): Cloud {
         val newId = SimulationData.getNewMaxCloudId()
         val newWater = original.waterAmount + other.waterAmount
