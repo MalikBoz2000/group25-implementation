@@ -37,11 +37,14 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
                 val plant = tile.plant ?: return@forEach
                 val lastHarvestEstimate = plant.currentHarvestEstimate
 
+                calculateLateSowingDamage(plant, tile, tick)
                 calculateSunlightDamage(plant, tile)
                 calculateMoistureDamage(plant, tile)
                 calculateMissedActionsDamage(plant, tile)
                 calculateIncidentDamage(plant, tile)
-                calculateLateSowingDamage(plant, tile, tick)
+
+                tile.missedActions.clear()
+                tile.incidentsApplied.clear()
 
                 if (lastHarvestEstimate != plant.currentHarvestEstimate) {
                     Logger.logHarvestEstimateTileUpdate(
