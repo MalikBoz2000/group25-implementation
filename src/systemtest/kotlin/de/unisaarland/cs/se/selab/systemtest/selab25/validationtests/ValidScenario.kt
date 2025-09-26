@@ -6,8 +6,8 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * Example system test
  */
 class ValidScenario : ExampleSystemTestExtension() {
-    override val name = "ValidScenario"
-    override val description = "Tests is scenario file is valid"
+    override val name = "Valid Scenario Cloud"
+    override val description = "Tests if Cloud movement is correct"
 
     // Paths are relative from the `src/systemtest/resources` directory.
     override val farms = "testConfig/farm_seq_3.json"
