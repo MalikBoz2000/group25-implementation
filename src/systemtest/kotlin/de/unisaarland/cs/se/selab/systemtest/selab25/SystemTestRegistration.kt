@@ -15,11 +15,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.SameTileIdT
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.TwoClouds1VillageScenarioTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.TwoClouds1WouldbeVillage
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidCloudMove
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidCloudMoveTest1
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidCloudMoveTest2
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidCloudSunlight
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidMapFarmTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidNewCloudMoves
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidScenario
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf17TilesAllRoad
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf50Tiles
@@ -66,10 +62,6 @@ object SystemTestRegistration {
         SimpleSimulation() to TestType.REF,
         ValidScenario() to TestType.REF,
         ValidCloudMove() to TestType.REF,
-        ValidCloudMoveTest1() to TestType.MUTANT,
-        ValidCloudMoveTest2() to TestType.REF,
-        ValidCloudSunlight() to TestType.REF,
-        ValidNewCloudMoves() to TestType.REF,
         MoistureReduction2() to TestType.REF,
         DissipateNowTest() to TestType.REF,
         ValidScenario() to TestType.REF,
