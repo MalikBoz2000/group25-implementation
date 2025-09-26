@@ -6,6 +6,7 @@ import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.environment.Cloud
 import de.unisaarland.cs.se.selab.parser.SimulationData
 import de.unisaarland.cs.se.selab.tile.Tile
+import kotlin.math.max
 import kotlin.math.min
 
 /**
@@ -244,7 +245,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
             waterAmount = newWater,
             duration = 0,
             maxDuration = finalNewMaxDuration,
-            moveCount = maxOf(original.moveCount, other.moveCount)
+            moveCount = max(original.moveCount, other.moveCount)
         )
     }
 }
