@@ -4,6 +4,7 @@ import de.unisaarland.cs.se.selab.systemtest.api.SystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudDuration
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovement
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.SimpleSimulation
+import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CitiesDontHaveDroughtsTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudMovementTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudTillDissipation
@@ -60,6 +61,22 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.S
  */
 object SystemTestRegistration {
 
+    /**
+     * When you want to run a specific test locally, instead of commenting everything, simply add it to this list.
+     * WARNING: Make sure to only push when this list is empty, otherwise server runs will only test these.
+     */
+    private val locallyRun = listOf<ExampleSystemTestExtension>(
+        // Put your local tests here
+    )
+
+    /**
+     * List all the [ExampleSystemTestExtension] tests you want to register and their matching [TestType].
+     *
+     * Reminder:
+     * - REF only registers for reference test
+     * - MUTANT registeres for both reference and mutant tests
+     * - MUTANT_SIM registers for all tests.
+     */
     private val tests = mapOf(
         SimpleSimulation() to TestType.REF,
         ValidScenario() to TestType.REF,
@@ -181,17 +198,25 @@ object SystemTestRegistration {
     }
 
     fun SELab25TestSuite.registerTests(type: TestType) {
+        val supposedToRun = if (locallyRun.isEmpty()) {
+            tests
+        } else {
+            tests.filter { t ->
+                locallyRun.any { it.name == t.key.name && it.description == t.key.description }
+            }
+        }
         if (type == TestType.MUTANT_SIM) {
-            tests.filter { it.value == TestType.MUTANT_SIM }.forEach { this.registerTest(it.key) }
+            supposedToRun.filter { it.value == TestType.MUTANT_SIM }.forEach { this.registerTest(it.key) }
         } else if (type == TestType.MUTANT) {
-            tests.filter { it.value == TestType.MUTANT_SIM || it.value == TestType.MUTANT }
+            supposedToRun.filter { it.value == TestType.MUTANT_SIM || it.value == TestType.MUTANT }
                 .forEach { this.registerTest(it.key) }
         } else {
-            tests.forEach { this.registerTest(it.key) }
+            supposedToRun.forEach { this.registerTest(it.key) }
         }
     }
 
     suspend fun SystemTest.assertEventually(vararg expected: String) {
+        if (expected.isEmpty()) return
         var line: String?
         do {
             line = getNextLine() ?: error("Expected '${expected[0]}' but reached end of input.")
