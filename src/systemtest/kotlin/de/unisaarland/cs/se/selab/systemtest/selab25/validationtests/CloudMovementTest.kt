@@ -29,10 +29,9 @@ class CloudMovementTest : ExampleSystemTestExtension() {
 
         // Simulation start
         assertNextLine("[INFO] Simulation Info: Simulation started at tick 1 within the year.")
-        assertNextLine("[INFO] Simulation Info: Tick 0 started at tick 1 within the year.")
 
-        // Expected cloud movement
-        skipLines(1)
+        assertNextLine("[INFO] Simulation Info: Tick 0 started at tick 1 within the year.")
+        assertNextLine("[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.")
 
         assertNextLine("[INFO] Cloud Movement: Cloud 0 with 3000 L water moved from tile 1 to tile 2.")
         assertNextLine("[DEBUG] Cloud Movement: On tile 1, the amount of sunlight is 95.")
@@ -47,7 +46,5 @@ class CloudMovementTest : ExampleSystemTestExtension() {
             "[IMPORTANT] Cloud Union: Clouds 0 and 1 united to cloud 2 with 6000 L water " +
                 "and duration 4 on tile 3."
         )
-
-        skipLines()
     }
 }
