@@ -25,6 +25,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf17Tiles
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf3TilesAirflowTrue
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BrokenMachineTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.MutantsCheck
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small10
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small11
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small12
@@ -74,6 +75,7 @@ object SystemTestRegistration {
         CitiesDontHaveDroughtsTest() to TestType.REF,
         CloudTillSunLight() to TestType.REF,
         CloudTillDissipation() to TestType.REF,
+        MutantsCheck() to TestType.REF,
 
         // MapParser specific tests - Valid
         Small1() to TestType.MUTANT,
@@ -112,6 +114,7 @@ object SystemTestRegistration {
         FarmsMapMedium() to TestType.MUTANT,
         FarmsMapOf3TilesAirflowTrue() to TestType.MUTANT,
         FarmsMapOf17Tiles() to TestType.MUTANT,
+        MutantsCheck() to TestType.MUTANT,
 
         // FarmParser specific tests - Invalid
         FarmsMapOf17TilesAllRoad() to TestType.MUTANT,

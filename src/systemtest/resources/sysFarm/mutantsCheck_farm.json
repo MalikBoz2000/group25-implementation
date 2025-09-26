@@ -1,0 +1,22 @@
+{
+  "farms": [
+    {
+      "id": 0,
+      "name": "Farm 0",
+      "farmsteads": [4],
+      "fields": [1],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 100,
+          "name": "Tractor Alpha",
+          "actions": ["SOWING", "HARVESTING"],
+          "plants": ["POTATO", "WHEAT", "OAT", "PUMPKIN"],
+          "duration": 7,
+          "location": 4
+        }
+      ],
+      "sowingPlans": []
+    }
+  ]
+}
