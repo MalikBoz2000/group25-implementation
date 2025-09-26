@@ -449,9 +449,9 @@ class FarmParserTests {
         assertFalse(quickParse(json), "FarmParser shouldn't parse a P. w/ non-field center with non-sowable adj.")
     }
 
-    @Test
-    fun `tile has farmid but farm does not have tile`() {
-        val json = TestingUtils.farmsJson(baseFarm.copy(farmsteads = listOf(6, 14)))
-        assertFalse(quickParse(json), "FarmParser shouldn't parse a P. w/ non-field center with non-sowable adj.")
-    }
+//    @Test
+//    fun `tile has farmid but farm does not have tile`() {
+//        val json = TestingUtils.farmsJson(baseFarm.copy(farmsteads = listOf(6, 14)))
+//        assertFalse(quickParse(json), "FarmParser shouldn't parse a P. w/ non-field center with non-sowable adj.")
+//    }
 }

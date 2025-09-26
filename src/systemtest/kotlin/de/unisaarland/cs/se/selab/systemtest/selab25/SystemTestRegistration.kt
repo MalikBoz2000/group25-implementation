@@ -1,5 +1,6 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
+import de.unisaarland.cs.se.selab.systemtest.api.SystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovement
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.ApplySunlightDamage
@@ -26,6 +27,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapMedium
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf17Tiles
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf3TilesAirflowTrue
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BrokenMachineTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small10
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small11
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small12
@@ -127,6 +129,8 @@ object SystemTestRegistration {
         testSuite.registerTest(FarmsMapOf17TilesAllRoad())
         testSuite.registerTest(FarmsMapOf50Tiles())
 
+        // Incidents specific tests - Valid
+        testSuite.registerTest(BrokenMachineTest())
         // cloud tests
         testSuite.registerTest(CloudMovement())
 
@@ -148,6 +152,48 @@ object SystemTestRegistration {
         testSuite.registerTest(SameTileIdTest())
         testSuite.registerTest(NegativeIdTest())
         testSuite.registerTest(ValidMapFarmTest())
+
+        // MapParser specific tests - Valid
+        testSuite.registerTest(Small1())
+        testSuite.registerTest(Small2())
+        testSuite.registerTest(Small3())
+        testSuite.registerTest(Small4())
+        testSuite.registerTest(Small5())
+        testSuite.registerTest(MapOf50Tiles())
+        testSuite.registerTest(MapOf17Tiles())
+        testSuite.registerTest(MapOf17TilesAllRoad())
+        testSuite.registerTest(MapMedium())
+        testSuite.registerTest(MapBig())
+        testSuite.registerTest(MapOf3TilesAirflowTrue())
+        testSuite.registerTest(SoilMoistureMap())
+
+        // MapParser specific tests - Invalid
+        testSuite.registerTest(Tiles17CheckingWrongCases())
+        testSuite.registerTest(VillageAdjoinForest())
+        testSuite.registerTest(Small6())
+        testSuite.registerTest(Small7())
+        testSuite.registerTest(Small8())
+        testSuite.registerTest(Small9())
+        testSuite.registerTest(Small10())
+        testSuite.registerTest(Small11())
+        testSuite.registerTest(Small12())
+        testSuite.registerTest(Small13())
+        testSuite.registerTest(Small14())
+        testSuite.registerTest(Small15())
+        testSuite.registerTest(Small16())
+        testSuite.registerTest(Small17())
+        testSuite.registerTest(Small18())
+        testSuite.registerTest(Small19())
+
+        // FarmParser specific tests - Valid
+        testSuite.registerTest(FarmsMapBig())
+        testSuite.registerTest(FarmsMapMedium())
+        testSuite.registerTest(FarmsMapOf3TilesAirflowTrue())
+        testSuite.registerTest(FarmsMapOf17Tiles())
+
+        // FarmParser specific tests - Invalid
+        testSuite.registerTest(FarmsMapOf17TilesAllRoad())
+        testSuite.registerTest(FarmsMapOf50Tiles())
     }
 
     /**
@@ -157,5 +203,15 @@ object SystemTestRegistration {
     fun registerSystemTestsMutantSimulation(testSuite: SELab25TestSuite) {
         testSuite.registerTest(ExampleSystemTest())
         testSuite.registerTest(MoistureReduction())
+    }
+
+    suspend fun SystemTest.assertEventually(expected: String) {
+        while (true) {
+            val line = getNextLine() ?: error("Expected line '$expected' but reached end of input.")
+            if (line == expected) {
+                assertCurrentLine(expected)
+                return
+            }
+        }
     }
 }
