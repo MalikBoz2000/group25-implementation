@@ -3,6 +3,13 @@ package de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests
 import de.unisaarland.cs.se.selab.systemtest.api.SystemTestAssertionError
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
 
+/**
+ * A system test for verifying cloud dissipation behavior.
+ *
+ * This test checks that clouds dissipate correctly when their duration is reached
+ * across multiple ticks. It validates the simulation log for cloud movement
+ * and dissipation events.
+ */
 class CloudDuration : ExampleSystemTestExtension() {
     override val name = "Cloud Duration"
     override val description = "Tests if the cloud dissipates correctly if duration reached"
@@ -26,6 +33,8 @@ class CloudDuration : ExampleSystemTestExtension() {
     }
 
     override suspend fun run() {
+        val soilMoistureBelowThreshold =
+            "[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles."
 
         // Skip the three initialization lines
         skipLines(3)
@@ -33,16 +42,16 @@ class CloudDuration : ExampleSystemTestExtension() {
         // Tick 0
         assertNextLine("[INFO] Simulation Info: Simulation started at tick 8 within the year.")
         assertNextLine("[INFO] Simulation Info: Tick 0 started at tick 8 within the year.")
-        assertNextLine("[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.")
+        assertNextLine(soilMoistureBelowThreshold)
 
-        //Cloud 3 phase tick 0
+        // Cloud 3 phase tick 0
         assertNextLine("[INFO] Cloud Movement: Cloud 3 with 4000 L water moved from tile 23 to tile 22.")
         assertNextLine("[INFO] Cloud Movement: Cloud 3 with 4000 L water moved from tile 22 to tile 21.")
         assertNextLine("[INFO] Cloud Movement: Cloud 3 with 4000 L water moved from tile 21 to tile 20.")
         assertNextLine("[INFO] Cloud Movement: Cloud 3 with 4000 L water moved from tile 20 to tile 18.")
         // assertNextLine("[DEBUG] Cloud Position: Cloud 3 is on tile 18, where the amount of sunlight is 90.")
 
-        //Cloud 9 phase tick 0
+        // Cloud 9 phase tick 0
         assertNextLine("[INFO] Cloud Movement: Cloud 9 with 4900 L water moved from tile 12 to tile 10.")
         assertNextLine("[DEBUG] Cloud Movement: On tile 12, the amount of sunlight is 137.")
         assertNextLine("[INFO] Cloud Movement: Cloud 9 with 4900 L water moved from tile 10 to tile 9.")
@@ -56,12 +65,12 @@ class CloudDuration : ExampleSystemTestExtension() {
         skipUntilString("[INFO] Simulation Info: Tick 1 started at tick 9 within the year.")
 
         // Tick 1
-        assertNextLine("[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.")
+        assertNextLine(soilMoistureBelowThreshold)
 
-        //Cloud 3 phase tick 1
+        // Cloud 3 phase tick 1
         // nothing happens
 
-        //Cloud 9
+        // Cloud 9
         assertNextLine("[INFO] Cloud Dissipation: Cloud 9 dissipates on tile 6.")
 
         assertNextLine("[DEBUG] Cloud Position: Cloud 3 is on tile 18, where the amount of sunlight is 118.")
@@ -70,11 +79,10 @@ class CloudDuration : ExampleSystemTestExtension() {
         skipUntilString("[INFO] Simulation Info: Tick 2 started at tick 10 within the year.")
 
         // Tick 2
-        assertNextLine("[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.")
+        assertNextLine(soilMoistureBelowThreshold)
 
-        //cloud 3 dissipates
+        // cloud 3 dissipates
         assertNextLine("[INFO] Cloud Dissipation: Cloud 3 dissipates on tile 18.")
-
 
         skipLines()
     }

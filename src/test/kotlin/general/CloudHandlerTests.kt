@@ -361,23 +361,7 @@ class CloudHandlerTests {
         cloudsById[3] = c1
         cloudsById[5] = c2
 
-        println("Before update: ${cloudsById.size} clouds")
-        cloudsById.values.forEach { cloud ->
-            println(
-                "Cloud ${cloud.id}: water=${cloud.waterAmount}, " +
-                    "location=${cloud.location.id}, duration=${cloud.duration}"
-            )
-        }
-
         cloudHandler.updateClouds()
-
-        /* println("After update: ${cloudsById.size} clouds")
-        cloudsById.values.forEach { cloud ->
-            println(
-                "Cloud ${cloud.id}: water=${cloud.waterAmount}," +
-                        " location=${cloud.location.id}, duration=${cloud.duration}"
-            )
-        } */
 
         // Assertions
         assertEquals(1, cloudsById.size, "Should have exactly 1 cloud after merging")
