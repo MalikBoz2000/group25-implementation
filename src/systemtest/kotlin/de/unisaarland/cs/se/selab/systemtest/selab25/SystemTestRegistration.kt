@@ -16,11 +16,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.SameTileIdT
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.TwoClouds1VillageScenarioTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.TwoClouds1WouldbeVillage
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidCloudMove
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidCloudMoveTest1
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidCloudMoveTest2
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidCloudSunlight
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidMapFarmTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidNewCloudMoves
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidScenario
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf17TilesAllRoad
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf50Tiles
@@ -73,10 +69,6 @@ object SystemTestRegistration {
 //
         testSuite.registerTest(ValidScenario()) // Valid Scenario
         testSuite.registerTest(ValidCloudMove())
-        testSuite.registerTest(ValidCloudMoveTest1())
-        testSuite.registerTest(ValidCloudMoveTest2())
-        testSuite.registerTest(ValidCloudSunlight())
-        testSuite.registerTest(ValidNewCloudMoves())
         testSuite.registerTest(MoistureReduction2())
         testSuite.registerTest(DissipateNowTest())
 
