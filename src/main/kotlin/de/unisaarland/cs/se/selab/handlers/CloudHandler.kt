@@ -131,6 +131,8 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
                 cloudAfterMove = newCloud
             }
             targetTile.category == TileCategory.VILLAGE -> {
+                Logger.logCloudMovement(cloud, cloud.waterAmount, cloud.location, targetTile)
+                reduceSunlight(currentTile, Config.SUNLIGHT_AT_CLOUD_MOVE)
                 move(cloud, targetTile)
                 Logger.logCloudStuck(cloud, cloud.location)
                 dissipate(cloud)
