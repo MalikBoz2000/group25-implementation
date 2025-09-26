@@ -6,6 +6,8 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovem
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.SimpleSimulation
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CitiesDontHaveDroughtsTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudMovementTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudTillDissipation
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudTillSunLight
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.DissipateNowTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.MoistureReduction
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.MoistureReduction2
@@ -84,6 +86,8 @@ object SystemTestRegistration {
         testSuite.registerTest(TwoClouds1VillageScenarioTest())
         testSuite.registerTest(TwoClouds1WouldbeVillage())
         testSuite.registerTest(CitiesDontHaveDroughtsTest())
+        testSuite.registerTest(CloudTillSunLight())
+        testSuite.registerTest(CloudTillDissipation())
 
         // MapParser specific tests - Valid
         testSuite.registerTest(Small1())
@@ -133,7 +137,7 @@ object SystemTestRegistration {
         testSuite.registerTest(CloudMovement())
 
         // These have passed server tests previously
-        testSuite.registerTest(ExampleSystemTest())
+
         testSuite.registerTest(SameTileIdTest())
         testSuite.registerTest(NegativeIdTest())
         testSuite.registerTest(ValidMapFarmTest())

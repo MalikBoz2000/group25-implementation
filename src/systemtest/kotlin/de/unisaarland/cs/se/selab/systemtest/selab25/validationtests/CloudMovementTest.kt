@@ -42,6 +42,8 @@ class CloudMovementTest : ExampleSystemTestExtension() {
 
         assertNextLine("[INFO] Cloud Movement: Cloud 1 with 3000 L water moved from tile 2 to tile 3.")
 
+        assertNextLine("[DEBUG] Cloud Movement: On tile 2, the amount of sunlight is 95.")
+
         assertNextLine(
             "[IMPORTANT] Cloud Union: Clouds 0 and 1 united to cloud 2 with 6000 L water " +
                 "and duration 4 on tile 3."
