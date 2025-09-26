@@ -67,6 +67,8 @@ class ValidCloudMove : ExampleSystemTestExtension() {
         assertNextLine("[INFO] Cloud Movement: Cloud 10 with 5800 L water moved from tile 17 to tile 150.")
         assertNextLine("[DEBUG] Cloud Movement: On tile 17, the amount of sunlight is 137.")
         assertNextLine("[IMPORTANT] Cloud Rain: Cloud 10 on tile 150 rained down 100 L water.")
+        assertNextLine("[INFO] Cloud Movement: Cloud 10 with 5700 L water moved from tile 150 to tile 16.")
+        assertNextLine("[DEBUG] Cloud Movement: On tile 150, the amount of sunlight is 137.")
     }
 
     private suspend fun assertCloudDissipation() {
