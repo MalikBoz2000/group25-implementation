@@ -29,10 +29,13 @@ class FarmHandler(
             val sowingPlans = getSowingPlans(simulationTick, farm)
             val otherTasks = getActionsOfFarm(simulationTick, farm)
             val allTasks = mergeLists(sowingPlans, otherTasks)
-            val sowingPlansById = farm.sowingPlans[simulationTick]?.map { it.id }?.toList()
+            val sowingPlansById = farm.sowingPlans.values
+                .flatMap { it }
+                .filter { it.tick <= simulationTick }
+                .map { it.id }
 
             Logger.logFarm(farm)
-            Logger.logFarmSowingPlans(farm, sowingPlansById ?: emptyList())
+            Logger.logFarmSowingPlans(farm, sowingPlansById)
             machineHandler.tickActions(farm, allTasks, simulationTick)
             Logger.logFarmFinished(farm)
         }
