@@ -62,7 +62,7 @@ object SystemTestRegistration {
     private val tests = mapOf(
         SimpleSimulation() to TestType.REF,
         ValidScenario() to TestType.REF,
-        ValidCloudMove() to TestType.REF,
+        // ValidCloudMove() to TestType.REF,
         CloudDuration() to TestType.REF,
         MoistureReduction2() to TestType.REF,
         DissipateNowTest() to TestType.REF,
@@ -125,7 +125,10 @@ object SystemTestRegistration {
         // These have passed server tests previously
         SameTileIdTest() to TestType.MUTANT,
         NegativeIdTest() to TestType.MUTANT,
-        ValidMapFarmTest() to TestType.MUTANT
+        ValidMapFarmTest() to TestType.MUTANT,
+
+        // Test for Mutant Simulation
+        ValidCloudMove() to TestType.MUTANT_SIM
     )
 
     /**
