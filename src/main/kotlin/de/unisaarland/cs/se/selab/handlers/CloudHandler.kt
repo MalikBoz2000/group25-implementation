@@ -143,6 +143,15 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
                 Logger.logCloudMovement(cloud, cloud.waterAmount, currentTile, targetTile)
                 cloudAfterMove = cloud
                 reduceSunlight(currentTile, Config.SUNLIGHT_AT_CLOUD_MOVE) // Reduce sunlight on the source tile
+                if (canRain(cloud, targetTile)) {
+                    val amountRained = rain(cloud, targetTile)
+                    logCloudRain(cloud, targetTile, amountRained)
+                    if (cloud.waterAmount == 0) {
+                        dissipate(cloud)
+                        Logger.logDissipation(cloud, cloud.location)
+                        return null
+                    }
+                }
             }
         }
 
@@ -152,7 +161,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
     /** Checks if cloud can rain on current tile.
      */
     private fun canRain(cloud: Cloud, tile: Tile): Boolean {
-        if (cloud.waterAmount < Config.AMOUNT_FOR_RAIN) {
+        if (cloud.waterAmount < Config.AMOUNT_FOR_RAIN || cloud.location.category == TileCategory.VILLAGE) {
             return false
         }
         return tile.maxSoilMoisture == -1 || tile.soilMoisture < tile.maxSoilMoisture
@@ -164,6 +173,9 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
             cloud.waterAmount
         } else {
             val neededRain = tile.maxSoilMoisture - tile.soilMoisture
+            if (neededRain > cloud.waterAmount) {
+                cloud.waterAmount
+            }
             min(neededRain, cloud.waterAmount)
         }
         cloud.waterAmount -= rainAmount
