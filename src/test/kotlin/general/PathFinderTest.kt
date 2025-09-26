@@ -39,9 +39,46 @@ class PathFinderTest {
         shape = shape
     )
 
+    private val nextDirIndex: MutableMap<Int, Int> = mutableMapOf()
+
+    private fun allowedDirectionsFor(shape: Shape): List<Direction> =
+        if (shape == Shape.SQUARE) {
+            listOf(Direction.NE, Direction.SE, Direction.SW, Direction.NW) // squares only
+        } else {
+            listOf( // octagon all 8 are fine
+                Direction.N,
+                Direction.E,
+                Direction.S,
+                Direction.W,
+                Direction.NE,
+                Direction.SE,
+                Direction.SW,
+                Direction.NW
+            )
+        }
+
+    private fun pickNextFreeDirection(tile: Tile): Direction {
+        val allowed = allowedDirectionsFor(tile.shape)
+        val start = nextDirIndex.getOrDefault(tile.id, 0)
+
+        for (offset in allowed.indices) {
+            val d = allowed[(start + offset) % allowed.size]
+            if (d !in tile.neighbors.keys) {
+                nextDirIndex[tile.id] = (start + offset + 1) % allowed.size
+                return d
+            }
+        }
+
+        val d = allowed[start % allowed.size]
+        nextDirIndex[tile.id] = (start + 1) % allowed.size
+        return d
+    }
+
     private fun linkUndirected(a: Tile, b: Tile) {
-        a.neighbors[Direction.entries.toTypedArray().random()] = b
-        b.neighbors[Direction.entries.toTypedArray().random()] = a
+        val dirA = pickNextFreeDirection(a)
+        val dirB = pickNextFreeDirection(b)
+        a.neighbors[dirA] = b
+        b.neighbors[dirB] = a
     }
 
     @BeforeEach
