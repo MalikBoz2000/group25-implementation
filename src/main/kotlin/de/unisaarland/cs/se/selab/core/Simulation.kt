@@ -13,7 +13,7 @@ import de.unisaarland.cs.se.selab.parser.SimulationData
 
 /**
  * The main simulation class that runs every aspect of the simulation.
- *
+ *test
  * @property data The simulation data containing all necessary information.
  * @property maxTicks The maximum number of ticks the simulation will run.
  * @property startYearTick The starting tick of the year for the simulation.
