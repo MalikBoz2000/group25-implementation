@@ -51,8 +51,8 @@ class CloudCreation(
         if (validTiles.isEmpty()) return
 
         val createdCloudOnTile = mutableSetOf<Tile>()
+        Logger.logIncident(this, validTiles.sortedBy { it.id }.toMutableList())
         // there cannot be multiple clouds created on one tile at the same tick
-
         validTiles.sortedBy { it.id }.forEach { tile ->
             val existingCloud = cloudsById.values.find { it.location == tile }
             if (existingCloud != null) {
@@ -80,6 +80,14 @@ class CloudCreation(
                     // both are limited we take the minimum
                     newCloud2.duration = minOf(newCloud1.duration, existingCloud.duration)
                 }
+                Logger.logCloudUnion(
+                    existingCloud,
+                    newCloud1,
+                    newCloud2,
+                    newCloud2.waterAmount,
+                    newCloud2.duration,
+                    tile
+                )
             } else {
                 val newCloudId = SimulationData.getNewMaxCloudId()
                 val newCloud = Cloud(newCloudId, tile, this.amount, 0, this.duration, 0)
@@ -87,6 +95,5 @@ class CloudCreation(
             }
             createdCloudOnTile.add(tile)
         }
-        Logger.logIncident(this, createdCloudOnTile.sortedBy { it.id }.toMutableList())
     }
 }
