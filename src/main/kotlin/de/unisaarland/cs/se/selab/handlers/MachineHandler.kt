@@ -17,7 +17,6 @@ import de.unisaarland.cs.se.selab.farm.action.Sowing
 import de.unisaarland.cs.se.selab.farm.action.Task
 import de.unisaarland.cs.se.selab.farm.action.Weeding
 import de.unisaarland.cs.se.selab.tile.Tile
-import kotlin.collections.remove
 
 /**
  * Handles machine actions associated with performing tasks on a farm.
@@ -47,11 +46,15 @@ class MachineHandler(private val pathfinder: PathFinder) {
      */
      */
     fun tickActions(farm: Farm, allActions: MutableList<Task>, tick: Int) {
+        val oprTiles = mutableSetOf<Int>()
         val highPriorityTasks = allActions.filter { it.getPriority() <= 3 }.toMutableList()
-        val remMachines = tickActionsHigh(farm, highPriorityTasks, tick) // remaining machines that can be assigned
+        // remaining machines that can be assigned
+        val remMachines = tickActionsHigh(farm, highPriorityTasks, tick, oprTiles)
+
         // to do: don't operate on same tiles again
+        // to do: prefer irrigation continuation from forum
         val lowPriorityTasks = allActions.filter { it.getPriority() > 3 }.toMutableList()
-        tickActionsLow(farm, lowPriorityTasks, tick, remMachines)
+        tickActionsLow(farm, lowPriorityTasks, tick, remMachines, oprTiles)
     }
 
     /**
@@ -62,10 +65,15 @@ class MachineHandler(private val pathfinder: PathFinder) {
      * @param tick Current tick
      * @return Available machines after task completion
      */
-    private fun tickActionsHigh(farm: Farm, allActions: MutableList<Task>, tick: Int): MutableList<Machine> {
+    private fun tickActionsHigh(
+        farm: Farm,
+        allActions: MutableList<Task>,
+        tick: Int,
+        oprTiles: MutableSet<Int>
+    ): MutableList<Machine> {
         val availableMachines = mutableListOf<Machine>()
         for (m in farm.machines) {
-            if (m.isAvailable && tick > m.brokenUntil) {
+            if (availabilityCheck(m, tick)) {
                 availableMachines.add(m)
             }
         }
@@ -99,19 +107,24 @@ class MachineHandler(private val pathfinder: PathFinder) {
         while (finalTasks.isNotEmpty()) {
             var remainingDuration = DAYS_IN_TICK
             val currentTask = finalTasks[0]
+
+            if (oprTiles.contains(currentTask.tile.id)) {
+                finalTasks.removeFirst()
+                continue
+            }
             val m1 = getPossibleMachine(availableMachines, currentTask, remainingDuration)
             if (m1 == null) {
                 finalTasks.removeFirst()
                 // adding the missed actions
-                if (currentTask.actionType != ActionType.SOWING) {
-                    currentTask.tile.missedActions.add(currentTask.actionType)
-                }
+                currentTask.tile.missedActions.add(currentTask.actionType)
+
                 continue
             }
 
             availableMachines.remove(m1)
             move(m1, currentTask.tile)
             performAction(m1, currentTask, tick)
+            oprTiles.add(currentTask.tile.id) // tile operated
             remainingDuration -= m1.durationPerAction
 
             if (currentTask.actionType == ActionType.SOWING) {
@@ -119,9 +132,13 @@ class MachineHandler(private val pathfinder: PathFinder) {
             }
 
             finalTasks.removeFirst()
-            doRest(m1, currentTask, finalTasks, remainingDuration, farm, tick)
+            doRest(m1, currentTask, finalTasks, remainingDuration, farm, tick, oprTiles)
         }
         return availableMachines
+    }
+
+    private fun availabilityCheck(m: Machine, tick: Int): Boolean {
+        return m.isAvailable && tick > m.brokenUntil
     }
 
     /**
@@ -136,35 +153,40 @@ class MachineHandler(private val pathfinder: PathFinder) {
         farm: Farm,
         allActions: MutableList<Task>,
         tick: Int,
-        lsMachines: MutableList<Machine>
+        lsMachines: MutableList<Machine>,
+        oprTiles: MutableSet<Int>
     ) {
         lsMachines.sortBy { it.id }
 
         val irrigationFields = allActions.filter { action ->
             action.actionType == ActionType.IRRIGATING &&
                 action.plantType in setFieldPlants
-        }
+        }.sortedBy { it.tile.id }
 
-        val weedingTasks = allActions.filter { it.actionType == ActionType.WEEDING }
+        val weedingTasks = allActions.filter { it.actionType == ActionType.WEEDING }.sortedBy { it.tile.id }
 
         val irrigationPlantations = allActions.filter { action ->
             action.actionType == ActionType.IRRIGATING &&
                 action.plantType in setPlantationPlants
-        }
+        }.sortedBy { it.tile.id }
 
-        val mowingTasks = allActions.filter { it.actionType == ActionType.MOWING }
+        val mowingTasks = allActions.filter { it.actionType == ActionType.MOWING }.sortedBy { it.tile.id }
 
         val allTasks = (irrigationFields + weedingTasks + irrigationPlantations + mowingTasks).toMutableList()
 
         for (m in lsMachines) {
             var remainingDur = DAYS_IN_TICK
-            val taskToPerform = allTasks.find { canPerform(m, it, remainingDur) }
+            val taskToPerform = allTasks.find {
+                !oprTiles.contains(it.tile.id) && canPerform(m, it, remainingDur)
+            }
+
             if (taskToPerform != null) {
                 move(m, taskToPerform.tile)
                 performAction(m, taskToPerform, tick)
+                oprTiles.add(taskToPerform.tile.id)
                 remainingDur -= m.durationPerAction
                 allTasks.remove(taskToPerform)
-                doRest(m, taskToPerform, allTasks, remainingDur, farm, tick)
+                doRest(m, taskToPerform, allTasks, remainingDur, farm, tick, oprTiles)
             }
         }
         // adding the missed actions
@@ -279,18 +301,22 @@ class MachineHandler(private val pathfinder: PathFinder) {
         allTasks: MutableList<Task>,
         remainingDur: Int,
         farm: Farm,
-        tick: Int
+        tick: Int,
+        oprTiles: MutableSet<Int>
     ) {
-        val otherTasks = getOtherTasks(m, pastTask, allTasks, remainingDur)
+        val otherTasks = getOtherTasks(m, pastTask, allTasks, remainingDur, oprTiles)
         for (task in otherTasks) {
+//            if (oprTiles.contains(task.tile.id)) continue
             move(m, task.tile)
             performAction(m, task, tick)
+//            oprTiles.add(task.tile.id)
 //            remainingDur -= m.durationPerAction
             allTasks.remove(task)
         }
         val shed = findShedToReturn(m)
         if (shed != null) {
             returnToHome(m, shed, farm)
+            m.homeLocation = shed
             Logger.logFarmMachineToShed(m, shed)
         } else {
             m.isAvailable = false // failed to return to a shed
@@ -311,31 +337,42 @@ class MachineHandler(private val pathfinder: PathFinder) {
         machine: Machine,
         pastTask: Task,
         allActions: MutableList<Task>,
-        remainingDuration: Int
+        remainingDuration: Int,
+        oprTiles: MutableSet<Int>
     ): MutableList<Task> {
         var start = machine.currentLocation
 
-        val similarActions: MutableList<Task> =
-            allActions.filter { it.actionType == pastTask.actionType }.toMutableList()
+        val similarActions: MutableList<Task> = when (pastTask.actionType) {
+            ActionType.HARVESTING ->
+                allActions
+                    .filter { it.actionType == pastTask.actionType && it.plantType == pastTask.plantType }
+                    .filterNot { oprTiles.contains(it.tile.id) }
+                    .toMutableList()
 
-        if (pastTask.actionType == ActionType.HARVESTING) {
-            similarActions.filter { it.plantType == pastTask.plantType }
-        } else if (pastTask.actionType == ActionType.SOWING) {
-            similarActions.filter { it.sowingPlanId == pastTask.sowingPlanId }
+            ActionType.SOWING ->
+                allActions
+                    .filter { it.actionType == pastTask.actionType && it.sowingPlanId == pastTask.sowingPlanId }
+                    .filterNot { oprTiles.contains(it.tile.id) }
+                    .toMutableList()
+
+            else ->
+                allActions
+                    .filter { it.actionType == pastTask.actionType }
+                    .filterNot { oprTiles.contains(it.tile.id) }
+                    .toMutableList()
         }
 
         val actionsToPerform = mutableListOf<Task>()
+        var timeLeft = remainingDuration
         while (true) {
-            val nextTask = getNextTask(start, machine, similarActions, remainingDuration)
-            allActions.remove(nextTask)
-            similarActions.remove(nextTask)
-            if (nextTask != null) {
-                actionsToPerform.add(nextTask)
-                start = nextTask.tile
-            }
-            if (nextTask == null || nextTask.tile == pastTask.tile) {
-                break
-            }
+            val next = getNextTask(start, machine, similarActions, timeLeft, oprTiles)
+            if (next == null) break
+            oprTiles.add(next.tile.id)
+            actionsToPerform.add(next)
+            start = next.tile
+            timeLeft -= machine.durationPerAction // after we actually scheduled it
+//            allActions.remove(next)
+            similarActions.remove(next)
         }
         return actionsToPerform
     }
@@ -349,10 +386,19 @@ class MachineHandler(private val pathfinder: PathFinder) {
      * @param dur Remaining duration available for task execution
      * @return The next suitable task with lowest tile ID within 2 tiles radius, or null if none found
      */
-    private fun getNextTask(loc: Tile, machine: Machine, similarActions: MutableList<Task>, dur: Int): Task? {
+    private fun getNextTask(
+        loc: Tile,
+        machine: Machine,
+        similarActions: MutableList<Task>,
+        dur: Int,
+        oprTiles: MutableSet<Int>
+    ): Task? {
         val nearbyCoordinates = loc.coordinates.getAdjacents(2)
         val possibleTasks = mutableListOf<Task>()
         for (t in similarActions) {
+            if (oprTiles.contains(t.tile.id)) {
+                continue
+            }
             if (t.tile.coordinates in nearbyCoordinates && canPerform(machine, t, dur)) {
                 possibleTasks.add(t)
             }
