@@ -2,7 +2,8 @@ package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovement
-import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.NoSowingPlan
+import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.ApplySunlightDamage
+import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.SimpleSimulation
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CitiesDontHaveDroughtsTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudMovementTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.DissipateNowTest
@@ -65,8 +66,8 @@ object SystemTestRegistration {
      * the same as their reference implementation)
      */
     fun registerSystemTestsForReferenceImplementation(testSuite: SELab25TestSuite) {
-//        testSuite.registerTest(SimpleSimulation())
-//        testSuite.registerTest(ApplySunlightDamage())
+        testSuite.registerTest(SimpleSimulation())
+        testSuite.registerTest(ApplySunlightDamage())
 //
         testSuite.registerTest(ValidScenario()) // Valid Scenario
         testSuite.registerTest(ValidCloudMove())
@@ -76,9 +77,10 @@ object SystemTestRegistration {
         testSuite.registerTest(ValidNewCloudMoves())
         testSuite.registerTest(MoistureReduction2())
         testSuite.registerTest(DissipateNowTest())
+
+        testSuite.registerTest(ValidScenario())
         testSuite.registerTest(MoistureReduction())
         testSuite.registerTest(CloudMovementTest())
-        testSuite.registerTest(NoSowingPlan())
         testSuite.registerTest(TwoClouds1VillageScenarioTest())
         testSuite.registerTest(TwoClouds1WouldbeVillage())
         testSuite.registerTest(CitiesDontHaveDroughtsTest())
