@@ -70,6 +70,9 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
      */
     private fun processCloud(cloud: Cloud): Int? {
         // Check if there is still duration left for the cloud
+        if (cloud.duration == cloud.maxDuration) {
+            dissipate(cloud)
+        }
         cloud.duration++
         cloud.moveCount = 0
 

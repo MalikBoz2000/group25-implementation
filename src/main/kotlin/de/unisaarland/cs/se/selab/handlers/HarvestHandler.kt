@@ -2,6 +2,7 @@ package de.unisaarland.cs.se.selab.handlers
 
 import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.core.Config
+import de.unisaarland.cs.se.selab.core.Config.FALLOW_TIME
 import de.unisaarland.cs.se.selab.core.Config.ORDER_CUTTING
 import de.unisaarland.cs.se.selab.core.Config.ORDER_HARVESTING
 import de.unisaarland.cs.se.selab.core.Config.ORDER_IRRIGATING
@@ -39,7 +40,7 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
 
                 calculateLateSowingDamage(plant, tile, tick)
                 calculateSunlightDamage(plant, tile)
-                calculateMoistureDamage(plant, tile)
+                calculateMoistureDamage(plant, tile, tick)
                 calculateMissedActionsDamage(plant, tile)
                 calculateIncidentDamage(plant, tile)
 
@@ -78,7 +79,7 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
         plant.currentHarvestEstimate = (plant.currentHarvestEstimate * damageRate).toInt()
     }
 
-    private fun calculateMoistureDamage(plant: Plant, tile: Tile) {
+    private fun calculateMoistureDamage(plant: Plant, tile: Tile, tick: Int) {
         val requiredMoisture = plant.type.requiredMoisture
         val moistureBelowRequired = maxOf(0, requiredMoisture - tile.soilMoisture)
 
@@ -87,6 +88,7 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
             plant.currentHarvestEstimate = 0
             if (tile.category == TileCategory.FIELD) {
                 tile.plant = null
+                tile.fallowUntil = tick + FALLOW_TIME
             }
             return
         }

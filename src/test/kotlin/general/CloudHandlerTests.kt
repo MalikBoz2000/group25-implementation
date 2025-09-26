@@ -9,6 +9,7 @@ import de.unisaarland.cs.se.selab.handlers.CloudHandler
 import de.unisaarland.cs.se.selab.tile.Coordinates
 import de.unisaarland.cs.se.selab.tile.Tile
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -313,5 +314,125 @@ class CloudHandlerTests {
         assertEquals(97, tileC.sunlight, "Traversed Tile C should lose 3 sunlight.")
         assertEquals(50, tileD.sunlight, "Final position Tile D should lose 50 sunlight.")
         // Assert: Group all assertions to verify the complex final state
+    }
+
+    @Test
+    fun `cloud with duration 1 dissipates after exactly one tick`() {
+        val start = createTestTile(1, coordinates = Coordinates(0, 0))
+        val cloud = Cloud(1, start, waterAmount = 1000, duration = 0, maxDuration = 1)
+        cloudsById[1] = cloud
+
+        cloudHandler.updateClouds()
+        assertTrue(cloudsById.containsKey(1))
+        assertEquals(1, cloud.duration) // survives first tick
+        // assertFalse(cloudsById.containsKey(1))
+
+        cloudHandler.updateClouds()
+        assertFalse(cloudsById.containsKey(1))
+
+        // gone on second tick
+    }
+
+    @Test
+    fun `debug cloud merging step by step`() {
+        // Setup tiles with proper connectivity
+        val t1 = createTestTile(
+            20,
+            coordinates = Coordinates(6, 4),
+            airflow = Direction.W,
+            category = TileCategory.FOREST,
+            soilMoisture = 1000,
+            maxSoilMoisture = 1000
+        )
+        val t2 = createTestTile(
+            18,
+            coordinates = Coordinates(1, 0),
+            category = TileCategory.PLANTATION,
+            soilMoisture = 1000,
+            maxSoilMoisture = 1000
+        )
+        t1.neighbors[Direction.W] = t2
+
+        // Create clouds with consistent IDs
+        val c1 = Cloud(3, t1, waterAmount = 4000, duration = 0, maxDuration = -1)
+        val c2 = Cloud(5, t2, waterAmount = 2000, duration = 0, maxDuration = -1)
+
+        // Store them with correct keys
+        cloudsById[3] = c1
+        cloudsById[5] = c2
+
+        println("Before update: ${cloudsById.size} clouds")
+        cloudsById.values.forEach { cloud ->
+            println(
+                "Cloud ${cloud.id}: water=${cloud.waterAmount}, " +
+                    "location=${cloud.location.id}, duration=${cloud.duration}"
+            )
+        }
+
+        cloudHandler.updateClouds()
+
+        /* println("After update: ${cloudsById.size} clouds")
+        cloudsById.values.forEach { cloud ->
+            println(
+                "Cloud ${cloud.id}: water=${cloud.waterAmount}," +
+                        " location=${cloud.location.id}, duration=${cloud.duration}"
+            )
+        } */
+
+        // Assertions
+        assertEquals(1, cloudsById.size, "Should have exactly 1 cloud after merging")
+        val mergedCloud = cloudsById.values.first()
+        assertEquals(6000, mergedCloud.waterAmount, "Water should be combined")
+        assertEquals(t2, mergedCloud.location, "Should be on target tile")
+    }
+
+    @Test
+    fun `cloud dissipates immediately when moving to village tile`() {
+        val start = createTestTile(1, coordinates = Coordinates(0, 0), airflow = Direction.E)
+        val village = createTestTile(2, coordinates = Coordinates(1, 0), category = TileCategory.VILLAGE)
+        start.neighbors[Direction.E] = village
+
+        val cloud = Cloud(1, start, waterAmount = 6000, duration = 0, maxDuration = -1)
+        cloudsById[1] = cloud
+
+        cloudHandler.updateClouds()
+        assertFalse(cloudsById.containsKey(1)) // Should be dissipated
+    }
+
+    @Test
+    fun `sunlight reduced correctly for traversed and final tiles`() {
+        val a = createTestTile(1, coordinates = Coordinates(0, 0), airflow = Direction.E, sunlight = 100)
+        val b = createTestTile(2, coordinates = Coordinates(1, 0), airflow = Direction.E, sunlight = 100)
+        val c = createTestTile(3, coordinates = Coordinates(2, 0), sunlight = 100)
+        a.neighbors[Direction.E] = b
+        b.neighbors[Direction.E] = c
+
+        val cloud = Cloud(1, a, waterAmount = 3000, duration = 0, maxDuration = -1)
+        cloudsById[1] = cloud
+
+        cloudHandler.updateClouds()
+
+        assertEquals(97, a.sunlight) // -3
+        assertEquals(97, b.sunlight) // -3
+        assertEquals(50, c.sunlight) // -50
+    }
+
+    @Test
+    fun `cloud rains exactly needed to fill soil and continues`() {
+        val field = createTestTile(
+            1,
+            category = TileCategory.FIELD,
+            coordinates = Coordinates(0, 0),
+            maxSoilMoisture = 2000,
+            soilMoisture = 1500
+        )
+        val cloud = Cloud(1, field, waterAmount = 5000, duration = 0, maxDuration = -1)
+        cloudsById[1] = cloud
+
+        cloudHandler.updateClouds()
+
+        assertEquals(2000, field.soilMoisture) // filled to max
+        assertEquals(4500, cloud.waterAmount) // leftover water remains
+        assertTrue(cloudsById.containsKey(1)) // cloud survives
     }
 }
