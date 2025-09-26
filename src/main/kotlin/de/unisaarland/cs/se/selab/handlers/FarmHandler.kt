@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.handlers
 
 import de.unisaarland.cs.se.selab.Logger
+import de.unisaarland.cs.se.selab.core.Config
 import de.unisaarland.cs.se.selab.core.Simulation
 import de.unisaarland.cs.se.selab.enums.ActionType
 import de.unisaarland.cs.se.selab.enums.TileCategory
@@ -147,7 +148,7 @@ class FarmHandler(
             ) // add Irrigating
         }
         if (field.lastSowed != -1) {
-            val tickSinceSowing = tick - field.lastSowed
+            val tickSinceSowing = (tick - field.lastSowed - 1) % Config.DEC_FN2 + 1
             if (tickSinceSowing in field.type.weedAfter) {
                 tasks.add(
                     Task(ActionType.WEEDING, field.type, tile)

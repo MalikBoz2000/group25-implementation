@@ -14,10 +14,11 @@ class BrokenMachineTest : ExampleSystemTestExtension() {
     override val scenario = "sysScenario/sSmall1.json"
 
     override val logLevel = "DEBUG"
-    override val maxTicks = 1
-    override val startYearTick = 1
+    override val maxTicks = 5
+    override val startYearTick = 7
 
     override suspend fun run() {
         assertEventually("[IMPORTANT] Incident: Incident 1 of type BROKEN_MACHINE happened and affected tiles 4.")
+        assertEventually("[DEBUG] Harvest Estimate: Required actions on tile 0 were not performed: WEEDING.")
     }
 }

@@ -12,7 +12,7 @@ class Sowing(tile: Tile, private val plantT: PlantType, private val tick: Int) :
     override fun execute() {
         val ini = plantT.initialHarvestEstimate
 
-        FieldPlant(plantT, ini, false, lastSowed = tick)
+        tile.plant = FieldPlant(plantT, ini, false, lastSowed = tick)
         // to do log for late sowing harvest estimate changed
     }
 }
