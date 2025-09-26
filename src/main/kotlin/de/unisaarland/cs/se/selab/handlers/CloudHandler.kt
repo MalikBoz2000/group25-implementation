@@ -120,8 +120,8 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
                 Logger.logCloudMovement(cloud, cloud.waterAmount, cloud.location, otherCloud.location)
                 reduceSunlight(cloud.location, Config.SUNLIGHT_AT_CLOUD_MOVE)
                 Logger.logCloudUnion(
-                    otherCloud,
                     cloud,
+                    otherCloud,
                     newCloud,
                     newCloud.waterAmount,
                     newCloud.maxDuration,
