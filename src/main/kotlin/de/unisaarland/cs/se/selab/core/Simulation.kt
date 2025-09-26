@@ -86,23 +86,14 @@ class Simulation(
     fun printEndStats() {
         Logger.logSimulationStatsCalculated()
 
-        val totalHarvestsByPlant = data.farmsById.values
-            .flatMap { farm ->
-                farm.harvestStorage.asSequence() +
-                    farm.machines.asSequence().flatMap { it.carriedHarvest.asSequence() }
-            }
-            .groupingBy { it.key }
-            .fold(0) { acc, e -> acc + e.value }
-            .toMutableMap()
-
         data.farmsById.values.forEach {
-            val total = (it.harvestStorage.entries + it.machines.flatMap { it.carriedHarvest.entries })
-                .groupingBy { it.key }
-                .fold(0) { acc, e -> acc + e.value }
-                .toMutableMap()
-            Logger.logSimulationStatsFarmHarvest(it, total.values.sum())
+            Logger.logSimulationStatsFarmHarvest(it, it.harvestStorage.values.sum())
         }
 
+        val totalHarvestsByPlant = data.farmsById.values
+            .flatMap { it.harvestStorage.entries }
+            .groupBy({ it.key }, { it.value })
+            .mapValues { it.value.sum() }
         PlantType.entries.forEach {
             Logger.logSimulationStatsPlantHarvest(it, totalHarvestsByPlant[it] ?: 0)
         }
