@@ -85,9 +85,9 @@ class FarmParser(private var data: SimulationData) {
         val plantationIds = farm.optJSONArray("plantations")?.mapNotNull { it as? Int }.orEmpty()
         val machineArray = farm.optJSONArray(MACHINES) ?: JSONArray() // empty
 
-        if (checkAllTilesExistance(fieldIds, farmsteadIds, plantationIds, id).isNotEmpty()) {
-            errors.add("Should be empty")
-        }
+//        if (checkAllTilesExistance(fieldIds, farmsteadIds, plantationIds, id).isNotEmpty()) {
+//            errors.add("Should be empty")
+//        }
 
         val hasFieldOrPlantation = !fieldIds.isEmpty() || !plantationIds.isEmpty()
         if (!hasFieldOrPlantation) {
@@ -121,24 +121,24 @@ class FarmParser(private var data: SimulationData) {
         return Farm(id, name, allFarmTiles, machines, sowingPlans, mutableMapOf())
     }
 
-    private fun checkAllTilesExistance(
-        fieldIds: List<Int>,
-        farmsteadIds: List<Int>,
-        plantationIds: List<Int>,
-        farmId: Int
-    ): MutableMap<Int, Tile> {
-        val allTiles = data.tilesById.toMutableMap().filter { it.value.farmId == farmId }.toMutableMap()
-        data.tilesById.forEach {
-            if (it.value.category == TileCategory.FARMSTEAD || it.value.category == TileCategory.FIELD ||
-                it.value.category == TileCategory.PLANTATION
-            ) {
-                if (fieldIds.contains(it.key) || farmsteadIds.contains(it.key) || plantationIds.contains(it.key)) {
-                    allTiles.remove(it.key)
-                }
-            }
-        }
-        return allTiles
-    }
+//    private fun checkAllTilesExistance(
+//        fieldIds: List<Int>,
+//        farmsteadIds: List<Int>,
+//        plantationIds: List<Int>,
+//        farmId: Int
+//    ): MutableMap<Int, Tile> {
+//        val allTiles = data.tilesById.toMutableMap().filter { it.value.farmId == farmId }.toMutableMap()
+//        data.tilesById.forEach {
+//            if (it.value.category == TileCategory.FARMSTEAD || it.value.category == TileCategory.FIELD ||
+//                it.value.category == TileCategory.PLANTATION
+//            ) {
+//                if (fieldIds.contains(it.key) || farmsteadIds.contains(it.key) || plantationIds.contains(it.key)) {
+//                    allTiles.remove(it.key)
+//                }
+//            }
+//        }
+//        return allTiles
+//    }
 
     // check if the farm has farmsteads and it has shed
     private fun hasShed(tiles: List<Int>): Boolean {
