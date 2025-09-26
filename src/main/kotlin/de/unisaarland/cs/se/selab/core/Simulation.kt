@@ -13,7 +13,7 @@ import de.unisaarland.cs.se.selab.parser.SimulationData
 
 /**
  * The main simulation class that runs every aspect of the simulation.
- *test
+ *
  * @property data The simulation data containing all necessary information.
  * @property maxTicks The maximum number of ticks the simulation will run.
  * @property startYearTick The starting tick of the year for the simulation.
@@ -86,14 +86,28 @@ class Simulation(
     fun printEndStats() {
         Logger.logSimulationStatsCalculated()
 
-        data.farmsById.values.forEach {
-            Logger.logSimulationStatsFarmHarvest(it, it.harvestStorage.values.sum())
+        val totalHarvestsByPlant = data.farmsById.values
+            .flatMap { farm ->
+                farm.harvestStorage.asSequence() +
+                    farm.machines.asSequence().flatMap { it.carriedHarvest.asSequence() }
+            }
+            .groupingBy { it.key }
+            .fold(0) { acc, e -> acc + e.value }
+            .toMutableMap()
+
+        data.farmsById.values.forEach { farm ->
+            val total = (
+                farm.harvestStorage.entries + farm.machines.flatMap { machine ->
+                    machine.carriedHarvest.entries
+                }
+                )
+                .groupingBy { entry -> entry.key }
+                .fold(0) { acc, entry -> acc + entry.value }
+                .toMutableMap()
+
+            Logger.logSimulationStatsFarmHarvest(farm, total.values.sum())
         }
 
-        val totalHarvestsByPlant = data.farmsById.values
-            .flatMap { it.harvestStorage.entries }
-            .groupBy({ it.key }, { it.value })
-            .mapValues { it.value.sum() }
         PlantType.entries.forEach {
             Logger.logSimulationStatsPlantHarvest(it, totalHarvestsByPlant[it] ?: 0)
         }
