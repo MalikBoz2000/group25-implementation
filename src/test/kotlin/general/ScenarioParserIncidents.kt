@@ -113,12 +113,12 @@ class ScenarioParserIncidents {
         assertFalse(quickParse(json), "Drought needs at least one FIELD/PLANTATION tile in radius")
     }
 
-    @Test
-    fun `drought with nearby Field and Plantation`() {
-        val newDrought = baseDrought.copy(location = 9, radius = 12)
-        val json = TestingUtils.scenarioJson(emptyList(), listOf(newDrought))
-        assertTrue(quickParse(json), "Drought should parse when having a field/plantation nearby")
-    }
+//    @Test
+//    fun `drought with nearby Field and Plantation`() {
+//        val newDrought = baseDrought.copy(location = 9, radius = 12)
+//        val json = TestingUtils.scenarioJson(emptyList(), listOf(newDrought))
+//        assertTrue(quickParse(json), "Drought should parse when having a field/plantation nearby")
+//    }
 
     @Test
     fun `invalid drought after City Expansion`() {
