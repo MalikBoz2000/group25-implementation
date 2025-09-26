@@ -5,6 +5,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudDurat
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovement
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.SimpleSimulation
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.BadCompany
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CitiesDontHaveDroughtsTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudMovementTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudTillDissipation
@@ -55,7 +56,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.S
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.Small4
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.Small5
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.SoilMoistureMap
-
 /**
  * Used for test registration
  */
@@ -93,6 +93,7 @@ object SystemTestRegistration {
         CloudTillSunLight() to TestType.REF,
         CloudTillDissipation() to TestType.REF,
         MutantsCheck() to TestType.REF,
+        BadCompany() to TestType.REF,
 
         // MapParser specific tests - Valid
         Small1() to TestType.MUTANT,
@@ -107,6 +108,7 @@ object SystemTestRegistration {
         MapBig() to TestType.MUTANT,
         MapOf3TilesAirflowTrue() to TestType.MUTANT,
         SoilMoistureMap() to TestType.MUTANT,
+        BadCompany() to TestType.MUTANT,
 
         // MapParser specific tests - Invalid
         Tiles17CheckingWrongCases() to TestType.MUTANT,
