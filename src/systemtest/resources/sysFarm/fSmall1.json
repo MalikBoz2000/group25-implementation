@@ -10,13 +10,20 @@
         {
           "id": 100,
           "name": "Tractor Alpha",
-          "actions": ["SOWING", "HARVESTING"],
+          "actions": ["SOWING", "WEEDING",  "HARVESTING"],
           "plants": ["POTATO", "WHEAT", "OAT", "PUMPKIN"],
           "duration": 7,
           "location": 4
         }
       ],
-      "sowingPlans": []
+      "sowingPlans": [
+        {
+          "id": 201,
+          "tick": 0,
+          "plant": "POTATO",
+          "fields": [0]
+        }
+      ]
     }
   ]
 }
