@@ -80,10 +80,6 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
             }
             currentCloud = possibleNewCloud
         }
-        if (currentCloud != null && shouldDissipate(currentCloud)) {
-            dissipate(currentCloud)
-            Logger.logDissipation(currentCloud, currentCloud.location)
-        }
         return null
     }
 
@@ -101,7 +97,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
         if (canRain(cloud, currentTile)) {
             val amountRained = rain(cloud, currentTile)
             logCloudRain(cloud, currentTile, amountRained)
-            if (cloud.waterAmount == 0) { // dissipate only if empty
+            if (shouldDissipate(cloud)) { // dissipate only if empty
                 dissipate(cloud)
                 Logger.logDissipation(cloud, cloud.location)
                 return null
@@ -117,6 +113,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
             otherCloud != null -> {
                 val newCloud = merge(cloud, otherCloud)
                 Logger.logCloudMovement(cloud, cloud.waterAmount, cloud.location, otherCloud.location)
+                reduceSunlight(cloud.location, Config.SUNLIGHT_AT_CLOUD_MOVE)
                 Logger.logCloudUnion(
                     otherCloud,
                     cloud,
@@ -146,7 +143,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
                 if (canRain(cloud, targetTile)) {
                     val amountRained = rain(cloud, targetTile)
                     logCloudRain(cloud, targetTile, amountRained)
-                    if (cloud.waterAmount == 0) {
+                    if (shouldDissipate(cloud)) {
                         dissipate(cloud)
                         Logger.logDissipation(cloud, cloud.location)
                         return null
