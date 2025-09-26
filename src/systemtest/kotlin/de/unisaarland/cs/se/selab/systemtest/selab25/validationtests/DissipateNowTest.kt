@@ -38,7 +38,7 @@ class DissipateNowTest : ExampleSystemTestExtension() {
             "[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles."
         )
         assertNextLine(
-            "[INFO] Cloud Dissipation: Cloud 11 dissipates on tile 16."
+            "INFO] Cloud Dissipation: Cloud 10 got stuck on tile 16."
         )
         skipLines()
     }
