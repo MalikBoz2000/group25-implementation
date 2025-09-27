@@ -4,20 +4,7 @@ import de.unisaarland.cs.se.selab.systemtest.api.SystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudDuration
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.SimpleSimulation
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.BadCompany
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CitiesDontHaveDroughtsTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudMovementTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudTillDissipation
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.CloudTillSunLight
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.MoistureReduction
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.MoistureReduction2
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.NegativeIdTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.SameTileIdTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.TwoClouds1VillageScenarioTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.TwoClouds1WouldbeVillage
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidCloudMove
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidMapFarmTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidScenario
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.*
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf17TilesAllRoad
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf50Tiles
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapBig
@@ -78,11 +65,11 @@ object SystemTestRegistration {
      */
     private val tests = mapOf(
         SimpleSimulation() to TestType.REF,
-        ValidScenario() to TestType.REF,
-        ValidCloudMove() to TestType.REF,
+        // ValidScenario() to TestType.REF,
+        // ValidCloudMove() to TestType.REF,
         CloudDuration() to TestType.REF,
         MoistureReduction2() to TestType.REF,
-        // DissipateNowTest() to TestType.REF,
+        DissipateNowTest() to TestType.REF,
 
         MoistureReduction() to TestType.REF,
         CloudMovementTest() to TestType.REF,
@@ -156,11 +143,11 @@ object SystemTestRegistration {
         TwoClouds1WouldbeVillage() to TestType.MUTANT,
 
         // Test for Mutant Simulation
+        ValidScenario() to TestType.MUTANT_SIM,
         ValidCloudMove() to TestType.MUTANT_SIM,
         BrokenMachineTest() to TestType.MUTANT_SIM,
         CloudTillDissipation() to TestType.MUTANT_SIM,
         CloudTillSunLight() to TestType.MUTANT_SIM,
-        ValidScenario() to TestType.MUTANT_SIM,
         MoistureReduction2() to TestType.MUTANT_SIM,
         MoistureReduction() to TestType.MUTANT_SIM,
         CloudMovementTest() to TestType.MUTANT_SIM,
