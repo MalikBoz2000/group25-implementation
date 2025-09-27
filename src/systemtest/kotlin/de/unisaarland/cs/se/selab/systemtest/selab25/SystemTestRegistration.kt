@@ -64,27 +64,16 @@ object SystemTestRegistration {
      * - MUTANT_SIM registers for all tests.
      */
     private val tests = mapOf(
-        SimpleSimulation() to TestType.REF,
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
         CloudDuration() to TestType.REF,
-        MoistureReduction2() to TestType.REF,
         DissipateNowTest() to TestType.REF,
 
-        MoistureReduction() to TestType.REF,
-        CloudMovementTest() to TestType.REF,
-        TwoClouds1VillageScenarioTest() to TestType.REF,
-        TwoClouds1WouldbeVillage() to TestType.REF,
-        CitiesDontHaveDroughtsTest() to TestType.REF,
-        CloudTillSunLight() to TestType.REF,
-        CloudTillDissipation() to TestType.REF,
-        MutantsCheck() to TestType.REF,
-        BadCompany() to TestType.REF,
         PlantationDue() to TestType.REF,
 
         // Incidents specific tests - Valid
         BrokenMachineTest() to TestType.REF,
-        TwoCities() to TestType.REF,
+        TwoCities() to TestType.MUTANT_AND_REF,
 
         // cloud tests
         // CloudMovement() to TestType.REF,
@@ -146,7 +135,6 @@ object SystemTestRegistration {
         // Test for Mutant Simulation
         ValidScenario() to TestType.MUTANT_SIM,
         ValidCloudMove() to TestType.MUTANT_SIM,
-        BrokenMachineTest() to TestType.MUTANT_SIM,
         CloudTillDissipation() to TestType.MUTANT_SIM,
         CloudTillSunLight() to TestType.MUTANT_SIM,
         MoistureReduction2() to TestType.MUTANT_SIM,

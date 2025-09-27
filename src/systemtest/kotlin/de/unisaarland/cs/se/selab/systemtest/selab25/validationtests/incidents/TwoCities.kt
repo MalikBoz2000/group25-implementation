@@ -7,7 +7,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  */
 class TwoCities : ExampleSystemTestExtension() {
 
-    override val name = "CE then CE"
+    override val name = "TwoCities"
     override val description = "CityExpansion neighbouring CityExpansion"
 
     // Paths are relative from the src/systemtest/resources directory.

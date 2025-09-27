@@ -20,5 +20,8 @@ class BrokenMachineTest : ExampleSystemTestExtension() {
     override suspend fun run() {
         assertEventually("[IMPORTANT] Incident: Incident 1 of type BROKEN_MACHINE happened and affected tiles 4.")
         assertEventually("[DEBUG] Harvest Estimate: Required actions on tile 0 were not performed: WEEDING.")
+        assertEventually(
+            "[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 590490 g."
+        )
     }
 }
