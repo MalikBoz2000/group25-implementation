@@ -24,6 +24,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf17Tiles
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf3TilesAirflowTrue
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BrokenMachineTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.TwoCities
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.MutantsCheck
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small10
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small11
@@ -94,6 +95,7 @@ object SystemTestRegistration {
 
         // Incidents specific tests - Valid
         BrokenMachineTest() to TestType.REF,
+        TwoCities() to TestType.REF,
 
         // cloud tests
         // CloudMovement() to TestType.REF,
