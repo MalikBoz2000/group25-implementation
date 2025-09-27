@@ -70,8 +70,8 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
      */
     fun applySimStartPlantationPenalities() {
         tilesById.values
-            .filter { it.category == TileCategory.PLANTATION && it.plant != null }
-            .forEach { it.plant?.let { applyLateHarvestDamage(it) } }
+            .filter { tile -> tile.category == TileCategory.PLANTATION && tile.plant != null }
+            .forEach { tile -> tile.plant?.let { plant -> applyLateHarvestDamage(plant) } }
     }
 
     /**
