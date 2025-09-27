@@ -159,7 +159,8 @@ object SystemTestRegistration {
         CloudMovementTest() to TestType.MUTANT,
         TwoClouds1WouldbeVillage() to TestType.MUTANT,
 
-        // Test for Mutant Simulatio
+        // Test for Mutant Simulation
+        ValidCloudMove() to TestType.MUTANT_SIM
     )
 
     /**
