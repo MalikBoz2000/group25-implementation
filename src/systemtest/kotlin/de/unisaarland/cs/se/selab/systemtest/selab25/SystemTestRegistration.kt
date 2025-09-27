@@ -80,6 +80,7 @@ object SystemTestRegistration {
         CloudTillDissipation() to TestType.REF,
         MutantsCheck() to TestType.REF,
         BadCompany() to TestType.REF,
+        PlantationDue() to TestType.REF,
 
         // Incidents specific tests - Valid
         BrokenMachineTest() to TestType.REF,
