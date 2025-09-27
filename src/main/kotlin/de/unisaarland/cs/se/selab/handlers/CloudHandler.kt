@@ -235,10 +235,10 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
         val newId = SimulationData.getNewMaxCloudId()
         val newWater = original.waterAmount + other.waterAmount
         val newDuration = when {
-            original.duration == -1 && other.duration == -1 -> -1
-            original.duration == -1 -> other.duration
-            other.duration == -1 -> original.duration
-            else -> min(original.duration, other.duration)
+            original.maxDuration == -1 && other.maxDuration == -1 -> -1
+            original.maxDuration == -1 -> other.maxDuration
+            other.maxDuration == -1 -> original.maxDuration
+            else -> min(original.maxDuration, other.maxDuration)
         }
 
         return Cloud(
