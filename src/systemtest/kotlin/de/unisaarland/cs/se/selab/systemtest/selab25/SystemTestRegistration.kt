@@ -70,7 +70,7 @@ object SystemTestRegistration {
         // ValidCloudMove() to TestType.REF,
         CloudDuration() to TestType.REF,
         DissipateNowTest() to TestType.REF,
-        InvalidOneFarmstedinFarm() to TestType.REF,
+
 
         PlantationDue() to TestType.REF,
         MachineReturnToDIFFShed() to TestType.REF,
@@ -121,6 +121,7 @@ object SystemTestRegistration {
         FarmsMapOf3TilesAirflowTrue() to TestType.MUTANT_AND_REF,
         FarmsMapOf17Tiles() to TestType.MUTANT_AND_REF,
         MutantsCheck() to TestType.MUTANT_AND_REF,
+        InvalidOneFarmstedinFarm() to TestType.MUTANT_AND_REF,
 
         // FarmParser specific tests - Invalid
         FarmsMapOf17TilesAllRoad() to TestType.MUTANT_AND_REF,
