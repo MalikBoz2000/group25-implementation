@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.api.SystemTest
+import de.unisaarland.cs.se.selab.systemtest.api.SystemTestAssertionError
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudDuration
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.SimpleSimulation
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
@@ -214,15 +215,17 @@ object SystemTestRegistration {
         if (expected.isEmpty()) return
         var line: String?
         do {
-            line = getNextLine() ?: error("Expected '${expected[0]}' but reached end of input.")
+            line = getNextLine()
+                ?: throw SystemTestAssertionError("Expected '${expected[0]}' but reached end of input.")
         } while (line != expected[0])
 
         assertCurrentLine(expected[0])
 
         for (i in 1 until expected.size) {
-            val nextLine = getNextLine() ?: error("Expected '${expected[i]}' but reached end of input.")
-            require(nextLine == expected[i]) {
-                "Expected '${expected[i]}' but got '$nextLine'"
+            val nextLine = getNextLine()
+                ?: throw SystemTestAssertionError("Expected '${expected[i]}' but reached end of input.")
+            if (nextLine != expected[i]) {
+                throw SystemTestAssertionError("Expected '${expected[i]}' but got '$nextLine'")
             }
             assertCurrentLine(expected[i])
         }
