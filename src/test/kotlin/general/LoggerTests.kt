@@ -308,7 +308,7 @@ class LoggerTests {
         assert(
             output.contains(
                 "[DEBUG] Harvest Estimate: Required actions on tile 0 were not performed: " +
-                    "CUTTING,HARVESTING."
+                    "CUTTING, HARVESTING."
             )
         )
     }
