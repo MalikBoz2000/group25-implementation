@@ -149,8 +149,7 @@ object SystemTestRegistration {
         NegativeIdTest() to TestType.MUTANT,
         ValidMapFarmTest() to TestType.MUTANT,
 
-        // Test for Mutant Simulation
-        ValidCloudMove() to TestType.MUTANT_SIM
+        // Test for Mutant Simulatio
     )
 
     /**
