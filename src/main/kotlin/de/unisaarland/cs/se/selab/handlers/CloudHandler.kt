@@ -120,8 +120,8 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
                 Logger.logCloudMovement(cloud, cloud.waterAmount, cloud.location, otherCloud.location)
                 reduceSunlight(cloud.location, Config.SUNLIGHT_AT_CLOUD_MOVE)
                 Logger.logCloudUnion(
-                    cloud,
                     otherCloud,
+                    cloud,
                     newCloud,
                     newCloud.waterAmount,
                     newCloud.maxDuration,
@@ -156,7 +156,6 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
                 }
             }
         }
-
         return cloudAfterMove
     }
 
@@ -193,6 +192,9 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
 
     /** Removes cloud from map. */
     private fun dissipate(cloud: Cloud) {
+        if (cloud.location.category == TileCategory.VILLAGE) {
+            Logger.logDissipation(cloud, cloud.location)
+        }
         cloudsById.remove(cloud.id)
     }
 

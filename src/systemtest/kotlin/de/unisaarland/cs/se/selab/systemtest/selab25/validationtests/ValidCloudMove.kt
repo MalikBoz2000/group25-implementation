@@ -73,5 +73,6 @@ class ValidCloudMove : ExampleSystemTestExtension() {
 
     private suspend fun assertCloudDissipation() {
         assertNextLine("[INFO] Cloud Dissipation: Cloud 10 got stuck on tile 16.")
+        assertNextLine("[INFO] Cloud Dissipation: Cloud 10 dissipates on tile 16.")
     }
 }
