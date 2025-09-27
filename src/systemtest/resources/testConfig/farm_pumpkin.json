@@ -1,0 +1,44 @@
+{
+  "farms": [
+    {
+      "id": 2,
+      "name": "Planet of the Grapes",
+      "farmsteads": [12],
+      "fields": [40, 42, 44, 46, 43, 48, 50, 52, 54],
+      "plantations": [],
+      "machines": [{
+        "id": 1,
+        "name": "Vin Diesel",
+        "actions": ["SOWING", "IRRIGATING"],
+        "plants": ["WHEAT", "PUMPKIN"],
+        "duration": 4,
+        "location": 12
+      },
+        {
+          "id": 2,
+          "name": "Vin",
+          "actions": ["HARVESTING"],
+          "plants": ["OAT", "PUMPKIN"],
+          "duration": 10,
+          "location": 12
+        },
+        {
+          "id": 3,
+          "name": "VinD",
+          "actions": ["WEEDING", "IRRIGATING"],
+          "plants": ["PUMPKIN"],
+          "duration": 4,
+          "location": 12
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 4,
+          "tick": 0,
+          "plant": "PUMPKIN",
+          "fields": [42, 46]
+        }
+      ]
+    }
+  ]
+}
