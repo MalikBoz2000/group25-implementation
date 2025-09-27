@@ -422,9 +422,14 @@ class MachineHandler(private val pathfinder: PathFinder) {
         }
         val shed = findShedToReturn(m)
         if (shed != null) {
-            returnToHome(m, shed, farm)
+            move(m, shed)
+
             m.homeLocation = shed
             Logger.logFarmMachineToShed(m, shed)
+
+            if (m.carriedHarvest.isNotEmpty()) {
+                unloadStorage(m, farm)
+            }
         } else {
             m.isAvailable = false // failed to return to a shed
             Logger.logFarmMachineFailedToReturn(m)
@@ -595,21 +600,6 @@ class MachineHandler(private val pathfinder: PathFinder) {
             else -> true
         }
         return isNotForest && canTraverseVillage && isCorrectOwner
-    }
-
-    /**
-     * Returns a machine to a designated tile and unloads any harvested resources.
-     *
-     * @param machine Machine to return
-     * @param tile Target tile
-     * @param farm Farm to unload resources
-     */
-    private fun returnToHome(machine: Machine, tile: Tile, farm: Farm) {
-        move(machine, tile)
-
-        if (machine.carriedHarvest.isNotEmpty()) {
-            unloadStorage(machine, farm)
-        }
     }
 
     /**

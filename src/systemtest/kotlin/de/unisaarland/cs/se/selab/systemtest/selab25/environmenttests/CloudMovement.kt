@@ -7,7 +7,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * Example system test
  */
 class CloudMovement : ExampleSystemTestExtension() {
-    override val name = "Cloud Movement"
+    override val name = "Cloud Movement Normal Test"
     override val description = "2 clouds, no incidents, medium map"
 
     // Paths are relative from the `src/systemtest/resources` directory.
