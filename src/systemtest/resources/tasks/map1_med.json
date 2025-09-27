@@ -1,0 +1,380 @@
+{
+  "tiles": [
+    {
+      "id": 2,
+      "coordinates": { "x": 6, "y": 2 },
+      "category": "FIELD",
+      "farm": 0,
+      "capacity": 10000,
+      "possiblePlants": ["PUMPKIN", "WHEAT", "POTATO"],
+      "airflow":true,
+      "direction": "180"
+    },
+    {
+      "id": 3,
+      "coordinates": { "x": 8, "y": 2 },
+      "category": "FIELD",
+      "farm": 0,
+      "capacity": 10000,
+      "possiblePlants": ["PUMPKIN", "WHEAT"],
+      "airflow":true,
+      "direction": "270"
+    },
+    {
+      "id": 4,
+      "coordinates": { "x": 10, "y": 2 },
+      "category": "FIELD",
+      "farm": 0,
+      "capacity": 10000,
+      "possiblePlants": ["POTATO"],
+      "airflow":true,
+      "direction": "270"
+    },
+    {
+      "id": 15,
+      "coordinates": { "x": 4, "y": 4 },
+      "category": "FIELD",
+      "farm": 0,
+      "capacity": 6000,
+      "possiblePlants": ["OAT"],
+      "airflow":true,
+      "direction": "90"
+    },
+    {
+      "id": 26,
+      "coordinates": { "x": 8, "y": 6 },
+      "category": "FIELD",
+      "farm": 1,
+      "capacity": 6000,
+      "possiblePlants": ["WHEAT", "OAT"],
+      "airflow": false
+    },
+    {
+      "id": 19,
+      "coordinates": { "x": 10, "y": 6 },
+      "category": "FIELD",
+      "farm": 1,
+      "capacity": 16000,
+      "possiblePlants": ["PUMPKIN", "WHEAT"],
+      "airflow":true,
+      "direction": "0"
+    },
+    {
+      "id": 21,
+      "coordinates": { "x": 14, "y": 6 },
+      "category": "FIELD",
+      "farm": 0,
+      "capacity": 8000,
+      "possiblePlants": ["OAT"],
+      "airflow":true,
+      "direction": "90"
+    },
+    {
+      "id": 5,
+      "coordinates": {
+        "x": 12,
+        "y": 0
+      },
+      "category": "PLANTATION",
+      "farm": 0,
+      "capacity": 7000,
+      "plant": "CHERRY",
+      "airflow": false
+    },
+    {
+      "id": 8,
+      "coordinates": {
+        "x": 12,
+        "y": 2
+      },
+      "category": "PLANTATION",
+      "farm": 0,
+      "capacity": 8000,
+      "plant": "CHERRY",
+      "airflow": true,
+      "direction": "270"
+    },
+    {
+      "id": 11,
+      "coordinates": {
+        "x": 10,
+        "y": 4
+      },
+      "category": "PLANTATION",
+      "farm": 0,
+      "capacity": 10000,
+      "plant": "APPLE",
+      "airflow": true,
+      "direction": "315"
+    },
+    {
+      "id": 18,
+      "coordinates": {
+        "x": 8,
+        "y": 4
+      },
+      "category": "PLANTATION",
+      "farm": 1,
+      "capacity": 7000,
+      "plant": "ALMOND",
+      "airflow": false
+    },
+    {
+      "id": 29,
+      "coordinates": {
+        "x": 6,
+        "y": 6
+      },
+      "category": "PLANTATION",
+      "farm": 0,
+      "capacity": 7000,
+      "plant": "APPLE",
+      "airflow": true,
+      "direction": "0"
+    },
+    {
+      "id": 27,
+      "coordinates": {
+        "x": 8,
+        "y": 8
+      },
+      "category": "PLANTATION",
+      "farm": 1,
+      "capacity": 1100,
+      "plant": "CHERRY",
+      "airflow": false
+    },
+    {
+      "id": 25,
+      "coordinates": {
+        "x": 12,
+        "y": 8
+      },
+      "category": "PLANTATION",
+      "farm": 1,
+      "capacity": 7000,
+      "plant": "GRAPE",
+      "airflow": false
+    },
+    {
+      "id": 23,
+      "coordinates": {
+        "x": 14,
+        "y": 8
+      },
+      "category": "PLANTATION",
+      "farm": 1,
+      "capacity": 17000,
+      "plant": "APPLE",
+      "airflow": true,
+      "direction": "0"
+    },
+    {
+      "id": 13,
+      "coordinates": {
+        "x": 7,
+        "y": 3
+      },
+      "category": "MEADOW",
+      "airflow": true,
+      "direction": "315"
+    },
+    {
+      "id": 12,
+      "coordinates": { "x": 9, "y": 3 },
+      "category": "MEADOW",
+      "airflow": true,
+      "direction": "45"
+    },
+    {
+      "id": 24,
+      "coordinates": {
+        "x": 13,
+        "y": 7
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 6,
+      "coordinates": {
+        "x": 15,
+        "y": -1
+      },
+      "category": "FARMSTEAD",
+      "farm": 0,
+      "shed": true,
+      "airflow": false
+    },
+    {
+      "id": 14,
+      "coordinates": {
+        "x": 3,
+        "y": 3
+      },
+      "category": "FARMSTEAD",
+      "farm": 0,
+      "shed": false,
+      "airflow": false
+    },
+    {
+      "id": 37,
+      "coordinates": {
+        "x": -1,
+        "y": 9
+      },
+      "category": "FARMSTEAD",
+      "farm": 1,
+      "shed": true,
+      "airflow": false
+    },
+    {
+      "id": 22,
+      "coordinates": {
+        "x": 13,
+        "y": 5
+      },
+      "category": "FARMSTEAD",
+      "farm": 0,
+      "shed": true,
+      "airflow": true,
+      "direction": "225"
+    },
+    {
+      "id": 36,
+      "coordinates": {
+        "x": 0,
+        "y": 8
+      },
+      "category": "VILLAGE"
+    },
+    {
+      "id": 30,
+      "coordinates": {
+        "x": 7,
+        "y": 5
+      },
+      "category": "VILLAGE"
+    },
+    {
+      "id": 32,
+      "coordinates": {
+        "x": 2,
+        "y": 6
+      },
+      "category": "FOREST",
+      "airflow": true,
+      "direction": "90"
+    },
+    {
+      "id": 31,
+      "coordinates": {
+        "x": 5,
+        "y": 5
+      },
+      "category": "FOREST",
+      "airflow": false
+    },
+    {
+      "id": 10,
+      "coordinates": {
+        "x": 14,
+        "y": 4
+      },
+      "category": "FOREST",
+      "airflow": false
+    },
+    {
+      "id": 7,
+      "coordinates": {
+        "x": 14,
+        "y": 0
+      },
+      "category": "ROAD",
+      "airflow": true,
+      "direction": "180"
+    },
+    {
+      "id": 40,
+      "coordinates": {
+        "x": 13,
+        "y": 3
+      },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {
+      "id": 35,
+      "coordinates": {
+        "x": 1,
+        "y": 7
+      },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {
+      "id": 34,
+      "coordinates": {
+        "x": 2,
+        "y": 8
+      },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {
+      "id": 33,
+      "coordinates": {
+        "x": 3,
+        "y": 7
+      },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {
+      "id": 17,
+      "coordinates": {
+        "x": 4,
+        "y": 6
+      },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {
+      "id": 39,
+      "coordinates": {
+        "x": 5,
+        "y": 7
+      },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {
+      "id": 38,
+      "coordinates": {
+        "x": 6,
+        "y": 8
+      },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {
+      "id": 28,
+      "coordinates": {
+        "x": 7,
+        "y": 7
+      },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {
+      "id": 20,
+      "coordinates": {
+        "x": 12,
+        "y": 6
+      },
+      "category": "ROAD",
+      "airflow": true,
+      "direction": "270"
+    }
+  ]
+}

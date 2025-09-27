@@ -3,6 +3,7 @@ package de.unisaarland.cs.se.selab.handlers
 import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.core.Config
 import de.unisaarland.cs.se.selab.core.Config.FALLOW_TIME
+import de.unisaarland.cs.se.selab.core.Config.NOV_FN1
 import de.unisaarland.cs.se.selab.core.Config.ORDER_CUTTING
 import de.unisaarland.cs.se.selab.core.Config.ORDER_HARVESTING
 import de.unisaarland.cs.se.selab.core.Config.ORDER_IRRIGATING
@@ -17,6 +18,7 @@ import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.environment.incident.BeeHappy
 import de.unisaarland.cs.se.selab.tile.FieldPlant
 import de.unisaarland.cs.se.selab.tile.Plant
+import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
 import kotlin.math.pow
 
@@ -31,6 +33,7 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
      * To be implemented
      */
     fun printMissedActionsAndHarvestEstimate(tick: Int) {
+        recordPreviousHarvest(tilesById.values.toList())
         tilesById.values
             .filter {
                 (it.category == TileCategory.FIELD || it.category == TileCategory.PLANTATION) &&
@@ -48,12 +51,23 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
                 tile.missedActions.clear()
                 tile.incidentsApplied.clear()
 
-                if (estimateAtTickStart[tile.id] != plant.currentHarvestEstimate) {
+                val isPlantationDisabledByDrought = plant is PlantationPlant && plant.disabled
+                val shouldLogPlantations = tile.category == TileCategory.PLANTATION && !isPlantationDisabledByDrought &&
+                    tick == NOV_FN1
+
+                if (estimateAtTickStart[tile.id] != plant.currentHarvestEstimate || shouldLogPlantations) {
                     Logger.logHarvestEstimateTileUpdate(
                         tile,
                         plant.currentHarvestEstimate,
                         plant
                     )
+                }
+                if (tile.category == TileCategory.PLANTATION &&
+                    plant is PlantationPlant && plant.disabled
+                ) {
+                    // Reset to initial harvest estimate based on plant type
+                    plant.dead = false
+                    plant.currentHarvestEstimate = plant.type.initialHarvestEstimate
                 }
             }
     }

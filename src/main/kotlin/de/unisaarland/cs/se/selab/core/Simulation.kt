@@ -62,7 +62,7 @@ class Simulation(
         while (simulationTick < maxTicks) {
             Logger.logSimulationTick(simulationTick, getYearTick())
 
-            harvestHandler.recordPreviousHarvest(data.tilesById.values.toList())
+//            harvestHandler.recordPreviousHarvest(data.tilesById.values.toList())
             environmentHandler.resetPlantationHarvest()
             environmentHandler.reduceMoistureAll()
             environmentHandler.updateSunlight()
