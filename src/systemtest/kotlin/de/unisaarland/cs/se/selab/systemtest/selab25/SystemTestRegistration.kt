@@ -80,6 +80,7 @@ object SystemTestRegistration {
         DissipateNowTest() to TestType.REF,
         FarmActionsTest() to TestType.REF,
         PumpkinLifeCycleTest() to TestType.REF,
+        CheckCloudUnion() to TestType.REF,
 
         PlantationDue() to TestType.REF,
         MachineReturnToDIFFShed() to TestType.REF,

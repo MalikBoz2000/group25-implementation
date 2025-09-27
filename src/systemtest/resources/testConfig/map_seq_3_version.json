@@ -1,0 +1,133 @@
+{
+  "tiles": [
+    {
+      "id": 3,
+      "coordinates": { "x": -5, "y": 5 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 23,
+      "coordinates": { "x": 9, "y": 5 },
+      "category": "FOREST",
+      "airflow": true,
+      "direction": "315"
+    },
+    {
+      "id": 22,
+      "coordinates": { "x": 8, "y": 4 },
+      "category": "FOREST",
+      "airflow": true,
+      "direction": "270"
+    },
+    {
+      "id": 21,
+      "coordinates": { "x": 6, "y": 4 },
+      "category": "FOREST",
+      "airflow": true,
+      "direction": "270"
+    },
+    {
+      "id": 20,
+      "coordinates": { "x": 4, "y": 4 },
+      "category": "FOREST",
+      "airflow": true,
+      "direction": "270"
+    },
+    {
+      "id": 19,
+      "coordinates": { "x": 3, "y": 5 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 18,
+      "coordinates": { "x": 2, "y": 4 },
+      "category": "PLANTATION",
+      "airflow": true,
+      "direction": "270",
+      "farm": 2,
+      "capacity": 1000 ,
+      "plant": "CHERRY"
+    },
+    {
+      "id": 17,
+      "coordinates": { "x": 0, "y": 4 },
+      "category": "PLANTATION",
+      "airflow": true,
+      "direction": "270",
+      "farm": 2,
+      "capacity": 1000 ,
+      "plant": "CHERRY"
+    },
+    {
+      "id": 150,
+      "coordinates": { "x": -2, "y": 4 },
+      "category": "PLANTATION",
+      "airflow": true,
+      "direction": "225",
+      "farm": 2,
+      "capacity": 1000,
+      "plant": "CHERRY"
+    },
+    {
+      "id": 16,
+      "coordinates": { "x": -3, "y": 5 },
+      "category": "VILLAGE"
+    },
+    {
+      "id": 12,
+      "coordinates": { "x": 8, "y": 0 },
+      "category": "FIELD",
+      "airflow": true,
+      "direction": "270",
+      "farm": 2,
+      "capacity": 1000,
+      "possiblePlants": []
+    },
+    {
+      "id": 10,
+      "coordinates": { "x": 6, "y": 0 },
+      "category": "FIELD",
+      "airflow": true,
+      "direction": "225",
+      "farm": 2,
+      "capacity": 1000,
+      "possiblePlants": []
+    },
+    {
+      "id": 9,
+      "coordinates": { "x": 5, "y": 1 },
+      "category": "ROAD",
+      "airflow": true,
+      "direction": "315"
+    },
+    {
+      "id": 8,
+      "coordinates": { "x": 4, "y": 0 },
+      "category": "ROAD",
+      "airflow": true,
+      "direction": "270"
+    },
+    {
+      "id": 6,
+      "coordinates": { "x": 2, "y": 0 },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {
+      "id": 30,
+      "coordinates": { "x": 11, "y": 5},
+      "category": "FARMSTEAD",
+      "airflow": false,
+      "farm": 2,
+      "shed": true
+    },
+    {
+      "id": 120,
+      "coordinates": { "x": -4, "y": 4},
+      "category": "ROAD",
+      "airflow": false
+    }
+  ]
+}
