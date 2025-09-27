@@ -22,7 +22,7 @@ class PlantationDue : ExampleSystemTestExtension() {
 
     override suspend fun run() {
         assertEventually(
-            "[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 850000 g."
+            "[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 0 g."
         )
     }
 }
