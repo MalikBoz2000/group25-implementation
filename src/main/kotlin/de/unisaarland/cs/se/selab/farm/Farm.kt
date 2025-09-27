@@ -24,4 +24,8 @@ data class Farm(
     val machines: MutableList<Machine> = mutableListOf(),
     val sowingPlans: MutableMap<Int, MutableList<SowingPlan>> = mutableMapOf(),
     val harvestStorage: MutableMap<PlantType, Int> = mutableMapOf()
-)
+) {
+    override fun toString(): String {
+        return "Farm $id"
+    }
+}
