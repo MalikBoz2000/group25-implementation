@@ -21,8 +21,26 @@ data class Coordinates(val x: Int, val y: Int) {
      */
     fun getAdjacents(radius: Int): List<Coordinates> {
         require(hasParity()) { "Coordinates must have the same parity" }
+        require(radius >= 0) { "Radius needs to be 0 or more" }
+        if (radius == 0) return emptyList()
 
-        return getAdjacents(this, radius)
+        val visited = LinkedHashSet<Coordinates>()
+        val queue = ArrayDeque<Pair<Coordinates, Int>>()
+
+        queue += this to 0
+        visited += this
+
+        while (queue.isNotEmpty()) {
+            val (current, dist) = queue.removeFirst()
+
+            if (dist < radius) {
+                current.getAdjacents()
+                    .filter { visited.add(it) }
+                    .forEach { queue += it to dist + 1 }
+            }
+        }
+
+        return visited.toList() - this
     }
 
     /**
