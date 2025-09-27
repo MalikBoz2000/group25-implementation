@@ -71,12 +71,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
         tick: Int,
         oprTiles: MutableSet<Int>
     ): MutableList<Machine> {
-        val availableMachines = mutableListOf<Machine>()
-        for (m in farm.machines) {
-            if (availabilityCheck(m, tick)) {
-                availableMachines.add(m)
-            }
-        }
+        val availableMachines = farm.machines.filter { it.isAvailable && tick > it.brokenUntil }.toMutableList()
 
         val sowingTasks = allActions
             .filter { it.actionType == ActionType.SOWING }
@@ -116,7 +111,9 @@ class MachineHandler(private val pathfinder: PathFinder) {
             if (m1 == null) {
                 finalTasks.removeFirst()
                 // adding the missed actions
-                currentTask.tile.missedActions.add(currentTask.actionType)
+                if (currentTask.actionType != ActionType.SOWING) {
+                    currentTask.tile.missedActions.add(currentTask.actionType)
+                }
 
                 continue
             }
@@ -135,10 +132,6 @@ class MachineHandler(private val pathfinder: PathFinder) {
             doRest(m1, currentTask, finalTasks, remainingDuration, farm, tick, oprTiles)
         }
         return availableMachines
-    }
-
-    private fun availabilityCheck(m: Machine, tick: Int): Boolean {
-        return m.isAvailable && tick > m.brokenUntil
     }
 
     /**
