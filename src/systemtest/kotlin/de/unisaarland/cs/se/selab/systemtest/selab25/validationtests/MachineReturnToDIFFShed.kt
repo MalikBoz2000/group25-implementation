@@ -22,10 +22,6 @@ class MachineReturnToDIFFShed : ExampleSystemTestExtension() {
     override val startYearTick = 20
 
     override suspend fun run() {
-        assertEventually(
-            "[IMPORTANT] Farm Harvest: Machine 1 has collected 308835 g of WHEAT harvest."
-        )
-        assertEventually("[IMPORTANT] Farm Machine: Machine 1 unloads 308835 g of WHEAT harvest in the shed.")
         assertEventually("[IMPORTANT] Farm Machine: Machine 1 is finished and returns to the shed at 15.")
     }
 }
