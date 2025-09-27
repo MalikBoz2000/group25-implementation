@@ -3,6 +3,7 @@ package de.unisaarland.cs.se.selab.systemtest.selab25
 import de.unisaarland.cs.se.selab.systemtest.api.SystemTest
 import de.unisaarland.cs.se.selab.systemtest.api.SystemTestAssertionError
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudDuration
+import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovement
 import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions1
 import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions2
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.FarmActionsTest
@@ -59,7 +60,6 @@ object SystemTestRegistration {
      */
     private val locallyRun = testList(
         // Put your local tests here like below
-
     )
 
     /**
@@ -73,6 +73,7 @@ object SystemTestRegistration {
     private val tests = mapOf(
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
+        CloudMovement() to TestType.REF,
         MachineActions1() to TestType.REF,
         MachineActions2() to TestType.REF,
         CloudDuration() to TestType.REF,
