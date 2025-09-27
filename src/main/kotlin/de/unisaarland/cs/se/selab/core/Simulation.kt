@@ -59,6 +59,8 @@ class Simulation(
     fun run() {
         Logger.logSimulationStart(getYearTick())
 
+        harvestHandler.applySimStartPlantationPenalities()
+
         while (simulationTick < maxTicks) {
             Logger.logSimulationTick(simulationTick, getYearTick())
 
