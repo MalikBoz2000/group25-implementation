@@ -74,6 +74,8 @@ object SystemTestRegistration {
 
         PlantationDue() to TestType.REF,
         MachineReturnToDIFFShed() to TestType.REF,
+        MachineReturnToDIFFShed2() to TestType.REF,
+        MachineReturnToDIFFShed3() to TestType.REF,
 
         // Incidents specific tests - Valid
         BrokenMachineTest() to TestType.REF,
