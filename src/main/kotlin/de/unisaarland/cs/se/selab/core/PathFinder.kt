@@ -28,8 +28,8 @@ class PathFinder(val tilesByCoordinates: Map<Coordinates, Tile>) {
         val queue = ArrayDeque<Tile>()
         val visitedIds = HashSet<Int>()
 
-        queue.add(start)
-        visitedIds.add(start.id)
+        queue += start
+        visitedIds += start.id
 
         while (queue.isNotEmpty()) {
             val current = queue.removeFirst()
@@ -37,9 +37,7 @@ class PathFinder(val tilesByCoordinates: Map<Coordinates, Tile>) {
 
             current.neighbors.values
                 .filter { visitedIds.add(it.id) && isValid(it) }
-                .forEach {
-                    queue.add(it)
-                }
+                .forEach { queue += it }
         }
         return false
     }
