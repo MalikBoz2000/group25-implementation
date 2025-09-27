@@ -29,4 +29,8 @@ data class Machine(
     var isAvailable: Boolean = true,
     val sheds: MutableList<Tile> = mutableListOf(),
     val carriedHarvest: MutableMap<PlantType, Int> = mutableMapOf()
-)
+) {
+    override fun toString(): String {
+        return "Machine $id (farm ${homeLocation.farmId})"
+    }
+}

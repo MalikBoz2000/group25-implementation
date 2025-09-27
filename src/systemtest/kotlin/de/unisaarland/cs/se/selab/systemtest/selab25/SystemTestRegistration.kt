@@ -149,19 +149,20 @@ object SystemTestRegistration {
         NegativeIdTest() to TestType.MUTANT,
         ValidMapFarmTest() to TestType.MUTANT,
         SimpleSimulation() to TestType.MUTANT,
-        BrokenMachineTest() to TestType.MUTANT,
         FarmsMapOf17TilesAllRoad() to TestType.MUTANT,
         CitiesDontHaveDroughtsTest() to TestType.MUTANT,
-        CloudTillDissipation() to TestType.MUTANT,
-        CloudTillSunLight() to TestType.MUTANT,
         TwoClouds1VillageScenarioTest() to TestType.MUTANT,
-        ValidScenario() to TestType.MUTANT,
-        MoistureReduction2() to TestType.MUTANT,
-        MoistureReduction() to TestType.MUTANT,
-        CloudMovementTest() to TestType.MUTANT,
         TwoClouds1WouldbeVillage() to TestType.MUTANT,
 
-        // Test for Mutant Simulatio
+        // Test for Mutant Simulation
+        ValidCloudMove() to TestType.MUTANT_SIM,
+        BrokenMachineTest() to TestType.MUTANT_SIM,
+        CloudTillDissipation() to TestType.MUTANT_SIM,
+        CloudTillSunLight() to TestType.MUTANT_SIM,
+        ValidScenario() to TestType.MUTANT_SIM,
+        MoistureReduction2() to TestType.MUTANT_SIM,
+        MoistureReduction() to TestType.MUTANT_SIM,
+        CloudMovementTest() to TestType.MUTANT_SIM,
     )
 
     /**

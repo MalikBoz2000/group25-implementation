@@ -42,4 +42,9 @@ data class Tile(
     val shape: Shape,
     val neighbors: MutableMap<Direction, Tile> = mutableMapOf(),
     var fallowUntil: Int = -1
-)
+) {
+    override fun toString(): String {
+        return "Tile $id"
+    }
+}
+
