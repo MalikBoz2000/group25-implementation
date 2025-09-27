@@ -35,13 +35,11 @@ class PathFinder(val tilesByCoordinates: Map<Coordinates, Tile>) {
             val current = queue.removeFirst()
             if (current.id == end.id) return true
 
-            for (next in current.neighbors.values) {
-                val nid = next.id
-                if (nid !in visitedIds && isValid(next)) {
-                    visitedIds.add(nid)
-                    queue.add(next)
+            current.neighbors.values
+                .filter { visitedIds.add(it.id) && isValid(it) }
+                .forEach {
+                    queue.add(it)
                 }
-            }
         }
         return false
     }
