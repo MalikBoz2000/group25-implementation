@@ -35,7 +35,7 @@ data class Tile(
     val farmId: Int = -1,
     val missedActions: MutableList<ActionType> = mutableListOf(),
     val incidentsApplied: MutableList<Incident> = mutableListOf(),
-    val airflowDirection: Direction? = null,
+    var airflowDirection: Direction? = null,
     var plant: Plant? = null,
     val possiblePlants: Set<PlantType>? = emptySet(),
     val shed: Boolean = false,

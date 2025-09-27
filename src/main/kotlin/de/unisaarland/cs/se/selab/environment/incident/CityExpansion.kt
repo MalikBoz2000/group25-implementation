@@ -54,6 +54,9 @@ class CityExpansion(
             }
         }
         affectedTile.category = TileCategory.VILLAGE
+        affectedTile.airflowDirection = null
+
+        // need to remove the airflow from here
 
         val machine = farmById.values
             .flatMap { it.machines }
