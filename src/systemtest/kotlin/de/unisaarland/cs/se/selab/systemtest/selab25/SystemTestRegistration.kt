@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.api.SystemTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudDuration
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.SimpleSimulation
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.BadCompany
@@ -79,7 +80,7 @@ object SystemTestRegistration {
         SimpleSimulation() to TestType.REF,
         ValidScenario() to TestType.REF,
         ValidCloudMove() to TestType.REF,
-        // CloudDuration() to TestType.REF,
+        CloudDuration() to TestType.REF,
         MoistureReduction2() to TestType.REF,
         // DissipateNowTest() to TestType.REF,
 
