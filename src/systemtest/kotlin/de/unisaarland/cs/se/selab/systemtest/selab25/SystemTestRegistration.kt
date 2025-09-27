@@ -14,6 +14,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.NegativeIdT
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.SameTileIdTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.TwoClouds1VillageScenarioTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.TwoClouds1WouldbeVillage
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidCloudMove
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidMapFarmTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.ValidScenario
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf17TilesAllRoad
@@ -76,7 +77,7 @@ object SystemTestRegistration {
     private val tests = mapOf(
         SimpleSimulation() to TestType.REF,
         ValidScenario() to TestType.REF,
-        // ValidCloudMove() to TestType.REF,
+        ValidCloudMove() to TestType.REF,
         // CloudDuration() to TestType.REF,
         MoistureReduction2() to TestType.REF,
         // DissipateNowTest() to TestType.REF,
