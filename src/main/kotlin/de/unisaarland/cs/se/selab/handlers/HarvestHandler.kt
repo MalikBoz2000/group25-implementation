@@ -62,13 +62,6 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
                         plant
                     )
                 }
-                if (tile.category == TileCategory.PLANTATION &&
-                    plant is PlantationPlant && plant.disabled
-                ) {
-                    // Reset to initial harvest estimate based on plant type
-                    plant.dead = false
-                    plant.currentHarvestEstimate = plant.type.initialHarvestEstimate
-                }
             }
     }
 
@@ -107,12 +100,13 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
         val moistureBelowRequired = maxOf(0, requiredMoisture - tile.soilMoisture)
 
         val damageAmount = Config.MOISTURE_DAMAGE * (moistureBelowRequired / Config.MOISTURE_DAMAGE_UNIT)
-        if (plant.dead) {
+        if (tile.soilMoisture == 0) {
             plant.currentHarvestEstimate = 0
             if (tile.category == TileCategory.FIELD) {
                 tile.plant = null
                 tile.fallowUntil = tick + FALLOW_TIME
             }
+            plant.dead = true
             return
         }
         plant.currentHarvestEstimate = maxOf(0, plant.currentHarvestEstimate - damageAmount)

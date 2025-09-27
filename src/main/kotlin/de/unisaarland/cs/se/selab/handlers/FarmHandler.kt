@@ -140,7 +140,7 @@ class FarmHandler(
         val field = tile.plant as? FieldPlant ?: return tasks
         // check if a field is disabled due to drought
         val stillFallow = tick <= tile.fallowUntil
-        if (stillFallow || field.dead) return tasks // extra check if it died by moisture zero
+        if (stillFallow) return tasks // extra check if it died by moisture zero
         // continue otherwise
         if (field.currentHarvestEstimate != 0 && yearTick in field.type.periods.harvest) {
             tasks.add(Task(ActionType.HARVESTING, field.type, tile))
