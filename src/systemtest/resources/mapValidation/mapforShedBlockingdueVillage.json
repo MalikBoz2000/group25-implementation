@@ -1,0 +1,187 @@
+{
+  "tiles": [
+    {
+      "id": 0,
+      "coordinates": {
+        "x": 1,
+        "y": 1
+      },
+      "category": "MEADOW",
+
+      "airflow": false
+    },
+    {
+      "id": 1,
+      "coordinates": {
+        "x": 0,
+        "y": 2
+      },
+      "category": "PLANTATION",
+      "farm": 0,
+      "capacity": 8000,
+      "plant": "APPLE",
+      "airflow": true,
+      "direction": "90"
+    },
+    {
+      "id": 2,
+      "coordinates": {
+        "x": 2,
+        "y": 2
+      },
+      "category": "FIELD",
+      "farm": 1,
+      "capacity": 10000,
+      "possiblePlants": [
+        "PUMPKIN",
+        "WHEAT"
+      ],
+      "airflow": true,
+      "direction": "90"
+    },
+    {
+      "id": 3,
+      "coordinates": {
+        "x": 4,
+        "y": 2
+      },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {
+      "id": 4,
+      "coordinates": {
+        "x": 3,
+        "y": 1
+      },
+      "category": "MEADOW",
+      "airflow": true,
+      "direction": "315"
+    },
+    {
+      "id": 5,
+      "coordinates": {
+        "x": 3,
+        "y": 3
+      },
+      "category": "FARMSTEAD",
+      "farm": 1,
+      "shed": true,
+      "airflow": false
+    },
+    {
+      "id": 6,
+      "coordinates": {
+        "x": 5,
+        "y": 1
+      },
+      "category": "VILLAGE"
+    },
+    {
+      "id": 7,
+      "coordinates": {
+        "x": 2,
+        "y": 4
+      },
+      "category": "FIELD",
+      "farm": 1,
+      "capacity": 9000,
+      "possiblePlants": [
+        "OAT",
+        "POTATO"
+      ],
+      "airflow": false
+    },
+    {
+      "id": 8,
+      "coordinates": {
+        "x": 0,
+        "y": 4
+      },
+      "category": "PLANTATION",
+      "farm": 0,
+      "capacity": 7000,
+      "plant": "CHERRY",
+      "airflow": false
+    },
+    {
+      "id": 9,
+      "coordinates": {
+        "x": 1,
+        "y": 3
+      },
+      "category": "ROAD",
+      "airflow": true,
+      "direction": "45"
+    },
+    {
+      "id": 10,
+      "coordinates": {
+        "x": -1,
+        "y": 3
+      },
+      "category": "FARMSTEAD",
+      "farm": 0,
+      "shed": true,
+      "airflow": false
+    },
+    {
+      "id": 11,
+      "coordinates": {
+        "x": 1,
+        "y": 5
+      },
+      "category": "FOREST",
+      "airflow": false
+    },
+    {
+      "id": 12,
+      "coordinates": {
+        "x": 0,
+        "y": 6
+      },
+      "category": "FIELD",
+      "farm": 1,
+      "capacity": 10000,
+      "possiblePlants": [
+        "PUMPKIN",
+        "WHEAT"
+      ],
+      "airflow": false
+    },
+    {
+      "id": 13,
+      "coordinates": {
+        "x": 4,
+        "y": 4
+      },
+      "category": "VILLAGE"
+    },
+    {
+      "id": 14,
+      "coordinates": {
+        "x": 6,
+        "y": 4
+      },
+      "category": "FIELD",
+      "farm": 1,
+      "capacity": 10000,
+      "possiblePlants": [
+        "PUMPKIN",
+        "WHEAT"
+      ],
+      "airflow": false
+    },
+    {
+      "id": 15,
+      "coordinates": {
+        "x": 5,
+        "y": 5
+      },
+      "category": "FARMSTEAD",
+      "farm": 1,
+      "shed": true,
+      "airflow": false
+    }
+  ]
+}

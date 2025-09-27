@@ -70,6 +70,7 @@ object SystemTestRegistration {
         DissipateNowTest() to TestType.REF,
 
         PlantationDue() to TestType.REF,
+        MachineReturnToDIFFShed() to TestType.REF,
 
         // Incidents specific tests - Valid
         BrokenMachineTest() to TestType.REF,
