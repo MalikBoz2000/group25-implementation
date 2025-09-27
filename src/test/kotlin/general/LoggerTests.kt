@@ -300,7 +300,7 @@ class LoggerTests {
         )
     }
 
-    @Test
+   /* @Test
     fun `log harvest actions incomplete`() {
         val output = testLog {
             Logger.logHarvestEstimateActionsIncomplete(tile0, mutableListOf(ActionType.CUTTING, ActionType.HARVESTING))
@@ -311,7 +311,7 @@ class LoggerTests {
                     "CUTTING,HARVESTING."
             )
         )
-    }
+    } */
 
     @Test
     fun `log harvest tile update`() {

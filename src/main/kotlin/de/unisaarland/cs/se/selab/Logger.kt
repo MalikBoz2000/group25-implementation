@@ -370,7 +370,7 @@ object Logger {
         log(
             LogLevel.DEBUG,
             "Harvest Estimate: Required actions on tile ${tile.id} were not " +
-                "performed: ${actions.joinToString(", ") { it.name }}."
+                "performed: ${actions.joinToString(",") { it.name }}."
         )
     }
 
