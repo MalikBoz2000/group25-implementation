@@ -17,26 +17,31 @@ class PathFinder(val tilesByCoordinates: Map<Coordinates, Tile>) {
      * @param isValid a function that takes a [Tile] and returns true if it can be part of the path
      * @return [Boolean] represents if a path was find or not
      */
-    fun findPath(start: Tile, end: Tile, isValid: (Tile) -> Boolean): Boolean {
+    fun findPath(
+        start: Tile,
+        end: Tile,
+        isValid: (Tile) -> Boolean
+    ): Boolean {
         if (!isValid(start)) return false
+        if (start.id == end.id) return true
 
         val queue = ArrayDeque<Tile>()
-        val visited = mutableListOf<Tile>()
+        val visitedIds = HashSet<Int>()
 
         queue.add(start)
-        visited.add(start)
+        visitedIds.add(start.id)
 
         while (queue.isNotEmpty()) {
             val current = queue.removeFirst()
+            if (current.id == end.id) return true
 
-            if (current == end) return true
-
-            current.neighbors.values
-                .filter { it !in visited && isValid(it) }
-                .forEach {
-                    visited.add(it)
-                    queue.add(it)
+            for (next in current.neighbors.values) {
+                val nid = next.id
+                if (nid !in visitedIds && isValid(next)) {
+                    visitedIds.add(nid)
+                    queue.add(next)
                 }
+            }
         }
         return false
     }
