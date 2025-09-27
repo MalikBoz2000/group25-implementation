@@ -1,8 +1,11 @@
 package de.unisaarland.cs.se.selab.handlers
 
 import de.unisaarland.cs.se.selab.Logger
+import de.unisaarland.cs.se.selab.core.Config.AUG_FN2
 import de.unisaarland.cs.se.selab.core.Config.DAYS_IN_TICK
+import de.unisaarland.cs.se.selab.core.Config.FEB_FN2
 import de.unisaarland.cs.se.selab.core.PathFinder
+import de.unisaarland.cs.se.selab.core.Simulation
 import de.unisaarland.cs.se.selab.enums.ActionType
 import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.enums.TileCategory
@@ -16,6 +19,9 @@ import de.unisaarland.cs.se.selab.farm.action.Mowing
 import de.unisaarland.cs.se.selab.farm.action.Sowing
 import de.unisaarland.cs.se.selab.farm.action.Task
 import de.unisaarland.cs.se.selab.farm.action.Weeding
+import de.unisaarland.cs.se.selab.tile.FieldPlant
+import de.unisaarland.cs.se.selab.tile.Plant
+import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
 
 /**
@@ -35,6 +41,13 @@ class MachineHandler(private val pathfinder: PathFinder) {
         PlantType.CHERRY,
         PlantType.GRAPE
     )
+    private val specOrderActions = listOf(
+        ActionType.WEEDING,
+        ActionType.CUTTING,
+        ActionType.MOWING,
+        ActionType.IRRIGATING,
+        ActionType.HARVESTING
+    )
 
     /**
      * completes the actions of farm for that tick by assigning them to machines
@@ -51,11 +64,112 @@ class MachineHandler(private val pathfinder: PathFinder) {
         // remaining machines that can be assigned
         val remMachines = tickActionsHigh(farm, highPriorityTasks, tick, oprTiles)
 
-        // to do: don't operate on same tiles again
-        // to do: prefer irrigation continuation from forum
+        // to do: don't operate on same tiles again DONE
+        // to do: prefer irrigation continuation from forum DONE
         val lowPriorityTasks = allActions.filter { it.getPriority() > 3 }.toMutableList()
         tickActionsLow(farm, lowPriorityTasks, tick, remMachines, oprTiles)
+
+        calculateReallyMissedActions(farm, tick)
     }
+
+    // ---- Public entry point ------------------------------------------------------
+
+    private fun calculateReallyMissedActions(farm: Farm, now: Int) {
+        farm.tiles.forEach { tile ->
+            val plant = tile.plant ?: return@forEach
+
+            // Keep only those actions that are truly "missed" *now*.
+            val trulyMissed = specOrderActions
+                .asSequence()
+                .filter { it in tile.missedActions }
+                .filter { action -> isActionTrulyMissedNow(action, tile, plant, now) }
+                .toList()
+
+            tile.missedActions.clear()
+            tile.missedActions.addAll(trulyMissed)
+        }
+    }
+
+    private fun isActionTrulyMissedNow(
+        action: ActionType,
+        tile: Tile,
+        plant: Plant,
+        now: Int
+    ): Boolean = when (action) {
+        ActionType.IRRIGATING -> isIrrigationMissedNow(tile, plant)
+        ActionType.WEEDING -> isWeedingMissedNow(plant, now)
+        ActionType.MOWING -> isMowingMissedNow(plant)
+        ActionType.CUTTING -> isCuttingMissedNow(plant)
+        ActionType.HARVESTING -> isHarvestMissedNow(plant.type)
+        // SOWING is intentionally not logged; anything else is not considered missed.
+        else -> false
+    }
+
+// irrigating
+
+    private fun isIrrigationMissedNow(tile: Tile, plant: Plant): Boolean {
+        // Missed immediately if irrigation was required this tick and wasn't done.
+        // (Plantations permanently disabled by drought don't require irrigation.)
+        val isPlantGone = tile.plant == null || tile.plant?.currentHarvestEstimate == 0
+
+        val disabled = (plant as? PlantationPlant)?.disabled == true
+        if (disabled || isPlantGone) return false
+
+        val requiredByMoisture = tile.soilMoisture < plant.type.requiredMoisture
+        val requiredByZeroHarvest = plant.currentHarvestEstimate == 0
+        return requiredByMoisture || requiredByZeroHarvest
+    }
+
+// weeding
+
+    private fun isWeedingMissedNow(plant: Plant, now: Int): Boolean {
+        val fp = plant as? FieldPlant ?: return false
+        val sowTick = fp.lastSowed
+        if (sowTick < 0) return false
+
+        // If today is one of the required weeding offsets and it wasn't done, it's missed now.
+        val offset = now - sowTick
+        return offset in plant.type.weedAfter
+    }
+
+// mowing
+
+    private fun isMowingMissedNow(plant: Plant): Boolean {
+        if (plant !is PlantationPlant) return false
+        val isPlantGone = plant.currentHarvestEstimate == 0
+        if (isPlantGone) return false
+        val yearTick = Simulation.getYearTick()
+        val ticks = plant.type.periods.mowing
+        // Mowing is due on specific ticks; if today is one of them and it wasn't done, it's missed now.
+        return yearTick in ticks
+    }
+
+// cutting
+
+    private fun isCuttingMissedNow(plant: Plant): Boolean {
+        val pp = plant as? PlantationPlant ?: return false
+        val yearTick = Simulation.getYearTick()
+
+        val lastChance = when (pp.type) {
+            PlantType.CHERRY, PlantType.APPLE, PlantType.ALMOND -> yearTick == FEB_FN2
+            PlantType.GRAPE -> yearTick == AUG_FN2
+            else -> false
+        }
+        return plant.lastCut == -1 && lastChance
+    }
+
+// HARVESTING
+
+    private fun isHarvestMissedNow(pt: PlantType): Boolean {
+        val yearTick = Simulation.getYearTick()
+        val endPreferred = preferredHarvestEnd(pt) ?: return false
+        // Not missed while still inside the preferred window.
+
+        return yearTick >= endPreferred
+    }
+
+    private fun preferredHarvestEnd(pt: PlantType): Int? =
+        pt.periods.harvest.maxOrNull()
 
     /**
      * Processes farm tasks in order SOWING, HARVESTING, CUTTING, and assigns them to available machines.

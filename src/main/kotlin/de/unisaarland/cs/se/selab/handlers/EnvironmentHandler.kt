@@ -117,8 +117,11 @@ class EnvironmentHandler(private val tilesById: MutableMap<Int, Tile>) {
                 !isPlantationDisabledByDrought(tile)
             ) {
                 // Reset to initial harvest estimate based on plant type
-                plant.dead = false
-                plant.currentHarvestEstimate = plant.type.initialHarvestEstimate
+                val plantationPlant = plant as PlantationPlant
+                plantationPlant.dead = false
+                plantationPlant.currentHarvestEstimate = plantationPlant.type.initialHarvestEstimate
+                plantationPlant.lastCut = -1
+                plantationPlant.lastMowed = -1
             }
         }
     }

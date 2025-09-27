@@ -4,6 +4,7 @@ import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.core.Config
 import de.unisaarland.cs.se.selab.core.Simulation
 import de.unisaarland.cs.se.selab.enums.ActionType
+import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.farm.Farm
 import de.unisaarland.cs.se.selab.farm.SowingPlan
@@ -19,6 +20,13 @@ class FarmHandler(
     private val farmsById: MutableMap<Int, Farm>,
     private val machineHandler: MachineHandler
 ) {
+    private fun harvestLateLength(pt: PlantType): Int = when (pt) {
+        PlantType.POTATO, PlantType.PUMPKIN -> 0
+        PlantType.WHEAT, PlantType.OAT -> 2
+        PlantType.GRAPE -> 3
+        PlantType.APPLE, PlantType.ALMOND, PlantType.CHERRY -> 1
+    }
+
     /**
      * public method called by the Simulation class to do all the required actions of the farm in the given tick
      * @param simulationTick uses the current simulation tick to get the actions and sowing plans of farm
@@ -117,10 +125,12 @@ class FarmHandler(
                 Task(ActionType.MOWING, plantation.type, tile)
             ) // add Mowing
         }
-        if (plantation.currentHarvestEstimate != 0 && yearTick in plantation.type.periods.harvest) {
-            tasks.add(
-                Task(ActionType.HARVESTING, plantation.type, tile)
-            ) // add Harvesting
+
+        if (
+            plantation.currentHarvestEstimate != 0 &&
+            isInHarvestOrLate(yearTick, plantation.type, plantation.type.periods.harvest)
+        ) {
+            tasks.add(Task(ActionType.HARVESTING, plantation.type, tile))
         }
         if (tile.soilMoisture < plantation.type.requiredMoisture) {
             tasks.add(
@@ -142,7 +152,10 @@ class FarmHandler(
         val stillFallow = tick <= tile.fallowUntil
         if (stillFallow) return tasks // extra check if it died by moisture zero
         // continue otherwise
-        if (field.currentHarvestEstimate != 0 && yearTick in field.type.periods.harvest) {
+        if (
+            field.currentHarvestEstimate != 0 &&
+            isInHarvestOrLate(yearTick, field.type, field.type.periods.harvest)
+        ) {
             tasks.add(Task(ActionType.HARVESTING, field.type, tile))
         } // add Harvesting
         if (tile.soilMoisture < field.type.requiredMoisture) {
@@ -159,6 +172,22 @@ class FarmHandler(
             }
         }
         return tasks
+    }
+
+    private fun isInHarvestOrLate(
+        yearTick: Int,
+        pt: PlantType,
+        harvestTicks: Iterable<Int> // works with Set, List, IntRange.toList(), etc.
+    ): Boolean {
+        val preferred = harvestTicks.toSet()
+        if (yearTick in preferred) return true
+
+        val lateLen = harvestLateLength(pt)
+        if (lateLen == 0 || preferred.isEmpty()) return false
+
+        val lastPreferred = preferred.maxOrNull() ?: return false // latest preferred tick
+        val lateWindow = (lastPreferred + 1)..(lastPreferred + lateLen)
+        return yearTick in lateWindow
     }
 
     // getSowingPlans Helper
