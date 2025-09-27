@@ -5,6 +5,7 @@ import de.unisaarland.cs.se.selab.systemtest.api.SystemTestAssertionError
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudDuration
 import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions1
 import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions2
+import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.FarmActionsTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.SimpleSimulation
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.*
@@ -75,6 +76,7 @@ object SystemTestRegistration {
         MachineActions2() to TestType.REF,
         CloudDuration() to TestType.REF,
         DissipateNowTest() to TestType.REF,
+        FarmActionsTest() to TestType.REF,
 
         PlantationDue() to TestType.REF,
         MachineReturnToDIFFShed() to TestType.REF,
