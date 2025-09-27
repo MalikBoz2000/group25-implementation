@@ -71,7 +71,6 @@ object SystemTestRegistration {
         CloudDuration() to TestType.REF,
         DissipateNowTest() to TestType.REF,
 
-
         PlantationDue() to TestType.REF,
         MachineReturnToDIFFShed() to TestType.REF,
 
