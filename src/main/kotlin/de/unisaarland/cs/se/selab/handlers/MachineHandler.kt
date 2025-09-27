@@ -573,7 +573,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
 
         // 2. Try other sheds, pick the lowest id
         val reachableOtherSheds = allFarmsteadTiles
-            .filter { it.id != homeShed.id }
+            .filter { it.id != homeShed.id }.sortedBy { it.id }
             .filter {
                 pathfinder.findPath(machine.currentLocation, it) { tile ->
                     canTraverse(tile, machine)
