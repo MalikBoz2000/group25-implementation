@@ -1,0 +1,47 @@
+{
+  "farms": [
+    {
+      "id": 0,
+      "name": " ",
+      "farmsteads": [10],
+      "fields": [],
+      "plantations": [1, 8],
+      "machines": [
+        {
+          "id": 0,
+          "name": "Tractor",
+          "actions": ["SOWING", "IRRIGATING"],
+          "plants": ["PUMPKIN", "WHEAT"],
+          "duration": 4,
+          "location": 10
+        }
+      ],
+      "sowingPlans": []
+    },
+    {
+      "id": 1,
+      "name": "Very Cool Farm",
+      "farmsteads": [15,5,4],
+      "fields": [2, 7, 12, 14],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 1,
+          "name": "Boss",
+          "actions": ["SOWING", "IRRIGATING" ,"HARVESTING" ],
+          "plants": ["PUMPKIN", "WHEAT"],
+          "duration": 4,
+          "location": 5
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 1,
+          "tick": 1,
+          "plant": "WHEAT",
+          "fields": [14]
+        }
+      ]
+    }
+  ]
+}
