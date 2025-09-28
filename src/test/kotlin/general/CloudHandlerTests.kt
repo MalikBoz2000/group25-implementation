@@ -323,6 +323,11 @@ class CloudHandlerTests {
         cloudsById[1] = cloud
 
         cloudHandler.updateClouds()
+        assertTrue(cloudsById.containsKey(1))
+        assertEquals(0, cloud.duration) // survives first tick
+        // assertFalse(cloudsById.containsKey(1))
+
+        cloudHandler.updateClouds()
         assertFalse(cloudsById.containsKey(1))
 
         // gone on second tick
