@@ -25,6 +25,8 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf17Tiles
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf3TilesAirflowTrue
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BrokenMachineTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.CloudCreationTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.CloudCreationTest1
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.TwoCities
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalidNeigh
@@ -70,6 +72,8 @@ object SystemTestRegistration {
      */
     private val locallyRun = testList(
         // Put your local tests here like below
+        CloudCreationTest(),
+        CloudCreationTest1()
     )
 
     /**
@@ -83,6 +87,8 @@ object SystemTestRegistration {
     private val tests = mapOf(
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
+        CloudCreationTest() to TestType.REF,
+        CloudCreationTest1() to TestType.REF,
         FarmSmallMap() to TestType.REF,
         FarmsteadInvalidNeigh() to TestType.MUTANT_AND_REF,
         FarmsteadInvalid() to TestType.MUTANT_AND_REF,
