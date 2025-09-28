@@ -36,7 +36,9 @@
           "id": 3,
           "tick": 0,
           "plant": "WHEAT",
-          "fields": [40, 43, 44, 48, 52]
+          "fields": [40, 43, 44, 48, 52],
+          "location": 40,
+          "radius": 1
         }
       ]
 
