@@ -2,6 +2,10 @@ package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.api.SystemTest
 import de.unisaarland.cs.se.selab.systemtest.api.SystemTestAssertionError
+import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckingAllParsers
+import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckingParser1
+import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckingParser2
+import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckingParser3
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudDuration
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovement
 import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions1
@@ -85,6 +89,10 @@ object SystemTestRegistration {
         MedowInvalid() to TestType.MUTANT_AND_REF,
         SowingPlanInvalid() to TestType.MUTANT_AND_REF,
         CloudMovement() to TestType.REF,
+        CheckingParser2() to TestType.REF,
+        CheckingAllParsers() to TestType.REF,
+        CheckingParser1() to TestType.REF,
+        CheckingParser3() to TestType.REF,
         MachineActions1() to TestType.REF,
         MachineActions2() to TestType.REF,
         CloudDuration() to TestType.REF,
