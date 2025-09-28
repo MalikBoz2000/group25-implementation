@@ -310,6 +310,10 @@ class FarmParser(private var data: SimulationData) {
 //        if (tick > maxTick) {
 //            return null
 //        }
+
+        if (plan.has(JsonKeys.FIELDS) && (plan.has(JsonKeys.LOCATION) || plan.has(JsonKeys.RADIUS))) {
+            return null
+        }
         val fields = if (plan.has(JsonKeys.FIELDS)) {
             val fieldsIdArray = plan.getJSONArray(JsonKeys.FIELDS)
             val fieldsList = mutableListOf<Tile>()
