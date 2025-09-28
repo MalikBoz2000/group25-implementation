@@ -1,6 +1,12 @@
 package de.unisaarland.cs.se.selab.core
 
 import de.unisaarland.cs.se.selab.Logger
+import de.unisaarland.cs.se.selab.core.Config.HARVEST_ALMOND_DAMAGE
+import de.unisaarland.cs.se.selab.core.Config.HARVEST_APPLE_DAMAGE
+import de.unisaarland.cs.se.selab.core.Config.HARVEST_CHERRY_DAMAGE
+import de.unisaarland.cs.se.selab.core.Config.JUL_FN2
+import de.unisaarland.cs.se.selab.core.Config.OCT_FN1
+import de.unisaarland.cs.se.selab.core.Config.SEP_FN1
 import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.handlers.CloudHandler
@@ -10,6 +16,10 @@ import de.unisaarland.cs.se.selab.handlers.HarvestHandler
 import de.unisaarland.cs.se.selab.handlers.IncidentHandler
 import de.unisaarland.cs.se.selab.handlers.MachineHandler
 import de.unisaarland.cs.se.selab.parser.SimulationData
+import de.unisaarland.cs.se.selab.tile.PlantationPlant
+import de.unisaarland.cs.se.selab.tile.Tile
+import kotlin.math.floor
+import kotlin.math.pow
 
 /**
  * The main simulation class that runs every aspect of the simulation.
@@ -58,8 +68,8 @@ class Simulation(
      */
     fun run() {
         Logger.logSimulationStart(getYearTick())
-        if (getYearTick() < Config.NOV_FN1) {
-            harvestHandler.applySimStartPlantationPenalities()
+        if (getYearTick() <= Config.NOV_FN1) {
+            applyPlantationLateHarvestPenaltiesAtStart(data.tilesById.values, Companion.startYearTick)
         }
 
         while (simulationTick < maxTicks) {
@@ -124,5 +134,82 @@ class Simulation(
             .mapNotNull { it.plant?.currentHarvestEstimate }
             .sum()
         Logger.logSimulationStatsTotalHarvest(totalMissingHarvest)
+    }
+
+    // funcitons related to plantation reset
+
+    private fun applyPlantationLateHarvestPenaltiesAtStart(
+        tiles: Iterable<Tile>,
+        startYearTick: Int
+    ) {
+        tiles.forEach { applyPenaltyIfNeeded(it, startYearTick) }
+    }
+
+// ---------- Small helpers; each does one thing ----------
+
+    private fun applyPenaltyIfNeeded(tile: Tile, startYearTick: Int) {
+        val plant = eligiblePlant(tile) ?: return
+
+        val lastPreferred = lastPreferredTick(plant.type) ?: return
+        val rawLate = rawLateTicks(startYearTick, lastPreferred)
+        if (rawLate <= 0) return
+
+        plant.currentHarvestEstimate =
+            computePenalizedEstimate(plant.type, plant.currentHarvestEstimate, rawLate)
+    }
+
+    private fun eligiblePlant(tile: Tile): PlantationPlant? {
+        if (tile.category != TileCategory.PLANTATION) return null
+        val p = tile.plant as? PlantationPlant ?: return null
+        if (p.disabled || p.dead) return null
+        if (p.currentHarvestEstimate <= 0) return null
+        return p
+    }
+
+    private fun lastPreferredTick(pt: PlantType): Int? = when (pt) {
+        PlantType.APPLE -> OCT_FN1
+        PlantType.ALMOND -> OCT_FN1
+        PlantType.CHERRY -> JUL_FN2
+        PlantType.GRAPE -> SEP_FN1
+        else -> null
+    }
+
+    private fun rawLateTicks(startYearTick: Int, lastPreferred: Int): Int {
+        val lastTickBeforeStart = startYearTick - 1
+        return lastTickBeforeStart - lastPreferred
+    }
+
+    private data class LateRule(
+        val maxLateTicks: Int,
+        val factorForLateCount: (Int) -> Double
+    )
+
+    private fun lateRuleFor(pt: PlantType): LateRule? = when (pt) {
+        PlantType.APPLE -> LateRule(1) { n -> if (n == 0) 1.0 else HARVEST_APPLE_DAMAGE }
+        PlantType.ALMOND -> LateRule(1) { n -> if (n == 0) 1.0 else HARVEST_ALMOND_DAMAGE }
+        PlantType.CHERRY -> LateRule(1) { n -> if (n == 0) 1.0 else HARVEST_CHERRY_DAMAGE }
+        PlantType.GRAPE -> LateRule(3) { n -> 0.95.pow(n) }
+        else -> null
+    }
+
+    private fun computePenalizedEstimate(
+        pt: PlantType,
+        initialEstimate: Int,
+        rawLate: Int
+    ): Int {
+        val rule = lateRuleFor(pt) ?: return initialEstimate
+        val cappedLate = rawLate.coerceAtMost(rule.maxLateTicks)
+        val factor = rule.factorForLateCount(cappedLate)
+
+        val reduced = floor(initialEstimate * factor).toInt().coerceAtLeast(0)
+        return when (pt) {
+            PlantType.APPLE, PlantType.ALMOND, PlantType.CHERRY ->
+                if (rawLate > rule.maxLateTicks) 0 else reduced
+
+            // fr grape
+            PlantType.GRAPE -> reduced
+
+            else -> initialEstimate
+        }
     }
 }
