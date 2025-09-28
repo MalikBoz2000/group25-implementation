@@ -26,6 +26,7 @@ class DissipateNowTest : ExampleSystemTestExtension() {
             "[INFO] Initialization Info: farm_seq_3.json successfully parsed and validated."
         )
         assertNextLine(
-            "[IMPORTANT] Initialization Info: one_cloud.json is invalid.")
+            "[IMPORTANT] Initialization Info: one_cloud.json is invalid."
+        )
     }
 }
