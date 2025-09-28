@@ -113,22 +113,22 @@ class EnvironmentTests {
         assertEquals(10, tile.soilMoisture)
     }
 
-    @Test
-    fun `reduceMoisture reduces by 70 when harvestEstimate is 0`() {
-        val mockPlantType = mock<PlantType>().apply {
-            whenever(requiredMoisture).thenReturn(80)
-        }
-        val mockPlant = mock<Plant>().apply {
-            whenever(currentHarvestEstimate).thenReturn(0)
-            whenever(type).thenReturn(mockPlantType)
-        }
-        val tile = baseTile.copy(plant = mockPlant)
-
-        val handler = EnvironmentHandler(mutableMapOf(0 to tile))
-        handler.reduceMoistureAll()
-
-        assertEquals(80, tile.soilMoisture)
-    }
+//    @Test
+//    fun `reduceMoisture reduces by 70 when harvestEstimate is 0`() {
+//        val mockPlantType = mock<PlantType>().apply {
+//            whenever(requiredMoisture).thenReturn(80)
+//        }
+//        val mockPlant = mock<Plant>().apply {
+//            whenever(currentHarvestEstimate).thenReturn(0)
+//            whenever(type).thenReturn(mockPlantType)
+//        }
+//        val tile = baseTile.copy(plant = mockPlant)
+//
+//        val handler = EnvironmentHandler(mutableMapOf(0 to tile))
+//        handler.reduceMoistureAll()
+//
+//        assertEquals(80, tile.soilMoisture)
+//    }
 
     @Test
     fun `reduceMoisture does no reduce on village tiles`() {

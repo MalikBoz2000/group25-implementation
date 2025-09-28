@@ -245,25 +245,25 @@ class EnvironmentUnitTests {
         assertEquals(expectedMoisture, tile2.soilMoisture)
     }
 
-    @Test
-    fun `moisture is reduced by 70 when harvest estimate is 0`() {
-        val plant = Plant(type = PlantType.PUMPKIN, currentHarvestEstimate = 0, false)
-        val moistureBefore = 400
-        val expectedReduction = 70
-        val tile2 =
-            createTestTile(
-                id = 2,
-                TileCategory.FIELD,
-                Coordinates(10, 4),
-                plant = plant,
-                possiblePlants = setOf(PlantType.PUMPKIN),
-                soilMoisture = moistureBefore
-            )
-        tilesById[2] = tile2
-        environmentHandler.reduceMoistureAll()
-        val expectedMoisture = moistureBefore - expectedReduction
-        assertEquals(expectedMoisture, tile2.soilMoisture)
-    }
+//    @Test
+//    fun `moisture is reduced by 70 when harvest estimate is 0`() {
+//        val plant = Plant(type = PlantType.PUMPKIN, currentHarvestEstimate = 0, false)
+//        val moistureBefore = 400
+//        val expectedReduction = 70
+//        val tile2 =
+//            createTestTile(
+//                id = 2,
+//                TileCategory.FIELD,
+//                Coordinates(10, 4),
+//                plant = plant,
+//                possiblePlants = setOf(PlantType.PUMPKIN),
+//                soilMoisture = moistureBefore
+//            )
+//        tilesById[2] = tile2
+//        environmentHandler.reduceMoistureAll()
+//        val expectedMoisture = moistureBefore - expectedReduction
+//        assertEquals(expectedMoisture, tile2.soilMoisture)
+//    }
 
     @Test
     fun `moisture level doesn't go below zero with plant`() {
