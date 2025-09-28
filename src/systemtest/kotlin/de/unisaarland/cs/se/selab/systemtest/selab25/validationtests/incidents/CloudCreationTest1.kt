@@ -6,7 +6,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * System test for checking if CE makes drought invalid in the same tick if it is executed first
  */
 class CloudCreationTest1 : ExampleSystemTestExtension() {
-    override val name = "cloud creation no cloud on tile"
+    override val name = "cloud creation with cloud on tile"
     override val description = "checks if cloud is created "
 
     override val map = "incident/inc_smallmap.json"

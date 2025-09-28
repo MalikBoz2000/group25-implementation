@@ -6,7 +6,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * Example system test
  */
 class FarmsMapBig : ExampleSystemTestExtension() {
-    override val name = "FarmsMapBig"
+    override val name = "FarmsMapBig 1"
     override val description = "Tests valid farms: fMapBig"
 
     // Paths are relative from the `src/systemtest/resources` directory.
