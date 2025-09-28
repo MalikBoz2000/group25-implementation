@@ -176,8 +176,8 @@ class PumpkinLifeCycleTest : ExampleSystemTestExtension() {
         assertNextLine(noSowingPlans)
         assertNextLine("[IMPORTANT] Farm Action: Machine 2 performs HARVESTING on tile 42 for 10 days.")
         assertNextLine("[IMPORTANT] Farm Harvest: Machine 2 has collected 215233 g of PUMPKIN harvest.")
-        assertNextLine("[IMPORTANT] Farm Machine: Machine 2 unloads 215233 g of PUMPKIN harvest in the shed.")
         assertNextLine("[IMPORTANT] Farm Machine: Machine 2 is finished and returns to the shed at 12.")
+        assertNextLine("[IMPORTANT] Farm Machine: Machine 2 unloads 215233 g of PUMPKIN harvest in the shed.")
         assertNextLine(farmFinished)
     }
 
@@ -193,8 +193,8 @@ class PumpkinLifeCycleTest : ExampleSystemTestExtension() {
         assertNextLine(noSowingPlans)
         assertNextLine("[IMPORTANT] Farm Action: Machine 2 performs HARVESTING on tile 46 for 10 days.")
         assertNextLine("[IMPORTANT] Farm Harvest: Machine 2 has collected 215233 g of PUMPKIN harvest.")
-        assertNextLine("[IMPORTANT] Farm Machine: Machine 2 unloads 215233 g of PUMPKIN harvest in the shed.")
         assertNextLine("[IMPORTANT] Farm Machine: Machine 2 is finished and returns to the shed at 12.")
+        assertNextLine("[IMPORTANT] Farm Machine: Machine 2 unloads 215233 g of PUMPKIN harvest in the shed.")
         assertNextLine(farmFinished)
     }
 
