@@ -34,6 +34,11 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
      *   for FIELD and PLANTATION tiles.
      */
     fun updateClouds() {
+        val cloudsOnVillage = cloudsById.values.filter { it.location.category == TileCategory.VILLAGE }
+        cloudsOnVillage.forEach { cloud -> // Handles clouds that gets parsed on Village Tile
+            Logger.logCloudStuck(cloud, cloud.location)
+            dissipate(cloud)
+        }
         val cloudQueue = ArrayDeque(cloudsById.keys.sorted())
 
         while (cloudQueue.isNotEmpty()) { // Check if the cloud exists
@@ -69,11 +74,6 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
      * @return new cloud ID if merged, null otherwise
      */
     private fun processCloud(cloud: Cloud): Int? {
-        // Check if there is still duration left for the cloud
-        if (cloud.duration == cloud.maxDuration) {
-            dissipate(cloud)
-            Logger.logDissipation(cloud, cloud.location)
-        }
         cloud.moveCount = 0
 
         var currentCloud: Cloud? = cloud
@@ -85,6 +85,11 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
             currentCloud = possibleNewCloud
         }
         cloud.duration++
+        // Check if there is still duration left for the cloud
+        if (cloud.duration == cloud.maxDuration) {
+            dissipate(cloud)
+            Logger.logDissipation(cloud, cloud.location)
+        }
         return null
     }
 
