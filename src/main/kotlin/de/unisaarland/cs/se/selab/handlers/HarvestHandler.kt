@@ -34,7 +34,7 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
      * To be implemented
      */
     fun printMissedActionsAndHarvestEstimate(tick: Int) {
-        if (tick != 0) recordPreviousHarvest(tilesById.values.toList())
+        recordPreviousHarvest(tilesById.values.toList())
         tilesById.values
             .filter {
                 (it.category == TileCategory.FIELD || it.category == TileCategory.PLANTATION) &&
@@ -49,22 +49,20 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
                 calculateMissedActionsDamage(plant, tile)
                 calculateIncidentDamage(plant, tile)
 
+                tile.missedActions.clear()
+                tile.incidentsApplied.clear()
+
                 val isPlantationDisabledByDrought = plant is PlantationPlant && plant.disabled
                 val shouldLogPlantations = tile.category == TileCategory.PLANTATION && !isPlantationDisabledByDrought &&
                     tick == NOV_FN1
 
-                if (tile.missedActions.contains(ActionType.HARVESTING) &&
-                    (estimateAtTickStart[tile.id] != plant.currentHarvestEstimate || shouldLogPlantations)
-                ) {
+                if (estimateAtTickStart[tile.id] != plant.currentHarvestEstimate || shouldLogPlantations) {
                     Logger.logHarvestEstimateTileUpdate(
                         tile,
                         plant.currentHarvestEstimate,
                         plant
                     )
                 }
-
-                tile.missedActions.clear()
-                tile.incidentsApplied.clear()
             }
     }
 
@@ -77,9 +75,8 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
             .filter { tile -> tile.category == TileCategory.PLANTATION && tile.plant != null }
             .forEach { tile ->
                 tile.plant?.let { plant ->
-                    estimateAtTickStart[tile.id] = plant.currentHarvestEstimate
                     val maxHarvestTick = plant.type.periods.harvest.max()
-                    if (yearTick >= maxHarvestTick) applyLateHarvestDamage(plant, min(3, yearTick - maxHarvestTick - 1))
+                    if (yearTick >= maxHarvestTick) applyLateHarvestDamage(plant, min(3, yearTick - maxHarvestTick))
                 }
             }
     }
@@ -148,7 +145,6 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
         } else {
             return
         }
-
         if (tile.category == TileCategory.FIELD) {
             if (ActionType.WEEDING in missedActions) {
                 plant.currentHarvestEstimate = (plant.currentHarvestEstimate * Config.WEEDING_DAMAGE).toInt()
