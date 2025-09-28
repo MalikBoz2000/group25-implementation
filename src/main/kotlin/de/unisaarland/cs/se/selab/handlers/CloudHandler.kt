@@ -74,7 +74,6 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
             dissipate(cloud)
             Logger.logDissipation(cloud, cloud.location)
         }
-        cloud.duration++
         cloud.moveCount = 0
 
         var currentCloud: Cloud? = cloud
@@ -85,6 +84,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
             }
             currentCloud = possibleNewCloud
         }
+        cloud.duration++
         return null
     }
 
@@ -132,6 +132,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
                 cloudsById[newCloud.id] = newCloud
                 cloudAfterMove = newCloud
             }
+
             targetTile.category == TileCategory.VILLAGE -> {
                 Logger.logCloudMovement(cloud, cloud.waterAmount, cloud.location, targetTile)
                 reduceSunlight(currentTile, Config.SUNLIGHT_AT_CLOUD_MOVE)
@@ -140,6 +141,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
                 dissipate(cloud)
                 return null // Dissipated, turn ends.
             }
+
             else -> {
                 move(cloud, targetTile)
                 Logger.logCloudMovement(cloud, cloud.waterAmount, currentTile, targetTile)
@@ -234,19 +236,21 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
     private fun merge(original: Cloud, other: Cloud): Cloud {
         val newId = SimulationData.getNewMaxCloudId()
         val newWater = original.waterAmount + other.waterAmount
-        val newDuration = when {
-            original.maxDuration == -1 && other.maxDuration == -1 -> -1
-            original.maxDuration == -1 -> other.maxDuration
-            other.maxDuration == -1 -> original.maxDuration
-            else -> min(original.maxDuration, other.maxDuration)
+        val remainingOriginal = if (original.maxDuration == -1) -1 else original.maxDuration - original.duration
+        val remainingOther = if (other.maxDuration == -1) -1 else other.maxDuration - other.duration
+        val newMaxDuration = when {
+            remainingOriginal == -1 && remainingOther == -1 -> -1
+            remainingOriginal == -1 -> remainingOther
+            remainingOther == -1 -> remainingOriginal
+            else -> min(remainingOriginal, remainingOther)
         }
 
         return Cloud(
             id = newId,
-            location = other.location, // or original.location, they’re the same target
+            location = other.location,
             waterAmount = newWater,
-            duration = 0,
-            maxDuration = newDuration,
+            duration = 0, // Age is reset for the new cloud
+            maxDuration = newMaxDuration, // The new cloud's lifespan is the shortest remaining duration
             moveCount = max(original.moveCount, other.moveCount)
         )
     }
