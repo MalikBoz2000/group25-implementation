@@ -3,7 +3,7 @@ package de.unisaarland.cs.se.selab.handlers
 import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.core.Config
 import de.unisaarland.cs.se.selab.core.Config.FALLOW_TIME
-import de.unisaarland.cs.se.selab.core.Config.HUNDR
+import de.unisaarland.cs.se.selab.core.Config.HUNDRED
 import de.unisaarland.cs.se.selab.core.Config.NOV_FN1
 import de.unisaarland.cs.se.selab.core.Config.ORDER_CUTTING
 import de.unisaarland.cs.se.selab.core.Config.ORDER_HARVESTING
@@ -174,9 +174,11 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
                 }
                 IncidentType.BEE_HAPPY -> {
                     if (incident !is BeeHappy) { return }
-                    val fractional = incident.effect() / HUNDR
+                    val pct = incident.effect()
+                    val multiplier = 1.0 + (pct / HUNDRED)
                     if (plant.type in listOf(PlantType.PUMPKIN, PlantType.APPLE, PlantType.ALMOND, PlantType.CHERRY)) {
-                        plant.currentHarvestEstimate += plant.currentHarvestEstimate * fractional.toInt()
+                        plant.currentHarvestEstimate =
+                            (plant.currentHarvestEstimate * multiplier).toInt()
                     }
                 }
 
