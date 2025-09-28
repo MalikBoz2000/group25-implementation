@@ -13,6 +13,7 @@ object Config {
      * Maximum number of ticks possible in the simulation.
      */
     const val MAX_TICKS_POSSIBLE: Int = 1000
+    const val HUNDR = 100
 
     /**
      * Direction constants in degrees.
