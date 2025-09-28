@@ -7,7 +7,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * Example system test
  */
 class MachineReturnToDIFFShed2 : ExampleSystemTestExtension() {
-    override val name = "MachineReturnToDIFFShed"
+    override val name = "MachineReturnToDIFFShed 2"
     override val description =
         "machine has harvest and a village blocking it to go to its home location , it goes to other shed which " +
             "belongs to the same farm and list is not sorted [15, 5 , 4] "

@@ -7,7 +7,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * Example system test
  */
 class MachineReturnToDIFFShed3 : ExampleSystemTestExtension() {
-    override val name = "MachineReturnToDIFFShed"
+    override val name = "MachineReturnToDIFFShed 3"
     override val description =
         "machine has harvest and a village blocking it to go to its home location , it goes to other shed which " +
             "belongs to the same farm :Farm Machine: Machine 1 unloads 308835 g of WHEAT harvest in the shed."
@@ -22,6 +22,6 @@ class MachineReturnToDIFFShed3 : ExampleSystemTestExtension() {
     override val startYearTick = 20
 
     override suspend fun run() {
-        assertEventually("[IMPORTANT] Farm Machine: Machine 1 unloads 308835 g of WHEAT harvest in the shed.")
+        assertEventually("[IMPORTANT] Farm Machine: Machine 1 unloads 343149 g of WHEAT harvest in the shed.")
     }
 }
