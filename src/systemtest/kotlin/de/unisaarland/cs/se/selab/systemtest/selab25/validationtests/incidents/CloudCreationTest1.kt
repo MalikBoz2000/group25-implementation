@@ -21,7 +21,7 @@ class CloudCreationTest1 : ExampleSystemTestExtension() {
         assertEventually("[IMPORTANT] Incident: Incident 0 of type CLOUD_CREATION happened and affected tiles 2.")
         assertEventually(
             "[IMPORTANT] Cloud Union: Clouds 0 and 1 united to cloud 2 " +
-                "with 8500 L water and duration 0 on tile 2."
+                "with 8500 L water and duration 2 on tile 2."
         )
         assertEventually(
             "[DEBUG] Cloud Position: Cloud 2 is on tile 2, where the amount of sunlight is 62."
