@@ -169,10 +169,20 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
     /** Checks if cloud can rain on current tile.
      */
     private fun canRain(cloud: Cloud, tile: Tile): Boolean {
-        if (cloud.waterAmount < Config.AMOUNT_FOR_RAIN || cloud.location.category == TileCategory.VILLAGE) {
+        if (cloud.waterAmount < Config.AMOUNT_FOR_RAIN) {
             return false
         }
-        return tile.maxSoilMoisture == -1 || tile.soilMoisture < tile.maxSoilMoisture
+        return when (tile.category) {
+            TileCategory.FIELD, TileCategory.PLANTATION -> {
+                tile.soilMoisture < tile.maxSoilMoisture // Can only rain if required
+            }
+            TileCategory.VILLAGE -> { // No rain on Village
+                false
+            }
+            else -> { // Else rain everywhere
+                true
+            }
+        }
     }
 
     /** True if cloud should dissipate (empty, expired, or on village). */
