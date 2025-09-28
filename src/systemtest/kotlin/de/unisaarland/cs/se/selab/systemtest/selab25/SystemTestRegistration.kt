@@ -78,9 +78,9 @@ object SystemTestRegistration {
     private val tests = mapOf(
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
-        FarmsteadInvalidNeigh() to TestType.REF,
-        FarmsteadInvalid() to TestType.REF,
-        MedowInvalid() to TestType.REF,
+        FarmsteadInvalidNeigh() to TestType.MUTANT_AND_REF,
+        FarmsteadInvalid() to TestType.MUTANT_AND_REF,
+        MedowInvalid() to TestType.MUTANT_AND_REF,
 
         SowingPlanInvalid() to TestType.MUTANT_AND_REF,
         CloudMovement() to TestType.REF,

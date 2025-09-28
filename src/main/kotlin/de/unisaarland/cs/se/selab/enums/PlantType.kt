@@ -1,6 +1,8 @@
 package de.unisaarland.cs.se.selab.enums
 
 import de.unisaarland.cs.se.selab.core.Config
+import de.unisaarland.cs.se.selab.core.Config.MAY_FN1
+import de.unisaarland.cs.se.selab.core.Config.POTATO_WEED_END
 
 /**
  * Represents different types of plants with their specific properties.
@@ -17,6 +19,7 @@ enum class PlantType(
     val initialHarvestEstimate: Int,
     val selfPollination: Boolean = false,
     val weedAfter: List<Int> = emptyList(),
+    val bloomAfter: List<Int> = emptyList(),
     val periods: Periods = Periods()
 ) {
     POTATO(
@@ -24,9 +27,9 @@ enum class PlantType(
         optimalSunlight = Config.POTATO_OPTIMAL_SUNLIGHT,
         initialHarvestEstimate = Config.POTATO_INITIAL_HARVEST,
         weedAfter = (2..24 step 2).toList(),
+        bloomAfter = (3..3).toList(),
         periods = Periods(
             harvest = (Config.SEP_FN1..Config.OCT_FN2).toList(),
-            blooming = (Config.JUN_FN1..Config.JUL_FN1).toList(),
             sowing = (Config.APR_FN1..Config.MAY_FN2).toList()
         ),
     ),
@@ -34,7 +37,7 @@ enum class PlantType(
         requiredMoisture = Config.WHEAT_REQUIRED_MOISTURE,
         optimalSunlight = Config.WHEAT_OPTIMAL_SUNLIGHT,
         initialHarvestEstimate = Config.WHEAT_INITIAL_HARVEST,
-        weedAfter = (3..9 step 3).toList(),
+        weedAfter = listOf(3, POTATO_WEED_END),
         periods = Periods(
             harvest = (Config.JUN_FN1..Config.JUL_FN1).toList(),
             blooming = (Config.MAY_FN1..Config.MAY_FN1).toList(),
@@ -59,9 +62,9 @@ enum class PlantType(
         optimalSunlight = Config.PUMPKIN_OPTIMAL_SUNLIGHT,
         initialHarvestEstimate = Config.PUMPKIN_INITIAL_HARVEST,
         weedAfter = (2..24 step 2).toList(),
+        bloomAfter = (2..3).toList(),
         periods = Periods(
             harvest = (Config.SEP_FN1..Config.OCT_FN2).toList(),
-            blooming = (Config.AUG_FN1..Config.AUG_FN2).toList(),
             sowing = (Config.MAY_FN2..Config.JUN_FN2).toList()
         ),
     ),
@@ -72,11 +75,12 @@ enum class PlantType(
         periods = Periods(
             harvest = (Config.SEP_FN1..Config.OCT_FN1).toList(),
             blooming = (Config.APR_FN2..Config.MAY_FN1).toList(),
-            cutting = (Config.NOV_FN1..Config.NOV_FN2).toList(),
+            cutting = listOf(Config.NOV_FN1, Config.NOV_FN2, Config.FEB_FN1, Config.FEB_FN2),
             mowing = listOf(Config.JUN_FN1, Config.SEP_FN1)
         ),
     ),
     GRAPE(
+        selfPollination = true,
         requiredMoisture = Config.GRAPE_REQUIRED_MOISTURE,
         optimalSunlight = Config.GRAPE_OPTIMAL_SUNLIGHT,
         initialHarvestEstimate = Config.GRAPE_INITIAL_HARVEST,
@@ -94,7 +98,7 @@ enum class PlantType(
         periods = Periods(
             harvest = (Config.AUG_FN2..Config.OCT_FN1).toList(),
             blooming = (Config.FEB_FN2..Config.MAR_FN1).toList(),
-            cutting = (Config.NOV_FN1..Config.SEP_FN2).toList(),
+            cutting = listOf(Config.NOV_FN1, Config.NOV_FN2, Config.FEB_FN1, Config.FEB_FN2),
             mowing = listOf(Config.JUN_FN1, Config.SEP_FN1)
         ),
 
@@ -104,9 +108,9 @@ enum class PlantType(
         optimalSunlight = Config.CHERRY_OPTIMAL_SUNLIGHT,
         initialHarvestEstimate = Config.CHERRY_INITIAL_HARVEST,
         periods = Periods(
-            harvest = (Config.JUN_FN2..Config.JUL_FN2).toList(),
+            harvest = (Config.JUL_FN1..Config.JUL_FN2).toList(),
             blooming = (Config.APR_FN2..Config.MAY_FN1).toList(),
-            cutting = (Config.NOV_FN1..Config.FEB_FN2).toList(),
+            cutting = listOf(Config.NOV_FN1, Config.NOV_FN2, Config.FEB_FN1, Config.FEB_FN2),
             mowing = listOf(Config.JUN_FN1)
         ),
     );

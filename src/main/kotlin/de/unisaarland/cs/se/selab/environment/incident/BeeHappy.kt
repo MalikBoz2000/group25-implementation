@@ -3,8 +3,10 @@ package de.unisaarland.cs.se.selab.environment.incident
 import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.core.Simulation
 import de.unisaarland.cs.se.selab.enums.IncidentType
+import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.tile.Coordinates
+import de.unisaarland.cs.se.selab.tile.FieldPlant
 import de.unisaarland.cs.se.selab.tile.Tile
 
 /**
@@ -71,9 +73,16 @@ class BeeHappy(
 
         // it must require insect pollination
         if (plant.type.selfPollination) return false // if self_pollination is true then no need for BEE_HAPPY
-
+        var flag1 = false
+        val relBloomPlants = setOf(PlantType.POTATO, PlantType.PUMPKIN)
+        if (plant.type in relBloomPlants) {
+            val fieldPlant = plant as? FieldPlant ?: return false
+            val tickAfterSowing = tick() - fieldPlant.lastSowed
+            flag1 = tickAfterSowing in plant.type.bloomAfter
+        }
+        val flag2 = yearTick in plant.type.periods.blooming
         // must be in blooming period now
-        return yearTick in plant.type.periods.blooming
+        return flag1 || flag2
     }
 
     /**

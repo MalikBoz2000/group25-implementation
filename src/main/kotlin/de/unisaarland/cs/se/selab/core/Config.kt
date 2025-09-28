@@ -94,6 +94,7 @@ object Config {
     const val POTATO_REQUIRED_MOISTURE = 500
     const val POTATO_OPTIMAL_SUNLIGHT = 130
     const val POTATO_INITIAL_HARVEST = 1000000
+    const val POTATO_WEED_END = 9
 
     const val WHEAT_REQUIRED_MOISTURE = 450
     const val WHEAT_OPTIMAL_SUNLIGHT = 90
