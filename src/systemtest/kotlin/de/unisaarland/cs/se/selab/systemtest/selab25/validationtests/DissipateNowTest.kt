@@ -26,23 +26,6 @@ class DissipateNowTest : ExampleSystemTestExtension() {
             "[INFO] Initialization Info: farm_seq_3.json successfully parsed and validated."
         )
         assertNextLine(
-            "[INFO] Initialization Info: one_cloud.json successfully parsed and validated."
-        )
-        assertNextLine(
-            "[INFO] Simulation Info: Simulation started at tick 8 within the year."
-        )
-        assertNextLine(
-            "[INFO] Simulation Info: Tick 0 started at tick 8 within the year."
-        )
-        assertNextLine(
-            "[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles."
-        )
-        assertNextLine(
-            "[INFO] Cloud Dissipation: Cloud 11 got stuck on tile 16."
-        )
-        assertNextLine(
-            "[IMPORTANT] Farm: Farm 2 starts its actions."
-        )
-        skipLines()
+            "[IMPORTANT] Initialization Info: one_cloud.json is invalid.")
     }
 }

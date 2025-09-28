@@ -75,7 +75,7 @@ class ScenarioParserTests {
             }
         """.trimIndent()
         val parsed = parser.parse(json)
-        assertTrue(parsed, "Parsing cloud on village tile should pass according to forum")
+        assertFalse(parsed, "Parsing cloud on village tile should not Pass")
     }
 
     @Test

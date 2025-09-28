@@ -78,9 +78,9 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
         this.cloudsLocations.add(location)
         val locationTile = data.tilesById[location]
             ?: return null
-//        if (locationTile.category == TileCategory.VILLAGE) {
-//            return null
-//        }
+        if (locationTile.category == TileCategory.VILLAGE) {
+            return null
+        }
         val duration = cloud.getInt(JsonKeys.DURATION)
         val amount = cloud.getInt(JsonKeys.AMOUNT)
         return Cloud(
