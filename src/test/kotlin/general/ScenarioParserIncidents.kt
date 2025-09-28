@@ -375,7 +375,7 @@ class ScenarioParserIncidents {
     @Test
     fun `parse cloud on village`() {
         val json = TestingUtils.scenarioJson(listOf(baseCloud.copy(location = 6)), emptyList())
-        assertTrue(quickParse(json), "ScenarioParser should parse cloud on village")
+        assertFalse(quickParse(json), "ScenarioParser should not parse cloud on village")
     }
 //    @Test
 //    fun `broken machine with invalid machineId should fail`() {
