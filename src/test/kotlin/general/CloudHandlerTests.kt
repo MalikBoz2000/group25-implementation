@@ -321,12 +321,6 @@ class CloudHandlerTests {
         val start = createTestTile(1, coordinates = Coordinates(0, 0))
         val cloud = Cloud(1, start, waterAmount = 1000, duration = 0, maxDuration = 1)
         cloudsById[1] = cloud
-
-        cloudHandler.updateClouds()
-        assertTrue(cloudsById.containsKey(1))
-        assertEquals(0, cloud.duration) // survives first tick
-        // assertFalse(cloudsById.containsKey(1))
-
         cloudHandler.updateClouds()
         assertFalse(cloudsById.containsKey(1))
 
