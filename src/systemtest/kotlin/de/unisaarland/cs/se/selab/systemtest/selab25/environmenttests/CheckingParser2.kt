@@ -33,6 +33,5 @@ class CheckingParser2 : ExampleSystemTestExtension() {
         // Check if the files are valid only
         skipLines(1)
         assertNextLine("[IMPORTANT] Initialization Info: farm_one.json is invalid.")
-        skipLines()
     }
 }

@@ -33,6 +33,5 @@ class CheckingParser3 : ExampleSystemTestExtension() {
         // Check if the files are valid only
         skipLines(2)
         assertNextLine("[IMPORTANT] Initialization Info: scenario_medium_withClouds.json is invalid.")
-        skipLines()
     }
 }
