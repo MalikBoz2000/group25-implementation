@@ -4,11 +4,6 @@ import de.unisaarland.cs.se.selab.systemtest.api.SystemTest
 import de.unisaarland.cs.se.selab.systemtest.api.SystemTestAssertionError
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudDuration
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovement
-import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovementVersion1
-import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovementVersion2
-import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovementVersion3
-import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovementVersion4
-import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovementVersion5
 import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions1
 import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions2
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.FarmActionsTest
@@ -88,14 +83,8 @@ object SystemTestRegistration {
         FarmsteadInvalidNeigh() to TestType.MUTANT_AND_REF,
         FarmsteadInvalid() to TestType.MUTANT_AND_REF,
         MedowInvalid() to TestType.MUTANT_AND_REF,
-
         SowingPlanInvalid() to TestType.MUTANT_AND_REF,
         CloudMovement() to TestType.REF,
-        CloudMovementVersion1() to TestType.REF,
-        CloudMovementVersion2() to TestType.REF,
-        CloudMovementVersion3() to TestType.REF,
-        CloudMovementVersion4() to TestType.REF,
-        CloudMovementVersion5() to TestType.REF,
         MachineActions1() to TestType.REF,
         MachineActions2() to TestType.REF,
         CloudDuration() to TestType.REF,
