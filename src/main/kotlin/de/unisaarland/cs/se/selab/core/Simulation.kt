@@ -58,7 +58,7 @@ class Simulation(
      */
     fun run() {
         Logger.logSimulationStart(getYearTick())
-        if (getYearTick() < Config.NOV_FN1) {
+        if (getYearTick() <= Config.NOV_FN1) {
             harvestHandler.applySimStartPlantationPenalities()
         }
 
