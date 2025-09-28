@@ -78,15 +78,17 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
 
         var currentCloud: Cloud? = cloud
         while (currentCloud != null && currentCloud.moveCount < Config.MAX_MOVES_CLOUD) { // Should be 10
-            val possibleNewCloud = handleCloudStep(currentCloud) // cloud dissipated or got stuck, so its turn is over.
-            if (possibleNewCloud != currentCloud) {
-                return possibleNewCloud?.id
+            val possibleNewCloud =
+                handleCloudStep(currentCloud) ?: // cloud dissipated or got stuck, so its turn is over.
+                    return null
+            if (possibleNewCloud != currentCloud) { // Handle Merge Case
+                return possibleNewCloud.id
             }
             currentCloud = possibleNewCloud
         }
         cloud.duration++
         // Check if there is still duration left for the cloud
-        if (cloud.duration == cloud.maxDuration) {
+        if (cloud.maxDuration != -1 && cloud.duration >= cloud.maxDuration) {
             dissipate(cloud)
             Logger.logDissipation(cloud, cloud.location)
         }
