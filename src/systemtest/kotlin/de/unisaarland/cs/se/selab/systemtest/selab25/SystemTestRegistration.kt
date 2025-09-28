@@ -95,7 +95,7 @@ object SystemTestRegistration {
         SowingPlanInvalid() to TestType.MUTANT_AND_REF,
         CloudMovement() to TestType.REF,
         CheckingParser2() to TestType.REF,
-        CheckDissipateParser() to TestType.REF,
+        CheckDissipateParser() to TestType.REF, // check parser
         CheckingAllParsers() to TestType.REF,
         CheckingParser1() to TestType.REF,
         CheckingParser3() to TestType.REF,

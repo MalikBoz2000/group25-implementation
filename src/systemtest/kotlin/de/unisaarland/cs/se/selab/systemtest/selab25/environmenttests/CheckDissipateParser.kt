@@ -7,7 +7,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * Example system test
  */
 class CheckDissipateParser : ExampleSystemTestExtension() {
-    override val name = "CheckParserScenariofordis"
+    override val name = "CheckParserScenariofordis" // check parser
     override val description = "Checks if cloud created on village dissipates"
 
     // Paths are relative from the `src/systemtest/resources` directory.
