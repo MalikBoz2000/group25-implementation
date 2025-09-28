@@ -91,7 +91,8 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
                 if (tick == maxp + 1) {
                     plant.currentHarvestEstimate = (plant.currentHarvestEstimate * SOW_PENALITY).toInt()
                 } else if (tick == maxp + 2) {
-                    plant.currentHarvestEstimate = (plant.currentHarvestEstimate * SOW_PENALITY * SOW_PENALITY).toInt()
+                    plant.currentHarvestEstimate = (plant.currentHarvestEstimate * SOW_PENALITY).toInt()
+                    plant.currentHarvestEstimate = (plant.currentHarvestEstimate * SOW_PENALITY).toInt()
                 }
             }
         }

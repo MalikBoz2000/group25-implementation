@@ -4,6 +4,7 @@ import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.core.Config.HARVEST_ALMOND_DAMAGE
 import de.unisaarland.cs.se.selab.core.Config.HARVEST_APPLE_DAMAGE
 import de.unisaarland.cs.se.selab.core.Config.HARVEST_CHERRY_DAMAGE
+import de.unisaarland.cs.se.selab.core.Config.HARVEST_GRAPE_DAMAGE
 import de.unisaarland.cs.se.selab.core.Config.JUL_FN2
 import de.unisaarland.cs.se.selab.core.Config.OCT_FN1
 import de.unisaarland.cs.se.selab.core.Config.SEP_FN1
@@ -19,7 +20,6 @@ import de.unisaarland.cs.se.selab.parser.SimulationData
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
 import kotlin.math.floor
-import kotlin.math.pow
 
 /**
  * The main simulation class that runs every aspect of the simulation.
@@ -188,7 +188,8 @@ class Simulation(
         PlantType.APPLE -> LateRule(1) { n -> if (n == 0) 1.0 else HARVEST_APPLE_DAMAGE }
         PlantType.ALMOND -> LateRule(1) { n -> if (n == 0) 1.0 else HARVEST_ALMOND_DAMAGE }
         PlantType.CHERRY -> LateRule(1) { n -> if (n == 0) 1.0 else HARVEST_CHERRY_DAMAGE }
-        PlantType.GRAPE -> LateRule(3) { n -> 0.95.pow(n) }
+        // For grape
+        PlantType.GRAPE -> LateRule(3) { _ -> 1.0 }
         else -> null
     }
 
@@ -199,17 +200,25 @@ class Simulation(
     ): Int {
         val rule = lateRuleFor(pt) ?: return initialEstimate
         val cappedLate = rawLate.coerceAtMost(rule.maxLateTicks)
-        val factor = rule.factorForLateCount(cappedLate)
 
-        val reduced = floor(initialEstimate * factor).toInt().coerceAtLeast(0)
         return when (pt) {
-            PlantType.APPLE, PlantType.ALMOND, PlantType.CHERRY ->
+            PlantType.APPLE, PlantType.ALMOND, PlantType.CHERRY -> {
+                val factor = rule.factorForLateCount(cappedLate)
+                val reduced = floor(initialEstimate * factor).toInt().coerceAtLeast(0)
                 if (rawLate > rule.maxLateTicks) 0 else reduced
+            }
 
-            // fr grape
-            PlantType.GRAPE -> reduced
+            PlantType.GRAPE -> {
+                var estimate = initialEstimate
+                repeat(cappedLate) {
+                    estimate = (estimate * HARVEST_GRAPE_DAMAGE).toInt() // round down each step
+                }
+                estimate.coerceAtLeast(0)
+            }
 
-            else -> initialEstimate
+            else -> {
+                initialEstimate
+            }
         }
     }
 }
