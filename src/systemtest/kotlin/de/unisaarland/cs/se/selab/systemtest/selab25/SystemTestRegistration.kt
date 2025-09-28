@@ -78,7 +78,6 @@ object SystemTestRegistration {
         MachineActions2() to TestType.REF,
         CloudDuration() to TestType.REF,
         DissipateNowTest() to TestType.REF,
-        FarmActionsTest() to TestType.REF,
         PumpkinLifeCycleTest() to TestType.REF,
         CheckCloudUnion() to TestType.REF,
 
@@ -157,6 +156,7 @@ object SystemTestRegistration {
         MoistureReduction2() to TestType.MUTANT_SIM,
         MoistureReduction() to TestType.MUTANT_SIM,
         CloudMovementTest() to TestType.MUTANT_SIM,
+        FarmActionsTest() to TestType.MUTANT_SIM,
     )
 
     /**
