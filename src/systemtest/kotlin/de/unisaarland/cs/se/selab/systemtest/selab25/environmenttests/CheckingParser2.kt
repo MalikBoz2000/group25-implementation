@@ -32,7 +32,7 @@ class CheckingParser2 : ExampleSystemTestExtension() {
     override suspend fun run() {
         // Check if the files are valid only
         skipLines(1)
-        assertNextLine("[INFO] Initialization Info: farm_one.json successfully parsed and validated.")
+        assertNextLine("[IMPORTANT] Initialization Info: farm_one.json is invalid.")
         skipLines()
     }
 }

@@ -33,7 +33,7 @@ class CheckingAllParsers : ExampleSystemTestExtension() {
         // Check if the files are valid only
 
         assertNextLine("[INFO] Initialization Info: map_medium.json successfully parsed and validated.")
-        assertNextLine("[INFO] Initialization Info: farm_one.json successfully parsed and validated.")
-        assertNextLine("[INFO] Initialization Info: scenario_medium_withClouds.json successfully parsed and validated.")
+        assertNextLine("[IMPORTANT] Initialization Info: farm_one.json is invalid.")
+        assertNextLine("[IMPORTANT] Initialization Info: scenario_medium_withClouds.json is invalid.")
     }
 }
