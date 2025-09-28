@@ -21,7 +21,6 @@ import de.unisaarland.cs.se.selab.tile.FieldPlant
 import de.unisaarland.cs.se.selab.tile.Plant
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
-import kotlin.math.pow
 
 /**
  * Handler to compute harvest estimate at end of every tick
@@ -101,8 +100,16 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
     private fun calculateSunlightDamage(plant: Plant, tile: Tile) {
         val optimalSunlight = plant.type.optimalSunlight
         val sunlightBeyondComfort = maxOf(0, tile.sunlight - optimalSunlight)
-        val damageRate = Config.SUNLIGHT_DAMAGE.pow(sunlightBeyondComfort / Config.SUNLIGHT_DAMAGE_UNIT)
-        plant.currentHarvestEstimate = (plant.currentHarvestEstimate * damageRate).toInt()
+        val steps = sunlightBeyondComfort / Config.SUNLIGHT_DAMAGE_UNIT
+
+        var estimate = plant.currentHarvestEstimate
+        var i = 0
+        while (i < steps && estimate > 0) {
+            // apply the per-step multiplier and floor to int each round
+            estimate = (estimate * Config.SUNLIGHT_DAMAGE).toInt()
+            i++
+        }
+        plant.currentHarvestEstimate = estimate
     }
 
     private fun calculateMoistureDamage(plant: Plant, tile: Tile, tick: Int) {

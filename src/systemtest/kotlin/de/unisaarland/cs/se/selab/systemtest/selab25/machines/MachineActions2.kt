@@ -7,7 +7,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * Example system test
  */
 class MachineActions2 : ExampleSystemTestExtension() {
-    override val name = "Normal actions of machine"
+    override val name = "Normal actions of machine, harvest calculation"
     override val description = "Simulate 4 ticks of machines behaviour"
 
     // Paths are relative from the `src/systemtest/resources` directory.
@@ -50,19 +50,18 @@ class MachineActions2 : ExampleSystemTestExtension() {
         assertNextLine("[DEBUG] Harvest Estimate: Required actions on tile 8 were not performed: MOWING.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 8 changed to 787320 g of CHERRY.")
         assertNextLine("[DEBUG] Harvest Estimate: Required actions on tile 11 were not performed: MOWING.")
-        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 11 changed to 432117 g of APPLE.")
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 11 changed to 432114 g of APPLE.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 583200 g of ALMOND.")
         assertNextLine("[DEBUG] Harvest Estimate: Required actions on tile 29 were not performed: MOWING.")
-        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 29 changed to 432117 g of APPLE.")
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 29 changed to 432114 g of APPLE.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 27 changed to 874800 g of CHERRY.")
-        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 23 changed to 480130 g of APPLE.")
-
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 23 changed to 480127 g of APPLE.")
         assertNextLine("[INFO] Simulation Info: Tick 3 started at tick 12 within the year.")
         assertNextLine(str3)
         assertNextLine(str1)
         assertNextLine(
-            "[DEBUG] Farm: Farm 0 has the following active sowing plans it intends to" +
-                " pursue in this tick: ."
+            "[DEBUG] Farm: Farm 0 has the following active sowing plans it intends" +
+                " to pursue in this tick: ."
         )
         assertNextLine(str2)
         assertNextLine("[DEBUG] Harvest Estimate: Required actions on tile 2 were not performed: WEEDING.")
@@ -71,28 +70,28 @@ class MachineActions2 : ExampleSystemTestExtension() {
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 4 changed to 656100 g of POTATO.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 5 changed to 708588 g of CHERRY.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 8 changed to 708588 g of CHERRY.")
-        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 11 changed to 283511 g of APPLE.")
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 11 changed to 283508 g of APPLE.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 524880 g of ALMOND.")
-        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 29 changed to 283511 g of APPLE.")
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 29 changed to 283508 g of APPLE.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 27 changed to 787320 g of CHERRY.")
-        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 23 changed to 315013 g of APPLE.")
-
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 23 changed to 315009 g of APPLE.")
         assertNextLine("[INFO] Simulation Info: Tick 4 started at tick 13 within the year.")
-        assertNextLine(str3)
-        assertNextLine(str1)
+        assertNextLine("[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.")
+        assertNextLine("[IMPORTANT] Farm: Farm 0 starts its actions.")
         assertNextLine(
-            "[DEBUG] Farm: Farm 0 has the following active sowing plans it intends" +
-                " to pursue in this tick: ."
+            "[DEBUG] Farm: Farm 0 has the following active sowing plans " +
+                "it intends to pursue in this tick: ."
         )
-        assertNextLine(str2)
+        assertNextLine("[IMPORTANT] Farm: Farm 0 finished its actions.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 2 changed to 590490 g of POTATO.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 4 changed to 590490 g of POTATO.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 5 changed to 637729 g of CHERRY.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 8 changed to 637729 g of CHERRY.")
-        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 11 changed to 186011 g of APPLE.")
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 11 changed to 186008 g of APPLE.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 472392 g of ALMOND.")
-        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 29 changed to 186011 g of APPLE.")
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 29 changed to 186008 g of APPLE.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 27 changed to 708588 g of CHERRY.")
+
         skipLines()
     }
 }

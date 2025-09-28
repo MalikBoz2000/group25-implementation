@@ -6,7 +6,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * Example system test
  */
 class MachineActions1 : ExampleSystemTestExtension() {
-    override val name = "Normal actions at start with sowing"
+    override val name = "Normal actions of machine, harvest calculation"
     override val description = "Simulate 2 ticks of machines behaviour r"
 
     // Paths are relative from the `src/systemtest/resources` directory.
@@ -54,11 +54,12 @@ class MachineActions1 : ExampleSystemTestExtension() {
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 4 changed to 900000 g of POTATO.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 5 changed to 972000 g of CHERRY.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 8 changed to 972000 g of CHERRY.")
-        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 11 changed to 731794 g of APPLE.")
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 11 changed to 731793 g of APPLE.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 648000 g of ALMOND.")
-        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 29 changed to 731794 g of APPLE.")
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 29 changed to 731793 g of APPLE.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 27 changed to 972000 g of CHERRY.")
-        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 23 changed to 731794 g of APPLE.")
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 23 changed to 731793 g of APPLE.")
+
         skipLines()
     }
 }

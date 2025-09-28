@@ -16,15 +16,7 @@
           "location": 6
         }
       ],
-      "sowingPlans": [
-        {
-          "id": 1,
-          "tick": 1,
-          "plant": "POTATO",
-          "location": 4,
-          "radius": 2
-        }
-      ]
+      "sowingPlans": []
     }
   ]
 }

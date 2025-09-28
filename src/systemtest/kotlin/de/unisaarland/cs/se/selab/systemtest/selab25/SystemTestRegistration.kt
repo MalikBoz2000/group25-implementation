@@ -20,6 +20,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.inval
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf50Tiles
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.InvalidOneFarmstedinFarm
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.SowingPlanInvalid
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmSmallMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapBig
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapMedium
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf17Tiles
@@ -83,6 +84,7 @@ object SystemTestRegistration {
     private val tests = mapOf(
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
+        FarmSmallMap() to TestType.REF,
         FarmsteadInvalidNeigh() to TestType.MUTANT_AND_REF,
         FarmsteadInvalid() to TestType.MUTANT_AND_REF,
         MedowInvalid() to TestType.MUTANT_AND_REF,
