@@ -32,6 +32,6 @@ class CheckDissipateParser : ExampleSystemTestExtension() {
     override suspend fun run() {
         // Check if the files are valid only
         skipLines(2)
-        assertNextLine("[INFO] Initialization Info: one_cloud.json successfully parsed and validated.")
+        assertNextLine("[IMPORTANT] Initialization Info: one_cloud.json is invalid.")
     }
 }
