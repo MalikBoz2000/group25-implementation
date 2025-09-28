@@ -74,7 +74,7 @@ object SystemTestRegistration {
     private val tests = mapOf(
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
-        SowingPlanInvalid() to TestType.REF,
+        SowingPlanInvalid() to TestType.MUTANT_AND_REF,
         CloudMovement() to TestType.REF,
         MachineActions1() to TestType.REF,
         MachineActions2() to TestType.REF,
