@@ -21,6 +21,9 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf3TilesAirflowTrue
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BrokenMachineTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.TwoCities
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalid
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalidNeigh
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.MedowInvalid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.MutantsCheck
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small10
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.Small11
@@ -50,6 +53,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.S
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.Small4
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.Small5
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.valid.SoilMoistureMap
+
 /**
  * Used for test registration
  */
@@ -74,6 +78,10 @@ object SystemTestRegistration {
     private val tests = mapOf(
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
+        FarmsteadInvalidNeigh() to TestType.REF,
+        FarmsteadInvalid() to TestType.REF,
+        MedowInvalid() to TestType.REF,
+
         SowingPlanInvalid() to TestType.MUTANT_AND_REF,
         CloudMovement() to TestType.REF,
         MachineActions1() to TestType.REF,
