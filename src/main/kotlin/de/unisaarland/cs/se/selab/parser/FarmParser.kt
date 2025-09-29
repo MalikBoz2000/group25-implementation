@@ -61,17 +61,20 @@ class FarmParser(private var data: SimulationData) {
                 data.farmsById[farm.id] = farm // otherwise commit the farm
             }
         }
+        if (!validateTileHasNonExistingFarm()) {
+            return false
+        }
         return true
     }
 
-//    private fun validateTileHasNonExistingFarm(): Boolean {
-//        data.tilesById.forEach {
-//            if (it.value.farmId < 0 && !data.farmsById.containsKey(it.value.farmId)) {
-//                return false
-//            }
-//        }
-//        return true
-//    }
+    private fun validateTileHasNonExistingFarm(): Boolean {
+        data.tilesById.filter { it.value.farmId >= 0 }.forEach {
+            if (!data.farmsById.containsKey(it.value.farmId)) {
+                return false
+            }
+        }
+        return true
+    }
 
     private fun validateAndCreateFarm(farm: JSONObject): Farm? {
         val errors = mutableListOf<String>()
