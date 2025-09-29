@@ -33,6 +33,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.B
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyinMeadow
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BrokenMachineTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.CloudCreationTest1
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyLONGTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyTest2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtTest
@@ -104,6 +105,7 @@ object SystemTestRegistration {
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
         BeeHappyinMeadow() to TestType.REF,
+        DroughtAndBeeHappyLONGTest() to TestType.REF,
         BeeHappyTest() to TestType.MUTANT_AND_REF,
         BeeHappyTest2() to TestType.MUTANT_AND_REF,
         DroughtAndBeeHappyTest() to TestType.MUTANT_AND_REF,
