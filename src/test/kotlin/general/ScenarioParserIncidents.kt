@@ -384,7 +384,7 @@ class ScenarioParserIncidents {
 //            type = IncidentType.BROKEN_MACHINE,
 //            tick = 2,
 //            duration = 5,
-//            machineId = 999 // nonexistent
+//            machineId = 999 // non-existent
 //        )
 //        val json = TestingUtils.scenarioJson(emptyList(), listOf(brokenMachine))
 //        assertTrue(quickParse(json), "Broken machine incident must reference valid machine")

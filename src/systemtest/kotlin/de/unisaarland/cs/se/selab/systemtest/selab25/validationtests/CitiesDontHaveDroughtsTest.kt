@@ -6,7 +6,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  */
 class CitiesDontHaveDroughtsTest : ExampleSystemTestExtension() {
     override val name = "City Expansion makes Drought Invalid"
-    override val description = "Checks  "
+    override val description = "Checks  if City Expansion makes Drought Invalid in the same tick if executed first"
 
     override val map = "testConfig/small_map_scenario.json"
     override val farms = "farm_json/farm_small_map_scenario.json"
