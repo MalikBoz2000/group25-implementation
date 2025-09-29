@@ -1,5 +1,6 @@
 package general
 
+import de.unisaarland.cs.se.selab.core.Simulation
 import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.enums.Shape
 import de.unisaarland.cs.se.selab.enums.TileCategory
@@ -8,6 +9,7 @@ import de.unisaarland.cs.se.selab.farm.SowingPlan
 import de.unisaarland.cs.se.selab.farm.action.Task
 import de.unisaarland.cs.se.selab.handlers.FarmHandler
 import de.unisaarland.cs.se.selab.handlers.MachineHandler
+import de.unisaarland.cs.se.selab.parser.SimulationData
 import de.unisaarland.cs.se.selab.tile.Coordinates
 import de.unisaarland.cs.se.selab.tile.Plant
 import de.unisaarland.cs.se.selab.tile.Tile
@@ -22,11 +24,9 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class FarmHandlerTests {
+    val data = SimulationData()
 
     // Use a mutable Simulation yearTick instead of mocking
-    object Simulation {
-        var yearTick: Int = 0
-    }
 
     private fun createTestTile(
         id: Int,
@@ -63,7 +63,6 @@ class FarmHandlerTests {
 
     @Test
     fun `machineHandler should process an empty farm`() {
-        Simulation.yearTick = 0
         val fakeFarm = Farm(
             id = 1,
             name = "fakeFarm",
@@ -88,7 +87,6 @@ class FarmHandlerTests {
 
     @Test
     fun `FarmHandler returns no sowing tasks for Potato if sowing plans exist`() {
-        Simulation.yearTick = 0
         val tile1 = createTestTile(
             id = 23,
             category = TileCategory.FIELD,
@@ -127,40 +125,41 @@ class FarmHandlerTests {
         assertTrue(tasks.isEmpty(), "No Sowing Season for Potato")
     }
 
-//    @Test
-//    fun `FarmHandler returns sowing task for  if sowing plans exist`() {
-//        val potatoTick = PlantType.POTATO.periods.sowing
-//        val validPotatoTick = potatoTick.first()
-//        Simulation.yearTick = validPotatoTick
-//        val tile1 = createTestTile(
-//            id = 23,
-//            category = TileCategory.FIELD,
-//            coordinates = Coordinates(0, 2),
-//            soilMoisture = 500,
-//            plant = null,
-//            possiblePlants = setOf(PlantType.POTATO),
-//            farmId = 1,
-//            fallowUntil = -1
-//        )
-//        val sowingPlan = SowingPlan(
-//            id = 0,
-//            tick = validPotatoTick,
-//            plant = PlantType.POTATO,
-//            fields = mutableListOf(tile1)
-//        )
-//        val sowingPlansMap: MutableMap<Int, MutableList<SowingPlan>> =
-//            mutableMapOf(validPotatoTick to mutableListOf(sowingPlan))
-//
-//        val fakeFarm = Farm(
-//            id = 1,
-//            name = "fakeFarm",
-//            machines = mutableListOf(),
-//            sowingPlans = sowingPlansMap,
-//            tiles = mutableListOf(tile1),
-//            harvestStorage = mutableMapOf()
-//        )
-//        farmHandler = FarmHandler(mutableMapOf(1 to fakeFarm), machineHandler)
-//        val tasks = farmHandler.getSowingPlans(validPotatoTick, fakeFarm)
-//        assertEquals(1, tasks.size, "Sowing plans count should be equal")
-//    }
+    @Test
+    fun `FarmHandler returns sowing task for  if sowing plans exist`() {
+        Simulation(data, 10, 7)
+        val potatoTick = PlantType.POTATO.periods.sowing
+        val validPotatoTick = potatoTick.first()
+        val tile1 = createTestTile(
+            id = 23,
+            category = TileCategory.FIELD,
+            coordinates = Coordinates(0, 2),
+            soilMoisture = 500,
+            plant = null,
+            possiblePlants = setOf(PlantType.POTATO),
+            farmId = 1,
+            fallowUntil = -1
+        )
+        val sowingPlan = SowingPlan(
+            id = 0,
+            tick = validPotatoTick,
+            plant = PlantType.POTATO,
+            fields = mutableListOf(tile1)
+        )
+        val sowingPlansMap: MutableMap<Int, MutableList<SowingPlan>> =
+            mutableMapOf(validPotatoTick to mutableListOf(sowingPlan))
+
+        val fakeFarm = Farm(
+            id = 1,
+            name = "fakeFarm",
+            machines = mutableListOf(),
+            sowingPlans = sowingPlansMap,
+            tiles = mutableListOf(tile1),
+            harvestStorage = mutableMapOf()
+        )
+        val farms = mutableMapOf(1 to fakeFarm)
+        farmHandler = FarmHandler(farms, machineHandler)
+        val tasks = farmHandler.getSowingPlans(7, fakeFarm)
+        assertEquals(1, tasks.size, "Sowing plans count should be equal")
+    }
 }
