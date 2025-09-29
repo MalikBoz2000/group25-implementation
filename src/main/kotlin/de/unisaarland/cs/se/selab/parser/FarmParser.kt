@@ -98,7 +98,7 @@ class FarmParser(private var data: SimulationData) {
         val plantationIds = farm.optJSONArray("plantations")?.mapNotNull { it as? Int }.orEmpty()
         val machineArray = farm.optJSONArray(MACHINES) ?: JSONArray() // empty
 
-        if (checkAllTilesExistance(fieldIds, farmsteadIds, plantationIds, id).isNotEmpty()) {
+        if (checkAllTilesExistence(fieldIds, farmsteadIds, plantationIds, id).isNotEmpty()) {
             errors.add("Should be empty")
         }
 
@@ -134,7 +134,7 @@ class FarmParser(private var data: SimulationData) {
         return Farm(id, name, allFarmTiles, machines, sowingPlans, mutableMapOf())
     }
 
-    private fun checkAllTilesExistance(
+    private fun checkAllTilesExistence(
         fieldIds: List<Int>,
         farmsteadIds: List<Int>,
         plantationIds: List<Int>,
