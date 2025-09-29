@@ -60,7 +60,6 @@ class FarmComplexAction : ExampleSystemTestExtension() {
         assertNextLine("[IMPORTANT] Farm Machine: Machine 1 is finished and returns to the shed at 12.")
 
         assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
-
     }
 
     private suspend fun assertEndAndStatistics() {
