@@ -346,16 +346,19 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
     }
 
     private fun crossValidateSowingPlans(): Boolean {
-        data.sowingPlansById.values
-            .forEach { sowingPlan ->
-                if (!sowingPlan.fields.any {
-                        it.category == TileCategory.FIELD && it !in occupiedTiles &&
-                            it.possiblePlants?.contains(sowingPlan.plant) == true
-                    }
-                ) {
-                    return false
-                }
+        val allSowingPlans = data.farmsById.values.map { it.sowingPlans }
+            .flatMap { sowingPlansOfOneFarm ->
+                sowingPlansOfOneFarm.flatMap { it.value }
             }
+        allSowingPlans.forEach { sowingPlan ->
+            if (!sowingPlan.fields.any {
+                    it.category == TileCategory.FIELD && it !in occupiedTiles &&
+                        it.possiblePlants?.contains(sowingPlan.plant) == true
+                }
+            ) {
+                return false
+            }
+        }
         return true
     }
 }

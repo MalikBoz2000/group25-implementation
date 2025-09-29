@@ -1,10 +1,8 @@
 package de.unisaarland.cs.se.selab.parser
-
 import de.unisaarland.cs.se.selab.environment.Cloud
 import de.unisaarland.cs.se.selab.environment.incident.Incident
 import de.unisaarland.cs.se.selab.farm.Farm
 import de.unisaarland.cs.se.selab.farm.Machine
-import de.unisaarland.cs.se.selab.farm.SowingPlan
 import de.unisaarland.cs.se.selab.tile.Coordinates
 import de.unisaarland.cs.se.selab.tile.Tile
 
@@ -17,7 +15,7 @@ data class SimulationData(
     val tilesByCoordinates: MutableMap<Coordinates, Tile> = mutableMapOf(),
     val farmsById: MutableMap<Int, Farm> = mutableMapOf(),
     val machinesById: MutableMap<Int, Machine> = mutableMapOf(),
-    val sowingPlansById: MutableMap<Int, SowingPlan> = mutableMapOf(),
+//    val sowingPlansById: MutableMap<Int, SowingPlan> = mutableMapOf(),
     val cloudsById: MutableMap<Int, Cloud> = mutableMapOf(),
     val incidentsById: MutableMap<Int, Incident> = mutableMapOf(),
     val incidentsByTick: MutableMap<Int, MutableList<Incident>> = mutableMapOf(),
