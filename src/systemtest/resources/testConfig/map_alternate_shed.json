@@ -1,0 +1,25 @@
+{
+  "tiles": [
+    { "id": 130, "coordinates": { "x": 0, "y": 0 }, "category": "VILLAGE" },
+    { "id": 131, "coordinates": { "x": 4, "y": 0 }, "category": "ROAD", "airflow": false },
+    { "id": 132, "coordinates": { "x": 8, "y": 0 }, "category": "ROAD", "airflow": false },
+    { "id": 133, "coordinates": { "x": 0, "y": 2 }, "category": "ROAD", "airflow": false },
+    { "id": 134, "coordinates": { "x": 2, "y": 2 }, "category": "ROAD", "airflow": false },
+    { "id": 135, "coordinates": { "x": 4, "y": 2 }, "category": "ROAD", "airflow": false },
+    {
+      "id": 54,
+      "coordinates": { "x": 2, "y": 0 },
+      "category": "FIELD",
+      "airflow": false,
+      "farm": 2,
+      "capacity": 1000,
+      "possiblePlants": ["POTATO"]
+    },
+    { "id": 200, "coordinates": { "x": 1, "y": -1 }, "category": "ROAD", "airflow": false },
+    { "id": 12, "coordinates": { "x": -1, "y": -1 }, "category": "FARMSTEAD", "airflow": false, "farm": 2, "shed": true },
+    { "id": 207, "coordinates": { "x": 3, "y": 1 }, "category": "FARMSTEAD", "airflow": false, "farm": 2, "shed": true },
+    { "id": 206, "coordinates": { "x": 1, "y": 1 }, "category": "ROAD", "airflow": false },
+    { "id": 208, "coordinates": { "x": 5, "y": 1 }, "category": "ROAD", "airflow": false },
+    { "id": 215, "coordinates": { "x": 7, "y": 3 }, "category": "ROAD", "airflow": false }
+  ]
+}

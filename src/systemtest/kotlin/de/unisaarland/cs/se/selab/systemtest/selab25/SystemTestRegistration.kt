@@ -100,6 +100,7 @@ object SystemTestRegistration {
         DiffFarmSameSowID() to TestType.REF,
         DroughtTest() to TestType.REF,
         DroughtWIthHarvestLoggingTest() to TestType.REF,
+        AlternateShedTest() to TestType.REF,
 
 //        CloudCreationTest() to TestType.REF,
         CloudCreationTest1() to TestType.REF,

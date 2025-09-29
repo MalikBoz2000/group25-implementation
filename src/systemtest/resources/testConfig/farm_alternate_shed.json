@@ -1,0 +1,25 @@
+{
+  "farms": [
+    {
+      "id": 2,
+      "name": "The Escape Artist Farm",
+      "farmsteads": [12, 207],
+      "fields": [54],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 1,
+          "name": "Spudmaster 5000",
+          "actions": ["SOWING", "HARVESTING"],
+          "plants": ["POTATO"],
+          "duration": 4,
+          "location": 12
+        }
+      ],
+      "sowingPlans": [
+        { "id": 1, "tick": 0, "plant": "POTATO", "fields": [54] }
+      ]
+    }
+  ]
+}
+
