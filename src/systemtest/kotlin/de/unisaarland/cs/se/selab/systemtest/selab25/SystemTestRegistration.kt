@@ -144,7 +144,7 @@ object SystemTestRegistration {
         // FarmComplexAction() to TestType.REF,
         CheckCloudUnion() to TestType.MUTANT_AND_REF,
         // LateSowingPlanPenalty() to TestType.REF,
-        StuckPotatoHarvesterTest() to TestType.REF,
+        StuckPotatoHarvesterTest() to TestType.MUTANT_AND_REF,
 
         PlantationDue() to TestType.MUTANT_AND_REF,
         MachineReturnToDIFFShed() to TestType.MUTANT_AND_REF,
