@@ -49,6 +49,7 @@ class CityExpansion(
         }
         affectedTile.category = TileCategory.VILLAGE
         affectedTile.airflowDirection = null
+        affectedTile.missedActions.clear()
 
         // need to remove the airflow from here
 
