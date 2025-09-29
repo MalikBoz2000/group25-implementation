@@ -107,7 +107,7 @@ class IncidentHandlerTests {
     }
 
     @Test
-    fun `no incident executed when not in the tick`() {
+    fun `no incident executed when not in the tick`() { // the incidents should not be executed
         val incidentA = Mockito.mock(Incident::class.java)
         Mockito.`when`(incidentA.id()).thenReturn(1)
         val handler = IncidentHandler(mutableMapOf(2 to mutableListOf(incidentA)))
@@ -120,7 +120,7 @@ class IncidentHandlerTests {
         val incidentTick = 3
 
         val testPlant = FieldPlant(
-            type = PlantType.POTATO, // Type can be any valid field plant
+            type = PlantType.POTATO,
             currentHarvestEstimate = 1000,
             dead = false
         )
@@ -158,7 +158,7 @@ class IncidentHandlerTests {
         val incidentTick = 3
 
         val testPlant = FieldPlant(
-            type = PlantType.POTATO, // Type can be any valid field plant
+            type = PlantType.POTATO,
             currentHarvestEstimate = 1000,
             dead = false
         )
