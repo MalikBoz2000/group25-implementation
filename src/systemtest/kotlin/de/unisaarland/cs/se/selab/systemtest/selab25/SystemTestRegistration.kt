@@ -86,12 +86,7 @@ object SystemTestRegistration {
      * - MUTANT_SIM registers for all tests.
      */
     private val tests = mapOf(
-        Apple0() to TestType.REF,
-        Apple1() to TestType.REF,
         Apple2() to TestType.REF,
-        Apple3() to TestType.REF,
-        Apple4() to TestType.REF,
-        Apple5() to TestType.REF,
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
         BeeHappyTest() to TestType.REF,
@@ -194,6 +189,11 @@ object SystemTestRegistration {
         CloudMovementTest() to TestType.MUTANT_SIM,
         FarmActionsTest() to TestType.MUTANT_SIM,
         PumpkinLifeCycleTest() to TestType.MUTANT_SIM,
+        Apple0() to TestType.MUTANT_SIM,
+        Apple1() to TestType.MUTANT_SIM,
+        Apple3() to TestType.MUTANT_SIM,
+        Apple4() to TestType.MUTANT_SIM,
+        Apple5() to TestType.MUTANT_SIM
     )
 
     /**
