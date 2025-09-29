@@ -55,12 +55,12 @@ class Drought(
         val changedTiles = mutableListOf<Tile>() // we only collect tiles that actually changed
 
         affectedCrops.forEach { tile ->
-            val changed = when (tile.category) {
+            when (tile.category) {
                 TileCategory.FIELD -> applyDroughtToField(tile)
                 TileCategory.PLANTATION -> applyDroughtToPlantation(tile)
                 else -> false
             }
-            if (changed) changedTiles.add(tile)
+            changedTiles.add(tile)
         }
 
         Logger.logIncident(this, changedTiles)
