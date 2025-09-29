@@ -46,7 +46,7 @@
       "category": "FIELD",
       "farm": 1,
       "capacity": 6000,
-      "possiblePlants": ["WHEAT", "OAT"],
+      "possiblePlants": ["WHEAT", "OAT", "POTATO"],
       "airflow": false
     },
     {

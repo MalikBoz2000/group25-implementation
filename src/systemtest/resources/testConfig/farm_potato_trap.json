@@ -1,0 +1,45 @@
+{
+  "farms": [
+    {
+      "id": 2,
+      "name": "The Potato Trap Farm",
+      "farmsteads": [12],
+      "fields": [40, 42, 43, 44, 46, 48, 50, 52, 54],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 1,
+          "name": "Spud Sower",
+          "actions": ["SOWING"],
+          "plants": ["POTATO"],
+          "duration": 4,
+          "location": 12
+        },
+        {
+          "id": 2,
+          "name": "Tater Harvester",
+          "actions": ["HARVESTING"],
+          "plants": ["POTATO"],
+          "duration": 10,
+          "location": 12
+        },
+        {
+          "id": 3,
+          "name": "Weed Whacker",
+          "actions": ["WEEDING"],
+          "plants": ["POTATO"],
+          "duration": 3,
+          "location": 12
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 1,
+          "tick": 0,
+          "plant": "POTATO",
+          "fields": [54]
+        }
+      ]
+    }
+  ]
+}

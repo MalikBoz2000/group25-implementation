@@ -20,6 +20,7 @@ class DroughtTest : ExampleSystemTestExtension() {
     override suspend fun run() {
         assertEventually(
             "[IMPORTANT] Incident: Incident 1 of type DROUGHT happened and affected tiles 0.",
+            "[INFO] Harvest Estimate: Harvest estimate on tile 0 changed to 0 g of POTATO.",
             "[IMPORTANT] Simulation Info: Simulation ended at tick 4."
         )
     }

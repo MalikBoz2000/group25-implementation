@@ -23,7 +23,7 @@ class FarmParser(private var data: SimulationData) {
     private val tilesAlreadyAppeared: MutableSet<Int> = mutableSetOf()
     private val machinesById: MutableMap<Int, Machine> = mutableMapOf()
     private val machineNames: MutableSet<String> = mutableSetOf()
-    private val sowingPlansById: MutableMap<Int, SowingPlan> = mutableMapOf()
+//    private val sowingPlansById: MutableMap<Int, SowingPlan> = mutableMapOf()
 
     /**
      * Parses the main JSON string for farm data.
@@ -43,7 +43,7 @@ class FarmParser(private var data: SimulationData) {
         if (!parseFarms(farmsArray)) return false
 
         data.machinesById.putAll(machinesById)
-        data.sowingPlansById.putAll(sowingPlansById)
+//        data.sowingPlansById.putAll(sowingPlansById)
         return true
     }
 
@@ -293,13 +293,17 @@ class FarmParser(private var data: SimulationData) {
 
     private fun parseSowingPlans(plans: JSONArray, farmId: Int): MutableMap<Int, MutableList<SowingPlan>>? {
         val plansOfTheFarm: MutableMap<Int, MutableList<SowingPlan>> = mutableMapOf()
+        val planIdOfFarm = mutableListOf<Int>()
         plans.forEach { plan ->
             if (plan is JSONObject) {
                 val newPlan = validateAndCreateSowingPlan(plan, farmId) ?: return null
-                if (newPlan.id in sowingPlansById.keys) {
+//                if (newPlan.id in sowingPlansById.keys) {
+//                    return null
+//                }
+//                sowingPlansById[newPlan.id] = newPlan
+                if (newPlan.id in planIdOfFarm) {
                     return null
                 }
-                sowingPlansById[newPlan.id] = newPlan
                 plansOfTheFarm.getOrPut(newPlan.tick) { mutableListOf() }.add(newPlan)
             } else {
                 return null
@@ -342,6 +346,7 @@ class FarmParser(private var data: SimulationData) {
                 tile.coordinates.getAdjacents(radius)
                     .mapNotNull { data.tilesByCoordinates[it] } + tile
                 )
+//                .filter { it.category == TileCategory.FIELD }
                 .filter { it.category == TileCategory.FIELD && it.farmId == farmId }
                 .toMutableList()
         }
