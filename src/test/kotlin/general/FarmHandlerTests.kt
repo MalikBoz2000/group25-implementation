@@ -24,6 +24,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class FarmHandlerTests {
+    // Set up
     val data = SimulationData()
 
     // Use a mutable Simulation yearTick instead of mocking
