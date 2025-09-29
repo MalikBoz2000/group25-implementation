@@ -7,6 +7,7 @@ import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.tile.Coordinates
 import de.unisaarland.cs.se.selab.tile.FieldPlant
+import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
 
 /**
@@ -72,9 +73,14 @@ class BeeHappy(
         if (tile.category != TileCategory.FIELD && tile.category != TileCategory.PLANTATION) return false
 
         // it must require insect pollination
-        if (plant.type.selfPollination) return false // if self_pollination is true then no need for BEE_HAPPY
+        val plantationplant = plant as? PlantationPlant
+        if (plant.type.selfPollination || plantationplant?.disabled ?: true) {
+            return false
+        } // if self_pollination is true then no need for BEE_HAPPY
+
         var flag1 = false
         val relBloomPlants = setOf(PlantType.POTATO, PlantType.PUMPKIN)
+
         if (plant.type in relBloomPlants) {
             val fieldPlant = plant as? FieldPlant ?: return false
             val tickAfterSowing = tick() - fieldPlant.lastSowed
