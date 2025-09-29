@@ -478,7 +478,9 @@ class MachineHandler(private val pathfinder: PathFinder) {
         val actionsToPerform = mutableListOf<Task>()
         var timeLeft = remainingDuration
         while (true) {
-            val next = getNextTask(start, machine, similarActions, timeLeft, oprTiles)
+//            val next = getNextTask(start, machine, similarActions, timeLeft, oprTiles)
+            val next = getNextTask(start, machine, similarActions, timeLeft, oprTiles, pastTask.actionType)
+
             if (next == null) break
             oprTiles.add(next.tile.id)
             actionsToPerform.add(next)
@@ -497,6 +499,8 @@ class MachineHandler(private val pathfinder: PathFinder) {
      * @param machine Machine to perform the task
      * @param similarActions List tasks of the same action type
      * @param dur Remaining duration available for task execution
+     * @param oprTiles Tiles already operated by the machine
+     * @param actionType The type of action to find the next task for.
      * @return The next suitable task with lowest tile ID within 2 tiles radius, or null if none found
      */
     private fun getNextTask(
@@ -504,21 +508,36 @@ class MachineHandler(private val pathfinder: PathFinder) {
         machine: Machine,
         similarActions: MutableList<Task>,
         dur: Int,
-        oprTiles: HashSet<Int>
+        oprTiles: HashSet<Int>,
+        actionType: ActionType
     ): Task? {
         val nearbyCoordinates = loc.coordinates.getAdjacents(2)
-        val possibleTasks = mutableListOf<Task>()
-        for (t in similarActions) {
-            if (oprTiles.contains(t.tile.id)) {
-                continue
-            }
-            if (t.tile.coordinates in nearbyCoordinates && canPerform(machine, t, dur)) {
-                possibleTasks.add(t)
-            }
-        }
-        val minTask = possibleTasks.minByOrNull { it.tile.id }
 
-        return minTask
+        // within 2 tiles, not already operated, reachable, fits machine and time
+        val candidates = similarActions.filter { t ->
+            !oprTiles.contains(t.tile.id) &&
+                t.tile.coordinates in nearbyCoordinates &&
+                canPerform(machine, t, dur)
+        }
+
+        if (candidates.isEmpty()) return null
+
+        return if (actionType == ActionType.IRRIGATING) {
+            // Prioritize FIELD over PLANTATION, then by tile id
+            candidates.minWith(
+                compareBy<Task> { irrigationCategoryPriority(it.tile.category) }
+                    .thenBy { it.tile.id }
+            )
+        } else {
+            // Original behavior: lowest tile id
+            candidates.minByOrNull { it.tile.id }
+        }
+    }
+
+    private fun irrigationCategoryPriority(cat: TileCategory): Int = when (cat) {
+        TileCategory.FIELD -> 0
+        TileCategory.PLANTATION -> 1
+        else -> 2 // anything else comes after
     }
 
     /**
