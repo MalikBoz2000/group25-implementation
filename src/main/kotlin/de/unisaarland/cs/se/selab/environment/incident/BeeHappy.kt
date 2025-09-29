@@ -74,7 +74,7 @@ class BeeHappy(
 
         // it must require insect pollination
         val plantationplant = plant as? PlantationPlant
-        if (plant.type.selfPollination || plantationplant?.disabled ?: true) {
+        if (plant.type.selfPollination || plantationplant?.disabled ?: false) {
             return false
         } // if self_pollination is true then no need for BEE_HAPPY
 
@@ -82,7 +82,7 @@ class BeeHappy(
         val relBloomPlants = setOf(PlantType.POTATO, PlantType.PUMPKIN)
 
         if (plant.type in relBloomPlants) {
-            val fieldPlant = plant as? FieldPlant ?: return false
+            val fieldPlant = plant as FieldPlant ?: return false
             val tickAfterSowing = tick() - fieldPlant.lastSowed
             flag1 = tickAfterSowing in plant.type.bloomAfter
         }
