@@ -17,6 +17,8 @@ import org.mockito.kotlin.argumentCaptor
 import org.mockito.kotlin.eq
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.verify
+import kotlin.test.assertEquals
+// import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class FarmHandlerTests {
@@ -158,10 +160,7 @@ class FarmHandlerTests {
 //            harvestStorage = mutableMapOf()
 //        )
 //        farmHandler = FarmHandler(mutableMapOf(1 to fakeFarm), machineHandler)
-//        val tasks = farmHandler.getSowingPlans(Simulation.yearTick, fakeFarm)
-//        val sowingTask = tasks.first()
-//        assertEquals(ActionType.SOWING, sowingTask.actionType)
-//        assertEquals(PlantType.POTATO, sowingTask.plantType)
-//        assertEquals(tile1, sowingTask.tile)
+//        val tasks = farmHandler.getSowingPlans(validPotatoTick, fakeFarm)
+//        assertEquals(1, tasks.size, "Sowing plans count should be equal")
 //    }
 }
