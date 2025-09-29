@@ -324,7 +324,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
      * @param remainingDuration The remaining duration (in ticks) available for performing tasks.
      * @return A [Machine] that can perform the task, or null if no suitable machine is found.
      */
-    private fun getPossibleMachine(machines: MutableList<Machine>, task: Task, remainingDuration: Int): Machine? {
+    fun getPossibleMachine(machines: MutableList<Machine>, task: Task, remainingDuration: Int): Machine? {
         return getPrioritizedMachine(
             machines
                 .filter { canPerform(it, task, remainingDuration) }
@@ -340,7 +340,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
      * @param remainingDur The remaining duration (in ticks) available for performing tasks.
      * @return Boolean
      */
-    private fun canPerform(
+    fun canPerform(
         machine: Machine,
         task: Task,
         remainingDur: Int
@@ -546,7 +546,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
      * @param machine The machine to be moved.
      * @param tile The target tile
      */
-    private fun move(machine: Machine, tile: Tile) {
+    fun move(machine: Machine, tile: Tile) {
         machine.currentLocation = tile
     }
 
@@ -581,7 +581,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
      * @param machine current machine
      * @return target tile to return to home or null if no shed is reachable
      */
-    private fun findShedToReturn(machine: Machine): Tile? {
+    fun findShedToReturn(machine: Machine): Tile? {
         val farmId = machine.currentLocation.farmId
         val allFarmsteadTiles = pathfinder.tilesByCoordinates.values.filter {
             it.category == TileCategory.FARMSTEAD && it.farmId == farmId && it.shed
@@ -611,7 +611,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
     /**
      * Helper to check if a machine can traverse a tile when returning.
      */
-    private fun canTraverse(tile: Tile, machine: Machine): Boolean {
+    fun canTraverse(tile: Tile, machine: Machine): Boolean {
         val isNotForest = tile.category != TileCategory.FOREST
         val canTraverseVillage = !(machine.carriedHarvest.isNotEmpty() && tile.category == TileCategory.VILLAGE)
         val isCorrectOwner = when (tile.category) {

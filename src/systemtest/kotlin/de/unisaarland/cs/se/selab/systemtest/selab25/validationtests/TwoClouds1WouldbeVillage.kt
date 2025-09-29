@@ -7,7 +7,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  */
 class TwoClouds1WouldbeVillage : ExampleSystemTestExtension() {
     override val name = "Two Clouds1 would be Village"
-    override val description = "Checks if 2 clouds have the same village in a radius."
+    override val description = "Checks if 2 CC pass if have the same village from prior CE in a radius."
 
     override val map = "testConfig/small_map_scenario.json"
     override val farms = "farm_json/farm_small_map_scenario.json"
