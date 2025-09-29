@@ -18,8 +18,6 @@ class DroughtAndBeeHappyLONGTest : ExampleSystemTestExtension() {
     override val startYearTick = 19
 
     override suspend fun run() {
-
-
         assertEventually(
 
             "[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 1530000 g of APPLE.",
