@@ -279,5 +279,4 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
             moveCount = max(original.moveCount, other.moveCount)
         )
     }
-
 }
