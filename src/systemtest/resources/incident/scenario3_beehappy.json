@@ -5,7 +5,7 @@
     {
       "id": 1,
       "type": "BEE_HAPPY",
-      "tick": 1,
+      "tick": 14,
       "location": 1,
       "radius": 1,
       "effect": 10

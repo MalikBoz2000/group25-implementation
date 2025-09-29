@@ -19,10 +19,10 @@
       "sowingPlans": [
         {
           "id": 1,
-          "tick": 1,
+          "tick": 0,
           "plant": "WHEAT",
           "location": 2,
-          "radius": 2
+          "radius": 0
         }
       ]
     }

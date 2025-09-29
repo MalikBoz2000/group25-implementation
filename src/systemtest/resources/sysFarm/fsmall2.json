@@ -1,0 +1,54 @@
+{
+  "farms": [
+    {
+      "id": 0,
+      "name": "Farm 0",
+      "farmsteads": [4],
+      "fields": [0],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 100,
+          "name": "Tractor Alpha",
+          "actions": ["SOWING", "WEEDING",  "HARVESTING"],
+          "plants": ["POTATO", "WHEAT", "OAT", "PUMPKIN"],
+          "duration": 7,
+          "location": 4
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 201,
+          "tick": 1,
+          "plant": "POTATO",
+          "fields": [0]
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Farm 1",
+      "farmsteads": [5],
+      "fields": [1],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 101,
+          "name": "Tractor",
+          "actions": ["SOWING", "WEEDING",  "HARVESTING"],
+          "plants": ["POTATO", "WHEAT", "OAT", "PUMPKIN"],
+          "duration": 7,
+          "location": 5
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 201,
+          "tick": 1,
+          "plant": "POTATO",
+          "fields": [1]
+        }
+      ]
+    }
+  ]
+}
