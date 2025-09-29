@@ -108,8 +108,8 @@ object SystemTestRegistration {
         DroughtAndBeeHappyTest2() to TestType.REF,
         DroughtTest() to TestType.MUTANT_AND_REF,
         DroughtWIthHarvestLoggingTest() to TestType.MUTANT_AND_REF,
-        AlternateShedTest() to TestType.REF,
-
+        // AlternateShedTest() to TestType.REF,
+        AlternateShedTest() to TestType.MUTANT_AND_REF,
 //        CloudCreationTest() to TestType.REF,
         CloudCreationTest1() to TestType.MUTANT_AND_REF,
 //        FarmSmallMap() to TestType.REF,
@@ -202,7 +202,8 @@ object SystemTestRegistration {
         // Test for Mutant Simulation
         SimpleSimulation() to TestType.MUTANT_SIM,
         ValidScenario() to TestType.MUTANT_SIM,
-        ValidCloudMove() to TestType.MUTANT_SIM,
+        // ValidCloudMove() to TestType.MUTANT_SIM,
+        ValidCloudMove() to TestType.MUTANT_AND_REF,
         CloudTillDissipation() to TestType.MUTANT_SIM,
         CloudTillSunLight() to TestType.MUTANT_SIM,
         MoistureReduction2() to TestType.MUTANT_SIM,
@@ -217,7 +218,7 @@ object SystemTestRegistration {
         Apple4() to TestType.MUTANT_SIM,
         Apple5() to TestType.MUTANT_SIM,
         FarmComplexAction() to TestType.MUTANT_SIM,
-        LateSowingPlanPenalty() to TestType.MUTANT_SIM,
+        LateSowingPlanPenalty() to TestType.MUTANT_AND_REF,
         // StuckPotatoHarvesterTest() to TestType.MUTANT_SIM
     )
 
