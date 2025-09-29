@@ -1,6 +1,5 @@
 package general
 
-import de.unisaarland.cs.se.selab.core.Simulation
 import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.enums.Shape
 import de.unisaarland.cs.se.selab.enums.TileCategory
@@ -19,8 +18,6 @@ import org.mockito.kotlin.argumentCaptor
 import org.mockito.kotlin.eq
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.verify
-import kotlin.test.assertEquals
-// import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class FarmHandlerTests {

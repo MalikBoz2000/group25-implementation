@@ -89,12 +89,7 @@ object SystemTestRegistration {
      * - MUTANT_SIM registers for all tests.
      */
     private val tests = mapOf(
-        Apple0() to TestType.REF,
-        Apple1() to TestType.REF,
         Apple2() to TestType.REF,
-        Apple3() to TestType.REF,
-        Apple4() to TestType.REF,
-        Apple5() to TestType.REF,
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
         BeeHappyTest() to TestType.REF,
@@ -118,9 +113,9 @@ object SystemTestRegistration {
         CloudDuration() to TestType.REF,
         DissipateNowTest() to TestType.REF,
         // PumpkinLifeCycleTest() to TestType.REF,
-        FarmComplexAction() to TestType.REF,
+        // FarmComplexAction() to TestType.REF,
         CheckCloudUnion() to TestType.REF,
-        LateSowingPlanPenalty() to TestType.REF,
+        // LateSowingPlanPenalty() to TestType.REF,
 
         PlantationDue() to TestType.REF,
         MachineReturnToDIFFShed() to TestType.REF,
@@ -200,6 +195,13 @@ object SystemTestRegistration {
         CloudMovementTest() to TestType.MUTANT_SIM,
         FarmActionsTest() to TestType.MUTANT_SIM,
         PumpkinLifeCycleTest() to TestType.MUTANT_SIM,
+        Apple0() to TestType.MUTANT_SIM,
+        Apple1() to TestType.MUTANT_SIM,
+        Apple3() to TestType.MUTANT_SIM,
+        Apple4() to TestType.MUTANT_SIM,
+        Apple5() to TestType.MUTANT_SIM,
+        FarmComplexAction() to TestType.MUTANT_SIM,
+        LateSowingPlanPenalty() to TestType.MUTANT_SIM
     )
 
     /**

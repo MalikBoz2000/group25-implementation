@@ -67,14 +67,13 @@ class CloudDuration : ExampleSystemTestExtension() {
         skipUntilString("[INFO] Simulation Info: Tick 1 started at tick 9 within the year.")
 
         // Tick 1
-         assertNextLine(soilMoistureBelowThreshold)
+        assertNextLine(soilMoistureBelowThreshold)
 
         // Cloud 3 phase tick 1
         // nothing happens
 
-
         // assertNextLine("[DEBUG] Cloud Position: Cloud 3 is on tile 18, where the amount of sunlight is 118.")
-         assertNextLine("[INFO] Cloud Dissipation: Cloud 3 dissipates on tile 18.")
+        assertNextLine("[INFO] Cloud Dissipation: Cloud 3 dissipates on tile 18.")
 
         // Skip farm actions, incident phase and harvest estimation
         // skipUntilString("[INFO] Simulation Info: Tick 2 started at tick 10 within the year.")
