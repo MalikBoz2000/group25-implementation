@@ -29,6 +29,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf17Tiles
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf3TilesAirflowTrue
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyIncidentTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappySTACKEDTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyTest2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyinMeadow
@@ -111,6 +112,7 @@ object SystemTestRegistration {
         ActionPlantMismatchTest() to TestType.MUTANT_AND_REF,
         BeeHappyIncidentTest() to TestType.MUTANT_AND_REF,
         RadiusIncidentTest() to TestType.MUTANT_AND_REF,
+        BeeHappySTACKEDTest() to TestType.REF,
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
         BeeHappyinMeadow() to TestType.MUTANT_AND_REF,
