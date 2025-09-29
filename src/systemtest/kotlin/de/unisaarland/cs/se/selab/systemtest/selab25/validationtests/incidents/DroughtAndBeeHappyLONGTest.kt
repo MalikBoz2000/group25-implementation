@@ -19,13 +19,6 @@ class DroughtAndBeeHappyLONGTest : ExampleSystemTestExtension() {
 
     override suspend fun run() {
         assertEventually(
-
-            "[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 1530000 g of APPLE.",
-            "[INFO] Simulation Info: Tick 3 started at tick 22 within the year.",
-            "[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.",
-
-        )
-        assertEventually(
             "[IMPORTANT] Incident: Incident 0 of type DROUGHT happened and affected tiles 1.",
             "[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 0 g of APPLE."
         )

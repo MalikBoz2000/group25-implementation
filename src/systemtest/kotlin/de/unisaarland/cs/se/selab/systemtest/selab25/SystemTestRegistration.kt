@@ -114,7 +114,7 @@ object SystemTestRegistration {
         RadiusIncidentTest() to TestType.REF,
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
-        BeeHappyinMeadow() to TestType.REF,
+        BeeHappyinMeadow() to TestType.MUTANT_AND_REF,
         DroughtAndBeeHappyLONGTest() to TestType.REF,
         BeeHappyTest() to TestType.MUTANT_AND_REF,
         BeeHappyTest2() to TestType.MUTANT_AND_REF,
