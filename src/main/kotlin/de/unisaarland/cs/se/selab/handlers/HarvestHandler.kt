@@ -88,9 +88,10 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
             val fieldPlant = plant as? FieldPlant ?: return
             if (fieldPlant.lastSowed == tick) {
                 val maxp = fieldPlant.type.periods.sowing.max()
-                if (tick == maxp + 1) {
+                val currentYearTick = Simulation.getYearTick() // Get the current year tick
+                if (currentYearTick == maxp + 1) {
                     plant.currentHarvestEstimate = (plant.currentHarvestEstimate * SOW_PENALITY).toInt()
-                } else if (tick == maxp + 2) {
+                } else if (currentYearTick == maxp + 2) {
                     plant.currentHarvestEstimate = (plant.currentHarvestEstimate * SOW_PENALITY).toInt()
                     plant.currentHarvestEstimate = (plant.currentHarvestEstimate * SOW_PENALITY).toInt()
                 }

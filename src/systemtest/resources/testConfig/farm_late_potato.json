@@ -1,0 +1,30 @@
+{
+  "farms": [
+    {
+      "id": 2,
+      "name": "Planet of the Grapes",
+      "farmsteads": [12],
+      "fields": [40, 42, 43, 44, 46, 48, 50, 52, 54],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 2,
+          "name": "Potato Planter",
+          "actions": ["SOWING"],
+          "plants": ["POTATO"],
+          "duration": 6,
+          "location": 12
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 7,
+          "tick": 0,
+          "plant": "POTATO",
+          "fields": [43]
+        }
+      ]
+    }
+  ]
+}
+

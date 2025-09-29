@@ -1,0 +1,51 @@
+{
+  "farms": [
+    {
+      "id": 2,
+      "name": "Planet of the Grapes",
+      "farmsteads": [12],
+      "fields": [40, 42, 44, 46, 43, 48, 50, 52, 54],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 1,
+          "name": "Wheat Specialist",
+          "actions": ["SOWING"],
+          "plants": ["WHEAT"],
+          "duration": 8,
+          "location": 12
+        },
+        {
+          "id": 2,
+          "name": "Potato Planter",
+          "actions": ["SOWING", "HARVESTING"],
+          "plants": ["POTATO"],
+          "duration": 6,
+          "location": 12
+        },
+        {
+          "id": 3,
+          "name": "General Sower",
+          "actions": ["SOWING"],
+          "plants": ["WHEAT", "POTATO"],
+          "duration": 7,
+          "location": 12
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 5,
+          "tick": 0,
+          "plant": "WHEAT",
+          "fields": [40, 48]
+        },
+        {
+          "id": 6,
+          "tick": 0,
+          "plant": "POTATO",
+          "fields": [43]
+        }
+      ]
+    }
+  ]
+}
