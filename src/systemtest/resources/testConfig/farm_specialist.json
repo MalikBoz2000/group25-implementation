@@ -1,0 +1,34 @@
+{
+  "farms": [
+    {
+      "id": 2,
+      "name": "The Sowing Specialist Farm",
+      "farmsteads": [12],
+      "fields": [40, 42, 43, 44, 46, 48, 50, 52, 54],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 1,
+          "name": "Slow Multitalent",
+          "actions": ["SOWING"],
+          "plants": ["POTATO", "WHEAT"],
+          "duration": 10,
+          "location": 12
+        },
+        {
+          "id": 2,
+          "name": "Fast Wheat Specialist",
+          "actions": ["SOWING"],
+          "plants": ["WHEAT"],
+          "duration": 4,
+          "location": 12
+        }
+      ],
+      "sowingPlans": [
+        { "id": 1, "tick": 0, "plant": "WHEAT", "fields": [40] },
+        { "id": 2, "tick": 0, "plant": "POTATO", "fields": [54] }
+      ]
+    }
+  ]
+}
+
