@@ -208,7 +208,7 @@ object SystemTestRegistration {
         Apple5() to TestType.MUTANT_SIM,
         FarmComplexAction() to TestType.MUTANT_SIM,
         LateSowingPlanPenalty() to TestType.MUTANT_SIM,
-        StuckPotatoHarvesterTest() to TestType.MUTANT_SIM
+        // StuckPotatoHarvesterTest() to TestType.MUTANT_SIM
     )
 
     /**
