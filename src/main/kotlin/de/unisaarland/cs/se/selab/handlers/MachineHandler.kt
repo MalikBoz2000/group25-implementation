@@ -263,7 +263,8 @@ class MachineHandler(private val pathfinder: PathFinder) {
         lsMachines: MutableList<Machine>,
         oprTiles: HashSet<Int>
     ) {
-        lsMachines.sortBy { it.id }
+//        lsMachines.sortBy { it.id }
+        lsMachines.sortWith(compareBy<Machine> { it.durationPerAction }.thenBy { it.id })
 
         val irrigationFields = allActions.filter { action ->
             action.actionType == ActionType.IRRIGATING &&
