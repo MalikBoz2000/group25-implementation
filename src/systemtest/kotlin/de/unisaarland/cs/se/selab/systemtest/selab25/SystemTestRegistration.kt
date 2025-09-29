@@ -107,9 +107,9 @@ object SystemTestRegistration {
         CloudDuration() to TestType.REF,
         DissipateNowTest() to TestType.REF,
         // PumpkinLifeCycleTest() to TestType.REF,
-        FarmComplexAction() to TestType.REF,
+        // FarmComplexAction() to TestType.REF,
         CheckCloudUnion() to TestType.REF,
-        LateSowingPlanPenalty() to TestType.REF,
+        // LateSowingPlanPenalty() to TestType.REF,
 
         PlantationDue() to TestType.REF,
         MachineReturnToDIFFShed() to TestType.REF,
@@ -193,7 +193,9 @@ object SystemTestRegistration {
         Apple1() to TestType.MUTANT_SIM,
         Apple3() to TestType.MUTANT_SIM,
         Apple4() to TestType.MUTANT_SIM,
-        Apple5() to TestType.MUTANT_SIM
+        Apple5() to TestType.MUTANT_SIM,
+        FarmComplexAction() to TestType.MUTANT_SIM,
+        LateSowingPlanPenalty() to TestType.MUTANT_SIM
     )
 
     /**
