@@ -1,0 +1,261 @@
+{
+  "tiles": [
+    {"id": 130,
+      "coordinates": { "x": 0, "y": 0 },
+      "category": "VILLAGE"
+    },
+    {"id": 131,
+      "coordinates": { "x": 4, "y": 0 },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {"id": 132,
+      "coordinates": { "x": 8, "y": 0 },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {"id": 133,
+      "coordinates": { "x": 0, "y": 2 },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {"id": 134,
+      "coordinates": { "x": 2, "y": 2 },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {"id": 135,
+      "coordinates": { "x": 4, "y": 2 },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {
+      "id": 54,
+      "coordinates": { "x": 2, "y": 0 },
+      "category": "FIELD",
+      "airflow": false,
+      "farm": 2,
+      "capacity": 1000,
+      "possiblePlants": ["POTATO"]
+    },
+    {
+      "id": 52,
+      "coordinates": { "x": 6, "y": 0 },
+      "category": "FIELD",
+      "airflow": false,
+      "farm": 2,
+      "capacity": 1000,
+      "possiblePlants": ["WHEAT"]
+    },
+    {
+      "id": 48,
+      "coordinates": { "x": 6, "y": 2 },
+      "category": "FIELD",
+      "airflow": false,
+      "farm": 2,
+      "capacity": 1000,
+      "possiblePlants": ["WHEAT"]
+    },
+    {
+      "id": 50,
+      "coordinates": { "x": 8, "y": 2 },
+      "category": "FIELD",
+      "airflow": false,
+      "farm": 2,
+      "capacity": 1000,
+      "possiblePlants": ["PUMPKIN"]
+    },
+    {
+      "id": 40,
+      "coordinates": { "x": 0, "y": 4 },
+      "category": "FIELD",
+      "airflow": false,
+      "farm": 2,
+      "capacity": 1000,
+      "possiblePlants": ["WHEAT"]
+    },
+    {
+      "id": 42,
+      "coordinates": { "x": 2, "y": 4 },
+      "category": "FIELD",
+      "airflow": false,
+      "farm": 2,
+      "capacity": 1000,
+      "possiblePlants": ["PUMPKIN"]
+    },
+    {
+      "id": 44,
+      "coordinates": { "x": 4, "y": 4 },
+      "category": "FIELD",
+      "airflow": false,
+      "farm": 2,
+      "capacity": 1000,
+      "possiblePlants": ["WHEAT"]
+    },
+    {
+      "id": 46,
+      "coordinates": { "x": 6, "y": 4 },
+      "category": "FIELD",
+      "airflow": false,
+      "farm": 2,
+      "capacity": 1000,
+      "possiblePlants": ["PUMPKIN"]
+    },
+    {
+      "id": 43,
+      "coordinates": { "x": 8, "y": 4 },
+      "category": "FIELD",
+      "airflow": false,
+      "farm": 2,
+      "capacity": 1000,
+      "possiblePlants": ["POTATO"]
+    },
+    {
+      "id": 200,
+      "coordinates": { "x": 1, "y": -1 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 201,
+      "coordinates": { "x": 3, "y": -1 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 202,
+      "coordinates": { "x": 5, "y": -1 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 203,
+      "coordinates": { "x": 7, "y": -1 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 204,
+      "coordinates": { "x": 9, "y": -1 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 205,
+      "coordinates": { "x": -1, "y": 1 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 206,
+      "coordinates": { "x": 1, "y": 1 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 207,
+      "coordinates": { "x": 3, "y": 1 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 208,
+      "coordinates": { "x": 5, "y": 1 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 209,
+      "coordinates": { "x": 7, "y": 1 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 210,
+      "coordinates": { "x": 9, "y": 1 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 211,
+      "coordinates": { "x": -1, "y": 3 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 212,
+      "coordinates": { "x": 1, "y": 3 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 213,
+      "coordinates": { "x": 3, "y": 3 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 214,
+      "coordinates": { "x": 5, "y": 3 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 215,
+      "coordinates": { "x": 7, "y": 3 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 216,
+      "coordinates": { "x": 9, "y": 3 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 217,
+      "coordinates": { "x": -1, "y": 5 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 218,
+      "coordinates": { "x": 1, "y": 5 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 219,
+      "coordinates": { "x": 3, "y": 5 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 220,
+      "coordinates": { "x": 5, "y": 5 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 221,
+      "coordinates": { "x": 7, "y": 5 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 222,
+      "coordinates": { "x": 9, "y": 5 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 12,
+      "coordinates": { "x": -1, "y": -1 },
+      "category": "FARMSTEAD",
+      "airflow": false,
+      "farm": 2,
+      "shed": true
+    }
+
+  ]
+}
