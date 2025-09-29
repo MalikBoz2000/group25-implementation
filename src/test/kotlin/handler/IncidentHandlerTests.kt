@@ -208,7 +208,7 @@ class IncidentHandlerTests {
         assertEquals(7, centerTile.fallowUntil)
         // assertEquals(true, centerTile.plant!!.dead)
         assertEquals(0, affectedNeighbor1.soilMoisture)
-        assertTrue((affectedNeighbor1.plant as PlantationPlant).disabled)
+        assertTrue((affectedNeighbor1.plant as? PlantationPlant)?.disabled ?: false)
         assertEquals(500, unaffectedTile.soilMoisture)
         // assertEquals(0, testPlant.currentHarvestEstimate)
     }

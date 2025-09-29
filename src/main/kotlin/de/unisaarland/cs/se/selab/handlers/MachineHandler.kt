@@ -59,7 +59,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
      */
      */
     fun tickActions(farm: Farm, allActions: MutableList<Task>, tick: Int) {
-        val oprTiles = mutableSetOf<Int>()
+        val oprTiles = HashSet<Int>()
         val highPriorityTasks = allActions.filter { it.getPriority() <= 3 }.toMutableList()
         // remaining machines that can be assigned
         val remMachines = tickActionsHigh(farm, highPriorityTasks, tick, oprTiles)
@@ -183,7 +183,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
         farm: Farm,
         allActions: MutableList<Task>,
         tick: Int,
-        oprTiles: MutableSet<Int>
+        oprTiles: HashSet<Int>
     ): MutableList<Machine> {
         val availableMachines = farm.machines.filter { it.isAvailable && tick > it.brokenUntil }.toMutableList()
 
@@ -261,7 +261,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
         allActions: MutableList<Task>,
         tick: Int,
         lsMachines: MutableList<Machine>,
-        oprTiles: MutableSet<Int>
+        oprTiles: HashSet<Int>
     ) {
         lsMachines.sortBy { it.id }
 
@@ -409,7 +409,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
         remainingDur: Int,
         farm: Farm,
         tick: Int,
-        oprTiles: MutableSet<Int>
+        oprTiles: HashSet<Int>
     ) {
         val otherTasks = getOtherTasks(m, pastTask, allTasks, remainingDur, oprTiles)
         for (task in otherTasks) {
@@ -450,7 +450,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
         pastTask: Task,
         allActions: MutableList<Task>,
         remainingDuration: Int,
-        oprTiles: MutableSet<Int>
+        oprTiles: HashSet<Int>
     ): MutableList<Task> {
         var start = machine.currentLocation
 
@@ -503,7 +503,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
         machine: Machine,
         similarActions: MutableList<Task>,
         dur: Int,
-        oprTiles: MutableSet<Int>
+        oprTiles: HashSet<Int>
     ): Task? {
         val nearbyCoordinates = loc.coordinates.getAdjacents(2)
         val possibleTasks = mutableListOf<Task>()

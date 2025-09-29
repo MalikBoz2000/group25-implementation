@@ -79,7 +79,7 @@ object SystemTestRegistration {
      *
      * Reminder:
      * - REF only registers for reference test
-     * - MUTANT_AND_REF registeres for both reference and mutant tests
+     * - MUTANT_AND_REF registers for both reference and mutant tests
      * - MUTANT_SIM registers for all tests.
      */
     private val tests = mapOf(
