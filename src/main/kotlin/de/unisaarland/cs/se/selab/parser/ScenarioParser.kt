@@ -233,7 +233,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
             val center = incident.location()
             when (incident.incidentType()) {
                 IncidentType.CITY_EXPANSION -> {
-                    if (!validateCityExpansion(center)) {
+                    if (!validateCityExpansion(incident, center)) {
                         return false
                     }
                 }
@@ -262,7 +262,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
         return true
     }
 
-    private fun validateCityExpansion(center: Tile): Boolean {
+    private fun validateCityExpansion(incident: Incident, center: Tile): Boolean {
         if (center.category != TileCategory.ROAD && center.category != TileCategory.FIELD) {
             return false
         }
@@ -274,6 +274,11 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
         if (center.neighbors.values.any { it.category == TileCategory.FOREST }) {
             return false
         }
+
+        val alreadyExpanded = incidentsById.values.any {
+            it is CityExpansion && it.location() == center && it != incident
+        }
+        if (alreadyExpanded) { return false }
 
         occupiedTiles.add(center)
         return true

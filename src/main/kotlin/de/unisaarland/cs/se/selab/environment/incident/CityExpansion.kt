@@ -35,14 +35,8 @@ class CityExpansion(
 
         when (affectedTile.category) {
             TileCategory.FIELD -> {
-                if (affectedTile.plant != null) {
-                    affectedTile.plant = null
-                    affectedTile.soilMoisture = 0
-
-                    // do we need to set soil moisture
-                    // and harvest to 0 or just ignore as
-                    // mentioned in specif
-                }
+                affectedTile.plant = null
+                affectedTile.soilMoisture = 0
             }
 
             TileCategory.ROAD -> {
@@ -58,12 +52,10 @@ class CityExpansion(
 
         // need to remove the airflow from here
 
-        val machine = farmById.values
+        farmById.values
             .flatMap { it.machines }
-            .find { it.currentLocation == affectedTile }
-        if (machine != null) {
-            machine.isAvailable = false
-        }
+            .filter { it.currentLocation == affectedTile }
+            .forEach { it.isAvailable = false }
         // do we need to consider it as broken or not ?
         Logger.logIncident(this, mutableListOf(affectedTile))
     }
