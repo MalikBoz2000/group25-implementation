@@ -19,9 +19,9 @@ class BeeHappyTest : ExampleSystemTestExtension() {
 
     override suspend fun run() {
         assertEventually("[IMPORTANT] Incident: Incident 1 of type BEE_HAPPY happened and affected tiles 1,8.")
-        assertEventually("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 894414 g of APPLE.")
+        assertEventually("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 60406 g of APPLE.")
         assertEventually(
-            "[INFO] Harvest Estimate: Harvest estimate on tile 8 changed to 1188000 g of CHERRY."
+            "[INFO] Harvest Estimate: Harvest estimate on tile 8 changed to 594000 g of CHERRY."
         )
     }
 }
