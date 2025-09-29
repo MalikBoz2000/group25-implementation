@@ -14,6 +14,9 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple2
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple3
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple4
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple5
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat0
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat1
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat2
 import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions1
 import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions2
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.*
@@ -88,7 +91,9 @@ object SystemTestRegistration {
      * - MUTANT_SIM registers for all tests.
      */
     private val tests = mapOf(
-        Apple2() to TestType.REF,
+        Wheat0() to TestType.REF,
+        Wheat1() to TestType.REF,
+        Wheat2() to TestType.REF,
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
         BeeHappyTest() to TestType.REF,
@@ -196,6 +201,7 @@ object SystemTestRegistration {
         PumpkinLifeCycleTest() to TestType.MUTANT_SIM,
         Apple0() to TestType.MUTANT_SIM,
         Apple1() to TestType.MUTANT_SIM,
+        Apple2() to TestType.MUTANT_SIM,
         Apple3() to TestType.MUTANT_SIM,
         Apple4() to TestType.MUTANT_SIM,
         Apple5() to TestType.MUTANT_SIM,

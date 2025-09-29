@@ -342,6 +342,7 @@ class FarmParser(private var data: SimulationData) {
                 tile.coordinates.getAdjacents(radius)
                     .mapNotNull { data.tilesByCoordinates[it] } + tile
                 )
+//                .filter { it.category == TileCategory.FIELD }
                 .filter { it.category == TileCategory.FIELD && it.farmId == farmId }
                 .toMutableList()
         }
