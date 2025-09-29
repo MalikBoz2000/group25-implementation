@@ -78,6 +78,7 @@ object SystemTestRegistration {
      */
     private val locallyRun = testList(
         // Put your local tests here like below
+        StuckPotatoHarvesterTest()
     )
 
     /**
@@ -89,17 +90,17 @@ object SystemTestRegistration {
      * - MUTANT_SIM registers for all tests.
      */
     private val tests = mapOf(
-        Wheat0() to TestType.REF,
-        Wheat1() to TestType.REF,
-        Wheat2() to TestType.REF,
+        Wheat0() to TestType.MUTANT_AND_REF,
+        Wheat1() to TestType.MUTANT_AND_REF,
+        Wheat2() to TestType.MUTANT_AND_REF,
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
-        BeeHappyTest() to TestType.REF,
-        DroughtTest() to TestType.REF,
-        DroughtWIthHarvestLoggingTest() to TestType.REF,
+        BeeHappyTest() to TestType.MUTANT_AND_REF,
+        DroughtTest() to TestType.MUTANT_AND_REF,
+        DroughtWIthHarvestLoggingTest() to TestType.MUTANT_AND_REF,
 
 //        CloudCreationTest() to TestType.REF,
-        CloudCreationTest1() to TestType.REF,
+        CloudCreationTest1() to TestType.MUTANT_AND_REF,
 //        FarmSmallMap() to TestType.REF,
         FarmsteadInvalidNeigh() to TestType.MUTANT_AND_REF,
         FarmsteadInvalid() to TestType.MUTANT_AND_REF,
@@ -111,18 +112,18 @@ object SystemTestRegistration {
         CheckingParser1() to TestType.MUTANT_AND_REF,
         MachineActions1() to TestType.REF,
         MachineActions2() to TestType.REF,
-        CloudDuration() to TestType.REF,
-        DissipateNowTest() to TestType.REF,
+        CloudDuration() to TestType.MUTANT_AND_REF,
+        DissipateNowTest() to TestType.MUTANT_AND_REF,
         // PumpkinLifeCycleTest() to TestType.REF,
         // FarmComplexAction() to TestType.REF,
-        CheckCloudUnion() to TestType.REF,
+        CheckCloudUnion() to TestType.MUTANT_AND_REF,
         // LateSowingPlanPenalty() to TestType.REF,
         StuckPotatoHarvesterTest() to TestType.REF,
 
-        PlantationDue() to TestType.REF,
-        MachineReturnToDIFFShed() to TestType.REF,
-        MachineReturnToDIFFShed2() to TestType.REF,
-        MachineReturnToDIFFShed3() to TestType.REF,
+        PlantationDue() to TestType.MUTANT_AND_REF,
+        MachineReturnToDIFFShed() to TestType.MUTANT_AND_REF,
+        MachineReturnToDIFFShed2() to TestType.MUTANT_AND_REF,
+        MachineReturnToDIFFShed3() to TestType.MUTANT_AND_REF,
 
         // Incidents specific tests - Valid
         BrokenMachineTest() to TestType.REF,
