@@ -1,0 +1,32 @@
+{
+  "farms": [
+    {
+      "id": 2,
+      "name": "The Swiss Army Knife Farm",
+      "farmsteads": [12],
+      "fields": [40, 42, 43, 44, 46, 48, 50, 52, 54],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 1,
+          "name": "Slow Swiss Army Knife",
+          "actions": ["SOWING", "WEEDING", "HARVESTING"],
+          "plants": ["WHEAT", "POTATO"],
+          "duration": 10,
+          "location": 12
+        },
+        {
+          "id": 2,
+          "name": "Fast Wheat Specialist",
+          "actions": ["SOWING"],
+          "plants": ["WHEAT"],
+          "duration": 4,
+          "location": 12
+        }
+      ],
+      "sowingPlans": [
+        { "id": 1, "tick": 0, "plant": "WHEAT", "fields": [40] }
+      ]
+    }
+  ]
+}
