@@ -58,7 +58,7 @@ class BrokenMachine(
         if (changed) {
             Logger.logIncident(this, mutableListOf(machine.currentLocation)) // tile really affected
         } else {
-            Logger.logIncident(this, mutableListOf()) // incident happened but no change
+            Logger.logIncident(this, mutableListOf(machine.currentLocation)) // incident happened but no change
         }
     }
 
