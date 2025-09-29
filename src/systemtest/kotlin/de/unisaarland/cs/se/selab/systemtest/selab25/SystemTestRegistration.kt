@@ -172,6 +172,7 @@ object SystemTestRegistration {
         TwoClouds1WouldbeVillage() to TestType.MUTANT_AND_REF,
 
         // Test for Mutant Simulation
+        SimpleSimulation() to TestType.MUTANT_SIM,
         ValidScenario() to TestType.MUTANT_SIM,
         ValidCloudMove() to TestType.MUTANT_SIM,
         CloudTillDissipation() to TestType.MUTANT_SIM,
