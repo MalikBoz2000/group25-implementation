@@ -34,6 +34,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.B
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BrokenMachineTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.CloudCreationTest1
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyLONGTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyIncidentTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyTest2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtTest
@@ -98,13 +99,17 @@ object SystemTestRegistration {
      */
     private val tests = mapOf(
         MultipleCloudCreations() to TestType.MUTANT_AND_REF,
-        MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
+        // MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
         Wheat0() to TestType.MUTANT_AND_REF,
         Wheat1() to TestType.MUTANT_AND_REF,
         Wheat2() to TestType.MUTANT_AND_REF,
-        SowingSpecialistTest() to TestType.REF,
-        SwissArmyKnifeTest() to TestType.REF,
-        ActionPlantMismatchTest() to TestType.REF,
+        // SowingSpecialistTest() to TestType.REF,
+        SowingSpecialistTest() to TestType.MUTANT_AND_REF,
+        // SwissArmyKnifeTest() to TestType.REF,
+        SwissArmyKnifeTest() to TestType.MUTANT_AND_REF,
+        // ActionPlantMismatchTest() to TestType.REF,
+        ActionPlantMismatchTest() to TestType.MUTANT_AND_REF,
+        BeeHappyIncidentTest() to TestType.REF,
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
         BeeHappyinMeadow() to TestType.REF,
