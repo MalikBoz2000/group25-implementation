@@ -28,6 +28,13 @@ import de.unisaarland.cs.se.selab.tile.Tile
 class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
     private val estimateAtTickStart: MutableMap<Int, Int> = mutableMapOf()
 
+    private val missedActionOrder = mapOf(
+        ActionType.WEEDING to 0,
+        ActionType.CUTTING to 1,
+        ActionType.MOWING to 2,
+        ActionType.HARVESTING to 3
+    )
+
     /**
      * compute the harvest estimate and log them
      * To be implemented
@@ -45,6 +52,7 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
                 calculateLateSowingDamage(plant, tile, tick)
                 calculateSunlightDamage(plant, tile)
                 calculateMoistureDamage(plant, tile, tick)
+                sortMissedActions(tile)
                 calculateMissedActionsDamage(plant, tile)
                 calculateIncidentDamage(plant, tile)
 
@@ -63,6 +71,10 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
                     )
                 }
             }
+    }
+
+    private fun sortMissedActions(tile: Tile) {
+        tile.missedActions.sortWith(compareBy { missedActionOrder[it] ?: Int.MAX_VALUE })
     }
 
     /**
