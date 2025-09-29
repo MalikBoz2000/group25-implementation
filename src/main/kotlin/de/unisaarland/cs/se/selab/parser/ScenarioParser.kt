@@ -51,6 +51,7 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
         val flag2 = parseIncidents(incidents)
         data.incidentsById.putAll(incidentsById)
         data.incidentsByTick.putAll(incidentsByTick)
+
         return flag1 && flag2
     }
 
@@ -225,6 +226,8 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
     }
 
     private fun crossValidateIncidents(): Boolean {
+        occupiedTiles.clear()
+
         val incidents = incidentsById.values
             .filter { it is CityExpansion || it is CloudCreation || it is Drought }
             .sortedWith(compareBy<Incident> { it.tick() }.thenBy { it.id() })
@@ -351,19 +354,26 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
     }
 
     private fun crossValidateSowingPlans(): Boolean {
-        val allSowingPlans = data.farmsById.values.map { it.sowingPlans }
-            .flatMap { sowingPlansOfOneFarm ->
-                sowingPlansOfOneFarm.flatMap { it.value }
+        val expansions = incidentsById.values
+            .filterIsInstance<CityExpansion>()
+            .map { it.tick() to it.location() }
+            .sortedBy { it.first }
+
+        val allSowingPlans = data.farmsById.values
+            .flatMap {
+                it.sowingPlans.entries.flatMap { (tick, sowingPlans) -> sowingPlans.map { tick to it } }
             }
-        allSowingPlans.forEach { sowingPlan ->
-            if (!sowingPlan.fields.any {
-                    it.category == TileCategory.FIELD && it !in occupiedTiles &&
-                        it.possiblePlants?.contains(sowingPlan.plant) == true
-                }
-            ) {
-                return false
+
+        return allSowingPlans.all { (tick, sowingPlan) ->
+            val tilesConvertedBeforeTick = expansions
+                .takeWhile { it.first <= tick }
+                .map { it.second }
+
+            sowingPlan.fields.any {
+                it.category == TileCategory.FIELD &&
+                    it !in tilesConvertedBeforeTick &&
+                    it.possiblePlants?.contains(sowingPlan.plant) == true
             }
         }
-        return true
     }
 }
