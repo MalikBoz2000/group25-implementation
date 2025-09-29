@@ -1,0 +1,37 @@
+{
+  "tiles": [
+    {
+      "id": 10,
+      "coordinates": { "x": -1, "y": -1 },
+      "category": "FARMSTEAD",
+      "farm": 2,
+      "shed": true,
+      "airflow": false
+    },
+    {
+      "id": 20,
+      "coordinates": { "x": 1, "y": 1 },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 30,
+      "coordinates": { "x": 4, "y": 0 },
+      "category": "PLANTATION",
+      "farm": 2,
+      "capacity": 1000,
+      "plant": "APPLE",
+      "airflow": false
+    },
+    {
+      "id": 40,
+      "coordinates": { "x": 6, "y": 0 },
+      "category": "PLANTATION",
+      "farm": 2,
+      "capacity": 1000,
+      "plant": "APPLE",
+      "airflow": false
+    }
+  ]
+}
+

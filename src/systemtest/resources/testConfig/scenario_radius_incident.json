@@ -1,0 +1,13 @@
+{
+  "clouds": [],
+  "incidents": [
+    {
+      "id": 1,
+      "type": "BEE_HAPPY",
+      "tick": 3,
+      "location": 20,
+      "radius": 1,
+      "effect": 10
+    }
+  ]
+}

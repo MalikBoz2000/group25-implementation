@@ -40,7 +40,8 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.D
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtWIthHarvestLoggingTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.MultipleCloudCreations
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.MultipleCloudCreationsFalse
+// import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.MultipleCloudCreationsFalse
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.RadiusIncidentTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.TwoCities
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalidNeigh
@@ -110,6 +111,7 @@ object SystemTestRegistration {
         // ActionPlantMismatchTest() to TestType.REF,
         ActionPlantMismatchTest() to TestType.MUTANT_AND_REF,
         BeeHappyIncidentTest() to TestType.REF,
+        RadiusIncidentTest() to TestType.REF,
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
         BeeHappyinMeadow() to TestType.REF,

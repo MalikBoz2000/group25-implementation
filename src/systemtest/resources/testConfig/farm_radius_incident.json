@@ -1,0 +1,23 @@
+{
+  "farms": [
+    {
+      "id": 2,
+      "name": "The Radius Farm",
+      "farmsteads": [10],
+      "fields": [],
+      "plantations": [30, 40],
+      "machines": [
+        {
+          "id": 1,
+          "name": "Gardener",
+          "actions": ["MOWING"],
+          "plants": ["APPLE"],
+          "duration": 5,
+          "location": 10
+        }
+      ],
+      "sowingPlans": []
+    }
+  ]
+}
+
