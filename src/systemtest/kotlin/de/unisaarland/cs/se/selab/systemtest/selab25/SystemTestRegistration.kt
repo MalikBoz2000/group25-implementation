@@ -118,6 +118,7 @@ object SystemTestRegistration {
         // FarmComplexAction() to TestType.REF,
         CheckCloudUnion() to TestType.REF,
         // LateSowingPlanPenalty() to TestType.REF,
+        StuckPotatoHarvesterTest() to TestType.REF,
 
         PlantationDue() to TestType.REF,
         MachineReturnToDIFFShed() to TestType.REF,
@@ -204,7 +205,8 @@ object SystemTestRegistration {
         Apple4() to TestType.MUTANT_SIM,
         Apple5() to TestType.MUTANT_SIM,
         FarmComplexAction() to TestType.MUTANT_SIM,
-        LateSowingPlanPenalty() to TestType.MUTANT_SIM
+        LateSowingPlanPenalty() to TestType.MUTANT_SIM,
+        StuckPotatoHarvesterTest() to TestType.MUTANT_SIM
     )
 
     /**
