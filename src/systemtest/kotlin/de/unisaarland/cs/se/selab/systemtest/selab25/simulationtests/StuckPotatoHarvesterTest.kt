@@ -78,7 +78,7 @@ class StuckPotatoHarvesterTest : ExampleSystemTestExtension() {
 
         // --- Tick 5 (yearTick 14): Moisture Damage ---
         assertNextLine("[INFO] Simulation Info: Tick 5 started at tick 14 within the year.")
-        skipLines(5)
+        skipLines(4)
         assertNextLine(
             "[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 531441 g of POTATO."
         ) // Sunlight + Moisture damage

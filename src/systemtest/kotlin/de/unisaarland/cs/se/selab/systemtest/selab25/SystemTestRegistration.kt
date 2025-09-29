@@ -36,6 +36,8 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.D
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyTest2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtWIthHarvestLoggingTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.MultipleCloudCreations
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.MultipleCloudCreationsFalse
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.TwoCities
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalidNeigh
@@ -93,12 +95,14 @@ object SystemTestRegistration {
      * - MUTANT_SIM registers for all tests.
      */
     private val tests = mapOf(
+        MultipleCloudCreations() to TestType.MUTANT_AND_REF,
+        MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
         Wheat0() to TestType.MUTANT_AND_REF,
         Wheat1() to TestType.MUTANT_AND_REF,
         Wheat2() to TestType.MUTANT_AND_REF,
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
-        BeeHappyTest() to TestType.REF,
+        BeeHappyTest() to TestType.MUTANT_AND_REF,
         BeeHappyTest2() to TestType.REF,
         DroughtAndBeeHappyTest() to TestType.REF,
         DroughtAndBeeHappyTest2() to TestType.REF,
