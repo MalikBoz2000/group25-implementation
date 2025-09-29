@@ -52,7 +52,9 @@ class RadiusIncidentTest : ExampleSystemTestExtension() {
         assertNextLine("[INFO] Simulation Info: Tick 2 started at tick 7 within the year.")
         assertNextLine("[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.")
         assertNextLine("[IMPORTANT] Farm: Farm 2 starts its actions.")
-        assertNextLine("[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: .")
+        assertNextLine(
+            "[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: ."
+        )
         assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 30 changed to 658613 g of APPLE.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 40 changed to 658613 g of APPLE.")
@@ -63,7 +65,9 @@ class RadiusIncidentTest : ExampleSystemTestExtension() {
         assertNextLine("[INFO] Simulation Info: Tick 3 started at tick 8 within the year.")
         assertNextLine("[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.")
         assertNextLine("[IMPORTANT] Farm: Farm 2 starts its actions.")
-        assertNextLine("[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: .")
+        assertNextLine(
+            "[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: ."
+        )
         assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
         assertNextLine("[IMPORTANT] Incident: Incident 1 of type BEE_HAPPY happened and affected tiles 30.")
 
@@ -88,8 +92,7 @@ class RadiusIncidentTest : ExampleSystemTestExtension() {
         assertNextLine("[IMPORTANT] Simulation Statistics: Total amount of CHERRY harvested: 0 g.")
         assertNextLine(
             "[IMPORTANT] Simulation Statistics: " +
-                    "Total harvest estimate still in fields and plantations: 1008266 g."
+                "Total harvest estimate still in fields and plantations: 1008266 g."
         )
     }
 }
-
