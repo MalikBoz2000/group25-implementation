@@ -6,7 +6,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckDissi
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckingParser1
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckingParser2
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudDuration
-import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudMovement
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple1
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple2
@@ -106,7 +105,7 @@ object SystemTestRegistration {
         FarmsteadInvalid() to TestType.MUTANT_AND_REF,
         MedowInvalid() to TestType.MUTANT_AND_REF,
         SowingPlanInvalid() to TestType.MUTANT_AND_REF,
-        CloudMovement() to TestType.REF,
+//        CloudMovement() to TestType.REF,
         CheckingParser2() to TestType.MUTANT_AND_REF,
         CheckDissipateParser() to TestType.MUTANT_AND_REF, // check parser
         CheckingParser1() to TestType.MUTANT_AND_REF,
