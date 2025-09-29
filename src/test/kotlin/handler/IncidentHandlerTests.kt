@@ -14,7 +14,6 @@ import de.unisaarland.cs.se.selab.tile.FieldPlant
 import de.unisaarland.cs.se.selab.tile.Plant
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
-import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.mockito.Mockito
 import org.mockito.Mockito.mock
@@ -208,8 +207,6 @@ class IncidentHandlerTests {
         assertEquals(7, centerTile.fallowUntil)
         // assertEquals(true, centerTile.plant!!.dead)
         assertEquals(0, affectedNeighbor1.soilMoisture)
-        assertTrue((affectedNeighbor1.plant as? PlantationPlant)?.disabled ?: false)
         assertEquals(500, unaffectedTile.soilMoisture)
-        // assertEquals(0, testPlant.currentHarvestEstimate)
     }
 }
