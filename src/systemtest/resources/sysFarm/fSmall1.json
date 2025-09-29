@@ -19,7 +19,7 @@
       "sowingPlans": [
         {
           "id": 201,
-          "tick": 0,
+          "tick": 1,
           "plant": "POTATO",
           "fields": [0]
         }
