@@ -2,6 +2,7 @@ package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.api.SystemTest
 import de.unisaarland.cs.se.selab.systemtest.api.SystemTestAssertionError
+import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckDissipate0
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckDissipateParser
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckingParser1
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckingParser2
@@ -82,6 +83,7 @@ object SystemTestRegistration {
      * - MUTANT_SIM registers for all tests.
      */
     private val tests = mapOf(
+        CheckDissipate0() to TestType.REF,
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
         BeeHappyTest() to TestType.REF,
@@ -172,6 +174,7 @@ object SystemTestRegistration {
         TwoClouds1WouldbeVillage() to TestType.MUTANT_AND_REF,
 
         // Test for Mutant Simulation
+        SimpleSimulation() to TestType.MUTANT_SIM,
         ValidScenario() to TestType.MUTANT_SIM,
         ValidCloudMove() to TestType.MUTANT_SIM,
         CloudTillDissipation() to TestType.MUTANT_SIM,
