@@ -24,6 +24,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.inval
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf50Tiles
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.InvalidOneFarmstedinFarm
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.SowingPlanInvalid
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.DiffFarmSameSowID
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapBig
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapMedium
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf17Tiles
@@ -78,6 +79,7 @@ object SystemTestRegistration {
      */
     private val locallyRun = testList(
         // Put your local tests here like below
+
     )
 
     /**
@@ -95,6 +97,7 @@ object SystemTestRegistration {
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
         BeeHappyTest() to TestType.REF,
+        DiffFarmSameSowID() to TestType.REF,
         DroughtTest() to TestType.REF,
         DroughtWIthHarvestLoggingTest() to TestType.REF,
 
