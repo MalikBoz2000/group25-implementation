@@ -114,7 +114,13 @@ class FarmHandler(
         val tasks = mutableListOf<Task>()
         val plantation = tile.plant as? PlantationPlant ?: return tasks // plantation plant should exist
         // if plantation is disabled due to drought return empty queue
-        if (plantation.disabled || plantation.dead) return tasks
+        if (plantation.disabled) return tasks
+        if (tile.soilMoisture < plantation.type.requiredMoisture) {
+            tasks.add(
+                Task(ActionType.IRRIGATING, plantation.type, tile)
+            ) // add Irrigating
+        }
+        if (plantation.dead) return tasks
         if (plantation.lastCut == -1 && yearTick in plantation.type.periods.cutting) {
             tasks.add(
                 Task(ActionType.CUTTING, plantation.type, tile)
@@ -132,11 +138,7 @@ class FarmHandler(
         ) {
             tasks.add(Task(ActionType.HARVESTING, plantation.type, tile))
         }
-        if (tile.soilMoisture < plantation.type.requiredMoisture) {
-            tasks.add(
-                Task(ActionType.IRRIGATING, plantation.type, tile)
-            ) // add Irrigating
-        }
+
         return tasks
     }
 
