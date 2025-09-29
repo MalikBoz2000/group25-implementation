@@ -30,6 +30,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf3TilesAirflowTrue
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyTest2
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyinMeadow
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BrokenMachineTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.CloudCreationTest1
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyTest
@@ -102,9 +103,10 @@ object SystemTestRegistration {
         Wheat2() to TestType.MUTANT_AND_REF,
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
+        BeeHappyinMeadow() to TestType.REF,
         BeeHappyTest() to TestType.MUTANT_AND_REF,
-        BeeHappyTest2() to TestType.REF,
-        DroughtAndBeeHappyTest() to TestType.REF,
+        BeeHappyTest2() to TestType.MUTANT_AND_REF,
+        DroughtAndBeeHappyTest() to TestType.MUTANT_AND_REF,
         DroughtAndBeeHappyTest2() to TestType.REF,
         DroughtTest() to TestType.MUTANT_AND_REF,
         DroughtWIthHarvestLoggingTest() to TestType.MUTANT_AND_REF,
