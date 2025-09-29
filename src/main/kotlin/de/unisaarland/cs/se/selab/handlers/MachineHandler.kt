@@ -4,6 +4,7 @@ import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.core.Config.AUG_FN2
 import de.unisaarland.cs.se.selab.core.Config.DAYS_IN_TICK
 import de.unisaarland.cs.se.selab.core.Config.FEB_FN2
+import de.unisaarland.cs.se.selab.core.Config.MOISTURE_DAMAGE_UNIT
 import de.unisaarland.cs.se.selab.core.PathFinder
 import de.unisaarland.cs.se.selab.core.Simulation
 import de.unisaarland.cs.se.selab.enums.ActionType
@@ -115,7 +116,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
         val disabled = (plant as? PlantationPlant)?.disabled == true
         if (disabled || isPlantGone) return false
 
-        val requiredByMoisture = tile.soilMoisture < plant.type.requiredMoisture
+        val requiredByMoisture = tile.soilMoisture <= plant.type.requiredMoisture - MOISTURE_DAMAGE_UNIT
         val requiredByZeroHarvest = plant.currentHarvestEstimate == 0
         return requiredByMoisture || requiredByZeroHarvest
     }
@@ -234,7 +235,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
 
             availableMachines.remove(m1)
             move(m1, currentTask.tile)
-            performAction(m1, currentTask, tick)
+            performAction(m1, currentTask, tick, allActions)
             oprTiles.add(currentTask.tile.id) // tile operated
             remainingDuration -= m1.durationPerAction
 
@@ -290,7 +291,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
 
             if (taskToPerform != null) {
                 move(m, taskToPerform.tile)
-                performAction(m, taskToPerform, tick)
+                performAction(m, taskToPerform, tick, allActions)
                 oprTiles.add(taskToPerform.tile.id)
                 remainingDur -= m.durationPerAction
                 allTasks.remove(taskToPerform)
@@ -383,11 +384,16 @@ class MachineHandler(private val pathfinder: PathFinder) {
      * @param task Task to be performed
      * @param tick Current game tick
      */
-    private fun performAction(machine: Machine, task: Task, tick: Int) {
+    private fun performAction(machine: Machine, task: Task, tick: Int, allActions: MutableList<Task>) {
         val currentAction = createAction(machine, tick, task)
         Logger.logFarmAction(machine, task.actionType, task.tile, machine.durationPerAction)
         if (task.actionType == ActionType.SOWING) {
             Logger.logFarmSowing(machine, task.plantType, task.sowingPlanId)
+            if (task.tile.soilMoisture < task.plantType.requiredMoisture) {
+                allActions.add(
+                    Task(ActionType.IRRIGATING, task.plantType, task.tile)
+                ) // add Irrigating
+            }
         }
         currentAction.execute()
         // Info: the logging for harvest separately is done in the execute function of the harvesting action
@@ -416,7 +422,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
         for (task in otherTasks) {
 //            if (oprTiles.contains(task.tile.id)) continue
             move(m, task.tile)
-            performAction(m, task, tick)
+            performAction(m, task, tick, allTasks)
 //            oprTiles.add(task.tile.id)
 //            remainingDur -= m.durationPerAction
             allTasks.remove(task)
