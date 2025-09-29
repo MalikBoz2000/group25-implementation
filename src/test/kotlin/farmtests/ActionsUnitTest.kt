@@ -20,7 +20,6 @@ import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
 import org.junit.jupiter.api.Assertions
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.assertThrows
 import org.mockito.Mockito.mock
 import kotlin.test.Test
 import kotlin.test.assertNotNull

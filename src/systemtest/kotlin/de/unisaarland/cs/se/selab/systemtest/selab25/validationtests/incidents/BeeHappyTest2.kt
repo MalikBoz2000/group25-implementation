@@ -1,0 +1,23 @@
+package de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents
+
+import de.unisaarland.cs.se.selab.systemtest.selab25.SystemTestRegistration.assertEventually
+import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
+/**
+ * System test for checking if CE makes drought invalid in the same tick if it is executed first
+ */
+class BeeHappyTest2 : ExampleSystemTestExtension() {
+    override val name = "Bee Happy 2"
+    override val description = "Checks if BEE HAPPY happens without estimate"
+
+    override val map = "incident/bee_smallmapmeadow.json"
+    override val farms = "incident/farm_smallmap.json"
+    override val scenario = "incident/scenario3_beehappy.json"
+
+    override val logLevel = "DEBUG"
+    override val maxTicks = 18
+    override val startYearTick = 19
+
+    override suspend fun run() {
+        assertEventually("[IMPORTANT] Incident: Incident 1 of type BEE_HAPPY happened and affected tiles 1,8.")
+    }
+}

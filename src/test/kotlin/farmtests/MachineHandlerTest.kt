@@ -17,6 +17,7 @@ import de.unisaarland.cs.se.selab.tile.Coordinates
 import de.unisaarland.cs.se.selab.tile.Tile
 import org.junit.jupiter.api.Test
 import java.nio.file.Files
+import java.nio.file.Path
 import java.nio.file.Paths
 import kotlin.collections.mutableMapOf
 import kotlin.test.assertEquals
@@ -134,10 +135,10 @@ class MachineHandlerTest {
     // traversal
     val map: String = "testConfig/small_map_scenario"
     val farm = "farm_json/farm_small_map_scenario"
-    val mapPath = Paths.get("src/systemtest/resources/$map.json")
-    val farmPath = Paths.get("src/systemtest/resources/$farm.json")
-    val mapJson = Files.readString(mapPath)
-    val farmJson = Files.readString(farmPath)
+    val mapPath: Path = Paths.get("src/systemtest/resources/$map.json")
+    val farmPath: Path = Paths.get("src/systemtest/resources/$farm.json")
+    val mapJson: String = Files.readString(mapPath)
+    val farmJson: String = Files.readString(farmPath)
     val newData = SimulationData()
     val mapParser = MapParser(newData)
     val farmParser = FarmParser(newData)
