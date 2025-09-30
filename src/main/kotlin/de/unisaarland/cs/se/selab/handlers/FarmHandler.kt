@@ -85,7 +85,7 @@ class FarmHandler(
 
         for (tile in farm.tiles) {
             when (tile.category) {
-                TileCategory.PLANTATION -> tasks.addAll(getPlantationTasks(tile, yearTick))
+                TileCategory.PLANTATION -> tasks.addAll(getPlantationTasks(tile, yearTick, tick))
                 TileCategory.FIELD -> tasks.addAll(getFieldTasks(tile, yearTick, tick))
                 else -> {}
             }
@@ -113,7 +113,7 @@ class FarmHandler(
      * @param tile: the Plantation Tile
      * @param yearTick: the corresponding year tick of the simulationTick
      */
-    private fun getPlantationTasks(tile: Tile, yearTick: Int): MutableList<Task> {
+    private fun getPlantationTasks(tile: Tile, yearTick: Int, simulationTick: Int): MutableList<Task> {
         val tasks = mutableListOf<Task>()
         val plantation = tile.plant as? PlantationPlant ?: return tasks // plantation plant should exist
         // if plantation is disabled due to drought return empty queue
@@ -129,7 +129,8 @@ class FarmHandler(
                 Task(ActionType.CUTTING, plantation.type, tile)
             ) // add Cutting
         }
-        if (yearTick in plantation.type.periods.mowing) { // removed lastMowed = -1 check
+        val alreadyMowed = plantation.lastMowed == simulationTick
+        if (!alreadyMowed && yearTick in plantation.type.periods.mowing) { // removed lastMowed = -1 check
             tasks.add(
                 Task(ActionType.MOWING, plantation.type, tile)
             ) // add Mowing
