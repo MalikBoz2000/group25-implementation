@@ -243,11 +243,12 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
                 }
 
                 IncidentType.CLOUD_CREATION -> {
-                    val area = center.coordinates.getAdjacents((incident as CloudCreation).radius)
-                        .mapNotNull { data.tilesByCoordinates[it] } + center
-                    if (!validateCloudCreation(area)) {
-                        return false
-                    }
+//                    val area = center.coordinates.getAdjacents((incident as CloudCreation).radius)
+//                        .mapNotNull { data.tilesByCoordinates[it] } + center
+//                    if (!validateCloudCreation(area)) {
+//                        return false
+//                    }
+                    return true
                 }
 
                 IncidentType.DROUGHT -> {
@@ -291,9 +292,9 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
     /**
      * at least one tile is not village
      */
-    private fun validateCloudCreation(area: List<Tile>): Boolean {
-        return area.any { it.category != TileCategory.VILLAGE && it !in occupiedTiles }
-    }
+//    private fun validateCloudCreation(area: List<Tile>): Boolean {
+//        return area.any { it.category != TileCategory.VILLAGE && it !in occupiedTiles }
+//    }
 
     /**
      * clouds cannot be created on same tile in same tick
