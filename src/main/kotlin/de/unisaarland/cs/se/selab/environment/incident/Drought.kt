@@ -66,7 +66,7 @@ class Drought(
         Logger.logIncident(this, changedTiles)
     }
     private fun applyDroughtToField(tile: Tile): Boolean {
-        if (tile.plant == null && tile.soilMoisture == 0) return false
+        // if (tile.plant == null && tile.soilMoisture == 0) return false
 
         tile.soilMoisture = 0
         // tile.plant?.currentHarvestEstimate = 0
