@@ -51,7 +51,10 @@ class CloudCreation(
         if (coordinateToTiles.isEmpty()) return
 
 //        val createdCloudOnTile = mutableSetOf<Tile>()
-        Logger.logIncident(this, coordinateToTiles.sortedBy { it.id }.toMutableList())
+        Logger.logIncident(
+            this,
+            coordinateToTiles.sortedBy { it.id }.filter { it.category != TileCategory.VILLAGE }.toMutableList()
+        )
         // there cannot be multiple clouds created on one tile at the same tick
         coordinateToTiles.sortedBy { it.id }.forEach { tile ->
             val existingCloud = cloudsById.values.find { it.location == tile }
