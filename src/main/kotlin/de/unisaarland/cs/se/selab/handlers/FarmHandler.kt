@@ -64,7 +64,10 @@ class FarmHandler(
 
         for (plan in allSowingPlans) {
             val sowingPeriod = plan.plant.periods.sowing // from plantType smart enum
-            if (yearTick in sowingPeriod.first()..sowingPeriod.last() + 2) { // checks upto 2 ticks after period
+            if (sowingPeriod.isEmpty()) continue
+            val sowingStart = sowingPeriod.min()
+            val sowingEnd = sowingPeriod.max()
+            if (yearTick in sowingStart..(sowingEnd + 2)) { // checks upto 2 ticks after period
                 addSowingPlanToTask(plan, tick, tasks)
             }
         }
