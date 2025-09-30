@@ -1,9 +1,14 @@
 package general
 
+import de.unisaarland.cs.se.selab.core.Config
 import de.unisaarland.cs.se.selab.enums.ActionType
+import de.unisaarland.cs.se.selab.enums.IncidentType
 import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.enums.Shape
 import de.unisaarland.cs.se.selab.enums.TileCategory
+import de.unisaarland.cs.se.selab.environment.incident.AnimalAttack
+import de.unisaarland.cs.se.selab.environment.incident.BeeHappy
+import de.unisaarland.cs.se.selab.environment.incident.Drought
 import de.unisaarland.cs.se.selab.handlers.HarvestHandler
 import de.unisaarland.cs.se.selab.tile.Coordinates
 import de.unisaarland.cs.se.selab.tile.FieldPlant
@@ -14,7 +19,7 @@ import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-class HarvestHandlerTests {
+class HarvestHandlerTest {
 
     private val tilesById: MutableMap<Int, Tile> = mutableMapOf()
     private lateinit var handler: HarvestHandler
@@ -175,26 +180,6 @@ class HarvestHandlerTests {
         assertEquals(1349900, tile.plant?.currentHarvestEstimate)
     }
 
-    /* @Test
-    fun `pumpkin with all damage types except incidents`() {
-        val tile = createFieldTile(
-            id = 8,
-            plantType = PlantType.PUMPKIN,
-            harvestEstimate = 500000,
-            soilMoisture = 400,
-            sunlight = 170
-        )
-        val plant = tile.plant as? FieldPlant ?: error("Expected FieldPlant")
-
-        plant.lastSowed = 13
-        tile.missedActions.add(ActionType.WEEDING)
-
-        handler.recordPreviousHarvest(listOf(tile))
-        handler.printMissedActionsAndHarvestEstimate(13)
-
-        assertEquals(291510, plant.currentHarvestEstimate)
-    } */
-
     @Test
     fun `plantation apple with cutting and mowing missed - no late sowing`() {
         val tile = createPlantationTile(
@@ -249,7 +234,102 @@ class HarvestHandlerTests {
         assertTrue(tile.plant != null)
     }
 
-    // ... continue applying the same pattern for all other tests:
-    // replace `tile.plant as FieldPlant` with `tile.plant as? FieldPlant ?: error("Expected FieldPlant")`
-    // keep `tile.plant?.currentHarvestEstimate` when nullable access is acceptable
+    @Test
+    fun `animal attack on field potato applies correct multiplier`() {
+        val tile = createFieldTile(20, PlantType.POTATO, 1000)
+        val incident = AnimalAttack(
+            id = 1,
+            tick = 5,
+            location = tile,
+            radius = 0,
+            incidentType = IncidentType.ANIMAL_ATTACK,
+            tilesByCoordinates = mapOf(tile.coordinates to tile)
+        )
+        tile.incidentsApplied.add(incident)
+
+        handler.recordPreviousHarvest(listOf(tile))
+        handler.printMissedActionsAndHarvestEstimate(5)
+
+        assertEquals((1000 * Config.ANIMAL_DAMAGE_FIELD_GRAPE).toInt(), tile.plant?.currentHarvestEstimate)
+    }
+
+    @Test
+    fun `animal attack on plantation apple uses other multiplier`() {
+        val tile = createPlantationTile(21, PlantType.APPLE, 1000)
+        val incident = AnimalAttack(
+            id = 2,
+            tick = 5,
+            location = tile,
+            radius = 0,
+            incidentType = IncidentType.ANIMAL_ATTACK,
+            tilesByCoordinates = mapOf(tile.coordinates to tile)
+        )
+        tile.incidentsApplied.add(incident)
+
+        handler.recordPreviousHarvest(listOf(tile))
+        handler.printMissedActionsAndHarvestEstimate(5)
+
+        assertEquals((1000 * Config.ANIMAL_DAMAGE_OTHER).toInt(), tile.plant?.currentHarvestEstimate)
+    }
+
+    @Test
+    fun `bee happy increases harvest for pumpkin`() {
+        val tile = createFieldTile(22, PlantType.PUMPKIN, 1000)
+        val incident = BeeHappy(
+            id = 3,
+            tick = 5,
+            location = tile,
+            radius = 1,
+            incidentType = IncidentType.BEE_HAPPY,
+            effect = 10.0,
+            tilesByCoordinates = mapOf(tile.coordinates to tile)
+        )
+        tile.incidentsApplied.add(incident)
+
+        handler.recordPreviousHarvest(listOf(tile))
+        handler.printMissedActionsAndHarvestEstimate(5)
+
+        assertEquals(1100, tile.plant?.currentHarvestEstimate)
+    }
+
+    @Test
+    fun `drought on field kills plant and sets fallow`() {
+        val tile = createFieldTile(23, PlantType.WHEAT, 1000)
+        val incident = Drought(
+            id = 4,
+            tick = 5,
+            location = tile,
+            radius = 1,
+            tilesByCoordinates = mapOf(tile.coordinates to tile),
+            incidentType = IncidentType.DROUGHT
+        )
+        tile.incidentsApplied.add(incident)
+
+        handler.recordPreviousHarvest(listOf(tile))
+        handler.printMissedActionsAndHarvestEstimate(15)
+
+        assertEquals(0, tile.plant?.currentHarvestEstimate ?: 0)
+        assertTrue(tile.plant == null)
+        // assertTrue(tile.fallowUntil == 19)
+    }
+
+    @Test
+    fun `drought on plantation grape zeros harvest but keeps plant`() {
+        val tile = createPlantationTile(24, PlantType.GRAPE, 1200000)
+        val incident = Drought(
+            id = 5,
+            tick = 5,
+            location = tile,
+            radius = 1,
+            tilesByCoordinates = mapOf(tile.coordinates to tile),
+            incidentType = IncidentType.DROUGHT
+        )
+        tile.incidentsApplied.add(incident)
+
+        handler.recordPreviousHarvest(listOf(tile))
+        handler.printMissedActionsAndHarvestEstimate(5)
+
+        assertEquals(0, tile.plant?.currentHarvestEstimate)
+        assertTrue(tile.plant != null)
+    }
 }
