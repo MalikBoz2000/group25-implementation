@@ -73,7 +73,7 @@ class HarvestHandlerTests {
 
     // ========== OPTION 2: ISOLATED TESTS WITH CONTROLLED CONDITIONS ==========
 
-   /* @Test
+    @Test
     fun `late sowing penalty only - potato 1 tick late with neutral conditions`() {
         val tile = createFieldTile(
             id = 1,
@@ -89,7 +89,7 @@ class HarvestHandlerTests {
         handler.printMissedActionsAndHarvestEstimate(11)
 
         assertEquals(1000000, plant.currentHarvestEstimate)
-    } */
+    }
 
     @Test
     fun `sunlight damage only - potato with excess sunlight and neutral conditions`() {
