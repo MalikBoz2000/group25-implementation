@@ -27,7 +27,7 @@ enum class PlantType(
         optimalSunlight = Config.POTATO_OPTIMAL_SUNLIGHT,
         initialHarvestEstimate = Config.POTATO_INITIAL_HARVEST,
         weedAfter = (2..24 step 2).toList(),
-        bloomAfter = (3..3).toList(),
+        bloomAfter = (4..4).toList(),
         periods = Periods(
             harvest = (Config.SEP_FN1..Config.OCT_FN2).toList(),
             sowing = (Config.APR_FN1..Config.MAY_FN2).toList()
@@ -62,7 +62,7 @@ enum class PlantType(
         optimalSunlight = Config.PUMPKIN_OPTIMAL_SUNLIGHT,
         initialHarvestEstimate = Config.PUMPKIN_INITIAL_HARVEST,
         weedAfter = (2..24 step 2).toList(),
-        bloomAfter = (2..3).toList(),
+        bloomAfter = (3..4).toList(),
         periods = Periods(
             harvest = (Config.SEP_FN1..Config.OCT_FN2).toList(),
             sowing = (Config.MAY_FN2..Config.JUN_FN2).toList()
