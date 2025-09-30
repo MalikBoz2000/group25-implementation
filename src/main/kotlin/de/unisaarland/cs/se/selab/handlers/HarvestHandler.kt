@@ -42,6 +42,7 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
     fun printMissedActionsAndHarvestEstimate(tick: Int) {
         recordPreviousHarvest(tilesById.values.toList())
         tilesById.values
+            .sortedBy { it.id }
             .filter {
                 (it.category == TileCategory.FIELD || it.category == TileCategory.PLANTATION) &&
                     it.plant != null
