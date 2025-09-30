@@ -205,7 +205,7 @@ class FarmHandler(
     private fun addSowingPlanToTask(plan: SowingPlan, tick: Int, tasks: MutableList<Task>) {
         for (tile in plan.fields) {
             if (
-                tile.possiblePlants?.contains(plan.plant) == true || // plantType is in possiblePlants
+                tile.possiblePlants?.contains(plan.plant) == false || // plantType is in possiblePlants
                 tile.plant != null || // another plant is already planted
                 tick <= tile.fallowUntil // fallowing period is not over
             ) {

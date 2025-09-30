@@ -7,7 +7,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * environmental damage, and the final harvest, spanning across a year change.
  */
 class WheatLifecycleTest : ExampleSystemTestExtension() {
-    override val name = "WheatLifecycleTest"
+    override val name = "WheatLifecycleTest 18 ticks"
     override val description = "Tests the full lifecycle of a winter wheat crop."
 
     override val farms = "testConfig/farm_wheat_lifecycle.json"
@@ -17,7 +17,10 @@ class WheatLifecycleTest : ExampleSystemTestExtension() {
     override val logLevel = "DEBUG"
     override val maxTicks = 18
     override val startYearTick = 19 // Start in October
-
+    val str1 = "[DEBUG] Harvest Estimate: Required actions on tile 40 were not performed: IRRIGATING."
+    val str2 = "[IMPORTANT] Farm: Farm 2 starts its actions."
+    val activeSowing = "[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: ."
+    val finished = "[IMPORTANT] Farm: Farm 2 finished its actions."
     override suspend fun run() {
         assertInitialization()
         // Assert each phase of the lifecycle explicitly.
@@ -46,17 +49,14 @@ class WheatLifecycleTest : ExampleSystemTestExtension() {
             "[INFO] Soil Moisture: The soil moisture is below threshold" +
                 " in 0 FIELD and 0 PLANTATION tiles."
         )
-        assertNextLine(
-            "[IMPORTANT] Farm:" +
-                " Farm 2 starts its actions."
-        )
+        assertNextLine(str2)
         assertNextLine(
             "[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: 1."
         )
         assertNextLine("[IMPORTANT] Farm Action: Machine 1 performs SOWING on tile 40 for 5 days.")
         assertNextLine("[IMPORTANT] Farm Sowing: Machine 1 has sowed WHEAT according to sowing plan 1.")
         assertNextLine("[IMPORTANT] Farm Machine: Machine 1 is finished and returns to the shed at 12.")
-        assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
+        assertNextLine(finished)
     }
 
     private suspend fun assertTicks1And2() {
@@ -65,41 +65,29 @@ class WheatLifecycleTest : ExampleSystemTestExtension() {
         // Tick 2
         assertNextLine("[INFO] Simulation Info: Tick 2 started at tick 21 within the year.")
         skipLines(1)
-        assertNextLine(
-            "[IMPORTANT] Farm:" +
-                " Farm 2 starts its actions."
-        )
+        assertNextLine(str2)
         assertNextLine(
             "[DEBUG] Farm: Farm 2 has the following active" +
                 " sowing plans it intends to pursue in this tick: ."
         )
-        assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
+        assertNextLine(finished)
     }
 
     private suspend fun assertTick3FirstWeeding() {
         assertNextLine("[INFO] Simulation Info: Tick 3 started at tick 22 within the year.")
         skipLines(1)
-        assertNextLine(
-            "[IMPORTANT] Farm:" +
-                " Farm 2 starts its actions."
-        )
-        assertNextLine(
-            "[DEBUG] Farm:" +
-                " Farm 2 has the following active sowing plans it intends to pursue in this tick: ."
-        )
+        assertNextLine(str2)
+        assertNextLine(activeSowing)
         assertNextLine("[IMPORTANT] Farm Action: Machine 3 performs WEEDING on tile 40 for 4 days.")
         assertNextLine("[IMPORTANT] Farm Machine: Machine 3 is finished and returns to the shed at 12.")
-        assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
+        assertNextLine(finished)
     }
 
     private suspend fun assertTick4() {
         assertNextLine("[INFO] Simulation Info: Tick 4 started at tick 23 within the year.")
         skipLines(2)
-        assertNextLine(
-            "[DEBUG] Farm:" +
-                " Farm 2 has the following active sowing plans it intends to pursue in this tick: ."
-        )
-        assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
+        assertNextLine(activeSowing)
+        assertNextLine(finished)
     }
 
     private suspend fun assertTick5MoistureProblem() {
@@ -108,15 +96,9 @@ class WheatLifecycleTest : ExampleSystemTestExtension() {
             "[INFO] Soil Moisture: " +
                 "The soil moisture is below threshold in 1 FIELD and 0 PLANTATION tiles."
         )
-        assertNextLine(
-            "[IMPORTANT] Farm:" +
-                " Farm 2 starts its actions."
-        )
-        assertNextLine(
-            "[DEBUG] Farm: Farm 2 has the following active sowing" +
-                " plans it intends to pursue in this tick: ."
-        )
-        assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
+        assertNextLine(str2)
+        assertNextLine(activeSowing)
+        assertNextLine(finished)
     }
 
     private suspend fun assertTicks6To8MoreMoistureProblems() {
@@ -126,19 +108,13 @@ class WheatLifecycleTest : ExampleSystemTestExtension() {
             "[INFO] Soil Moisture:" +
                 " The soil moisture is below threshold in 1 FIELD and 0 PLANTATION tiles."
         )
-        assertNextLine(
-            "[IMPORTANT] Farm:" +
-                " Farm 2 starts its actions."
-        )
+        assertNextLine(str2)
         assertNextLine(
             "[DEBUG] Farm: Farm 2 has the following active" +
                 " sowing plans it intends to pursue in this tick: ."
         )
-        assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
-        assertNextLine(
-            "[DEBUG] Harvest Estimate:" +
-                " Required actions on tile 40 were not performed: IRRIGATING."
-        )
+        assertNextLine(finished)
+        assertNextLine(str1)
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 40 changed to 1499950 g of WHEAT.")
         // Tick 7
         assertNextLine("[INFO] Simulation Info: Tick 7 started at tick 2 within the year.")
@@ -146,19 +122,10 @@ class WheatLifecycleTest : ExampleSystemTestExtension() {
             "[INFO] Soil Moisture: " +
                 "The soil moisture is below threshold in 1 FIELD and 0 PLANTATION tiles."
         )
-        assertNextLine(
-            "[IMPORTANT] Farm:" +
-                " Farm 2 starts its actions."
-        )
-        assertNextLine(
-            "[DEBUG] Farm: Farm 2 has the following" +
-                " active sowing plans it intends to pursue in this tick: ."
-        )
-        assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
-        assertNextLine(
-            "[DEBUG] Harvest Estimate:" +
-                " Required actions on tile 40 were not performed: IRRIGATING."
-        )
+        assertNextLine(str2)
+        assertNextLine(activeSowing)
+        assertNextLine(finished)
+        assertNextLine(str1)
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 40 changed to 1499850 g of WHEAT.")
         // Tick 8
         assertNextLine("[INFO] Simulation Info: Tick 8 started at tick 3 within the year.")
@@ -166,37 +133,22 @@ class WheatLifecycleTest : ExampleSystemTestExtension() {
             "[INFO] Soil Moisture:" +
                 " The soil moisture is below threshold in 1 FIELD and 0 PLANTATION tiles."
         )
-        assertNextLine(
-            "[IMPORTANT] Farm:" +
-                " Farm 2 starts its actions."
-        )
-        assertNextLine(
-            "[DEBUG] Farm: Farm 2 has the following" +
-                " active sowing plans it intends to pursue in this tick: ."
-        )
-        assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
-        assertNextLine(
-            "[DEBUG] Harvest Estimate:" +
-                " Required actions on tile 40 were not performed: IRRIGATING."
-        )
+        assertNextLine(str2)
+        assertNextLine(activeSowing)
+        assertNextLine(finished)
+        assertNextLine(str1)
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 40 changed to 1499700 g of WHEAT.")
     }
 
     private suspend fun assertTick9SecondWeeding() {
         assertNextLine("[INFO] Simulation Info: Tick 9 started at tick 4 within the year.")
         assertNextLine("[INFO] Soil Moisture: The soil moisture is below threshold in 1 FIELD and 0 PLANTATION tiles.")
-        assertNextLine(
-            "[IMPORTANT] Farm:" +
-                " Farm 2 starts its actions."
-        )
-        assertNextLine(
-            "[DEBUG] Farm: Farm 2 has the following " +
-                "active sowing plans it intends to pursue in this tick: ."
-        )
+        assertNextLine(str2)
+        assertNextLine(activeSowing)
         assertNextLine("[IMPORTANT] Farm Action: Machine 3 performs WEEDING on tile 40 for 4 days.")
         assertNextLine("[IMPORTANT] Farm Machine: Machine 3 is finished and returns to the shed at 12.")
-        assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
-        assertNextLine("[DEBUG] Harvest Estimate: Required actions on tile 40 were not performed: IRRIGATING.")
+        assertNextLine(finished)
+        assertNextLine(str1)
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 40 changed to 1499500 g of WHEAT.")
     }
 
@@ -204,12 +156,10 @@ class WheatLifecycleTest : ExampleSystemTestExtension() {
         // Tick 10: The crop dies from lack of moisture.
         assertNextLine("[INFO] Simulation Info: Tick 10 started at tick 5 within the year.")
         assertNextLine("[INFO] Soil Moisture: The soil moisture is below threshold in 1 FIELD and 0 PLANTATION tiles.")
-        assertNextLine("[IMPORTANT] Farm: Farm 2 starts its actions.")
-        assertNextLine(
-            "[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: ."
-        )
-        assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
-        assertNextLine("[DEBUG] Harvest Estimate: Required actions on tile 40 were not performed: IRRIGATING.")
+        assertNextLine(str2)
+        assertNextLine(activeSowing)
+        assertNextLine(finished)
+        assertNextLine(str1)
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 40 changed to 0 g of WHEAT.")
 
         // Ticks 11-15: Nothing happens as the crop is dead.
@@ -220,11 +170,9 @@ class WheatLifecycleTest : ExampleSystemTestExtension() {
             assertNextLine(
                 "[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles."
             )
-            assertNextLine("[IMPORTANT] Farm: Farm 2 starts its actions.")
-            assertNextLine(
-                "[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: ."
-            )
-            assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
+            assertNextLine(str2)
+            assertNextLine(activeSowing)
+            assertNextLine(finished)
         }
     }
 
@@ -237,10 +185,8 @@ class WheatLifecycleTest : ExampleSystemTestExtension() {
                 "[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles."
             )
             assertNextLine("[IMPORTANT] Farm: Farm 2 starts its actions.")
-            assertNextLine(
-                "[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: ."
-            )
-            assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
+            assertNextLine(activeSowing)
+            assertNextLine(finished)
         }
     }
 
