@@ -7,6 +7,8 @@ import de.unisaarland.cs.se.selab.environment.Cloud
 import de.unisaarland.cs.se.selab.parser.SimulationData
 import de.unisaarland.cs.se.selab.tile.Coordinates
 import de.unisaarland.cs.se.selab.tile.Tile
+import kotlin.math.max
+import kotlin.math.min
 
 /**
  * Incident for creating new clouds on a tile and its surrounding radius.
@@ -56,22 +58,17 @@ class CloudCreation(
         validTiles.sortedBy { it.id }.forEach { tile ->
             val existingCloud = cloudsById.values.find { it.location == tile }
             if (existingCloud != null) {
-                var newCloudId = SimulationData.getNewMaxCloudId()
-                val newCloud1 = Cloud(newCloudId, tile, this.amount, 0, this.duration, 0)
-
-                val newAmount = newCloud1.waterAmount + existingCloud.waterAmount
-                val newRemaining = getNewDuration(existingCloud, newCloud1)
-                newCloudId = SimulationData.getNewMaxCloudId()
-                val newCloud2 = Cloud(newCloudId, tile, newAmount, 0, newRemaining, 0)
-                // removing the old cloud from the map
+                val newCloudId = SimulationData.getNewMaxCloudId()
+                val newCloud = Cloud(newCloudId, tile, this.amount, 0, this.duration, 0)
+                val mergedCloud = merge(existingCloud, newCloud)
+                cloudsById[mergedCloud.id] = mergedCloud
                 cloudsById.remove(existingCloud.id)
-                cloudsById[newCloud2.id] = newCloud2
                 Logger.logCloudUnion(
                     existingCloud,
-                    newCloud1,
-                    newCloud2,
-                    newCloud2.waterAmount,
-                    newCloud2.maxDuration,
+                    newCloud,
+                    mergedCloud,
+                    mergedCloud.waterAmount,
+                    mergedCloud.maxDuration,
                     tile
                 )
             } else {
@@ -82,26 +79,55 @@ class CloudCreation(
 //            createdCloudOnTile.add(tile)
         }
     }
-    private fun getNewDuration(existingCloud: Cloud, newCloud1: Cloud): Int {
-        val remainingOriginal =
-            if (existingCloud.maxDuration == -1) -1 else existingCloud.maxDuration - existingCloud.duration
-        val remainingOther = if (newCloud1.maxDuration == -1) -1 else newCloud1.maxDuration - newCloud1.duration
-        // the below is an actual cloud to add
-        var newRemaining: Int
-        // adding the merged cloud to the map
-        if (remainingOriginal == -1 && remainingOther == -1) {
-            // both are unlimited
-            newRemaining = -1
-        } else if (remainingOther == -1) {
-            // new cloud duration is unlimited so we keep the old duration
-            newRemaining = remainingOriginal
-        } else if (remainingOriginal == -1) {
-            // old cloud duration is unlimited
-            newRemaining = remainingOther
-        } else {
-            // both are limited we take the minimum
-            newRemaining = minOf(remainingOriginal, remainingOther)
+
+//    private fun getNewDuration(existingCloud: Cloud, newCloud1: Cloud): Int {
+//        val remainingOriginal =
+//            if (existingCloud.maxDuration == -1) -1 else existingCloud.maxDuration - existingCloud.duration
+//        val remainingOther = if (newCloud1.maxDuration == -1) -1 else newCloud1.maxDuration - newCloud1.duration
+//        // the below is an actual cloud to add
+//        var newRemaining: Int
+//        // adding the merged cloud to the map
+//        if (remainingOriginal == -1 && remainingOther == -1) {
+//            // both are unlimited
+//            newRemaining = -1
+//        } else if (remainingOther == -1) {
+//            // new cloud duration is unlimited so we keep the old duration
+//            newRemaining = remainingOriginal
+//        } else if (remainingOriginal == -1) {
+//            // old cloud duration is unlimited
+//            newRemaining = remainingOther
+//        } else {
+//            // both are limited we take the minimum
+//            newRemaining = minOf(remainingOriginal, remainingOther)
+//        }
+//        return newRemaining
+//    }
+
+    private fun merge(original: Cloud, other: Cloud): Cloud {
+        val newId = SimulationData.getNewMaxCloudId()
+        val newWater = original.waterAmount + other.waterAmount
+
+        fun remainingLifetime(cloud: Cloud): Int {
+            return if (cloud.maxDuration == -1) -1 else cloud.maxDuration - cloud.duration
         }
-        return newRemaining
+
+        val originalRemaining = remainingLifetime(original)
+        val otherRemaining = remainingLifetime(other)
+
+        val newMaxDuration = when {
+            originalRemaining == -1 && otherRemaining == -1 -> -1
+            originalRemaining == -1 -> otherRemaining
+            otherRemaining == -1 -> originalRemaining
+            else -> min(originalRemaining, otherRemaining)
+        }
+
+        return Cloud(
+            id = newId,
+            location = other.location,
+            waterAmount = newWater,
+            duration = 0, // reset age
+            maxDuration = newMaxDuration, // shortest remaining life wins
+            moveCount = max(original.moveCount, other.moveCount)
+        )
     }
 }
