@@ -8,7 +8,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  */
 class CheckCloudCreation3 : ExampleSystemTestExtension() {
     override val name = "CheckCloudCreation3"
-    override val description = "Tests if the new merged cloud does its rain and movement after"
+    override val description = "Testing if the new cloud merged rains in the next tick"
 
     override val map = "incident/map_boogalo_1.json"
     override val farms = "incident/farms_boogalo_1.json"
