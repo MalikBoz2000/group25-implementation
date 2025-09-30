@@ -5,6 +5,7 @@ import de.unisaarland.cs.se.selab.core.Config
 import de.unisaarland.cs.se.selab.enums.IncidentType
 import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.tile.Coordinates
+import de.unisaarland.cs.se.selab.tile.FieldPlant
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
 
@@ -51,7 +52,7 @@ class Drought(
             return
         }
 
-        val changedTiles = mutableListOf<Tile>() // we only collect tiles that actually changed
+        val changedTiles = mutableListOf<Tile>()
 
         affectedCrops.forEach { tile ->
             when (tile.category) {
@@ -65,14 +66,18 @@ class Drought(
         Logger.logIncident(this, changedTiles)
     }
     private fun applyDroughtToField(tile: Tile): Boolean {
-        // if (tile.plant == null && tile.soilMoisture == 0) return false
+//        if (tile.soilMoisture == 0) {
+//            return false
+//        }
 
         tile.soilMoisture = 0
 //        tile.plant?.currentHarvestEstimate = 0
         tile.missedActions.clear()
 
-        // val field = tile.plant as? FieldPlant
-        tile.fallowUntil = tick() + Config.FALLOW_TIME
+        if (tile.plant is FieldPlant && tick() > tile.fallowUntil) {
+            // val field = tile.plant as? FieldPlant
+            tile.fallowUntil = tick() + Config.FALLOW_TIME
+        }
 
         tile.incidentsApplied.add(this)
         // tile.plant = null
