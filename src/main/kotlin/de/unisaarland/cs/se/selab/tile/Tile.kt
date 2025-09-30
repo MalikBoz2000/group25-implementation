@@ -32,7 +32,7 @@ data class Tile(
     var soilMoisture: Int = 0, // initialised to 0
     val maxSoilMoisture: Int = 0,
     var sunlight: Int = 0,
-    val farmId: Int = -1,
+    var farmId: Int = -1,
     val missedActions: MutableList<ActionType> = mutableListOf(),
     val incidentsApplied: MutableList<Incident> = mutableListOf(),
     var airflowDirection: Direction? = null,

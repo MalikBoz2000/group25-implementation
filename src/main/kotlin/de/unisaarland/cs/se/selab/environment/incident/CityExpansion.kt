@@ -50,6 +50,7 @@ class CityExpansion(
             }
         }
         affectedTile.category = TileCategory.VILLAGE
+        affectedTile.farmId = -1
         affectedTile.airflowDirection = null
         affectedTile.missedActions.clear()
 
