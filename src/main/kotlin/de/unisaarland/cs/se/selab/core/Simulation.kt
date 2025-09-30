@@ -109,20 +109,34 @@ class Simulation(
             .fold(0) { acc, e -> acc + e.value }
             .toMutableMap()
 
-        data.farmsById.values.forEach { farm ->
-            val total = (
-                farm.harvestStorage.entries + farm.machines.flatMap { machine ->
-                    machine.carriedHarvest.entries
-                }
-                )
-                .groupingBy { entry -> entry.key }
-                .fold(0) { acc, entry -> acc + entry.value }
-                .toMutableMap()
+        // Spec: print farms in ascending farm id
+        data.farmsById.values
+            .sortedBy { it.id }
+            .forEach { farm ->
+                val total = (
+                    farm.harvestStorage.entries + farm.machines.flatMap { machine ->
+                        machine.carriedHarvest.entries
+                    }
+                    )
+                    .groupingBy { entry -> entry.key }
+                    .fold(0) { acc, entry -> acc + entry.value }
+                    .toMutableMap()
 
-            Logger.logSimulationStatsFarmHarvest(farm, total.values.sum())
-        }
+                Logger.logSimulationStatsFarmHarvest(farm, total.values.sum())
+            }
 
-        PlantType.entries.forEach {
+        // Spec: print plants in the mandated order
+        val mandatedOrder = listOf(
+            PlantType.POTATO,
+            PlantType.WHEAT,
+            PlantType.OAT,
+            PlantType.PUMPKIN,
+            PlantType.APPLE,
+            PlantType.GRAPE,
+            PlantType.ALMOND,
+            PlantType.CHERRY
+        )
+        mandatedOrder.forEach {
             Logger.logSimulationStatsPlantHarvest(it, totalHarvestsByPlant[it] ?: 0)
         }
 

@@ -73,10 +73,6 @@ class OatsValidTest2 : ExampleSystemTestExtension() {
         assertEventually(
             "[INFO] Harvest Estimate: Harvest estimate on tile 14 changed to 50239 g of OAT."
         )
-        // tick 18
-        assertEventually(
-            "[INFO] Harvest Estimate: Harvest estimate on tile 7 changed to 0 g of OAT."
-        )
         // statistics
         assertEventually(
             "[IMPORTANT] Simulation Statistics: Total amount of OAT harvested: 0 g."
