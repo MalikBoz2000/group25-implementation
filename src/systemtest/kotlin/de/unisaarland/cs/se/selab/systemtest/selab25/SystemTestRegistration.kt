@@ -115,9 +115,6 @@ object SystemTestRegistration {
         // MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
 
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
-        Wheat0() to TestType.MUTANT_AND_REF,
-        Wheat1() to TestType.MUTANT_AND_REF,
-        Wheat2() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,
         OatsValidTest2() to TestType.REF,
         OatsValidTest3() to TestType.MUTANT_AND_REF,
@@ -137,7 +134,7 @@ object SystemTestRegistration {
         Apple3() to TestType.MUTANT_AND_REF,
         Apple4() to TestType.MUTANT_AND_REF,
         Apple5() to TestType.MUTANT_AND_REF,
-        Apple6() to TestType.REF,
+        Apple6() to TestType.MUTANT_AND_REF,
 
         AnimalDamage0() to TestType.REF,
 

@@ -7,7 +7,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  */
 class Apple1 : ExampleSystemTestExtension() {
     override val name = "Cutting Apple 1"
-    override val description = "Cutting Apple not done, and not missed"
+    override val description = "Cutting Apple not done, and missed"
 
     // Paths are relative from the `src/systemtest/resources` directory.
     override val farms = "example/farms.json"
