@@ -25,7 +25,7 @@ class DroughtAndBeeHappyLONGTest : ExampleSystemTestExtension() {
 
         assertEventually(
             "[INFO] Simulation Info: Tick 9 started at tick 4 within the year.",
-            "[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 1 PLANTATION tiles.",
+            "[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.",
             "[IMPORTANT] Farm: Farm 0 starts its actions.",
             "[DEBUG] Farm: Farm 0 has the following active sowing plans it intends to pursue in this tick: .",
             "[IMPORTANT] Farm: Farm 0 finished its actions.",
@@ -34,7 +34,7 @@ class DroughtAndBeeHappyLONGTest : ExampleSystemTestExtension() {
         )
         assertEventually(
             "[INFO] Simulation Info: Tick 14 started at tick 9 within the year.",
-            "[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 1 PLANTATION tiles.",
+            "[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.",
             "[IMPORTANT] Farm: Farm 0 starts its actions.",
             "[DEBUG] Farm: Farm 0 has the following active sowing plans it intends to pursue in this tick: .",
             "[IMPORTANT] Farm: Farm 0 finished its actions.",
