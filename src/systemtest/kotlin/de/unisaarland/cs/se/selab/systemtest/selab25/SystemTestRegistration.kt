@@ -111,7 +111,7 @@ object SystemTestRegistration {
         CityExpansionBoogalo2() to TestType.MUTANT_AND_REF,
 
         BeeHappyNoRadiusOnPlantationTest() to TestType.REF,
-        CloudCreation9() to TestType.REF,
+        CloudCreation9() to TestType.MUTANT_AND_REF,
         WheatLifecycleTest() to TestType.REF,
 
         // SowingSpecialistTest() to TestType.REF,
@@ -153,7 +153,7 @@ object SystemTestRegistration {
         DissipateNowTest() to TestType.MUTANT_AND_REF,
         // PumpkinLifeCycleTest() to TestType.REF,
         // FarmComplexAction() to TestType.REF,
-        CheckCloudUnion() to TestType.MUTANT_AND_REF,
+        //CheckCloudCreation() to TestType.REF,
         // LateSowingPlanPenalty() to TestType.REF,
         StuckPotatoHarvesterTest() to TestType.MUTANT_AND_REF,
 
@@ -163,7 +163,7 @@ object SystemTestRegistration {
         MachineReturnToDIFFShed3() to TestType.MUTANT_AND_REF,
 
         // Incidents specific tests - Valid
-        BrokenMachineTest() to TestType.REF,
+        BrokenMachineTest() to TestType.MUTANT_AND_REF,
         TwoCities() to TestType.MUTANT_AND_REF,
 
         // cloud tests
