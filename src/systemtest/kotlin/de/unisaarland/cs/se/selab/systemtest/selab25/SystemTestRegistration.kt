@@ -113,7 +113,7 @@ object SystemTestRegistration {
         BeeHappyNoRadiusOnPlantationTest() to TestType.REF,
         CloudCreation9() to TestType.MUTANT_AND_REF,
         DroughtRadius2Test() to TestType.MUTANT_AND_REF,
-        WheatLifecycleTest() to TestType.REF,
+        WheatLifecycleTest() to TestType.MUTANT_AND_REF,
 
         // SowingSpecialistTest() to TestType.REF,
         SowingSpecialistTest() to TestType.MUTANT_AND_REF,
