@@ -11,14 +11,14 @@
     {
       "id": 1,
       "type": "DROUGHT",
-      "tick": 10,
+      "tick": 11,
       "location": 7,
       "radius": 1
     },
     {
       "id": 2,
       "type": "DROUGHT",
-      "tick": 10,
+      "tick": 11,
       "location": 7,
       "radius": 1
     }
