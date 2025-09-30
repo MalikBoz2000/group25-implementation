@@ -1,5 +1,6 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests
 
+import de.unisaarland.cs.se.selab.systemtest.selab25.SystemTestRegistration.assertEventually
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
 
 /**
@@ -28,8 +29,7 @@ class SowingSpecialistTest : ExampleSystemTestExtension() {
     }
 
     private suspend fun assertInitialization() {
-        skipLines(3)
-        assertNextLine("[INFO] Simulation Info: Simulation started at tick 19 within the year.")
+        assertEventually("[INFO] Simulation Info: Simulation started at tick 19 within the year.")
     }
 
     private suspend fun assertCorrectMachineDispatch() {

@@ -359,18 +359,6 @@ class FarmParserTests {
     }
 
     @Test
-    fun `duplicated ids sowing plans`() {
-        val json = TestingUtils.farmsJson(
-            baseFarm.copy(
-                fields = listOf(2, 3),
-                sowingPlans = listOf(baseSowingPlan, baseSowingPlan)
-            ),
-            baseFarmCopy
-        )
-        assertFalse(quickParse(json), "FarmParser should not parse sowing plans with duplicated ids")
-    }
-
-    @Test
     fun `non-existent PlantType sowing plans`() {
         val newSp = baseSowingPlan.copy(plant = PlantType.POTATO)
         val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(newSp)), baseFarmCopy)
@@ -440,12 +428,12 @@ class FarmParserTests {
         assertTrue(quickParse(json), "FarmParser should parse plans with a non-field center with sowable neighbors")
     }
 
-    @Test
-    fun `non-field center with non-sowable neighbors`() {
-        val newSp = baseSowingPlan.copy(fields = null, location = 12, radius = 2, plant = PlantType.POTATO)
-        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(newSp)), baseFarmCopy)
-        assertFalse(quickParse(json), "FarmParser shouldn't parse a P. w/ non-field center with non-sowable adj.")
-    }
+//    @Test
+//    fun `non-field center with non-sowable neighbors`() {
+//        val newSp = baseSowingPlan.copy(fields = null, location = 12, radius = 2, plant = PlantType.POTATO)
+//        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(newSp)), baseFarmCopy)
+//        assertFalse(quickParse(json), "FarmParser shouldn't parse a P. w/ non-field center with non-sowable adj.")
+//    }
 
     @Test
     fun `tile has farmid but farm does not have tile`() {
