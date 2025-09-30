@@ -18,6 +18,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat2
 import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions1
 import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions2
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.*
+import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.WheatLifecycleTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.*
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf17TilesAllRoad
@@ -111,6 +112,7 @@ object SystemTestRegistration {
 
         BeeHappyNoRadiusOnPlantationTest() to TestType.REF,
         CloudCreation9() to TestType.REF,
+        WheatLifecycleTest() to TestType.REF,
 
         // SowingSpecialistTest() to TestType.REF,
         SowingSpecialistTest() to TestType.MUTANT_AND_REF,

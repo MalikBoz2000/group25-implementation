@@ -1,0 +1,41 @@
+{
+  "farms": [
+    {
+      "id": 2,
+      "name": "The Winter Wheat Farm",
+      "farmsteads": [12, 207],
+      "fields": [40, 42, 43, 44, 46, 48, 50, 52, 54],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 1,
+          "name": "Wheat Sower",
+          "actions": ["SOWING"],
+          "plants": ["WHEAT"],
+          "duration": 5,
+          "location": 12
+        },
+        {
+          "id": 2,
+          "name": "Wheat Harvester",
+          "actions": ["HARVESTING"],
+          "plants": ["WHEAT"],
+          "duration": 8,
+          "location": 12
+        },
+        {
+          "id": 3,
+          "name": "Wheat Weeder",
+          "actions": ["WEEDING"],
+          "plants": ["WHEAT"],
+          "duration": 4,
+          "location": 12
+        }
+      ],
+      "sowingPlans": [
+        { "id": 1, "tick": 0, "plant": "WHEAT", "fields": [40] }
+      ]
+    }
+  ]
+}
+
