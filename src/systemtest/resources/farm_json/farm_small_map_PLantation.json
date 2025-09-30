@@ -1,0 +1,23 @@
+{
+  "farms": [
+    {
+      "id": 1,
+      "name": "Farm_1",
+      "farmsteads": [5],
+      "fields": [],
+      "plantations": [2, 7, 14],
+      "machines": [
+        {
+          "id": 1,
+          "name": "OATS Guzzler",
+          "actions": ["SOWING", "WEEDING", "HARVESTING", "IRRIGATING"],
+          "plants": ["OAT"],
+          "duration": 4,
+          "location": 5
+        }
+      ],
+      "sowingPlans": [
+      ]
+    }
+  ]
+}

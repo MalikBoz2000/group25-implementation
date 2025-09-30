@@ -57,6 +57,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.P
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationResetCheck
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationResetCheckTick18
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.RadiusIncidentTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsLONGexecONPlantationTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsLONGexecTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsTest2
@@ -126,6 +127,7 @@ object SystemTestRegistration {
         OatsValidTest3() to TestType.MUTANT_AND_REF,
         OatsValidTest4() to TestType.MUTANT_AND_REF,
         OatsValidTest5() to TestType.MUTANT_AND_REF,
+        StackedDroughtsLONGexecONPlantationTest() to TestType.REF,
 
         PlantationResetCheck() to TestType.MUTANT_AND_REF,
         PlantationResetCheckTick18() to TestType.MUTANT_AND_REF,
