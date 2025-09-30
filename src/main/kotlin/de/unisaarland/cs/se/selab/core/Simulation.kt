@@ -31,7 +31,7 @@ import kotlin.math.floor
 class Simulation(
     private val data: SimulationData,
     private val maxTicks: Int,
-    private val startYearTick: Int
+    private var startYearTick: Int
 ) {
     val environmentHandler: EnvironmentHandler = EnvironmentHandler(data.tilesById)
     val incidentHandler: IncidentHandler = IncidentHandler(data.incidentsByTick)
@@ -60,6 +60,16 @@ class Simulation(
          */
         fun getYearTick(): Int {
             return (simulationTick + startYearTick - 1) % Config.TOTAL_YEAR_TICKS + 1
+        }
+
+        /**
+         * Sets the starting year tick for the simulation.
+         * Mainly used for testing purposes.
+         *
+         * @param tick The starting year tick to set (1-24).
+         */
+        fun startYearTick(tick: Int) {
+            startYearTick = tick
         }
     }
 
