@@ -129,7 +129,7 @@ class FarmHandler(
                 Task(ActionType.CUTTING, plantation.type, tile)
             ) // add Cutting
         }
-        if (plantation.lastMowed == -1 && yearTick in plantation.type.periods.mowing) {
+        if (yearTick in plantation.type.periods.mowing) { // removed lastMowed = -1 check
             tasks.add(
                 Task(ActionType.MOWING, plantation.type, tile)
             ) // add Mowing
