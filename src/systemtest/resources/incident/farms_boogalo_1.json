@@ -1,0 +1,22 @@
+{
+  "farms": [
+    {
+      "id": 1,
+      "name": "Expansion Edge Farm",
+      "farmsteads": [3],
+      "fields": [4],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 1,
+          "name": "Old Tractor",
+          "actions": ["HARVESTING"],
+          "plants": ["POTATO"],
+          "duration": 5,
+          "location": 3
+        }
+      ],
+      "sowingPlans": []
+    }
+  ]
+}

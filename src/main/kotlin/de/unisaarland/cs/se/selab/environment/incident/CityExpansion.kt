@@ -3,6 +3,7 @@ package de.unisaarland.cs.se.selab.environment.incident
 import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.enums.IncidentType
 import de.unisaarland.cs.se.selab.enums.TileCategory
+import de.unisaarland.cs.se.selab.environment.Cloud
 import de.unisaarland.cs.se.selab.farm.Farm
 import de.unisaarland.cs.se.selab.tile.Tile
 
@@ -18,7 +19,8 @@ class CityExpansion(
     tick: Int,
     location: Tile,
     incidentType: IncidentType,
-    private val farmById: MutableMap<Int, Farm>
+    private val farmById: MutableMap<Int, Farm>,
+    private val cloudsById: MutableMap<Int, Cloud>
 
 ) : Incident(id, tick, location, incidentType) {
 
@@ -59,5 +61,12 @@ class CityExpansion(
             .forEach { it.isAvailable = false }
         // do we need to consider it as broken or not ?
         Logger.logIncident(this, mutableListOf(affectedTile))
+        cloudsById.values
+            .filter { it.location == affectedTile }
+            .forEach {
+                Logger.logCloudStuck(it, affectedTile)
+                cloudsById.remove(it.id)
+                Logger.logDissipation(it, affectedTile)
+            }
     }
 }

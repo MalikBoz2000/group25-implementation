@@ -104,6 +104,12 @@ object SystemTestRegistration {
         Wheat0() to TestType.MUTANT_AND_REF,
         Wheat1() to TestType.MUTANT_AND_REF,
         Wheat2() to TestType.MUTANT_AND_REF,
+
+        CityExpansionBoogalo1() to TestType.REF,
+        CityExpansionBoogalo2() to TestType.REF,
+        CityExpansionBoogalo3() to TestType.REF,
+        CityExpansionBoogalo4() to TestType.REF,
+
         // SowingSpecialistTest() to TestType.REF,
         SowingSpecialistTest() to TestType.MUTANT_AND_REF,
         // SwissArmyKnifeTest() to TestType.REF,

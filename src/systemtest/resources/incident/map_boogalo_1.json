@@ -1,0 +1,49 @@
+{
+  "tiles": [
+    {
+      "id": 1,
+      "coordinates": { "x": 0, "y": 0 },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {
+      "id": 2,
+      "coordinates": { "x": 1, "y": 1 },
+      "category": "VILLAGE"
+    },
+    {
+      "id": 3,
+      "coordinates": { "x": -1, "y": -1 },
+      "category": "FARMSTEAD",
+      "farm": 1,
+      "shed": true,
+      "airflow": false
+    },
+    {
+      "id": 4,
+      "coordinates": { "x": -2, "y": 0 },
+      "category": "FIELD",
+      "farm": 1,
+      "airflow": false,
+      "capacity": 1000,
+      "possiblePlants": ["POTATO"]
+    },
+    {
+      "id": 5,
+      "coordinates": { "x": -1, "y": 1 },
+      "category": "ROAD",
+      "airflow": true,
+      "direction": "135"
+    },
+    { "id": 101, "coordinates": { "x": 2, "y": 0 }, "category": "ROAD", "airflow": true, "direction": "270" },
+    { "id": 102, "coordinates": { "x": 4, "y": 0 }, "category": "ROAD", "airflow": true, "direction": "270" },
+    { "id": 103, "coordinates": { "x": 6, "y": 0 }, "category": "ROAD", "airflow": true, "direction": "270" },
+    { "id": 104, "coordinates": { "x": 8, "y": 0 }, "category": "ROAD", "airflow": true, "direction": "270" },
+    { "id": 105, "coordinates": { "x": 10, "y": 0 }, "category": "ROAD", "airflow": true, "direction": "270" },
+    { "id": 106, "coordinates": { "x": 12, "y": 0 }, "category": "ROAD", "airflow": true, "direction": "270" },
+    { "id": 107, "coordinates": { "x": 14, "y": 0 }, "category": "ROAD", "airflow": true, "direction": "270" },
+    { "id": 108, "coordinates": { "x": 16, "y": 0 }, "category": "ROAD", "airflow": true, "direction": "270" },
+    { "id": 109, "coordinates": { "x": 18, "y": 0 }, "category": "ROAD", "airflow": true, "direction": "270" },
+    { "id": 110, "coordinates": { "x": 20, "y": 0 }, "category": "ROAD", "airflow": true, "direction": "270" }
+  ]
+}
