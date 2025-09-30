@@ -52,7 +52,7 @@ class EnvironmentHandler(private val tilesById: MutableMap<Int, Tile>) {
 
     private fun processTile(tile: Tile, counts: LowMoistureCounts) {
         val plant = tile.plant
-        val hasGrowingPlants = plant != null
+        val hasGrowingPlants = plant != null && !isPlantationDisabledByDrought(tile)
         val moistureReduction = if (hasGrowingPlants) {
             REDUCTION_WHEN_GROWING
         } else {

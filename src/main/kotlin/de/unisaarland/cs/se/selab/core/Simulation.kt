@@ -68,7 +68,7 @@ class Simulation(
      */
     fun run() {
         Logger.logSimulationStart(getYearTick())
-        if (getYearTick() <= Config.NOV_FN1) {
+        if (getYearTick() < Config.NOV_FN1) {
             applyPlantationLateHarvestPenaltiesAtStart(data.tilesById.values, Companion.startYearTick)
         }
 
@@ -152,6 +152,7 @@ class Simulation(
 
         val lastPreferred = lastPreferredTick(plant.type) ?: return
         val rawLate = rawLateTicks(startYearTick, lastPreferred)
+
         if (rawLate <= 0) return
 
         plant.currentHarvestEstimate =
@@ -166,6 +167,9 @@ class Simulation(
         return p
     }
 
+    /**
+     * Last tick in the *preferred* harvest window for each plantation plant.
+     */
     private fun lastPreferredTick(pt: PlantType): Int? = when (pt) {
         PlantType.APPLE -> OCT_FN1
         PlantType.ALMOND -> OCT_FN1
@@ -174,9 +178,12 @@ class Simulation(
         else -> null
     }
 
+    /**
+     * Number of *late* ticks that should already have hit by the time we start at startYearTick.
+     */
     private fun rawLateTicks(startYearTick: Int, lastPreferred: Int): Int {
-        val lastTickBeforeStart = startYearTick - 1
-        return lastTickBeforeStart - lastPreferred
+        val late = startYearTick - lastPreferred
+        return if (late > 0) late else 0
     }
 
     private data class LateRule(
@@ -184,12 +191,18 @@ class Simulation(
         val factorForLateCount: (Int) -> Double
     )
 
+    /**
+     * Late windows and single-step factors:
+     * - APPLE: 1 late tick → 0.5; later → 0
+     * - ALMOND: 1 late tick → 0.9; later → 0
+     * - CHERRY: 1 late tick → 0.3; later → 0
+     * - GRAPE: up to 3 late ticks, each −5%
+     */
     private fun lateRuleFor(pt: PlantType): LateRule? = when (pt) {
-        PlantType.APPLE -> LateRule(1) { n -> if (n == 0) 1.0 else HARVEST_APPLE_DAMAGE }
-        PlantType.ALMOND -> LateRule(1) { n -> if (n == 0) 1.0 else HARVEST_ALMOND_DAMAGE }
-        PlantType.CHERRY -> LateRule(1) { n -> if (n == 0) 1.0 else HARVEST_CHERRY_DAMAGE }
-        // For grape
-        PlantType.GRAPE -> LateRule(3) { _ -> 1.0 }
+        PlantType.APPLE -> LateRule(1) { n -> if (n == 0) 1.0 else HARVEST_APPLE_DAMAGE } // e.g., 0.5
+        PlantType.ALMOND -> LateRule(1) { n -> if (n == 0) 1.0 else HARVEST_ALMOND_DAMAGE } // e.g., 0.9
+        PlantType.CHERRY -> LateRule(1) { n -> if (n == 0) 1.0 else HARVEST_CHERRY_DAMAGE } // e.g., 0.3
+        PlantType.GRAPE -> LateRule(3) { _ -> 1.0 } // handled stepwise below
         else -> null
     }
 
@@ -202,16 +215,22 @@ class Simulation(
         val cappedLate = rawLate.coerceAtMost(rule.maxLateTicks)
 
         return when (pt) {
+            // Single-step late factors; if too late beyond window -> 0
             PlantType.APPLE, PlantType.ALMOND, PlantType.CHERRY -> {
-                val factor = rule.factorForLateCount(cappedLate)
-                val reduced = floor(initialEstimate * factor).toInt().coerceAtLeast(0)
-                if (rawLate > rule.maxLateTicks) 0 else reduced
+                if (rawLate > rule.maxLateTicks) {
+                    0
+                } else {
+                    val factor = rule.factorForLateCount(cappedLate)
+                    floor(initialEstimate * factor).toInt().coerceAtLeast(0)
+                }
             }
 
+            // GRAPE: stepwise 0.95 with rounding each step; up to 3 ticks
             PlantType.GRAPE -> {
                 var estimate = initialEstimate
                 repeat(cappedLate) {
-                    estimate = (estimate * HARVEST_GRAPE_DAMAGE).toInt() // round down each step
+                    // multiply by 0.95 and round down each step
+                    estimate = (estimate * HARVEST_GRAPE_DAMAGE).toInt()
                 }
                 estimate.coerceAtLeast(0)
             }

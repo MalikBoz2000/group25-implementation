@@ -375,7 +375,6 @@ class FarmParser(private var data: SimulationData) {
         if (plans.isEmpty()) return true
         val plantsCanSow = machines
             .filter { it.possibleActions.contains(ActionType.SOWING) }
-            .flatMap { it.possiblePlants }
             .toSet()
 
         val fieldsOfFarm = tiles.filter { it.category == TileCategory.FIELD }
@@ -383,7 +382,7 @@ class FarmParser(private var data: SimulationData) {
 
         plans.flatMap { it.value }
             .forEach { plan ->
-                if (plan.plant !in plantsCanSow) {
+                if (plantsCanSow.isEmpty()) {
                     return false
                 }
                 if (!plan.fields.any { it.possiblePlants?.contains(plan.plant) == true }) {

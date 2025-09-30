@@ -1,0 +1,22 @@
+{
+  "farms": [
+    {
+      "id": 2,
+      "name": "The Forgetful Farm",
+      "farmsteads": [10],
+      "fields": [20],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 1,
+          "name": "Generic Machine",
+          "actions": ["SOWING"],
+          "plants": ["WHEAT"],
+          "duration": 5,
+          "location": 10
+        }
+      ],
+      "sowingPlans": []
+    }
+  ]
+}
