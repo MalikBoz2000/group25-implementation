@@ -113,7 +113,7 @@ object SystemTestRegistration {
     private val tests = mapOf(
         MultipleCloudCreations() to TestType.MUTANT_AND_REF,
         // MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
-<<<<<<< Updated upstream
+
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
         Wheat0() to TestType.MUTANT_AND_REF,
         Wheat1() to TestType.MUTANT_AND_REF,
@@ -126,11 +126,11 @@ object SystemTestRegistration {
         PlantationResetCheckTick18() to TestType.MUTANT_AND_REF,
         PlantationLateHarvestGrape() to TestType.REF,
         LateAppleHarvestTest() to TestType.REF,
-=======
+
         Wheat0() to TestType.MUTANT_AND_REF,
         Wheat1() to TestType.MUTANT_AND_REF,
         Wheat2() to TestType.MUTANT_AND_REF,
->>>>>>> Stashed changes
+
         Apple0() to TestType.MUTANT_AND_REF,
         Apple1() to TestType.MUTANT_AND_REF,
         Apple2() to TestType.MUTANT_AND_REF,
@@ -138,10 +138,8 @@ object SystemTestRegistration {
         Apple4() to TestType.MUTANT_AND_REF,
         Apple5() to TestType.MUTANT_AND_REF,
         Apple6() to TestType.REF,
-<<<<<<< Updated upstream
+
         AnimalDamage0() to TestType.REF,
-=======
->>>>>>> Stashed changes
 
         CityExpansionBoogalo2() to TestType.MUTANT_AND_REF,
 
