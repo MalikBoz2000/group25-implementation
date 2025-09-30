@@ -30,6 +30,8 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf17Tiles
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf3TilesAirflowTrue
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest2
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest3
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyIncidentTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyNoRadiusOnPlantationTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappySTACKEDTest
@@ -111,7 +113,9 @@ object SystemTestRegistration {
         Wheat0() to TestType.REF,
         Wheat1() to TestType.MUTANT_AND_REF,
         Wheat2() to TestType.MUTANT_AND_REF,
-        OatsValidTest() to TestType.REF,
+        OatsValidTest() to TestType.MUTANT_AND_REF,
+        OatsValidTest2() to TestType.REF,
+        OatsValidTest3() to TestType.REF,
 
         PlantationResetCheck() to TestType.REF,
         PlantationResetCheckTick18() to TestType.REF,
