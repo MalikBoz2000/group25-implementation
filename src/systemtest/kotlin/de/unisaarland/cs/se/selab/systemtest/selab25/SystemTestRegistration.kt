@@ -108,13 +108,13 @@ object SystemTestRegistration {
     private val tests = mapOf(
         MultipleCloudCreations() to TestType.MUTANT_AND_REF,
         // MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
-        Wheat0() to TestType.REF,
+        Wheat0() to TestType.MUTANT_AND_REF,
         Wheat1() to TestType.MUTANT_AND_REF,
         Wheat2() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.REF,
 
-        PlantationResetCheck() to TestType.REF,
-        PlantationResetCheckTick18() to TestType.REF,
+        PlantationResetCheck() to TestType.MUTANT_AND_REF,
+        PlantationResetCheckTick18() to TestType.MUTANT_AND_REF,
         PlantationLateHarvestGrape() to TestType.REF,
 
         CityExpansionBoogalo2() to TestType.MUTANT_AND_REF,

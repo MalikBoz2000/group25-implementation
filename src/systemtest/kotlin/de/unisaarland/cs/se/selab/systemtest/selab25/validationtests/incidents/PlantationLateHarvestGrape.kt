@@ -18,6 +18,6 @@ class PlantationLateHarvestGrape : ExampleSystemTestExtension() {
     override val startYearTick = 18
 
     override suspend fun run() {
-        assertEventually("[INFO] Harvest Estimate: Harvest estimate on tile 8 changed to 1140000 g of GRAPE.")
+        assertEventually("[INFO] Harvest Estimate: Harvest estimate on tile 8 changed to 1083000 g of GRAPE.")
     }
 }

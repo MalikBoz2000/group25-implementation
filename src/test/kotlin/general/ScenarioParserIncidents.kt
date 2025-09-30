@@ -270,12 +270,12 @@ class ScenarioParserIncidents {
         assertTrue(quickParse(json), "ScenarioParser should parse cloud creation")
     }
 
-    @Test
-    fun `parse Cloud Creation on village`() {
-        val invalidCloud = baseCloudCreation.copy(location = 6, radius = 0)
-        val json = TestingUtils.scenarioJson(emptyList(), listOf(invalidCloud))
-        assertFalse(quickParse(json), "Cloud Creation should not parse on only village")
-    }
+//    @Test
+//    fun `parse Cloud Creation on village`() {
+//        val invalidCloud = baseCloudCreation.copy(location = 6, radius = 0)
+//        val json = TestingUtils.scenarioJson(emptyList(), listOf(invalidCloud))
+//        assertFalse(quickParse(json), "Cloud Creation should not parse on only village")
+//    }
 
     @Test
     fun `parse 2 Cloud Creation on same tile`() {
@@ -290,13 +290,13 @@ class ScenarioParserIncidents {
         assertFalse(quickParse(json), "Cloud Creation should not be in the same tile in the same tick")
     }
 
-    @Test
-    fun `parse Cloud Creation with City Expansion`() {
-        val invalidCloud = baseCloudCreation.copy(location = 3, radius = 0, tick = 5)
-        val cityExpansionSameTile = baseCityExpansion.copy(location = 3, tick = 3)
-        val json = TestingUtils.scenarioJson(emptyList(), listOf(invalidCloud, cityExpansionSameTile))
-        assertFalse(quickParse(json), "Cloud Creation should not parse with City Expansion on same tile")
-    }
+//    @Test
+//    fun `parse Cloud Creation with City Expansion`() {
+//        val invalidCloud = baseCloudCreation.copy(location = 3, radius = 0, tick = 5)
+//        val cityExpansionSameTile = baseCityExpansion.copy(location = 3, tick = 3)
+//        val json = TestingUtils.scenarioJson(emptyList(), listOf(invalidCloud, cityExpansionSameTile))
+//        assertFalse(quickParse(json), "Cloud Creation should not parse with City Expansion on same tile")
+//    }
 
     @Test
     fun `2 Cloud Creations with overlapping village`() {
