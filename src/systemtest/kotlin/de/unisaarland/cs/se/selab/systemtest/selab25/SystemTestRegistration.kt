@@ -57,6 +57,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.P
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationResetCheck
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationResetCheckTick18
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.RadiusIncidentTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsLONGexecTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsTest2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.TwoCities
@@ -104,7 +105,7 @@ object SystemTestRegistration {
      */
     private val locallyRun = testList(
         // Put your local tests here like below
-        StackedDroughtsTest2()
+
     )
 
     /**
@@ -173,6 +174,7 @@ object SystemTestRegistration {
         DroughtWIthHarvestLoggingTest() to TestType.MUTANT_AND_REF,
         StackedDroughtsTest() to TestType.REF,
         StackedDroughtsTest2() to TestType.REF,
+        StackedDroughtsLONGexecTest() to TestType.REF,
         // AlternateShedTest() to TestType.REF,
         AlternateShedTest() to TestType.MUTANT_AND_REF,
 //        CloudCreationTest() to TestType.REF,
