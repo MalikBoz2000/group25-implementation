@@ -1,8 +1,8 @@
 package de.unisaarland.cs.se.selab.enums
 
 import de.unisaarland.cs.se.selab.core.Config
-import de.unisaarland.cs.se.selab.core.Config.WHEAT_WEED_END
-import de.unisaarland.cs.se.selab.core.Config.WHEAT_WEED_START
+import de.unisaarland.cs.se.selab.core.Config.MAY_FN1
+import de.unisaarland.cs.se.selab.core.Config.POTATO_WEED_END
 
 /**
  * Represents different types of plants with their specific properties.
@@ -27,7 +27,7 @@ enum class PlantType(
         optimalSunlight = Config.POTATO_OPTIMAL_SUNLIGHT,
         initialHarvestEstimate = Config.POTATO_INITIAL_HARVEST,
         weedAfter = (2..24 step 2).toList(),
-        bloomAfter = (4..4).toList(),
+        bloomAfter = (3..3).toList(),
         periods = Periods(
             harvest = (Config.SEP_FN1..Config.OCT_FN2).toList(),
             sowing = (Config.APR_FN1..Config.MAY_FN2).toList()
@@ -37,7 +37,7 @@ enum class PlantType(
         requiredMoisture = Config.WHEAT_REQUIRED_MOISTURE,
         optimalSunlight = Config.WHEAT_OPTIMAL_SUNLIGHT,
         initialHarvestEstimate = Config.WHEAT_INITIAL_HARVEST,
-        weedAfter = listOf(WHEAT_WEED_START, WHEAT_WEED_END),
+        weedAfter = listOf(3, POTATO_WEED_END),
         periods = Periods(
             harvest = (Config.JUN_FN1..Config.JUL_FN1).toList(),
             blooming = (Config.MAY_FN1..Config.MAY_FN1).toList(),
@@ -62,7 +62,7 @@ enum class PlantType(
         optimalSunlight = Config.PUMPKIN_OPTIMAL_SUNLIGHT,
         initialHarvestEstimate = Config.PUMPKIN_INITIAL_HARVEST,
         weedAfter = (2..24 step 2).toList(),
-        bloomAfter = (3..4).toList(),
+        bloomAfter = (2..3).toList(),
         periods = Periods(
             harvest = (Config.SEP_FN1..Config.OCT_FN2).toList(),
             sowing = (Config.MAY_FN2..Config.JUN_FN2).toList()
