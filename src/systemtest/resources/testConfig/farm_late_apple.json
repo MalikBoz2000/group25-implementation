@@ -1,0 +1,22 @@
+{
+  "farms": [
+    {
+      "id": 2,
+      "name": "The Late Apple Farm",
+      "farmsteads": [10],
+      "fields": [],
+      "plantations": [20],
+      "machines": [
+        {
+          "id": 1,
+          "name": "Apple Picker",
+          "actions": ["HARVESTING"],
+          "plants": ["APPLE"],
+          "duration": 5,
+          "location": 10
+        }
+      ],
+      "sowingPlans": []
+    }
+  ]
+}

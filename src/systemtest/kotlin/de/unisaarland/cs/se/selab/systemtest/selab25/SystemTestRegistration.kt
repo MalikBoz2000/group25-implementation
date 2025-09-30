@@ -27,11 +27,14 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.inval
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf50Tiles
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.InvalidOneFarmstedinFarm
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.SowingPlanInvalid
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.UnclaimedFieldTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapBig
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapMedium
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf17Tiles
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapOf3TilesAirflowTrue
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest2
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest3
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyIncidentTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyNoRadiusOnPlantationTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappySTACKEDTest
@@ -110,14 +113,24 @@ object SystemTestRegistration {
     private val tests = mapOf(
         MultipleCloudCreations() to TestType.MUTANT_AND_REF,
         // MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
+<<<<<<< Updated upstream
+        UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
         Wheat0() to TestType.MUTANT_AND_REF,
         Wheat1() to TestType.MUTANT_AND_REF,
         Wheat2() to TestType.MUTANT_AND_REF,
-        OatsValidTest() to TestType.REF,
+        OatsValidTest() to TestType.MUTANT_AND_REF,
+        OatsValidTest2() to TestType.REF,
+        OatsValidTest3() to TestType.MUTANT_AND_REF,
 
         PlantationResetCheck() to TestType.MUTANT_AND_REF,
         PlantationResetCheckTick18() to TestType.MUTANT_AND_REF,
         PlantationLateHarvestGrape() to TestType.REF,
+        LateAppleHarvestTest() to TestType.REF,
+=======
+        Wheat0() to TestType.MUTANT_AND_REF,
+        Wheat1() to TestType.MUTANT_AND_REF,
+        Wheat2() to TestType.MUTANT_AND_REF,
+>>>>>>> Stashed changes
         Apple0() to TestType.MUTANT_AND_REF,
         Apple1() to TestType.MUTANT_AND_REF,
         Apple2() to TestType.MUTANT_AND_REF,
@@ -125,7 +138,10 @@ object SystemTestRegistration {
         Apple4() to TestType.MUTANT_AND_REF,
         Apple5() to TestType.MUTANT_AND_REF,
         Apple6() to TestType.REF,
+<<<<<<< Updated upstream
         AnimalDamage0() to TestType.REF,
+=======
+>>>>>>> Stashed changes
 
         CityExpansionBoogalo2() to TestType.MUTANT_AND_REF,
 
