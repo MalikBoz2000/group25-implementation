@@ -153,23 +153,32 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
             return
         }
         if (tile.category == TileCategory.FIELD) {
-            if (ActionType.WEEDING in missedActions) {
-                plant.currentHarvestEstimate = (plant.currentHarvestEstimate * Config.WEEDING_DAMAGE).toInt()
-            }
-
-            if (ActionType.HARVESTING in missedActions) {
-                applyLateHarvestDamage(plant, tile)
-            }
+            applyFieldDamage(plant, tile, missedActions)
         } else {
-            if (ActionType.CUTTING in missedActions) {
-                plant.currentHarvestEstimate = (plant.currentHarvestEstimate * Config.CUTTING_DAMAGE).toInt()
-            }
-            if (ActionType.MOWING in missedActions) {
-                plant.currentHarvestEstimate = (plant.currentHarvestEstimate * Config.MOWING_DAMAGE).toInt()
-            }
-            if (ActionType.HARVESTING in missedActions) {
-                applyLateHarvestDamage(plant, tile)
-            }
+            applyPlantationDamage(plant, tile, missedActions)
+        }
+    }
+
+    private fun applyFieldDamage(plant: Plant, tile: Tile, missedActions: List<ActionType>) {
+        if (ActionType.WEEDING in missedActions) {
+            if ((plant as FieldPlant).lastSowed < 1) return
+            plant.currentHarvestEstimate = (plant.currentHarvestEstimate * Config.WEEDING_DAMAGE).toInt()
+        }
+
+        if (ActionType.HARVESTING in missedActions) {
+            applyLateHarvestDamage(plant, tile)
+        }
+    }
+
+    private fun applyPlantationDamage(plant: Plant, tile: Tile, missedActions: List<ActionType>) {
+        if (ActionType.CUTTING in missedActions) {
+            plant.currentHarvestEstimate = (plant.currentHarvestEstimate * Config.CUTTING_DAMAGE).toInt()
+        }
+        if (ActionType.MOWING in missedActions) {
+            plant.currentHarvestEstimate = (plant.currentHarvestEstimate * Config.MOWING_DAMAGE).toInt()
+        }
+        if (ActionType.HARVESTING in missedActions) {
+            applyLateHarvestDamage(plant, tile)
         }
     }
 
