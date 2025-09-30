@@ -413,4 +413,80 @@ class CloudHandlerTests {
         assertEquals(4500, cloud.waterAmount) // leftover water remains
         assertTrue(cloudsById.containsKey(1)) // cloud survives
     }
+
+    @Test
+    fun `merge chooses finite duration when one cloud is unlimited (original -1)`() {
+        // Setup tiles with proper connectivity
+        val t1 = createTestTile(
+            20,
+            coordinates = Coordinates(6, 4),
+            airflow = Direction.W,
+            category = TileCategory.FOREST,
+            soilMoisture = 1000,
+            maxSoilMoisture = 1000
+        )
+        val t2 = createTestTile(
+            18,
+            coordinates = Coordinates(1, 0),
+            category = TileCategory.PLANTATION,
+            soilMoisture = 1000,
+            maxSoilMoisture = 1000
+        )
+        t1.neighbors[Direction.W] = t2
+
+        // Create clouds with consistent IDs
+        val c1 = Cloud(3, t1, waterAmount = 4000, duration = 0, maxDuration = -1)
+        val c2 = Cloud(5, t2, waterAmount = 2000, duration = 0, maxDuration = 3)
+
+        // Store them with correct keys
+        cloudsById[3] = c1
+        cloudsById[5] = c2
+
+        cloudHandler.updateClouds()
+
+        // Assertions
+        assertEquals(1, cloudsById.size, "Should have exactly 1 cloud after merging")
+        val mergedCloud = cloudsById.values.first()
+        assertEquals(6000, mergedCloud.waterAmount, "Water should be combined")
+        assertEquals(t2, mergedCloud.location, "Should be on target tile")
+        assertTrue(mergedCloud.maxDuration == 3)
+    }
+
+    @Test
+    fun `merge chooses minimum duration when both clouds are finite`() {
+        // Setup tiles with proper connectivity
+        val t1 = createTestTile(
+            20,
+            coordinates = Coordinates(6, 4),
+            airflow = Direction.W,
+            category = TileCategory.FOREST,
+            soilMoisture = 1000,
+            maxSoilMoisture = 1000
+        )
+        val t2 = createTestTile(
+            18,
+            coordinates = Coordinates(1, 0),
+            category = TileCategory.PLANTATION,
+            soilMoisture = 1000,
+            maxSoilMoisture = 1000
+        )
+        t1.neighbors[Direction.W] = t2
+
+        // Create clouds with consistent IDs
+        val c1 = Cloud(3, t1, waterAmount = 4000, duration = 0, maxDuration = 3)
+        val c2 = Cloud(5, t2, waterAmount = 2000, duration = 0, maxDuration = 5)
+
+        // Store them with correct keys
+        cloudsById[3] = c1
+        cloudsById[5] = c2
+
+        cloudHandler.updateClouds()
+
+        // Assertions
+        assertEquals(1, cloudsById.size, "Should have exactly 1 cloud after merging")
+        val mergedCloud = cloudsById.values.first()
+        assertEquals(6000, mergedCloud.waterAmount, "Water should be combined")
+        assertEquals(t2, mergedCloud.location, "Should be on target tile")
+        assertTrue(mergedCloud.maxDuration == 3)
+    }
 }
