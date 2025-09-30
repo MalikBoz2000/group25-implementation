@@ -41,9 +41,9 @@ class MachineActions1 : ExampleSystemTestExtension() {
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 8 changed to 1080000 g of CHERRY.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 11 changed to 1115370 g of APPLE.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 720000 g of ALMOND.")
-        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 29 changed to 1115370 g of APPLE.")
-        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 27 changed to 1080000 g of CHERRY.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 23 changed to 1115370 g of APPLE.")
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 27 changed to 1080000 g of CHERRY.")
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 29 changed to 1115370 g of APPLE.")
         assertNextLine("[INFO] Simulation Info: Tick 1 started at tick 10 within the year.")
         assertNextLine("[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.")
         assertNextLine("[IMPORTANT] Farm: Farm 0 starts its actions.")
@@ -66,9 +66,9 @@ class MachineActions1 : ExampleSystemTestExtension() {
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 8 changed to 972000 g of CHERRY.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 11 changed to 731793 g of APPLE.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 648000 g of ALMOND.")
-        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 29 changed to 731793 g of APPLE.")
-        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 27 changed to 972000 g of CHERRY.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 23 changed to 731793 g of APPLE.")
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 27 changed to 972000 g of CHERRY.")
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 29 changed to 731793 g of APPLE.")
 
         skipLines()
     }
