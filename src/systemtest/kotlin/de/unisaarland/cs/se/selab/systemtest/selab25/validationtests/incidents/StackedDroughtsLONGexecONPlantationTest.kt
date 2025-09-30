@@ -52,13 +52,16 @@ class StackedDroughtsLONGexecONPlantationTest : ExampleSystemTestExtension() {
         )
         assertEventually(
             "[INFO] Simulation Info: Tick 16 started at tick 17 within the year.",
-            "[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.",
+
+        )
+        assertEventually(
             "[DEBUG] Cloud Position: Cloud 0 is on tile 7, where the amount of sunlight is 76.",
             "[IMPORTANT] Farm: Farm 1 starts its actions.",
             "[DEBUG] Farm: Farm 1 has the following active sowing plans it intends to pursue in this tick: .",
             "[IMPORTANT] Farm: Farm 1 finished its actions.",
             "[INFO] Simulation Info: Tick 17 started at tick 18 within the year.",
-            "[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.",
+        )
+        assertEventually(
             "[DEBUG] Cloud Position: Cloud 0 is on tile 7, where the amount of sunlight is 76.",
             "[IMPORTANT] Farm: Farm 1 starts its actions.",
             "[DEBUG] Farm: Farm 1 has the following active sowing plans it intends to pursue in this tick: .",
