@@ -173,6 +173,7 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
     }
 
     private fun calculateIncidentDamage(plant: Plant, tile: Tile) {
+        tile.incidentsApplied.sortBy { it.id() }
         tile.incidentsApplied.forEach { incident ->
             when (incident.incidentType()) {
                 IncidentType.ANIMAL_ATTACK -> {
