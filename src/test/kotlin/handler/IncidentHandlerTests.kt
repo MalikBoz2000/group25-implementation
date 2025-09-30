@@ -4,7 +4,9 @@ import de.unisaarland.cs.se.selab.enums.IncidentType
 import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.enums.Shape
 import de.unisaarland.cs.se.selab.enums.TileCategory
+import de.unisaarland.cs.se.selab.environment.Cloud
 import de.unisaarland.cs.se.selab.environment.incident.BrokenMachine
+import de.unisaarland.cs.se.selab.environment.incident.CityExpansion
 import de.unisaarland.cs.se.selab.environment.incident.Drought
 import de.unisaarland.cs.se.selab.environment.incident.Incident
 import de.unisaarland.cs.se.selab.farm.Machine
@@ -14,12 +16,22 @@ import de.unisaarland.cs.se.selab.tile.FieldPlant
 import de.unisaarland.cs.se.selab.tile.Plant
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.mockito.Mockito
 import org.mockito.Mockito.mock
+import kotlin.Int
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class IncidentHandlerTests {
+    private val cloudsById: MutableMap<Int, Cloud> = mutableMapOf()
+
+    @BeforeEach
+    fun setUp() {
+        cloudsById.clear()
+    }
 
     val baseMachine = Machine(
         id = 0,
@@ -27,6 +39,16 @@ class IncidentHandlerTests {
         currentLocation = mock(),
         homeLocation = mock()
     )
+    private fun createTestCloud(
+        id: Int,
+        location: Tile,
+        waterAmount: Int,
+        duration: Int,
+        maxDuration: Int,
+        moveCount: Int = 0
+    ): Cloud {
+        return Cloud(id, location, waterAmount, duration, maxDuration, moveCount)
+    }
 
     private fun createTestTile(
         id: Int,
@@ -57,7 +79,7 @@ class IncidentHandlerTests {
     )
 
     @Test
-    fun `machine is broken for 2 ticks`() {
+    fun `check machine is broken for 2 ticks`() {
         val mockMachine = baseMachine.copy()
         val incident = baseBrokenMachine.copy(machine = mockMachine)
 
@@ -68,7 +90,7 @@ class IncidentHandlerTests {
     }
 
     @Test
-    fun `machine is broken permanently`() {
+    fun `check machine is broken permanently`() {
         val mockMachine = baseMachine.copy()
         val incident = baseBrokenMachine.copy(machine = mockMachine, duration = -1)
 
@@ -79,7 +101,7 @@ class IncidentHandlerTests {
     }
 
     @Test
-    fun `executes multiple incidents in ascending order of ID`() {
+    fun `check executes() multiple incidents in ascending order of ID`() {
         // Incidents with IDs
         val incidentA = Mockito.mock(Incident::class.java)
         Mockito.`when`(incidentA.id()).thenReturn(5)
@@ -106,7 +128,7 @@ class IncidentHandlerTests {
     }
 
     @Test
-    fun `no incident executed when not in the tick`() { // the incidents should not be executed
+    fun `check no incident executed when not in the tick`() { // the incidents should not be executed
         val incidentA = Mockito.mock(Incident::class.java)
         Mockito.`when`(incidentA.id()).thenReturn(1)
         val handler = IncidentHandler(mutableMapOf(2 to mutableListOf(incidentA)))
@@ -115,7 +137,7 @@ class IncidentHandlerTests {
     }
 
     @Test
-    fun `drought incident correctly affects tiles with 0 radius`() {
+    fun `check drought correctly affects tiles with 0 radius`() {
         val incidentTick = 3
 
         val testPlant = FieldPlant(
@@ -153,7 +175,7 @@ class IncidentHandlerTests {
     }
 
     @Test
-    fun `drought incident correctly affects tiles with radius 1`() {
+    fun `check drought correctly affects tiles with radius 1`() {
         val incidentTick = 3
 
         val testPlant = FieldPlant(
@@ -208,5 +230,150 @@ class IncidentHandlerTests {
         // assertEquals(true, centerTile.plant!!.dead)
         assertEquals(0, affectedNeighbor1.soilMoisture)
         assertEquals(500, unaffectedTile.soilMoisture)
+    }
+
+    @Test
+    fun `check no tiles affected`() { // no tiles should get affected as there is no FIELD and PLANTATIOn
+        val incidentTick = 3
+
+        val centerTile = createTestTile(
+            1,
+            TileCategory.ROAD,
+            Coordinates(0, 0),
+            soilMoisture = 500,
+            fallowUntil = -1
+        )
+        val unaffectedNeighbor1 = createTestTile(
+            2,
+            TileCategory.VILLAGE,
+            Coordinates(0, 2),
+            soilMoisture = 700,
+            fallowUntil = -1
+        )
+
+        val tilesByCoordinates = mapOf(
+            centerTile.coordinates to centerTile,
+            unaffectedNeighbor1.coordinates to unaffectedNeighbor1
+        )
+        val droughtIncident = Drought(
+            id = 1,
+            tick = incidentTick,
+            location = centerTile,
+            radius = 1,
+            tilesByCoordinates = tilesByCoordinates,
+            incidentType = IncidentType.DROUGHT
+        )
+
+        val handler = IncidentHandler(mutableMapOf(incidentTick to mutableListOf(droughtIncident)))
+
+        handler.executeIncident(incidentTick)
+
+        assertEquals(500, centerTile.soilMoisture, "Drought shooud.")
+        assertEquals(700, unaffectedNeighbor1.soilMoisture)
+    }
+
+    @Test
+    fun `check drought does not resets fallow period on an already fallow field`() {
+        val incidentTick = 5
+        // assume drought already occurred on this Tile
+        val fallowedTile = createTestTile(
+            1,
+            TileCategory.FIELD,
+            Coordinates(0, 0),
+            soilMoisture = 0,
+            fallowUntil = 4
+        )
+        val tilesByCoordinates = mapOf(fallowedTile.coordinates to fallowedTile)
+
+        val droughtIncident = Drought(
+            id = 1,
+            tick = incidentTick,
+            location = fallowedTile,
+            radius = 0,
+            tilesByCoordinates = tilesByCoordinates,
+            incidentType = IncidentType.DROUGHT
+        )
+        val handler = IncidentHandler(mutableMapOf(incidentTick to mutableListOf(droughtIncident)))
+
+        handler.executeIncident(incidentTick)
+        // should not affect the fallow thing
+        assertEquals(4, fallowedTile.fallowUntil, "Drought should not change fallow period.")
+        assertEquals(0, fallowedTile.soilMoisture, "Soil moisture should still be set to 0.")
+    }
+
+    @Test
+    fun `check drought does not affect already affected plantation tile`() {
+        val incidentTick = 5
+        val plant = PlantationPlant(PlantType.APPLE, 0, true)
+        plant.disabled = true // Plantation is already dead
+
+        val plantationTile = createTestTile(
+            1,
+            TileCategory.PLANTATION,
+            Coordinates(0, 0),
+            soilMoisture = 0,
+            plant = plant,
+            fallowUntil = -1
+        )
+        val tilesByCoordinates = mapOf(plantationTile.coordinates to plantationTile)
+
+        val incident = Drought(
+            id = 1,
+            tick = incidentTick,
+            location = plantationTile,
+            radius = 0,
+            tilesByCoordinates = tilesByCoordinates,
+            incidentType = IncidentType.DROUGHT
+        )
+        val handler = IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident)))
+
+        handler.executeIncident(incidentTick)
+        assertTrue(plant.disabled, "Plant should remain disabled.")
+        assertEquals(0, plantationTile.soilMoisture, "Moisture should remain 0.")
+    }
+
+    @Test
+    fun `check city expansion destroys plant on field tile and field gets converted to village`() {
+        val incidentTick = 5
+        // adding plant to check
+        val fieldPlant = FieldPlant(PlantType.WHEAT, 1500, false)
+        val fieldTile = createTestTile(1, TileCategory.FIELD, Coordinates(0, 0), plant = fieldPlant, fallowUntil = -1)
+
+        val incident = CityExpansion(
+            id = 1,
+            tick = incidentTick,
+            location = fieldTile,
+            incidentType = IncidentType.CITY_EXPANSION,
+            cloudsById = mutableMapOf(),
+            farmById = mutableMapOf(),
+        )
+        val handler = IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident)))
+
+        handler.executeIncident(incidentTick)
+        // Field tile affected due to CITY_EXPANSION -> Village
+        assertEquals(TileCategory.VILLAGE, fieldTile.category, "Change to village.")
+        assertNull(fieldTile.plant, "No plant anymore")
+    }
+
+    @Test
+    fun `check city expansion dissipates the cloud on a field tile`() {
+        val incidentTick = 5
+        val fieldTile = createTestTile(1, TileCategory.FIELD, Coordinates(0, 0), fallowUntil = -1)
+        val cloud = createTestCloud(1, fieldTile, 400, 3, 10, 2)
+        cloudsById[1] = cloud
+
+        val incident = CityExpansion(
+            id = 1,
+            tick = incidentTick,
+            location = fieldTile,
+            incidentType = IncidentType.CITY_EXPANSION,
+            cloudsById = cloudsById,
+            farmById = mutableMapOf(),
+        )
+        val handler = IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident)))
+
+        // cloud should dissipate and cloudsById should be empty
+        handler.executeIncident(incidentTick)
+        assertTrue(cloudsById.isEmpty(), "Cloud should dissipate.")
     }
 }

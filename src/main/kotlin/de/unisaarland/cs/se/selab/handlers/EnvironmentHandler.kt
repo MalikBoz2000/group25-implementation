@@ -63,12 +63,12 @@ class EnvironmentHandler(private val tilesById: MutableMap<Int, Tile>) {
         tile.soilMoisture = maxOf(0, tile.soilMoisture - moistureReduction)
 
         // If there is no growing plant, nothing more to check
-        if (!hasGrowingPlants) return
+//        if (!hasGrowingPlants) return
 
 //        if (tile.soilMoisture == 0) {
 //            plant.dead = true
 //        }
-
+        if (plant == null) return
         // Check required moisture (plant is non-null here)
         val requiredMoisture = plant.type.requiredMoisture
         if (tile.soilMoisture < requiredMoisture) {

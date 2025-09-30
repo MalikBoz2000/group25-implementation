@@ -1,7 +1,6 @@
 package de.unisaarland.cs.se.selab.handlers
 
 import de.unisaarland.cs.se.selab.Logger
-import de.unisaarland.cs.se.selab.core.Config.TOTAL_YEAR_TICKS
 import de.unisaarland.cs.se.selab.core.Simulation
 import de.unisaarland.cs.se.selab.enums.ActionType
 import de.unisaarland.cs.se.selab.enums.PlantType
@@ -170,9 +169,7 @@ class FarmHandler(
             ) // add Irrigating
         }
         if (field.lastSowed != -1) {
-            val yearLen = TOTAL_YEAR_TICKS
-            val tickSinceSowing =
-                Math.floorMod(tick - field.lastSowed - 1, yearLen) + 1
+            val tickSinceSowing = tick - field.lastSowed
             if (tickSinceSowing in field.type.weedAfter) {
                 tasks.add(Task(ActionType.WEEDING, field.type, tile))
             }
