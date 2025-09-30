@@ -117,7 +117,7 @@ object SystemTestRegistration {
         Wheat2() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,
         OatsValidTest2() to TestType.REF,
-        OatsValidTest3() to TestType.REF,
+        OatsValidTest3() to TestType.MUTANT_AND_REF,
 
         PlantationResetCheck() to TestType.MUTANT_AND_REF,
         PlantationResetCheckTick18() to TestType.MUTANT_AND_REF,
