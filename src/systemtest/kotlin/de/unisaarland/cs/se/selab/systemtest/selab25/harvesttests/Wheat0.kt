@@ -23,9 +23,34 @@ class Wheat0 : ExampleSystemTestExtension() {
         // tick 0: Sowing at late October
         // tick 1-2: November, no change
         // tick 3: early December, missed WEEDING
-        skipUntilString("[INFO] Harvest Estimate")
+        val missedAction = "[DEBUG] Harvest Estimate"
+        val estimateStart = "[INFO] Harvest Estimate"
+        val missedHarvest = "[DEBUG] Harvest Estimate: Required actions on tile 2 were not performed: HARVESTING."
+        skipUntilString(estimateStart)
         assertCurrentLine("[INFO] Harvest Estimate: Harvest estimate on tile 2 changed to 1350000 g of WHEAT.")
-        // tick 4-8: late December - late February
+        // tick 4-8: late December - late February, no change
+        // tick 9: early March, missed WEEDING
+        skipUntilString(estimateStart)
+        assertCurrentLine("[INFO] Harvest Estimate: Harvest estimate on tile 2 changed to 1093500 g of WHEAT.")
+        // tick 10-16: late March - late June, only sunlight damage
+        repeat(7) {
+            skipUntilString(estimateStart)
+        }
+        // tick 17: early July, missed Harvesting
+        skipUntilString(missedAction)
+        assertCurrentLine(missedHarvest)
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 2 changed to 106352 g of WHEAT.")
+
+        // tick 18: late July, missed Harvesting
+        skipUntilString(missedAction)
+        assertCurrentLine(missedHarvest)
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 2 changed to 62023 g of WHEAT.")
+
+        // tick 19: early August, missed Harvesting
+        skipUntilString(missedAction)
+        assertCurrentLine(missedHarvest)
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 2 changed to 0 g of WHEAT.")
+
         skipLines()
     }
 

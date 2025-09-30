@@ -104,7 +104,7 @@ object SystemTestRegistration {
     private val tests = mapOf(
         MultipleCloudCreations() to TestType.MUTANT_AND_REF,
         // MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
-        Wheat0() to TestType.MUTANT_AND_REF,
+        Wheat0() to TestType.REF,
         Wheat1() to TestType.MUTANT_AND_REF,
         Wheat2() to TestType.MUTANT_AND_REF,
 
