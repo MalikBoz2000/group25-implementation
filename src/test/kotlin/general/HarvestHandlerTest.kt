@@ -392,10 +392,6 @@ class HarvestHandlerTest {
         // Total Loss effects: harvest=0, plant=null, fallow is set.
         assertEquals(0, tile.plant?.currentHarvestEstimate ?: 0, "Harvest should be 0g due to total loss.")
         assertNull(tile.plant, "Plant object should be removed.")
-
-        // FallowUntil = SimTick + FallowTime = 0 + 4 = 4
-        // assertEquals(currentSimTick + mockFallowTime, tile.fallowUntil,
-        //    "Fallow period must be set to 4.")
     }
 
     @Test
@@ -708,5 +704,110 @@ class HarvestHandlerTest {
             "Harvest should be unchanged at Year Tick 19."
         )
         assertNotNull(tile.plant, "Plant must still exist.")
+    }
+
+    @Test
+    fun `OAT late sowing 1 tick late applies 20 percent penalty (Static Setter)`() {
+        val initialEstimate = 1000000
+        val maxSowYearTick = 6 // OAT Max Sowing: Year Tick 6
+        val currentSimTick = 10 // Arbitrary Sim Tick, needs to match lastSowed
+        val sowPenaltyFactor = 0.8 // Assuming Config.SOW_PENALITY = 0.8 (100% - 20%)
+
+        // --- SETUP ---
+        // Tile setup with neutral environmental conditions to isolate sowing damage
+        val tile = createFieldTile(40, PlantType.OAT, initialEstimate, 300, 1000, 90)
+        val plant = (tile.plant ?: error("The plant should not be null for this test")) as FieldPlant
+
+        // Precondition 1: The sowing MUST have occurred in the current simulation tick.
+        plant.lastSowed = currentSimTick
+
+        // Precondition 2: Set the Year Tick to MaxTick + 1 (7)
+        val yearTick1Late = maxSowYearTick + 1 // Year Tick 7
+        Simulation.startYearTick(yearTick1Late)
+
+        // --- EXECUTION ---
+        // Running the handler executes calculateLateSowingDamage because lastSowed == tick
+        handler.recordPreviousHarvest(listOf(tile))
+        handler.printMissedActionsAndHarvestEstimate(currentSimTick)
+
+        // --- ASSERTIONS ---
+        val expected = (initialEstimate * sowPenaltyFactor).toInt() // 800,000
+
+        assertEquals(
+            expected,
+            plant.currentHarvestEstimate,
+            "Harvest should be reduced by 20% (1 tick late)."
+        )
+    }
+
+    @Test
+    fun `OAT late sowing 2 ticks late applies subsequent 20 percent penalty (Static Setter)`() {
+        val initialEstimate = 1000000
+        val maxSowYearTick = 6
+        val currentSimTick = 11
+        val sowPenaltyFactor = 0.8
+
+        // --- SETUP ---
+        val tile = createFieldTile(41, PlantType.OAT, initialEstimate, 300, 1000, 90)
+        val plant = (tile.plant ?: error("The plant should not be null for this test")) as FieldPlant
+
+        // Precondition 1: The sowing MUST have occurred in the current simulation tick.
+        plant.lastSowed = currentSimTick
+
+        // Precondition 2: Set the Year Tick to MaxTick + 2 (8)
+        val yearTick2Late = maxSowYearTick + 2 // Year Tick 8
+        Simulation.startYearTick(yearTick2Late)
+
+        // --- EXECUTION ---
+        handler.recordPreviousHarvest(listOf(tile))
+        handler.printMissedActionsAndHarvestEstimate(currentSimTick)
+
+        // --- ASSERTIONS ---
+        // 1st Penalty: 1,000,000 * 0.8 = 800,000
+        // 2nd Penalty (subsequent): 800,000 * 0.8 = 640,000
+        val expected = (initialEstimate * sowPenaltyFactor * sowPenaltyFactor).toInt() // 640,000
+
+        assertEquals(
+            expected,
+            plant.currentHarvestEstimate,
+            "Harvest should be reduced by 36% (2 ticks late, applied subsequently)."
+        )
+    }
+
+    @Test
+    fun `missed WEEDING applies 10 percent damage when sowed past tick 0`() {
+        val initialEstimate = 1200000
+        val weedingDamageFactor = 0.9 // Assuming Config.WEEDING_DAMAGE = 0.9 (10% loss)
+        val currentSimTick = 10
+
+        // --- SETUP ---
+        val tile = createFieldTile(
+            id = 50,
+            plantType = PlantType.OAT,
+            harvestEstimate = initialEstimate,
+            soilMoisture = 300, // Optimal for OAT
+            sunlight = 90 // Optimal for OAT
+        )
+        val plant = (tile.plant ?: error("The plant should not be null for this test")) as FieldPlant
+
+        // Precondition 1: Action is missed
+        tile.missedActions.add(ActionType.WEEDING)
+
+        // Precondition 2: lastSowed must be >= 1 to bypass the guard clause
+        plant.lastSowed = 1
+
+        // --- EXECUTION ---
+        // Execute the handler flow. Since no time component affects WEEDING, we don't need the setter.
+        handler.recordPreviousHarvest(listOf(tile))
+        handler.printMissedActionsAndHarvestEstimate(currentSimTick)
+
+        // --- ASSERTIONS ---
+        val expected = (initialEstimate * weedingDamageFactor).toInt() // 1,080,000
+
+        assertEquals(
+            expected,
+            plant.currentHarvestEstimate,
+            "Harvest should be reduced by 10% due to missed WEEDING."
+        )
     }
 }
