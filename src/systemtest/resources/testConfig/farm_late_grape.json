@@ -1,0 +1,22 @@
+{
+  "farms": [
+    {
+      "id": 2,
+      "name": "The Tardy Vintner",
+      "farmsteads": [10],
+      "fields": [],
+      "plantations": [20],
+      "machines": [
+        {
+          "id": 1,
+          "name": "Generic Machine",
+          "actions": ["MOWING"],
+          "plants": ["GRAPE"],
+          "duration": 5,
+          "location": 10
+        }
+      ],
+      "sowingPlans": []
+    }
+  ]
+}
