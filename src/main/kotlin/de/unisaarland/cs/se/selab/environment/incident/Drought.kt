@@ -52,7 +52,7 @@ class Drought(
             return
         }
 
-        val changedTiles = mutableListOf<Tile>() // we only collect tiles that actually changed
+        val changedTiles = mutableListOf<Tile>()
 
         affectedCrops.forEach { tile ->
             when (tile.category) {
@@ -66,13 +66,15 @@ class Drought(
         Logger.logIncident(this, changedTiles)
     }
     private fun applyDroughtToField(tile: Tile): Boolean {
-        if (tile.plant == null && tile.soilMoisture == 0) return false
+//        if (tile.soilMoisture == 0) {
+//            return false
+//        }
 
         tile.soilMoisture = 0
 //        tile.plant?.currentHarvestEstimate = 0
         tile.missedActions.clear()
 
-        if (tile.plant is FieldPlant) {
+        if (tile.plant is FieldPlant && tick() > tile.fallowUntil) {
             // val field = tile.plant as? FieldPlant
             tile.fallowUntil = tick() + Config.FALLOW_TIME
         }
