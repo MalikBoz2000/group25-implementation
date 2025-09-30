@@ -220,9 +220,9 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
         if (!validateAnimalAttack() || !validateBeeHappy() || !crossValidateSowingPlans()) {
             return false
         }
-        if (!noCreationOnSameTile()) {
-            return false
-        }
+//        if (!noCreationOnSameTile()) {
+//            return false
+//        }
         return true
     }
 
@@ -298,24 +298,24 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
     /**
      * clouds cannot be created on same tile in same tick
      */
-    private fun noCreationOnSameTile(): Boolean {
-        incidentsByTick.values.forEach { incidents ->
-            val duplicatedTiles = incidents.filterIsInstance<CloudCreation>()
-                .flatMap { getAreas(it.location(), it.radius) }
-                .groupBy { it.id }
-                .filter { it.value.size > 1 }
-                .keys
-                .toList()
-            if (duplicatedTiles.any { id ->
-                    val tile = data.tilesById[id] ?: return@any true
-                    tile.category != TileCategory.VILLAGE && tile !in occupiedTiles
-                }
-            ) {
-                return false
-            }
-        }
-        return true
-    }
+//    private fun noCreationOnSameTile(): Boolean {
+//        incidentsByTick.values.forEach { incidents ->
+//            val duplicatedTiles = incidents.filterIsInstance<CloudCreation>()
+//                .flatMap { getAreas(it.location(), it.radius) }
+//                .groupBy { it.id }
+//                .filter { it.value.size > 1 }
+//                .keys
+//                .toList()
+//            if (duplicatedTiles.any { id ->
+//                    val tile = data.tilesById[id] ?: return@any true
+//                    tile.category != TileCategory.VILLAGE && tile !in occupiedTiles
+//                }
+//            ) {
+//                return false
+//            }
+//        }
+//        return true
+//    }
 
     private fun getAreas(tile: Tile, radius: Int): List<Tile> {
         return tile.coordinates.getAdjacents(radius)

@@ -77,8 +77,8 @@ class Simulation(
 
 //            harvestHandler.recordPreviousHarvest(data.tilesById.values.toList())
             environmentHandler.resetPlantationHarvest()
-            environmentHandler.reduceMoistureAll()
             environmentHandler.updateSunlight()
+            environmentHandler.reduceMoistureAll()
 
             cloudHandler.updateClouds()
 
