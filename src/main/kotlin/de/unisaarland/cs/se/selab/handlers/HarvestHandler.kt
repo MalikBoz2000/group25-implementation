@@ -58,10 +58,10 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
 
                 tile.missedActions.clear()
                 tile.incidentsApplied.clear()
-
+                val yearTick = Simulation.getYearTick()
                 val isPlantationDisabledByDrought = plant is PlantationPlant && plant.disabled
                 val shouldLogPlantations = tile.category == TileCategory.PLANTATION && !isPlantationDisabledByDrought &&
-                    tick == NOV_FN1
+                    yearTick == NOV_FN1
 
                 if (estimateAtTickStart[tile.id] != plant.currentHarvestEstimate || shouldLogPlantations) {
                     Logger.logHarvestEstimateTileUpdate(

@@ -45,6 +45,9 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.D
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtWIthHarvestLoggingTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.MultipleCloudCreations
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationLateHarvestGrape
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationResetCheck
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationResetCheckTick18
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.RadiusIncidentTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.TwoCities
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalid
@@ -107,6 +110,10 @@ object SystemTestRegistration {
         Wheat0() to TestType.REF,
         Wheat1() to TestType.MUTANT_AND_REF,
         Wheat2() to TestType.MUTANT_AND_REF,
+
+        PlantationResetCheck() to TestType.REF,
+        PlantationResetCheckTick18() to TestType.REF,
+        PlantationLateHarvestGrape() to TestType.REF,
 
         CityExpansionBoogalo2() to TestType.MUTANT_AND_REF,
 
