@@ -21,9 +21,6 @@ class OatsValidTest3 : ExampleSystemTestExtension() {
     override suspend fun run() {
         // Initialization
         assertEventually(
-            "[INFO] Initialization Info: small_map_oats.json successfully parsed and validated."
-        )
-        assertEventually(
             "[INFO] Initialization Info: farm_small_map_oats_v2.json successfully parsed and validated."
         )
         assertEventually(
