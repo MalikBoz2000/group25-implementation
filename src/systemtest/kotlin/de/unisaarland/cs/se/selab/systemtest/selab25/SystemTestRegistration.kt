@@ -154,9 +154,10 @@ object SystemTestRegistration {
         DissipateNowTest() to TestType.MUTANT_AND_REF,
         // PumpkinLifeCycleTest() to TestType.REF,
         // FarmComplexAction() to TestType.REF,
-        CheckCloudCreation() to TestType.REF,
+        CheckCloudCreation1() to TestType.REF,
         // LateSowingPlanPenalty() to TestType.REF,
         StuckPotatoHarvesterTest() to TestType.MUTANT_AND_REF,
+        CheckCloudCreation2() to TestType.REF,
 
         PlantationDue() to TestType.MUTANT_AND_REF,
         MachineReturnToDIFFShed() to TestType.MUTANT_AND_REF,

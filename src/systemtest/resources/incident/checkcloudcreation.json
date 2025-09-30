@@ -3,7 +3,7 @@
     {
       "id": 1,
       "location": 110,
-      "duration": -1,
+      "duration": 3,
       "amount": 10
     }
   ],
@@ -11,7 +11,7 @@
     {
       "id": 0,
       "type": "CLOUD_CREATION",
-      "tick": 0,
+      "tick": 1,
       "location": 1,
       "radius": 0,
       "duration": 4,
