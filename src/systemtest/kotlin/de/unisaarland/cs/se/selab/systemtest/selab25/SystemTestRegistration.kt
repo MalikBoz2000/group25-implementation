@@ -41,6 +41,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.C
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyLONGTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyTest2
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtRadius2Test
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtWIthHarvestLoggingTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.MultipleCloudCreations
@@ -113,6 +114,7 @@ object SystemTestRegistration {
         BeeHappyNoRadiusOnPlantationTest() to TestType.REF,
         CloudCreation9() to TestType.MUTANT_AND_REF,
         WheatLifecycleTest() to TestType.REF,
+        DroughtRadius2Test() to TestType.REF,
 
         // SowingSpecialistTest() to TestType.REF,
         SowingSpecialistTest() to TestType.MUTANT_AND_REF,
@@ -153,7 +155,7 @@ object SystemTestRegistration {
         DissipateNowTest() to TestType.MUTANT_AND_REF,
         // PumpkinLifeCycleTest() to TestType.REF,
         // FarmComplexAction() to TestType.REF,
-        //CheckCloudCreation() to TestType.REF,
+        // CheckCloudCreation() to TestType.REF,
         // LateSowingPlanPenalty() to TestType.REF,
         StuckPotatoHarvesterTest() to TestType.MUTANT_AND_REF,
 
