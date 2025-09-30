@@ -161,7 +161,6 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
 
     private fun applyFieldDamage(plant: Plant, tile: Tile, missedActions: List<ActionType>) {
         if (ActionType.WEEDING in missedActions) {
-            if ((plant as FieldPlant).lastSowed < 1) return
             plant.currentHarvestEstimate = (plant.currentHarvestEstimate * Config.WEEDING_DAMAGE).toInt()
         }
 
