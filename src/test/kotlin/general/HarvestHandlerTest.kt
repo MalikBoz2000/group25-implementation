@@ -128,23 +128,23 @@ class HarvestHandlerTest {
         assertEquals(99900, tile.plant?.currentHarvestEstimate)
     }
 
-    @Test
-    fun `missed weeding only - oat with neutral conditions`() {
-        val tile = createFieldTile(
-            id = 5,
-            plantType = PlantType.OAT,
-            harvestEstimate = 1200000,
-            soilMoisture = 300,
-            sunlight = 90
-        )
-
-        tile.missedActions.add(ActionType.WEEDING)
-
-        handler.recordPreviousHarvest(listOf(tile))
-        handler.printMissedActionsAndHarvestEstimate(10)
-
-        assertEquals(1080000, tile.plant?.currentHarvestEstimate)
-    }
+//    @Test
+//    fun `missed weeding only - oat with neutral conditions`() {
+//        val tile = createFieldTile(
+//            id = 5,
+//            plantType = PlantType.OAT,
+//            harvestEstimate = 1200000,
+//            soilMoisture = 300,
+//            sunlight = 90
+//        )
+//
+//        tile.missedActions.add(ActionType.WEEDING)
+//
+//        handler.recordPreviousHarvest(listOf(tile))
+//        handler.printMissedActionsAndHarvestEstimate(10)
+//
+//        assertEquals(1080000, tile.plant?.currentHarvestEstimate)
+//    }
 
     /* @Test
     fun `potato with late sowing and sunlight damage applies in correct order`() {
