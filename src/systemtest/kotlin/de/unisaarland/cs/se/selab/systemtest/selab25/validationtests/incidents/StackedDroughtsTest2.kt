@@ -7,7 +7,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * System test for simple cloud movement eastwards
  */
 class StackedDroughtsTest2 : ExampleSystemTestExtension() {
-    override val name = "StackedDroughts"
+    override val name = "StackedDroughts 2"
     override val description = "Drought stacked in same ticks"
 
     override val map = "testConfig/small_map_drought2.json"

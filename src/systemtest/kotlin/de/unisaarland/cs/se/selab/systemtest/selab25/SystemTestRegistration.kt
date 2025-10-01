@@ -126,7 +126,7 @@ object SystemTestRegistration {
         OatsValidTest3() to TestType.MUTANT_AND_REF,
         OatsValidTest4() to TestType.MUTANT_AND_REF,
         OatsValidTest5() to TestType.MUTANT_AND_REF,
-        StackedDroughtsLONGexecONPlantationTest() to TestType.REF,
+        StackedDroughtsLONGexecONPlantationTest() to TestType.MUTANT_AND_REF,
         LateGrapeHarvestTest() to TestType.REF,
 
         PlantationResetCheck() to TestType.MUTANT_AND_REF,
@@ -146,7 +146,7 @@ object SystemTestRegistration {
         Apple5() to TestType.MUTANT_AND_REF,
         Apple6() to TestType.MUTANT_AND_REF,
 
-        AnimalDamage0() to TestType.REF,
+        AnimalDamage0() to TestType.MUTANT_AND_REF,
 
         CityExpansionBoogalo2() to TestType.MUTANT_AND_REF,
 
