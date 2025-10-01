@@ -69,7 +69,7 @@ class CityExpansion(
             .filter { it.location == affectedTile }
             .forEach {
                 Logger.logCloudStuck(it, affectedTile)
-                cloudsById.remove(it.id)
+//                cloudsById.remove(it.id)
                 // Logger.logDissipation(it, affectedTile)
             }
     }
