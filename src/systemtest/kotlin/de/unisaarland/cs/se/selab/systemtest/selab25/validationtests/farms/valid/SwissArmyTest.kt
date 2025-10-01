@@ -6,13 +6,13 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
 /**
  * System test for simple cloud movement eastwards
  */
-class OatsValidTest5 : ExampleSystemTestExtension() {
-    override val name = "Oats with 2 Machines"
-    override val description = "Mostly full oats harvested"
+class SwissArmyTest : ExampleSystemTestExtension() {
+    override val name = "Swiss Army Test"
+    override val description = "One Machine that does every action"
 
-    override val map = "testConfig/small_map_oats.json"
-    override val farms = "farm_json/farm_small_map_oats_all.json"
-    override val scenario = "incident/scenario_small_map_oats.json"
+    override val map = "testConfig/small_map_swissArmy.json"
+    override val farms = "farm_json/farm_small_map_swissArmy.json"
+    override val scenario = "example/scenario.json"
 
     override val logLevel = "DEBUG"
     override val maxTicks = 18

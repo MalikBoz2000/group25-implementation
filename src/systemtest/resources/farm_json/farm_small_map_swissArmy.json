@@ -1,0 +1,29 @@
+{
+  "farms": [
+    {
+      "id": 1,
+      "name": "Farm_1",
+      "farmsteads": [5],
+      "fields": [7, 14],
+      "plantations": [3],
+      "machines": [
+        {
+          "id": 1,
+          "name": "Swiss Army Knife",
+          "actions": ["SOWING", "CUTTING", "MOWING", "WEEDING", "IRRIGATING", "HARVESTING"],
+          "plants": ["POTATO", "WHEAT", "OAT", "PUMPKIN", "APPLE", "GRAPE", "ALMOND", "CHERRY"],
+          "duration": 4,
+          "location": 5
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 1,
+          "tick": 5,
+          "plant": "OAT",
+          "fields": [7, 14]
+        }
+      ]
+    }
+  ]
+}
