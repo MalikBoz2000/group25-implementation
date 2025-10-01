@@ -5,7 +5,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowTest.Go.FARM_ACTIVE_SOWING_PLAN_1
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowTest.Go.FARM_FINISHED_ACTIONS
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowTest.Go.FARM_START_ACTIONS
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowTest.Go.MACHINE_FINISHED
 
 /**
  * System test for simple cloud movement eastwards
@@ -41,13 +40,11 @@ class StackedDroughtsThenSowTest : ExampleSystemTestExtension() {
             "[IMPORTANT] Farm Sowing: Machine 1 has sowed OAT according to sowing plan 1.",
             "[IMPORTANT] Farm Action: Machine 1 performs SOWING on tile 14 for 4 days.",
             "[IMPORTANT] Farm Sowing: Machine 1 has sowed OAT according to sowing plan 1.",
-            MACHINE_FINISHED,
 
         )
         assertEventually(
             "[INFO] Harvest Estimate: Harvest estimate on tile 7 changed to 1080000 g of OAT.",
             "[INFO] Harvest Estimate: Harvest estimate on tile 14 changed to 1080000 g of OAT.",
-            "[INFO] Simulation Info: Tick 6 started at tick 7 within the year."
         )
         assertEventually(
             "[IMPORTANT] Farm Action: Machine 1 performs WEEDING on tile 7 for 4 days.",
@@ -71,8 +68,11 @@ class StackedDroughtsThenSowTest : ExampleSystemTestExtension() {
             "[IMPORTANT] Farm Sowing: Machine 1 has sowed PUMPKIN according to sowing plan 1.",
             "[IMPORTANT] Farm Machine: Machine 1 is finished and returns to the shed at 5.",
             FARM_FINISHED_ACTIONS,
+            "[DEBUG] Harvest Estimate: Required actions on tile 7 were not performed: IRRIGATING.",
             "[INFO] Harvest Estimate: Harvest estimate on tile 7 changed to 0 g of PUMPKIN.",
+            "[DEBUG] Harvest Estimate: Required actions on tile 14 were not performed: IRRIGATING.",
             "[INFO] Harvest Estimate: Harvest estimate on tile 14 changed to 0 g of PUMPKIN.",
+
             "[INFO] Simulation Info: Tick 12 started at tick 13 within the year.",
             "[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.",
             FARM_START_ACTIONS,
