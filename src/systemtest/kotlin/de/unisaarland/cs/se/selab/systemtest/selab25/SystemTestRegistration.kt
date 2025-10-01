@@ -49,6 +49,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.B
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyTest2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyinMeadow
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BrokenMachineTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.CityExpansionDissipateTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.CloudCreation9
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.CloudCreationTest1
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.CloudCreationTests
@@ -119,7 +120,6 @@ object SystemTestRegistration {
      */
     private val locallyRun = testList(
         // Put your local tests here like below
-
     )
 
     /**
@@ -136,6 +136,7 @@ object SystemTestRegistration {
         StackedDroughtsThenSowTest() to TestType.REF,
         StackedDroughtsThenSowPartTwoTest() to TestType.REF,
         CloudCreationTests() to TestType.REF,
+        CityExpansionDissipateTest() to TestType.REF,
         Continue2() to TestType.REF,
         MaybeInvalid() to TestType.REF,
 
