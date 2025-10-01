@@ -87,7 +87,7 @@ class CheckBrokenAndSowing : ExampleSystemTestExtension() {
     private suspend fun assertTick3() {
         assertNextLine("[INFO] Simulation Info: Tick 3 started at tick 13 within the year.")
         assertNextLine("[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.")
-        skipLines(1)
+        assertNextLine("[IMPORTANT] Farm: Farm 2 starts its actions.")
         assertNextLine(
             "[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: 1."
         )

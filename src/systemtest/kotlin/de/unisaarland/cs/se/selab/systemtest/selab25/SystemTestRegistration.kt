@@ -176,7 +176,7 @@ object SystemTestRegistration {
         LateAppleHarvestTest() to TestType.MUTANT_AND_REF,
         FullSimulationPotato() to TestType.MUTANT_AND_REF,
         FullSimulationPumpkin() to TestType.MUTANT_AND_REF,
-        CheckBrokenAndSowing() to TestType.REF,
+        CheckBrokenAndSowing() to TestType.MUTANT_AND_REF,
 
         Wheat0() to TestType.MUTANT_AND_REF,
         Wheat1() to TestType.MUTANT_AND_REF,
@@ -229,9 +229,9 @@ object SystemTestRegistration {
         BeeHappyTest() to TestType.MUTANT_AND_REF,
         BeeHappyTest2() to TestType.MUTANT_AND_REF,
         DroughtAndBeeHappyTest() to TestType.MUTANT_AND_REF,
-        NoBackyardTest() to TestType.REF,
+        NoBackyardTest() to TestType.MUTANT_AND_REF,
         DroughtAndBeeHappyTest2() to TestType.REF,
-        TakeOverTest() to TestType.REF,
+        TakeOverTest() to TestType.MUTANT_AND_REF,
 
         DroughtTest() to TestType.MUTANT_AND_REF,
         DroughtWIthHarvestLoggingTest() to TestType.MUTANT_AND_REF,
