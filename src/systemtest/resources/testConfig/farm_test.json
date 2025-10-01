@@ -1,0 +1,29 @@
+{
+  "farms": [
+    {
+      "id": 2,
+      "name": "Drought Recovery Farm",
+      "farmsteads": [12],
+      "fields": [1],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 4,
+          "name": "Sower",
+          "actions": ["SOWING"],
+          "plants": ["WHEAT"],
+          "duration": 4,
+          "location": 12
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 1,
+          "tick": 0,
+          "plant": "WHEAT",
+          "fields": [1]
+        }
+      ]
+    }
+  ]
+}
