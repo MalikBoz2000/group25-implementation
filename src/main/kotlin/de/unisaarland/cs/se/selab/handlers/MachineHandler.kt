@@ -237,7 +237,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
 
             availableMachines.remove(m1)
             move(m1, currentTask.tile)
-            performAction(m1, currentTask, tick, allActions)
+            performAction(m1, currentTask, tick)
             oprTiles.add(currentTask.tile.id) // tile operated
             remainingDuration -= m1.durationPerAction
 
@@ -293,7 +293,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
 
             if (taskToPerform != null) {
                 move(m, taskToPerform.tile)
-                performAction(m, taskToPerform, tick, allActions)
+                performAction(m, taskToPerform, tick)
                 oprTiles.add(taskToPerform.tile.id)
                 remainingDur -= m.durationPerAction
                 allTasks.remove(taskToPerform)
@@ -386,16 +386,16 @@ class MachineHandler(private val pathfinder: PathFinder) {
      * @param task Task to be performed
      * @param tick Current game tick
      */
-    private fun performAction(machine: Machine, task: Task, tick: Int, allActions: MutableList<Task>) {
+    private fun performAction(machine: Machine, task: Task, tick: Int) {
         val currentAction = createAction(machine, tick, task)
         Logger.logFarmAction(machine, task.actionType, task.tile, machine.durationPerAction)
         if (task.actionType == ActionType.SOWING) {
             Logger.logFarmSowing(machine, task.plantType, task.sowingPlanId)
-            if (task.tile.soilMoisture < task.plantType.requiredMoisture) {
-                allActions.add(
-                    Task(ActionType.IRRIGATING, task.plantType, task.tile)
-                ) // add Irrigating
-            }
+//            if (task.tile.soilMoisture < task.plantType.requiredMoisture) {
+//                allActions.add(
+//                    Task(ActionType.IRRIGATING, task.plantType, task.tile)
+//                ) // add Irrigating
+//            }
         }
         currentAction.execute()
         // Info: the logging for harvest separately is done in the execute function of the harvesting action
@@ -424,7 +424,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
         for (task in otherTasks) {
 //            if (oprTiles.contains(task.tile.id)) continue
             move(m, task.tile)
-            performAction(m, task, tick, allTasks)
+            performAction(m, task, tick)
 //            oprTiles.add(task.tile.id)
 //            remainingDur -= m.durationPerAction
             allTasks.remove(task)
