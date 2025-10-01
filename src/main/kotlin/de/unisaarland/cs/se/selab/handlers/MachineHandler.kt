@@ -63,7 +63,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
         val oprTiles = HashSet<Int>()
         val highPriorityTasks = allActions.filter { it.getPriority() <= 3 }.toMutableList()
         // remaining machines that can be assigned
-        val remMachines = tickActionsHigh(farm, highPriorityTasks, tick, oprTiles)
+        val remMachines = tickActionsHigh(farm, highPriorityTasks, tick, oprTiles, allActions)
 
         // to do: don't operate on same tiles again DONE
         // to do: prefer irrigation continuation from forum DONE
@@ -186,7 +186,8 @@ class MachineHandler(private val pathfinder: PathFinder) {
         farm: Farm,
         allActions: MutableList<Task>,
         tick: Int,
-        oprTiles: HashSet<Int>
+        oprTiles: HashSet<Int>,
+        all: MutableList<Task>
     ): MutableList<Machine> {
         val availableMachines = farm.machines.filter { it.isAvailable && tick > it.brokenUntil }.toMutableList()
 
@@ -237,7 +238,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
 
             availableMachines.remove(m1)
             move(m1, currentTask.tile)
-            performAction(m1, currentTask, tick)
+            performAction(m1, currentTask, tick, all)
             oprTiles.add(currentTask.tile.id) // tile operated
             remainingDuration -= m1.durationPerAction
 
@@ -246,7 +247,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
             }
 
             finalTasks.removeFirst()
-            doRest(m1, currentTask, finalTasks, remainingDuration, farm, tick, oprTiles)
+            doRest(m1, currentTask, finalTasks, remainingDuration, farm, tick, oprTiles, all)
         }
         return availableMachines
     }
@@ -293,11 +294,11 @@ class MachineHandler(private val pathfinder: PathFinder) {
 
             if (taskToPerform != null) {
                 move(m, taskToPerform.tile)
-                performAction(m, taskToPerform, tick)
+                performAction(m, taskToPerform, tick, allActions)
                 oprTiles.add(taskToPerform.tile.id)
                 remainingDur -= m.durationPerAction
                 allTasks.remove(taskToPerform)
-                doRest(m, taskToPerform, allTasks, remainingDur, farm, tick, oprTiles)
+                doRest(m, taskToPerform, allTasks, remainingDur, farm, tick, oprTiles, allActions)
             }
         }
         // adding the missed actions
@@ -386,16 +387,16 @@ class MachineHandler(private val pathfinder: PathFinder) {
      * @param task Task to be performed
      * @param tick Current game tick
      */
-    private fun performAction(machine: Machine, task: Task, tick: Int) {
+    private fun performAction(machine: Machine, task: Task, tick: Int, allActions: MutableList<Task>) {
         val currentAction = createAction(machine, tick, task)
         Logger.logFarmAction(machine, task.actionType, task.tile, machine.durationPerAction)
         if (task.actionType == ActionType.SOWING) {
             Logger.logFarmSowing(machine, task.plantType, task.sowingPlanId)
-//            if (task.tile.soilMoisture < task.plantType.requiredMoisture) {
-//                allActions.add(
-//                    Task(ActionType.IRRIGATING, task.plantType, task.tile)
-//                ) // add Irrigating
-//            }
+            if (task.tile.soilMoisture < task.plantType.requiredMoisture) {
+                allActions.add(
+                    Task(ActionType.IRRIGATING, task.plantType, task.tile)
+                ) // add Irrigating
+            }
         }
         currentAction.execute()
         // Info: the logging for harvest separately is done in the execute function of the harvesting action
@@ -418,13 +419,14 @@ class MachineHandler(private val pathfinder: PathFinder) {
         remainingDur: Int,
         farm: Farm,
         tick: Int,
-        oprTiles: HashSet<Int>
+        oprTiles: HashSet<Int>,
+        all: MutableList<Task>
     ) {
         val otherTasks = getOtherTasks(m, pastTask, allTasks, remainingDur, oprTiles)
         for (task in otherTasks) {
 //            if (oprTiles.contains(task.tile.id)) continue
             move(m, task.tile)
-            performAction(m, task, tick)
+            performAction(m, task, tick, all)
 //            oprTiles.add(task.tile.id)
 //            remainingDur -= m.durationPerAction
             allTasks.remove(task)
