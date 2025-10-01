@@ -167,6 +167,7 @@ object SystemTestRegistration {
         SowingSpecialistTest() to TestType.MUTANT_AND_REF,
         // SwissArmyKnifeTest() to TestType.REF,
         SwissArmyKnifeTest() to TestType.MUTANT_SIM,
+        BigBadWolfTest() to TestType.REF,
         // SwissArmyKnifeTest() to TestType.REF,
         // ActionPlantMismatchTest() to TestType.REF,
         ActionPlantMismatchTest() to TestType.MUTANT_AND_REF,
