@@ -61,6 +61,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.S
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsLONGexecTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsTest2
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.TwoCities
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalidNeigh
@@ -119,6 +120,7 @@ object SystemTestRegistration {
     private val tests = mapOf(
         MultipleCloudCreations() to TestType.MUTANT_AND_REF,
         // MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
+        StackedDroughtsThenSowTest() to TestType.REF,
 
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,
@@ -151,6 +153,7 @@ object SystemTestRegistration {
         CityExpansionBoogalo2() to TestType.MUTANT_AND_REF,
 
         BeeHappyNoRadiusOnPlantationTest() to TestType.REF,
+
         CloudCreation9() to TestType.MUTANT_AND_REF,
         DroughtRadius2Test() to TestType.MUTANT_AND_REF,
         WheatLifecycleTest() to TestType.MUTANT_AND_REF,
@@ -167,16 +170,18 @@ object SystemTestRegistration {
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
         BeeHappyinMeadow() to TestType.MUTANT_AND_REF,
-        DroughtAndBeeHappyLONGTest() to TestType.REF,
+        DroughtAndBeeHappyLONGTest() to TestType.MUTANT_AND_REF,
         BeeHappyTest() to TestType.MUTANT_AND_REF,
         BeeHappyTest2() to TestType.MUTANT_AND_REF,
         DroughtAndBeeHappyTest() to TestType.MUTANT_AND_REF,
+
         DroughtAndBeeHappyTest2() to TestType.REF,
+
         DroughtTest() to TestType.MUTANT_AND_REF,
         DroughtWIthHarvestLoggingTest() to TestType.MUTANT_AND_REF,
-        StackedDroughtsTest() to TestType.REF,
-        StackedDroughtsTest2() to TestType.REF,
-        StackedDroughtsLONGexecTest() to TestType.REF,
+        StackedDroughtsTest() to TestType.MUTANT_AND_REF,
+        StackedDroughtsTest2() to TestType.MUTANT_AND_REF,
+        StackedDroughtsLONGexecTest() to TestType.MUTANT_AND_REF,
         // AlternateShedTest() to TestType.REF,
         AlternateShedTest() to TestType.MUTANT_AND_REF,
 //        CloudCreationTest() to TestType.REF,

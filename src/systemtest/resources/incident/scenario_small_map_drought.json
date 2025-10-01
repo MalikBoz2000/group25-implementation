@@ -1,0 +1,13 @@
+{
+  "clouds": [],
+  "incidents": [
+    {
+      "id": 1,
+      "type": "DROUGHT",
+      "tick": 6,
+      "location": 7,
+      "radius": 1
+    }
+
+  ]
+}
