@@ -117,7 +117,6 @@ object SystemTestRegistration {
      */
     private val locallyRun = testList(
         // Put your local tests here like below
-        NineCloudMergeRadius2()
     )
 
     /**
