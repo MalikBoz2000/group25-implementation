@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.SystemTestRegistration.assertEventually
+import de.unisaarland.cs.se.selab.systemtest.selab25.SystemTestRegistration.skipUntilString
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
 
 /**
@@ -33,87 +34,104 @@ class Potato : ExampleSystemTestExtension() {
         assertNextLine("[INFO] Initialization Info: potato_Farm.json successfully parsed and validated.")
         assertNextLine("[INFO] Initialization Info: scenario.json successfully parsed and validated.")
         assertNextLine("[INFO] Simulation Info: Simulation started at tick 5 within the year.")
-        assertNextLine("[INFO] Simulation Info: Tick 0 started at tick 5 within the year.",)
-        skipLines(2)
+        assertNextLine("[INFO] Simulation Info: Tick 0 started at tick 5 within the year.")
         assertNextLine(
-            "[DEBUG] Farm: Farm 4 has the following active sowing " +
-                "plans it intends to pursue in this tick: ."
+            "[INFO] Soil " +
+                "Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles."
         )
-        skipLines(1)
+
+        skipUntilString(
+            "[DEBUG] Farm: Farm 4 has the" +
+                " following active sowing plans it intends to pursue in this tick: ."
+        )
+        skipUntilString("[IMPORTANT] Farm: Farm 6 finished its actions.")
+        assertNextLine("[INFO] Simulation Info: Tick 1 started at tick 6 within the year.")
     }
 
     private suspend fun phaseTicks0to3() {
-        skipLines(4)
         assertNextLine(
-            "[DEBUG] Farm: Farm 6" +
-                " has the following active sowing plans it intends to pursue in this tick: ."
+            "[INFO] Soil Moisture: The " +
+                "soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles."
         )
+        skipUntilString("[INFO] Simulation Info: Tick 2 started at tick 7 within the year.")
         assertNextLine(
-            "[IMPORTANT] Farm: Farm 6" +
-                " finished its actions."
+            "[INFO] Soil Moisture: The soil moisture is below threshold " +
+                "in 0 FIELD and 0 PLANTATION tiles."
         )
-        assertNextLine("[INFO] Simulation Info: Tick 1 started at tick 6 within the year.")
+        skipUntilString("[INFO] Simulation Info: Tick 3 started at tick 8 within the year.")
         assertNextLine(
-            "[INFO] Soil Moisture:" +
-                " The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles."
+            "[INFO] Soil Moisture: The soil moisture is " +
+                "below threshold in 0 FIELD and 0 PLANTATION tiles."
         )
-        skipLines(13)
     }
 
     private suspend fun phaseTicks4to6() {
-        skipLines(1)
+        skipUntilString("[INFO] Simulation Info: Tick 4 started at tick 9 within the year.")
         assertNextLine(
-            "[DEBUG] Farm: Farm 4 has the following " +
-                "active sowing plans it intends to pursue in this tick: ."
+            "[INFO] Soil Moisture: The soil moisture is below" +
+                " threshold in 0 FIELD and 0 PLANTATION tiles."
         )
-        skipLines(2)
+        skipUntilString("[INFO] Simulation Info: Tick 5 started at tick 10 within the year.")
         assertNextLine(
-            "[DEBUG] Farm: Farm 5 has the following " +
-                "active sowing plans it intends to pursue in this tick: ."
+            "[INFO] Soil Moisture: The soil moisture is" +
+                " below threshold in 0 FIELD and 0 PLANTATION tiles."
         )
-        skipLines(1)
-
-        assertEventually(
-
-            "[IMPORTANT] Farm: Farm 6 starts its actions.",
-            "[DEBUG] Farm: Farm 6 has the following active sowing plans it intends to pursue in this tick: .",
-            "[IMPORTANT] Farm: Farm 6 finished its actions.",
-            "[INFO] Simulation Info: Tick 4 started at tick 9 within the year."
+        skipUntilString("[INFO] Simulation Info: Tick 6 started at tick 11 within the year.")
+        assertNextLine(
+            "[INFO] Soil Moisture: The soil moisture " +
+                "is below threshold in 0 FIELD and 0 PLANTATION tiles."
         )
     }
 
     private suspend fun phaseTicks7to9() {
-        assertEventually(
-            "[INFO] Simulation Info: Tick 7 started at tick 12 within the year.",
-            "[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.",
-            "[IMPORTANT] Farm: Farm 4 starts its actions.",
-            "[DEBUG] Farm: Farm 4 has the following active sowing plans it intends to pursue in this tick: 1.",
-            "[IMPORTANT] Farm: Farm 4 finished its actions.",
-            "[IMPORTANT] Farm: Farm 5 starts its actions.",
-            "[DEBUG] Farm: Farm 5 has the following active sowing plans it intends to pursue in this tick: .",
-            "[IMPORTANT] Farm: Farm 5 finished its actions."
+        skipUntilString("[INFO] Simulation Info: Tick 7 started at tick 12 within the year.")
+        assertNextLine(
+            "[INFO] Soil Moisture: The soil moisture is" +
+                " below threshold in 0 FIELD and 0 PLANTATION tiles."
+        )
+        skipUntilString(
+            "[DEBUG] Farm: Farm 4 has the following active" +
+                " sowing plans it intends to pursue in this tick: 1."
+        )
+        skipUntilString("[INFO] Simulation Info: Tick 8 started at tick 13 within the year.")
+        assertNextLine(
+            "[INFO] Soil Moisture: The soil moisture is below threshold " +
+                "in 0 FIELD and 0 PLANTATION tiles."
+        )
+        skipUntilString(
+            "[DEBUG] Farm: Farm 4 has the following active sowing plans it intends to pursue in this tick: 1."
+        )
+        skipUntilString("[INFO] Simulation Info: Tick 9 started at tick 14 within the year.")
+        assertNextLine(
+            "[INFO] Soil Moisture: The soil moisture is below" +
+                " threshold in 0 FIELD and 0 PLANTATION tiles."
         )
     }
 
     private suspend fun phaseTicks10to12() {
-        assertEventually(
-            "[INFO] Simulation Info: Tick 10 started at tick 15 within the year.",
-            "[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.",
-            "[IMPORTANT] Farm: Farm 4 starts its actions.",
-            "[DEBUG] Farm: Farm 4 has the following active sowing plans it intends to pursue in this tick: 1.",
-            "[IMPORTANT] Farm: Farm 4 finished its actions.",
-            "[IMPORTANT] Farm: Farm 5 starts its actions.",
-            "[DEBUG] Farm: Farm 5 has the following active sowing plans it intends to pursue in this tick: 2.",
-            "[IMPORTANT] Farm: Farm 5 finished its actions.",
-            "[IMPORTANT] Farm: Farm 6 starts its actions.",
-            "[DEBUG] Farm: Farm 6 has the following active sowing plans it intends to pursue in this tick: 3.",
-            "[IMPORTANT] Farm: Farm 6 finished its actions."
+        skipUntilString("[INFO] Simulation Info: Tick 10 started at tick 15 within the year.")
+        assertNextLine(
+            "[INFO] Soil Moisture: The soil moisture is below " +
+                "threshold in 0 FIELD and 0 PLANTATION tiles."
+        )
+        skipUntilString(
+            "[DEBUG] Farm: Farm 4 has the following active sowing plans it intends to pursue in this tick: 1."
+        )
+        skipUntilString("[INFO] Simulation Info: Tick 11 started at tick 16 within the year.")
+        assertNextLine("[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.")
+        skipUntilString(
+            "[DEBUG] Farm: Farm 5 has the following active sowing plans it intends to pursue in this tick: 2."
+        )
+        skipUntilString("[INFO] Simulation Info: Tick 12 started at tick 17 within the year.")
+        assertNextLine("[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.")
+        skipUntilString(
+            "[DEBUG] Farm: Farm 6 has the following active sowing plans it intends to pursue in this tick: 3."
         )
     }
 
     private suspend fun phaseSimulationEnd() {
+        skipUntilString("[IMPORTANT] Simulation Info: Simulation ended at tick 13.")
         assertEventually(
-            "[IMPORTANT] Simulation Info: Simulation ended at tick 13.",
             "[IMPORTANT] Simulation Info: Simulation statistics are calculated.",
             "[IMPORTANT] Simulation Statistics: Farm 4 collected 0 g of harvest.",
             "[IMPORTANT] Simulation Statistics: Farm 5 collected 0 g of harvest.",

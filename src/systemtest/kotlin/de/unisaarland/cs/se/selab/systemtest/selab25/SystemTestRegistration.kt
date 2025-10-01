@@ -152,7 +152,7 @@ object SystemTestRegistration {
         InvalidFarm2() to TestType.REF,
         InvalidFarm3() to TestType.REF,
         InvalidFarm4() to TestType.REF,
-        Potato() to TestType.REF,
+        Potato() to TestType.MUTANT_AND_REF,
 
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,
