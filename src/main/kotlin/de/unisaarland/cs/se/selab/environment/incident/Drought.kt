@@ -5,7 +5,6 @@ import de.unisaarland.cs.se.selab.core.Config
 import de.unisaarland.cs.se.selab.enums.IncidentType
 import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.tile.Coordinates
-import de.unisaarland.cs.se.selab.tile.FieldPlant
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
 
@@ -73,8 +72,8 @@ class Drought(
         tile.soilMoisture = 0
 //        tile.plant?.currentHarvestEstimate = 0
         tile.missedActions.clear()
-
-        if (tile.plant is FieldPlant && tick() > tile.fallowUntil) {
+//        tile.plant is FieldPlant &&
+        if (tick() > tile.fallowUntil) {
             // val field = tile.plant as? FieldPlant
             tile.fallowUntil = tick() + Config.FALLOW_TIME
         }
