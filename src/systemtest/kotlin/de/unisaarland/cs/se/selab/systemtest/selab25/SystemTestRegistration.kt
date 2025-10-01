@@ -42,6 +42,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest3
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest4
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest5
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.ShedTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyIncidentTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyNoRadiusOnPlantationTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappySTACKEDTest
@@ -49,7 +50,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.B
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyTest2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyinMeadow
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BrokenMachineTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.CityExpansionDissipateTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.CloudCreation9
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.CloudCreationTest1
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.CloudCreationTests
@@ -120,6 +120,7 @@ object SystemTestRegistration {
      */
     private val locallyRun = testList(
         // Put your local tests here like below
+
     )
 
     /**
@@ -136,9 +137,8 @@ object SystemTestRegistration {
         StackedDroughtsThenSowTest() to TestType.REF,
         StackedDroughtsThenSowPartTwoTest() to TestType.REF,
         CloudCreationTests() to TestType.REF,
-        CityExpansionDissipateTest() to TestType.REF,
-        Continue2() to TestType.REF,
-        MaybeInvalid() to TestType.REF,
+
+        ShedTest() to TestType.REF,
 
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,
@@ -149,7 +149,7 @@ object SystemTestRegistration {
         StackedDroughtsLONGexecONPlantationTest() to TestType.MUTANT_AND_REF,
         LateGrapeHarvestTest() to TestType.MUTANT_AND_REF,
         HarvestThenDroughtTest() to TestType.REF,
-        NineCloudMerge() to TestType.REF,
+        NineCloudMerge() to TestType.MUTANT_AND_REF,
         SwapTest() to TestType.MUTANT_AND_REF,
 
         PlantationResetCheck() to TestType.MUTANT_AND_REF,
@@ -174,6 +174,8 @@ object SystemTestRegistration {
         DroughtEffect0() to TestType.MUTANT_AND_REF,
         Continue0() to TestType.MUTANT_AND_REF,
         Continue1() to TestType.MUTANT_AND_REF,
+        Continue2() to TestType.MUTANT_AND_REF,
+        MaybeInvalid() to TestType.MUTANT_AND_REF,
 
         CityExpansionBoogalo2() to TestType.MUTANT_AND_REF,
 
@@ -182,7 +184,8 @@ object SystemTestRegistration {
         CloudCreation9() to TestType.MUTANT_AND_REF,
         DroughtRadius2Test() to TestType.MUTANT_AND_REF,
         WheatLifecycleTest() to TestType.MUTANT_AND_REF,
-        NineCloudMergeRadius2() to TestType.REF,
+        NineCloudMergeRadius2() to TestType.MUTANT_AND_REF,
+        DroughtSameTick() to TestType.MUTANT_AND_REF,
 
         // SowingSpecialistTest() to TestType.REF,
         SowingSpecialistTest() to TestType.MUTANT_AND_REF,

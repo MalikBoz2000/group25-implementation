@@ -61,10 +61,7 @@ class FarmParser(private var data: SimulationData) {
                 data.farmsById[farm.id] = farm // otherwise commit the farm
             }
         }
-        if (!validateTileHasNonExistingFarm()) {
-            return false
-        }
-        return true
+        return validateTileHasNonExistingFarm()
     }
 
     private fun validateTileHasNonExistingFarm(): Boolean {
@@ -129,7 +126,7 @@ class FarmParser(private var data: SimulationData) {
 
         val (machines, sowingPlans) = parseMachinesPlans(farm) ?: return null
         if (!validateMachinesLocation(machines, allFarmTiles)) return null
-        if (!canPlanBeSowed(machines, sowingPlans, allFarmTiles)) return null
+        if (!canPlanBeSowed(sowingPlans, allFarmTiles)) return null
 
         return Farm(id, name, allFarmTiles, machines, sowingPlans, mutableMapOf())
     }
@@ -367,23 +364,17 @@ class FarmParser(private var data: SimulationData) {
      * make sure at least one machine can perform the sowingPlan
      */
     private fun canPlanBeSowed(
-        machines: MutableList<Machine>,
         plans: MutableMap<Int, MutableList<SowingPlan>>,
         tiles: MutableList<Tile>
     ):
         Boolean {
         if (plans.isEmpty()) return true
-        val plantsCanSow = machines
-            .filter { it.possibleActions.contains(ActionType.SOWING) }
 
         val fieldsOfFarm = tiles.filter { it.category == TileCategory.FIELD }
         if (fieldsOfFarm.isEmpty()) return false
 
         plans.flatMap { it.value }
             .forEach { plan ->
-                if (plantsCanSow.isEmpty()) {
-                    return false
-                }
                 if (!plan.fields.any { it.possiblePlants?.contains(plan.plant) == true }) {
                     return false
                 }
