@@ -373,12 +373,12 @@ class FarmParser(private var data: SimulationData) {
         val fieldsOfFarm = tiles.filter { it.category == TileCategory.FIELD }
         if (fieldsOfFarm.isEmpty()) return false
 
-        plans.flatMap { it.value }
-            .forEach { plan ->
-                if (!plan.fields.any { it.possiblePlants?.contains(plan.plant) == true }) {
-                    return false
-                }
-            }
+//        plans.flatMap { it.value }
+//            .forEach { plan ->
+//                if (!plan.fields.any { it.possiblePlants?.contains(plan.plant) == true }) {
+//                    return false
+//                }
+//            }
         return true
     }
 
