@@ -19,6 +19,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Continue0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Continue1
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Continue2
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.DroughtEffect0
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Potato
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat1
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat2
@@ -149,6 +150,7 @@ object SystemTestRegistration {
         InvalidFarm2() to TestType.REF,
         InvalidFarm3() to TestType.REF,
         InvalidFarm4() to TestType.REF,
+        Potato() to TestType.REF,
 
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,

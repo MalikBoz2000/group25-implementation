@@ -1,0 +1,55 @@
+{
+  "tiles": [
+    {
+      "id": 10,
+      "coordinates": { "x": -1, "y": -1 },
+      "category": "FARMSTEAD",
+      "farm": 4,
+      "shed": true,
+      "airflow": false
+    },
+    {
+      "id": 11,
+      "coordinates": { "x": 0, "y": 2 },
+      "category": "FIELD",
+      "farm": 4,
+      "capacity": 1000,
+      "possiblePlants": ["POTATO"],
+      "airflow": false
+    },
+    {
+      "id": 20,
+      "coordinates": { "x": 1, "y": -1 },
+      "category": "FARMSTEAD",
+      "farm": 5,
+      "shed": true,
+      "airflow": false
+    },
+    {
+      "id": 21,
+      "coordinates": { "x": 2, "y": 2 },
+      "category": "FIELD",
+      "farm": 5,
+      "capacity": 1000,
+      "possiblePlants": ["POTATO"],
+      "airflow": false
+    },
+    {
+      "id": 30,
+      "coordinates": { "x": 3, "y": -1 },
+      "category": "FARMSTEAD",
+      "farm": 6,
+      "shed": true,
+      "airflow": false
+    },
+    {
+      "id": 31,
+      "coordinates": { "x": 4, "y": 2 },
+      "category": "FIELD",
+      "farm": 6,
+      "capacity": 1000,
+      "possiblePlants": ["POTATO"],
+      "airflow": false
+    }
+  ]
+}
