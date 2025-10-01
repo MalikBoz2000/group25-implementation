@@ -16,12 +16,14 @@
       "category": "FIELD",
       "farm": 1,
       "capacity": 150,
+      "airflow": false,
       "possiblePlants": ["OAT", "PUMPKIN"]
     },
     {
       "id": 3,
       "coordinates": { "x": 2, "y": 2 },
-      "category": "ROAD"
+      "category": "ROAD",
+      "airflow": false
     },
 
     {
