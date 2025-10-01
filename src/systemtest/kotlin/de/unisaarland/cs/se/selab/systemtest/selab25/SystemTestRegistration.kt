@@ -139,8 +139,8 @@ object SystemTestRegistration {
         CloudCreationTests() to TestType.MUTANT_AND_REF,
         CityExpansionDissipateTest() to TestType.MUTANT_AND_REF,
 
-        ShedTest() to TestType.REF,
-        DifferentSowingTile() to TestType.REF,
+        ShedTest() to TestType.MUTANT_AND_REF,
+        DifferentSowingTile() to TestType.MUTANT_AND_REF,
 
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,
