@@ -3,6 +3,7 @@ package de.unisaarland.cs.se.selab.environment.incident
 import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.enums.ActionType
 import de.unisaarland.cs.se.selab.enums.IncidentType
+import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.tile.Coordinates
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
@@ -70,17 +71,17 @@ class AnimalAttack(
 
         val plant = tile.plant
         if (plant is PlantationPlant) {
-            tile.missedActions.remove(ActionType.MOWING)
-            plant.lastMowed = tick() + 1
+//            plant.lastMowed = tick() + 1
 
-//            when (plant.type) {
-//                PlantType.APPLE, PlantType.ALMOND, PlantType.CHERRY -> {
-//                    plant.lastMowed = tick() + 1
-//                }
-//                else -> {
-//                    // GRAPE or others → harvest effect handled later in HarvestHandler
-//                }
-//            }
+            when (plant.type) {
+                PlantType.APPLE, PlantType.ALMOND, PlantType.CHERRY -> {
+                    tile.missedActions.remove(ActionType.MOWING)
+                    plant.lastMowed = tick() + 1
+                }
+                else -> {
+                    // GRAPE or others → harvest effect handled later in HarvestHandler
+                }
+            }
         }
     }
 }
