@@ -132,7 +132,7 @@ object SystemTestRegistration {
         OatsValidTest4() to TestType.MUTANT_AND_REF,
         OatsValidTest5() to TestType.MUTANT_AND_REF,
         StackedDroughtsLONGexecONPlantationTest() to TestType.MUTANT_AND_REF,
-        LateGrapeHarvestTest() to TestType.REF,
+        LateGrapeHarvestTest() to TestType.MUTANT_AND_REF,
 
         PlantationResetCheck() to TestType.MUTANT_AND_REF,
         PlantationResetCheckTick18() to TestType.MUTANT_AND_REF,
@@ -164,7 +164,8 @@ object SystemTestRegistration {
         // SowingSpecialistTest() to TestType.REF,
         SowingSpecialistTest() to TestType.MUTANT_AND_REF,
         // SwissArmyKnifeTest() to TestType.REF,
-        SwissArmyKnifeTest() to TestType.MUTANT_AND_REF,
+        SwissArmyKnifeTest() to TestType.MUTANT_SIM,
+        // SwissArmyKnifeTest() to TestType.REF,
         // ActionPlantMismatchTest() to TestType.REF,
         ActionPlantMismatchTest() to TestType.MUTANT_AND_REF,
         BeeHappyIncidentTest() to TestType.MUTANT_AND_REF,
