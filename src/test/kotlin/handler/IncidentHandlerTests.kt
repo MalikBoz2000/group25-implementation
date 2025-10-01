@@ -5,7 +5,6 @@ import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.enums.Shape
 import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.environment.Cloud
-import de.unisaarland.cs.se.selab.environment.incident.AnimalAttack
 import de.unisaarland.cs.se.selab.environment.incident.BrokenMachine
 import de.unisaarland.cs.se.selab.environment.incident.CityExpansion
 import de.unisaarland.cs.se.selab.environment.incident.Drought
