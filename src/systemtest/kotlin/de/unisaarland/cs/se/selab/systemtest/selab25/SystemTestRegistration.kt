@@ -61,6 +61,10 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.S
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsLONGexecTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsTest2
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowPartTwoTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowPartTwoTest2
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowTest2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.TwoCities
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalidNeigh
@@ -106,6 +110,7 @@ object SystemTestRegistration {
      */
     private val locallyRun = testList(
         // Put your local tests here like below
+
     )
 
     /**
@@ -119,6 +124,8 @@ object SystemTestRegistration {
     private val tests = mapOf(
         MultipleCloudCreations() to TestType.MUTANT_AND_REF,
         // MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
+        StackedDroughtsThenSowTest() to TestType.REF,
+        StackedDroughtsThenSowPartTwoTest() to TestType.REF,
 
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,
@@ -127,7 +134,7 @@ object SystemTestRegistration {
         OatsValidTest4() to TestType.MUTANT_AND_REF,
         OatsValidTest5() to TestType.MUTANT_AND_REF,
         StackedDroughtsLONGexecONPlantationTest() to TestType.MUTANT_AND_REF,
-        LateGrapeHarvestTest() to TestType.REF,
+        LateGrapeHarvestTest() to TestType.MUTANT_AND_REF,
 
         PlantationResetCheck() to TestType.MUTANT_AND_REF,
         PlantationResetCheckTick18() to TestType.MUTANT_AND_REF,
@@ -146,11 +153,12 @@ object SystemTestRegistration {
         Apple5() to TestType.MUTANT_AND_REF,
         Apple6() to TestType.MUTANT_AND_REF,
 
-        AnimalDamage0() to TestType.MUTANT_AND_REF,
+        AnimalDamage0() to TestType.REF,
 
         CityExpansionBoogalo2() to TestType.MUTANT_AND_REF,
 
         BeeHappyNoRadiusOnPlantationTest() to TestType.REF,
+
         CloudCreation9() to TestType.MUTANT_AND_REF,
         DroughtRadius2Test() to TestType.MUTANT_AND_REF,
         WheatLifecycleTest() to TestType.MUTANT_AND_REF,
@@ -158,7 +166,9 @@ object SystemTestRegistration {
         // SowingSpecialistTest() to TestType.REF,
         SowingSpecialistTest() to TestType.MUTANT_AND_REF,
         // SwissArmyKnifeTest() to TestType.REF,
-        SwissArmyKnifeTest() to TestType.MUTANT_AND_REF,
+        SwissArmyKnifeTest() to TestType.MUTANT_SIM,
+        BigBadWolfTest() to TestType.REF,
+        // SwissArmyKnifeTest() to TestType.REF,
         // ActionPlantMismatchTest() to TestType.REF,
         ActionPlantMismatchTest() to TestType.MUTANT_AND_REF,
         BeeHappyIncidentTest() to TestType.MUTANT_AND_REF,
@@ -167,16 +177,20 @@ object SystemTestRegistration {
         // ValidScenario() to TestType.REF,
         // ValidCloudMove() to TestType.REF,
         BeeHappyinMeadow() to TestType.MUTANT_AND_REF,
-        DroughtAndBeeHappyLONGTest() to TestType.REF,
+        DroughtAndBeeHappyLONGTest() to TestType.MUTANT_AND_REF,
         BeeHappyTest() to TestType.MUTANT_AND_REF,
         BeeHappyTest2() to TestType.MUTANT_AND_REF,
         DroughtAndBeeHappyTest() to TestType.MUTANT_AND_REF,
+
         DroughtAndBeeHappyTest2() to TestType.REF,
+
         DroughtTest() to TestType.MUTANT_AND_REF,
         DroughtWIthHarvestLoggingTest() to TestType.MUTANT_AND_REF,
-        StackedDroughtsTest() to TestType.REF,
-        StackedDroughtsTest2() to TestType.REF,
-        StackedDroughtsLONGexecTest() to TestType.REF,
+        StackedDroughtsTest() to TestType.MUTANT_AND_REF,
+        StackedDroughtsTest2() to TestType.MUTANT_AND_REF,
+        StackedDroughtsLONGexecTest() to TestType.MUTANT_AND_REF,
+        StackedDroughtsThenSowTest2() to TestType.REF,
+        StackedDroughtsThenSowPartTwoTest2() to TestType.REF,
         // AlternateShedTest() to TestType.REF,
         AlternateShedTest() to TestType.MUTANT_AND_REF,
 //        CloudCreationTest() to TestType.REF,

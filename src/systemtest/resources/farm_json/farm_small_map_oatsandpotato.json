@@ -1,0 +1,37 @@
+{
+  "farms": [
+    {
+      "id": 1,
+      "name": "Farm_1",
+      "farmsteads": [5],
+      "fields": [2, 7, 14],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 1,
+          "name": "OATS Guzzler",
+          "actions": ["SOWING", "WEEDING", "HARVESTING", "IRRIGATING"],
+          "plants": ["OAT", "PUMPKIN"],
+          "duration": 4,
+          "location": 5
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 1,
+          "tick": 5,
+          "plant": "OAT",
+          "fields": [7, 14]
+        },
+        {
+          "id": 1,
+          "tick": 10,
+          "plant": "PUMPKIN",
+          "fields": [7, 14]
+        }
+
+
+      ]
+    }
+  ]
+}
