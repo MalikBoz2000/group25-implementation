@@ -168,8 +168,8 @@ object SystemTestRegistration {
         PlantationResetCheckTick18() to TestType.MUTANT_AND_REF,
         PlantationLateHarvestGrape() to TestType.MUTANT_AND_REF,
         LateAppleHarvestTest() to TestType.MUTANT_AND_REF,
-        FullSimulationPotato() to TestType.REF,
-        FullSimulationPumpkin() to TestType.REF,
+        FullSimulationPotato() to TestType.MUTANT_AND_REF,
+        FullSimulationPumpkin() to TestType.MUTANT_AND_REF,
 
         Wheat0() to TestType.MUTANT_AND_REF,
         Wheat1() to TestType.MUTANT_AND_REF,
