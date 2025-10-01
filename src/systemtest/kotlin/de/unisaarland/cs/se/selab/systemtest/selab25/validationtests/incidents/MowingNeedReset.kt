@@ -6,8 +6,8 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * System test for checking if CE makes drought invalid in the same tick if it is executed first
  */
 class MowingNeedReset : ExampleSystemTestExtension() {
-    override val name = "DroughtTest"
-    override val description = "check if this passes with out a log message of harvest"
+    override val name = "Mowing needs reset"
+    override val description = "mowing should reset for this tick"
 
     override val map = "harvest/mowing_map.json"
     override val farms = "harvest/farm_grape.json"
