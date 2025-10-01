@@ -50,9 +50,9 @@ class HarvestHandler(private val tilesById: MutableMap<Int, Tile>) {
             .forEach { tile ->
                 val plant = tile.plant ?: return@forEach
 
+                calculateLateSowingDamage(plant, tile, tick)
                 calculateSunlightDamage(plant, tile)
                 calculateMoistureDamage(plant, tile, tick)
-                calculateLateSowingDamage(plant, tile, tick)
                 sortMissedActions(tile)
                 calculateMissedActionsDamage(plant, tile, tick)
                 calculateIncidentDamage(plant, tile)
