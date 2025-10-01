@@ -1,0 +1,19 @@
+{
+  "clouds": [
+    {
+      "id": 0,
+      "location": 7,
+      "duration": -1,
+      "amount": 6000
+    }
+  ],
+  "incidents": [
+    {
+      "id": 1,
+      "type": "DROUGHT",
+      "tick": 16,
+      "location": 14,
+      "radius": 1
+    }
+  ]
+}
