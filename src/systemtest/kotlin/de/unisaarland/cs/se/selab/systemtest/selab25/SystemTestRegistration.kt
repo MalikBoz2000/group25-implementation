@@ -65,6 +65,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.D
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtWIthHarvestLoggingTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.HarvestThenDroughtTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.MowingNeedReset
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.MultipleCloudCreations
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NineCloudMerge
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NineCloudMergeRadius2
@@ -136,6 +137,7 @@ object SystemTestRegistration {
      * - MUTANT_SIM registers for all tests.
      */
     private val tests = mapOf(
+        MowingNeedReset() to TestType.MUTANT_AND_REF,
         MultipleCloudCreations() to TestType.MUTANT_AND_REF,
         // MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
         StackedDroughtsThenSowTest() to TestType.REF,

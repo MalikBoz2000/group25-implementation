@@ -1,0 +1,39 @@
+{
+  "farms": [
+    {
+      "id": 0,
+      "name": "Grape Farm",
+      "farmsteads": [10],
+      "fields": [2],
+      "plantations": [1],
+      "machines": [
+        {
+          "id": 0,
+          "name": "Combine",
+          "actions": ["SOWING"],
+          "plants": ["OAT"],
+          "duration": 2,
+          "location": 10
+        },
+        {
+          "id": 1,
+          "name": "Combine 1",
+          "actions": ["SOWING"],
+          "plants": ["PUMPKIN"],
+          "duration": 2,
+          "location": 10
+        },
+        {
+          "id": 2,
+          "name": "Combine 2",
+          "actions": ["SOWING"],
+          "plants": ["WHEAT"],
+          "duration": 2,
+          "location": 10
+        }
+      ],
+      "sowingPlans": [
+      ]
+    }
+  ]
+}
