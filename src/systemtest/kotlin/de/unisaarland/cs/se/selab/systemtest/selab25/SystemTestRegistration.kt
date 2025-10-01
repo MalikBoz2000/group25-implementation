@@ -148,7 +148,7 @@ object SystemTestRegistration {
         StackedDroughtsLONGexecONPlantationTest() to TestType.MUTANT_AND_REF,
         LateGrapeHarvestTest() to TestType.MUTANT_AND_REF,
         HarvestThenDroughtTest() to TestType.REF,
-        NineCloudMerge() to TestType.REF,
+        NineCloudMerge() to TestType.MUTANT_AND_REF,
         SwapTest() to TestType.MUTANT_AND_REF,
 
         PlantationResetCheck() to TestType.MUTANT_AND_REF,
@@ -181,7 +181,7 @@ object SystemTestRegistration {
         CloudCreation9() to TestType.MUTANT_AND_REF,
         DroughtRadius2Test() to TestType.MUTANT_AND_REF,
         WheatLifecycleTest() to TestType.MUTANT_AND_REF,
-        NineCloudMergeRadius2() to TestType.REF,
+        NineCloudMergeRadius2() to TestType.MUTANT_AND_REF,
 
         // SowingSpecialistTest() to TestType.REF,
         SowingSpecialistTest() to TestType.MUTANT_AND_REF,
