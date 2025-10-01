@@ -134,8 +134,6 @@ object SystemTestRegistration {
         StackedDroughtsThenSowTest() to TestType.REF,
         StackedDroughtsThenSowPartTwoTest() to TestType.REF,
 
-        Continue0() to TestType.REF,
-        Continue1() to TestType.REF,
         Continue2() to TestType.REF,
 
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
@@ -169,6 +167,8 @@ object SystemTestRegistration {
         BeeEffect0() to TestType.MUTANT_AND_REF,
         AnimalDamage1() to TestType.MUTANT_AND_REF,
         DroughtEffect0() to TestType.MUTANT_AND_REF,
+        Continue0() to TestType.MUTANT_AND_REF,
+        Continue1() to TestType.MUTANT_AND_REF,
 
         CityExpansionBoogalo2() to TestType.MUTANT_AND_REF,
 
