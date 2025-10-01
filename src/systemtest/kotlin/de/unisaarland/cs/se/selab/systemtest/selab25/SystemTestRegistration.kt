@@ -137,8 +137,8 @@ object SystemTestRegistration {
         // MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
         StackedDroughtsThenSowTest() to TestType.REF,
         StackedDroughtsThenSowPartTwoTest() to TestType.REF,
-        CloudCreationTests() to TestType.REF,
-        CityExpansionDissipateTest() to TestType.REF,
+        CloudCreationTests() to TestType.MUTANT_AND_REF,
+        CityExpansionDissipateTest() to TestType.MUTANT_AND_REF,
 
         ShedTest() to TestType.REF,
 
