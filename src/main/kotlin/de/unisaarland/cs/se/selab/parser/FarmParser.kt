@@ -344,11 +344,11 @@ class FarmParser(private var data: SimulationData) {
                     .mapNotNull { data.tilesByCoordinates[it] } + tile
                 )
 //                .filter { it.category == TileCategory.FIELD }
-                .filter { it.category == TileCategory.FIELD && it.farmId == farmId }
+                .filter { it.category == TileCategory.FIELD }
                 .toMutableList()
         }
 
-        if (fields.isEmpty()) {
+        if (fields.isEmpty() || fields.none { it.farmId == farmId }) {
             return null
         }
 
@@ -373,12 +373,12 @@ class FarmParser(private var data: SimulationData) {
         val fieldsOfFarm = tiles.filter { it.category == TileCategory.FIELD }
         if (fieldsOfFarm.isEmpty()) return false
 
-//        plans.flatMap { it.value }
-//            .forEach { plan ->
-//                if (!plan.fields.any { it.possiblePlants?.contains(plan.plant) == true }) {
-//                    return false
-//                }
-//            }
+        plans.flatMap { it.value }
+            .forEach { plan ->
+                if (!plan.fields.any { it.possiblePlants?.contains(plan.plant) == true }) {
+                    return false
+                }
+            }
         return true
     }
 
