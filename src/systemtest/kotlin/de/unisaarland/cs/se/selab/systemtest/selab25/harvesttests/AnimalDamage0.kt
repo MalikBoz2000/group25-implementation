@@ -25,14 +25,13 @@ class AnimalDamage0 : ExampleSystemTestExtension() {
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 1003833 g of APPLE.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 2 changed to 600000 g of GRAPE.")
 
-//        skipUntilString(incidentStart)
-//        assertCurrentLine("[IMPORTANT] Incident: Incident 1 of type ANIMAL_ATTACK happened and affected tiles 1,2.")
-// //        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 903449 g of APPLE.")
-//        skipLines(1)
-//        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 2 changed to 300000 g of GRAPE.")
+        skipUntilString(incidentStart)
+        assertCurrentLine("[IMPORTANT] Incident: Incident 1 of type ANIMAL_ATTACK happened and affected tiles 1,2.")
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 592751 g of APPLE.")
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 2 changed to 300000 g of GRAPE.")
 //
-//        skipUntilString("[INFO] Harvest Estimate")
-//        assertNextLine("[IMPORTANT] Simulation Info: Simulation ended at tick 3.")
+        skipUntilString("[INFO] Harvest Estimate")
+        assertNextLine("[IMPORTANT] Simulation Info: Simulation ended at tick 3.")
         skipLines()
     }
 

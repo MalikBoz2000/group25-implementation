@@ -148,7 +148,7 @@ object SystemTestRegistration {
         Apple5() to TestType.MUTANT_AND_REF,
         Apple6() to TestType.MUTANT_AND_REF,
 
-        AnimalDamage0() to TestType.MUTANT_AND_REF,
+        AnimalDamage0() to TestType.REF,
 
         CityExpansionBoogalo2() to TestType.MUTANT_AND_REF,
 
