@@ -5,10 +5,12 @@ import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.enums.Shape
 import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.environment.Cloud
+import de.unisaarland.cs.se.selab.environment.incident.AnimalAttack
 import de.unisaarland.cs.se.selab.environment.incident.BrokenMachine
 import de.unisaarland.cs.se.selab.environment.incident.CityExpansion
 import de.unisaarland.cs.se.selab.environment.incident.Drought
 import de.unisaarland.cs.se.selab.environment.incident.Incident
+import de.unisaarland.cs.se.selab.farm.Farm
 import de.unisaarland.cs.se.selab.farm.Machine
 import de.unisaarland.cs.se.selab.handlers.IncidentHandler
 import de.unisaarland.cs.se.selab.tile.Coordinates
@@ -27,6 +29,7 @@ import kotlin.test.assertTrue
 
 class IncidentHandlerTests {
     private val cloudsById: MutableMap<Int, Cloud> = mutableMapOf()
+    private val farmsById: MutableMap<Int, Farm> = mutableMapOf()
 
     @BeforeEach
     fun setUp() {
@@ -79,28 +82,6 @@ class IncidentHandlerTests {
     )
 
     @Test
-    fun `check machine is broken for 2 ticks`() {
-        val mockMachine = baseMachine.copy()
-        val incident = baseBrokenMachine.copy(machine = mockMachine)
-
-        val handler = IncidentHandler(mutableMapOf(1 to mutableListOf(incident)))
-        handler.executeIncident(1)
-
-        assertEquals(mockMachine.brokenUntil, 3)
-    }
-
-    @Test
-    fun `check machine is broken permanently`() {
-        val mockMachine = baseMachine.copy()
-        val incident = baseBrokenMachine.copy(machine = mockMachine, duration = -1)
-
-        val handler = IncidentHandler(mutableMapOf(1 to mutableListOf(incident)))
-        handler.executeIncident(1)
-
-        assertEquals(mockMachine.brokenUntil, Int.MAX_VALUE)
-    }
-
-    @Test
     fun `check executes() multiple incidents in ascending order of ID`() {
         // Incidents with IDs
         val incidentA = Mockito.mock(Incident::class.java)
@@ -135,6 +116,31 @@ class IncidentHandlerTests {
         handler.executeIncident(1)
         Mockito.verify(incidentA, Mockito.never()).execute()
     }
+
+// INCIDENT TYPE : BROKEN_MACHINE
+    @Test
+    fun `check machine is broken for 2 ticks`() {
+        val mockMachine = baseMachine.copy()
+        val incident = baseBrokenMachine.copy(machine = mockMachine)
+
+        val handler = IncidentHandler(mutableMapOf(1 to mutableListOf(incident)))
+        handler.executeIncident(1)
+
+        assertEquals(mockMachine.brokenUntil, 3)
+    }
+
+    @Test
+    fun `check machine is broken permanently`() {
+        val mockMachine = baseMachine.copy()
+        val incident = baseBrokenMachine.copy(machine = mockMachine, duration = -1)
+
+        val handler = IncidentHandler(mutableMapOf(1 to mutableListOf(incident)))
+        handler.executeIncident(1)
+
+        assertEquals(mockMachine.brokenUntil, Int.MAX_VALUE)
+    }
+
+    // INCIDENT TYPE : DROUGHT
 
     @Test
     fun `check drought correctly affects tiles with 0 radius`() {
@@ -332,6 +338,7 @@ class IncidentHandlerTests {
         assertEquals(0, plantationTile.soilMoisture, "Moisture should remain 0.")
     }
 
+    // INCIDENT TYPE : CITY_EXPANSION
     @Test
     fun `check city expansion destroys plant on field tile and field gets converted to village`() {
         val incidentTick = 5
@@ -376,4 +383,21 @@ class IncidentHandlerTests {
         handler.executeIncident(incidentTick)
         assertTrue(cloudsById.isEmpty(), "Cloud should dissipate.")
     }
+
+    @Test
+    fun `check machine on new tile remains available`() {
+        val incidentTick = 5
+        val roadTile = createTestTile(1, TileCategory.ROAD, Coordinates(0, 0), fallowUntil = -1)
+        val fakeMachine = baseMachine
+        farmsById[1] = Farm(1, "FakeFarm", mutableListOf(), mutableListOf(fakeMachine), mutableMapOf(), mutableMapOf())
+        val incident = CityExpansion(1, incidentTick, roadTile, IncidentType.CITY_EXPANSION, farmsById, cloudsById)
+        val handler = IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident)))
+
+        handler.executeIncident(incidentTick)
+        // machine should stay unaffected
+        assertTrue(fakeMachine.isAvailable, "Machine unaffected !")
+        assertEquals(TileCategory.VILLAGE, roadTile.category)
+    }
+
+    // INCIDENT TYPE : ANIMAL_ATTACK
 }
