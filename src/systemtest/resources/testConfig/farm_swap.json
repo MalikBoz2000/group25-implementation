@@ -1,0 +1,40 @@
+{
+  "farms": [
+    {
+      "id": 1,
+      "name": "Farm One",
+      "farmsteads": [10],
+      "fields": [],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 1,
+          "name": "Swapped Machine A",
+          "actions": ["SOWING"],
+          "plants": ["WHEAT"],
+          "duration": 5,
+          "location": 20
+        }
+      ],
+      "sowingPlans": []
+    },
+    {
+      "id": 2,
+      "name": "Farm Two",
+      "farmsteads": [20],
+      "fields": [],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 2,
+          "name": "Swapped Machine B",
+          "actions": ["SOWING"],
+          "plants": ["POTATO"],
+          "duration": 5,
+          "location": 10
+        }
+      ],
+      "sowingPlans": []
+    }
+  ]
+}

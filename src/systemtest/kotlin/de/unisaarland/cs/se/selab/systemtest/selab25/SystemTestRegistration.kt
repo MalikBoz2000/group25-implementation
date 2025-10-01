@@ -146,6 +146,7 @@ object SystemTestRegistration {
         LateGrapeHarvestTest() to TestType.MUTANT_AND_REF,
         HarvestThenDroughtTest() to TestType.REF,
         NineCloudMerge() to TestType.REF,
+        SwapTest() to TestType.MUTANT_AND_REF,
 
         PlantationResetCheck() to TestType.MUTANT_AND_REF,
         PlantationResetCheckTick18() to TestType.MUTANT_AND_REF,
