@@ -175,6 +175,7 @@ object SystemTestRegistration {
         LateAppleHarvestTest() to TestType.MUTANT_AND_REF,
         FullSimulationPotato() to TestType.MUTANT_AND_REF,
         FullSimulationPumpkin() to TestType.MUTANT_AND_REF,
+        CheckBrokenAndSowing() to TestType.REF,
 
         Wheat0() to TestType.MUTANT_AND_REF,
         Wheat1() to TestType.MUTANT_AND_REF,
