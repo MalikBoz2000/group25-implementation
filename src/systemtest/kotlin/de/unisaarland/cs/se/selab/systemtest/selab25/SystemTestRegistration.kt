@@ -28,6 +28,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.*
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.WheatLifecycleTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.*
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.DifferentSowingTile
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf17TilesAllRoad
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf50Tiles
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.InvalidOneFarmstedinFarm
@@ -139,6 +140,7 @@ object SystemTestRegistration {
         CityExpansionDissipateTest() to TestType.MUTANT_AND_REF,
 
         ShedTest() to TestType.REF,
+        DifferentSowingTile() to TestType.REF,
 
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,

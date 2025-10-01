@@ -1,0 +1,62 @@
+{
+  "farms": [
+    {
+      "id": 1,
+      "name": "Farm_1",
+      "farmsteads": [5],
+      "fields": [7, 14],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 1,
+          "name": "OATS Guzzler",
+          "actions": ["SOWING", "WEEDING", "HARVESTING", "IRRIGATING"],
+          "plants": ["OAT", "WHEAT"],
+          "duration": 4,
+          "location": 5
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 2,
+          "tick": 19,
+          "plant": "WHEAT",
+          "fields": [2, 14]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Farm_2",
+      "farmsteads": [0],
+      "fields": [2],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 2,
+          "name": "OATS Guzzler 2",
+          "actions": ["SOWING", "WEEDING", "HARVESTING", "IRRIGATING"],
+          "plants": ["OAT"],
+          "duration": 4,
+          "location": 0
+        },
+        {
+          "id": 3,
+          "name": "OATS Puzzler 2",
+          "actions": ["SOWING", "WEEDING", "HARVESTING", "IRRIGATING"],
+          "plants": ["OAT"],
+          "duration": 4,
+          "location": 5
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 1,
+          "tick": 5,
+          "plant": "OAT",
+          "fields": [7, 14]
+        }
+      ]
+    }
+  ]
+}
