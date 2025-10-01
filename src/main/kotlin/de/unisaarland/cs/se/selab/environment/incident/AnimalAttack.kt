@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.environment.incident
 
 import de.unisaarland.cs.se.selab.Logger
+import de.unisaarland.cs.se.selab.enums.ActionType
 import de.unisaarland.cs.se.selab.enums.IncidentType
 import de.unisaarland.cs.se.selab.enums.PlantType
 import de.unisaarland.cs.se.selab.enums.TileCategory
@@ -73,6 +74,7 @@ class AnimalAttack(
             when (plant.type) {
                 PlantType.APPLE, PlantType.ALMOND, PlantType.CHERRY -> {
                     plant.lastMowed = tick() + 1
+                    tile.missedActions.remove(ActionType.MOWING)
                 }
                 else -> {
                     // GRAPE or others → harvest effect handled later in HarvestHandler
