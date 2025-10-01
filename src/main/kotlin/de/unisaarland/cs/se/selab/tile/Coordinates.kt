@@ -92,6 +92,8 @@ data class Coordinates(val x: Int, val y: Int) {
     }
 
     private fun hasParity(): Boolean {
-        return x % 2 == y % 2
+        fun isEven(n: Int): Boolean = n and 1 == 0
+        fun isOdd(n: Int): Boolean = !isEven(n)
+        return isEven(x) && isEven(y) || isOdd(x) && isOdd(y)
     }
 }
