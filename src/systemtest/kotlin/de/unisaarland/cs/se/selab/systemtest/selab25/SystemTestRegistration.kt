@@ -135,6 +135,7 @@ object SystemTestRegistration {
         StackedDroughtsThenSowPartTwoTest() to TestType.REF,
 
         Continue2() to TestType.REF,
+        MaybeInvalid() to TestType.REF,
 
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,
