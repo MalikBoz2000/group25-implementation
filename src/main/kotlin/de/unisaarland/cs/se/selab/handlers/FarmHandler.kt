@@ -32,7 +32,8 @@ class FarmHandler(
      * using helper method respectively
      */
     fun performFarmActions(simulationTick: Int) {
-        for (farm in farmsById.values) {
+        val farms = farmsById.values.sortedBy { it.id }
+        for (farm in farms) {
             val sowingPlans = getSowingPlans(simulationTick, farm)
             val otherTasks = getActionsOfFarm(simulationTick, farm)
             val allTasks = mergeLists(sowingPlans, otherTasks)
@@ -56,7 +57,7 @@ class FarmHandler(
     private fun getSowingPlans(tick: Int, farm: Farm): MutableList<Task> {
         val yearTick = Simulation.getYearTick()
         val tasks = mutableListOf<Task>()
-        // get active plans := all plans till the current tick
+        // get active plans:= all plans till the current tick
         val allSowingPlans = (0..tick)
             .flatMap { currentTick -> farm.sowingPlans[currentTick].orEmpty() }
         // val tickSowingPlans = farm.sowingPlans[tick] ?: return tasks // if null return empty queue

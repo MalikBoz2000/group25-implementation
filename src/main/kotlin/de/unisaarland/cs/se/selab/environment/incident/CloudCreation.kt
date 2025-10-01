@@ -49,20 +49,23 @@ class CloudCreation(
 
         val coordinateToTiles = affectedNeighbors.mapNotNull { tilesByCoordinates[it] }
         if (coordinateToTiles.isEmpty()) return
-
+        val affectedTiles =
+            coordinateToTiles.sortedBy { it.id }.filter { it.category != TileCategory.VILLAGE }.toMutableList()
 //        val createdCloudOnTile = mutableSetOf<Tile>()
         Logger.logIncident(
             this,
-            coordinateToTiles.sortedBy { it.id }.filter { it.category != TileCategory.VILLAGE }.toMutableList()
+            affectedTiles
+
         )
         // there cannot be multiple clouds created on one tile at the same tick
-        coordinateToTiles.sortedBy { it.id }.forEach { tile ->
+        affectedTiles.forEach { tile ->
             val existingCloud = cloudsById.values.find { it.location == tile }
             val newCloudId = SimulationData.getNewMaxCloudId()
             val newCloud = Cloud(newCloudId, tile, this.amount, 0, this.duration, 0)
-            if (tile.category == TileCategory.VILLAGE) {
-                Logger.logDissipation(newCloud, tile)
-            } else if (existingCloud != null) {
+//            if (tile.category == TileCategory.VILLAGE) {
+//                Logger.logCloudStuck(newCloud, tile)
+//            } else
+            if (existingCloud != null) {
                 val mergedCloud = merge(existingCloud, newCloud)
                 cloudsById[mergedCloud.id] = mergedCloud
                 cloudsById.remove(existingCloud.id)

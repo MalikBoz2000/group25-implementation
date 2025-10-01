@@ -87,8 +87,14 @@ For each student, this section should provide a detailed day-by-day timeline of 
 
 - **Day 1:** Implemented all the data classes and abstract classes. Started the logic for FarmHandler
 - **Day 2:** Finished the getFarmActions and getSowingPlan methods.
-- **Day 3:** Detekt compliance of all logic and going over the code with members implementing MachineHandler. Started uniting testing all the action subclasses. 
-- **Day 4:** Started writing tests for ScenarioParser.
+- **Day 3:** Detekt compliance of all logic and going over the code with members implementing MachineHandler.  
+- **Day 4:** Started unit testing all the action subclasses and writing tests for ScenarioParser.
+- **Day 5:** More scenario Parser unit tests and small bug fixes in FarmHandler.
+- **Day 6:** Unit testing Machine Handler and ScenarioParser system tests.
+- **Day 7:** bug fixes in FarmHandler from testing and system tests for Incidents.
+- **Day 8:** Writing system tests to pass OatMilk component test and tests related to Droughts.
+- **Day 9:** Started writing tests specifically to find Mutants
+- **Day 10:** 
 ---
 
 ## Usage of Generative AI
