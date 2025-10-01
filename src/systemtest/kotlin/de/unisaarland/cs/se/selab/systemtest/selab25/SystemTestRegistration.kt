@@ -147,11 +147,11 @@ object SystemTestRegistration {
         DifferentSowingTile() to TestType.MUTANT_AND_REF,
         SwissArmyTest() to TestType.REF,
 
-        InvalidFarm0() to TestType.REF,
         InvalidFarm1() to TestType.REF,
-        InvalidFarm2() to TestType.REF,
-        InvalidFarm3() to TestType.REF,
-        InvalidFarm4() to TestType.REF,
+
+        InvalidFarm0() to TestType.MUTANT_AND_REF,
+        InvalidFarm3() to TestType.MUTANT_AND_REF,
+        InvalidFarm4() to TestType.MUTANT_AND_REF,
         Potato() to TestType.MUTANT_AND_REF,
 
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,

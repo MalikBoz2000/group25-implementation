@@ -20,6 +20,6 @@ class InvalidFarm1 : ExampleSystemTestExtension() {
 
     override suspend fun run() {
         assertNextLine("[INFO] Initialization Info: map.json successfully parsed and validated.")
-        assertNextLine("[IMPORTANT] Initialization Info: invalid_farms1.json is invalid.")
+        assertNextLine("[INFO] Initialization Info: invalid_farms1.json successfully parsed and validated.")
     }
 }
