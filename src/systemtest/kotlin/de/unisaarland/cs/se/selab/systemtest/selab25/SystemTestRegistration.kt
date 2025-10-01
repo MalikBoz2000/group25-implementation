@@ -152,7 +152,7 @@ object SystemTestRegistration {
         LateGrapeHarvestTest() to TestType.MUTANT_AND_REF,
         HarvestThenDroughtTest() to TestType.REF,
         NineCloudMerge() to TestType.MUTANT_AND_REF,
-        SwapTest() to TestType.MUTANT_AND_REF,
+        SwapTest() to TestType.MUTANT_SIM,
 
         PlantationResetCheck() to TestType.MUTANT_AND_REF,
         PlantationResetCheckTick18() to TestType.MUTANT_AND_REF,
@@ -189,7 +189,7 @@ object SystemTestRegistration {
         NineCloudMergeRadius2() to TestType.MUTANT_AND_REF,
         DroughtSameTick() to TestType.MUTANT_AND_REF,
         SeperateFarmsTest() to TestType.MUTANT_AND_REF,
-        TestMatlab() to TestType.REF,
+        TestMatlab() to TestType.MUTANT_AND_REF,
 
         // SowingSpecialistTest() to TestType.REF,
         SowingSpecialistTest() to TestType.MUTANT_AND_REF,
