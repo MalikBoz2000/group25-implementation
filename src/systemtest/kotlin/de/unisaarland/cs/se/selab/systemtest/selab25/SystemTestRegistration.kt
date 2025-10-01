@@ -61,6 +61,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.S
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsLONGexecTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsTest2
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowPartTwoTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.TwoCities
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalid
@@ -107,6 +108,7 @@ object SystemTestRegistration {
      */
     private val locallyRun = testList(
         // Put your local tests here like below
+
     )
 
     /**
@@ -121,6 +123,7 @@ object SystemTestRegistration {
         MultipleCloudCreations() to TestType.MUTANT_AND_REF,
         // MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
         StackedDroughtsThenSowTest() to TestType.REF,
+        StackedDroughtsThenSowPartTwoTest() to TestType.REF,
 
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,
@@ -129,7 +132,7 @@ object SystemTestRegistration {
         OatsValidTest4() to TestType.MUTANT_AND_REF,
         OatsValidTest5() to TestType.MUTANT_AND_REF,
         StackedDroughtsLONGexecONPlantationTest() to TestType.MUTANT_AND_REF,
-        LateGrapeHarvestTest() to TestType.REF,
+        LateGrapeHarvestTest() to TestType.MUTANT_AND_REF,
 
         PlantationResetCheck() to TestType.MUTANT_AND_REF,
         PlantationResetCheckTick18() to TestType.MUTANT_AND_REF,
@@ -161,7 +164,8 @@ object SystemTestRegistration {
         // SowingSpecialistTest() to TestType.REF,
         SowingSpecialistTest() to TestType.MUTANT_AND_REF,
         // SwissArmyKnifeTest() to TestType.REF,
-        SwissArmyKnifeTest() to TestType.MUTANT_AND_REF,
+        SwissArmyKnifeTest() to TestType.MUTANT_SIM,
+        // SwissArmyKnifeTest() to TestType.REF,
         // ActionPlantMismatchTest() to TestType.REF,
         ActionPlantMismatchTest() to TestType.MUTANT_AND_REF,
         BeeHappyIncidentTest() to TestType.MUTANT_AND_REF,
