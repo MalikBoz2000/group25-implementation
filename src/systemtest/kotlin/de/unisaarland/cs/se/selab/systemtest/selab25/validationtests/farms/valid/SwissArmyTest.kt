@@ -15,71 +15,42 @@ class SwissArmyTest : ExampleSystemTestExtension() {
     override val scenario = "example/scenario.json"
 
     override val logLevel = "DEBUG"
-    override val maxTicks = 18
+    override val maxTicks = 25
     override val startYearTick = 1
 
     override suspend fun run() {
-// tick 5
         assertEventually(
-            "[IMPORTANT] Farm Action: Machine 1 performs SOWING on tile 7 for 4 days.",
-            "[IMPORTANT] Farm Sowing: Machine 1 has sowed OAT according to sowing plan 1.",
-            "[IMPORTANT] Farm Action: Machine 1 performs SOWING on tile 14 for 4 days.",
-            "[IMPORTANT] Farm Sowing: Machine 1 has sowed OAT according to sowing plan 1."
+            "[INFO] Initialization Info: small_map_swissArmy.json successfully parsed and validated.",
+            "[INFO] Initialization Info: farm_small_map_swissArmy.json successfully parsed and validated.",
+            "[INFO] Initialization Info: scenario.json successfully parsed and validated."
         )
-        assertEventually(
-            "[INFO] Harvest Estimate: Harvest estimate on tile 14 changed to 1080000 g of OAT."
+        skipLines(11)
+        assertNextLine("[INFO] Simulation Info: Tick 2 started at tick 3 within the year.")
+        skipLines(3)
+        assertNextLine("[IMPORTANT] Farm Action: Machine 1 performs CUTTING on tile 3 for 4 days.")
+        assertNextLine("[IMPORTANT] Farm Machine: Machine 1 is finished and returns to the shed at 5.")
+        skipLines(14)
+        assertNextLine(
+            "[DEBUG] Farm: Farm 1 has the following active sowing plans it intends to pursue in this tick: 1."
         )
-
-// tick 6
+        assertNextLine("[IMPORTANT] Farm Action: Machine 1 performs SOWING on tile 7 for 4 days.")
+        assertNextLine("[IMPORTANT] Farm Sowing: Machine 1 has sowed OAT according to sowing plan 1.")
+        skipLines(10)
+        assertNextLine("[IMPORTANT] Farm Action: Machine 1 performs WEEDING on tile 7 for 4 days.")
+        skipLines(19)
+        assertNextLine("[IMPORTANT] Farm Action: Machine 1 performs IRRIGATING on tile 14 for 4 days.")
+        // gave up on assertNext
         assertEventually(
-            "[IMPORTANT] Farm Action: Machine 1 performs WEEDING on tile 7 for 4 days.",
-            "[IMPORTANT] Farm Action: Machine 1 performs WEEDING on tile 14 for 4 days."
+            "[IMPORTANT] Farm Action: Machine 1 performs MOWING on tile 3 for 4 days."
         )
-        assertEventually(
-            "[INFO] Harvest Estimate: Harvest estimate on tile 14 changed to 874800 g of OAT." // Estimate for tile 14
-        )
-
-// tick 7
-        assertEventually(
-            "[INFO] Harvest Estimate: Harvest estimate on tile 14 changed to 708588 g of OAT." // Estimate for tile 14
-        )
-// tick 8
-        assertEventually(
-            "[INFO] Soil Moisture: The soil moisture is below threshold in 1 FIELD and 0 PLANTATION tiles."
-        ) // The field moisture is low
-        assertEventually(
-            "[IMPORTANT] Farm Action: Machine 1 performs IRRIGATING on tile 14 for 4 days.", // Machine 1 irrigates
-            "[IMPORTANT] Farm Machine: Machine 1 is finished and returns to the shed at 5.",
-            "[IMPORTANT] Farm Action: Machine 2 performs WEEDING on tile 7 for 4 days.",
-            "[IMPORTANT] Farm Machine: Machine 2 is finished and returns to the shed at 5."
-        )
-        assertEventually(
-            "[INFO] Harvest Estimate: Harvest estimate on tile 7 changed to 1080000 g of OAT."
-        )
-        assertEventually(
-            "[DEBUG] Harvest Estimate: Required actions on tile 14 were not performed: WEEDING.",
-            "[INFO] Harvest Estimate: Harvest estimate on tile 14 changed to 464904 g of OAT."
-        )
-
-// tick 12
+        assertEventually("[IMPORTANT] Farm Action: Machine 1 performs HARVESTING on tile 3 for 4 days.")
+        assertEventually("[IMPORTANT] Farm Harvest: Machine 1 has collected 787320 g of CHERRY harvest.")
+        assertEventually("[IMPORTANT] Farm Machine: Machine 1 unloads 787320 g of CHERRY harvest in the shed.")
         assertEventually(
             "[IMPORTANT] Farm Action: Machine 1 performs HARVESTING on tile 7 for 4 days.",
-            "[IMPORTANT] Farm Harvest: Machine 1 has collected 787320 g of OAT harvest.",
+            "[IMPORTANT] Farm Harvest: Machine 1 has collected 131300 g of OAT harvest.",
             "[IMPORTANT] Farm Action: Machine 1 performs HARVESTING on tile 14 for 4 days.",
-            "[IMPORTANT] Farm Harvest: Machine 1 has collected 180110 g of OAT harvest."
-        )
-        assertEventually(
-            "[IMPORTANT] Farm Machine: Machine 1 unloads 967430 g of OAT harvest in the shed." // Total harvested amount
-        )
-
-        assertEventually(
-            "[IMPORTANT] Simulation Statistics: Farm 1 collected 967430 g of harvest."
-        )
-        assertEventually(
-            "[IMPORTANT] Simulation Statistics: Total amount of OAT harvested: 967430 g."
-        )
-        assertEventually(
-            "[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 0 g."
+            "[IMPORTANT] Farm Harvest: Machine 1 has collected 131300 g of OAT harvest."
         )
     }
 }

@@ -4,7 +4,7 @@
       "id": 1,
       "name": "Farm_1",
       "farmsteads": [5],
-      "fields": [7, 14],
+      "fields": [2, 7, 14],
       "plantations": [3],
       "machines": [
         {
