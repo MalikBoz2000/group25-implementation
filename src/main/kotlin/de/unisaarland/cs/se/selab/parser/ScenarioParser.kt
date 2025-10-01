@@ -178,7 +178,8 @@ class ScenarioParser(private val data: SimulationData = SimulationData()) {
             tick,
             tile,
             IncidentType.CITY_EXPANSION,
-            data.cloudsById
+            data.cloudsById,
+            data.farmsById
         )
     }
 
