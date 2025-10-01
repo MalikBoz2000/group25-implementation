@@ -1,0 +1,36 @@
+{
+  "farms": [
+    {
+      "id": 1,
+      "name": "Green Valley Farm",
+      "farmsteads": [74],
+      "fields": [65, 66, 72, 73, 78, 96, 103, 113],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 1,
+          "name": "Combine Harvester",
+          "actions": ["HARVESTING", "SOWING"],
+          "plants": ["WHEAT", "OAT", "POTATO"],
+          "duration": 2,
+          "location": 74
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 1,
+          "tick": 19,
+          "plant": "WHEAT",
+          "fields": [65, 66, 78]
+        },
+        {
+          "id": 2,
+          "tick": 6,
+          "plant": "OAT",
+          "fields": [72, 73]
+        }
+      ]
+    }
+  ]
+}
+

@@ -1,0 +1,41 @@
+{
+  "tiles": [
+    {
+      "id": 1,
+      "coordinates": { "x": 0, "y": 0 },
+      "category": "FIELD",
+      "farm": 1,
+      "airflow": true,
+      "direction": "180",
+      "capacity": 150,
+      "possiblePlants": ["OAT", "PUMPKIN"]
+    },
+    {
+      "id": 2,
+      "coordinates": { "x": 0, "y": 2 },
+      "category": "FIELD",
+      "farm": 1,
+      "capacity": 150,
+      "possiblePlants": ["OAT", "PUMPKIN"]
+    },
+    {
+      "id": 3,
+      "coordinates": { "x": 2, "y": 2 },
+      "category": "ROAD"
+    },
+
+    {
+      "id": 4,
+      "coordinates": { "x": 1, "y": 1 },
+      "category": "FARMSTEAD",
+      "farm": 1,
+      "airflow": false,
+      "shed": true
+    },
+    {
+      "id": 5,
+      "coordinates": { "x": -1, "y": 1 },
+      "category": "VILLAGE"
+    }
+  ]
+}
