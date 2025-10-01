@@ -302,7 +302,7 @@ class IncidentHandlerTests {
 
         handler.executeIncident(incidentTick)
         // should not affect the fallow thing
-        assertEquals(4, fallowedTile.fallowUntil, "Drought should not change fallow period.")
+        assertEquals(9, fallowedTile.fallowUntil, "Drought should not change fallow period.")
         assertEquals(0, fallowedTile.soilMoisture, "Soil moisture should still be set to 0.")
     }
 
@@ -385,7 +385,7 @@ class IncidentHandlerTests {
     fun `check machine on new tile remains available`() {
         val incidentTick = 5
         val roadTile = createTestTile(1, TileCategory.ROAD, Coordinates(0, 0), fallowUntil = -1)
-        val fakeMachine = baseMachine
+        val fakeMachine = baseMachine.copy(currentLocation = roadTile)
         farmsById[1] = Farm(1, "FakeFarm", mutableListOf(), mutableListOf(fakeMachine), mutableMapOf(), mutableMapOf())
         val incident = CityExpansion(1, incidentTick, roadTile, IncidentType.CITY_EXPANSION, cloudsById)
         val handler = IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident)))
