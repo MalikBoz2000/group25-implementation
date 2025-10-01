@@ -182,6 +182,7 @@ object SystemTestRegistration {
         DroughtRadius2Test() to TestType.MUTANT_AND_REF,
         WheatLifecycleTest() to TestType.MUTANT_AND_REF,
         NineCloudMergeRadius2() to TestType.MUTANT_AND_REF,
+        DroughtSameTick() to TestType.MUTANT_AND_REF,
 
         // SowingSpecialistTest() to TestType.REF,
         SowingSpecialistTest() to TestType.MUTANT_AND_REF,

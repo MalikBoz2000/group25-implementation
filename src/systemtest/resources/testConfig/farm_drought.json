@@ -1,0 +1,29 @@
+{
+  "farms": [
+    {
+      "id": 20,
+      "name": "Drought Timing Farm",
+      "farmsteads": [200],
+      "fields": [20],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 1,
+          "name": "Sower",
+          "actions": ["SOWING"],
+          "plants": ["WHEAT"],
+          "duration": 4,
+          "location": 200
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 1,
+          "tick": 0,
+          "plant": "WHEAT",
+          "fields": [20]
+        }
+      ]
+    }
+  ]
+}
