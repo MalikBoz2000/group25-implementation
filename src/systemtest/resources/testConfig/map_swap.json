@@ -1,0 +1,20 @@
+{
+  "tiles": [
+    {
+      "id": 10,
+      "coordinates": { "x": 1, "y": 1 },
+      "category": "FARMSTEAD",
+      "farm": 1,
+      "shed": true,
+      "airflow": false
+    },
+    {
+      "id": 20,
+      "coordinates": { "x": 5, "y": 5 },
+      "category": "FARMSTEAD",
+      "farm": 2,
+      "shed": true,
+      "airflow": false
+    }
+  ]
+}
