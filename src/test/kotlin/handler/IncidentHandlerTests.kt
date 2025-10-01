@@ -279,7 +279,7 @@ class IncidentHandlerTests {
 
     @Test
     fun `check drought does not resets fallow period on an already fallow field`() {
-        val incidentTick = 5
+        val incidentTick = 3
         // assume drought already occurred on this Tile
         val fallowedTile = createTestTile(
             1,
@@ -302,7 +302,7 @@ class IncidentHandlerTests {
 
         handler.executeIncident(incidentTick)
         // should not affect the fallow thing
-        assertEquals(9, fallowedTile.fallowUntil, "Drought should not change fallow period.")
+        assertEquals(4, fallowedTile.fallowUntil, "Drought should not change fallow period.")
         assertEquals(0, fallowedTile.soilMoisture, "Soil moisture should still be set to 0.")
     }
 
