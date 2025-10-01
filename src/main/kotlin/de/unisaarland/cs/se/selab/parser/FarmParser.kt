@@ -203,7 +203,7 @@ class FarmParser(private var data: SimulationData) {
                 val neighborFarmId = neighbor.value.farmId
                 val isFieldOrPlantationTile = neighborCategory == TileCategory.FIELD ||
                     neighborCategory == TileCategory.PLANTATION
-                val isOwnedByAnotherFarm = neighborFarmId != farm.id
+                val isOwnedByAnotherFarm = neighborFarmId != farm.id && neighborFarmId >= 0
                 if (isFieldOrPlantationTile && isOwnedByAnotherFarm) {
                     return false // Invalid neighbor
                 }
