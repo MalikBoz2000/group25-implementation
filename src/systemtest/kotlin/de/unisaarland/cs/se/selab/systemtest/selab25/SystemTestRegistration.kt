@@ -14,6 +14,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple3
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple4
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple5
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple6
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.BeeEffect0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat1
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat2
@@ -127,6 +128,9 @@ object SystemTestRegistration {
         StackedDroughtsThenSowTest() to TestType.REF,
         StackedDroughtsThenSowPartTwoTest() to TestType.REF,
 
+        AnimalDamage0() to TestType.REF,
+        BeeEffect0() to TestType.REF,
+
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,
         OatsValidTest2() to TestType.MUTANT_AND_REF,
@@ -152,8 +156,6 @@ object SystemTestRegistration {
         Apple4() to TestType.MUTANT_AND_REF,
         Apple5() to TestType.MUTANT_AND_REF,
         Apple6() to TestType.MUTANT_AND_REF,
-
-        AnimalDamage0() to TestType.REF,
 
         CityExpansionBoogalo2() to TestType.MUTANT_AND_REF,
 
