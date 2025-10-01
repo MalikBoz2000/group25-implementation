@@ -28,6 +28,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.*
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.WheatLifecycleTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.*
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.InvalidFarm1
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.DifferentSowingTile
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf17TilesAllRoad
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf50Tiles
@@ -143,6 +144,12 @@ object SystemTestRegistration {
         ShedTest() to TestType.MUTANT_AND_REF,
         DifferentSowingTile() to TestType.MUTANT_AND_REF,
 
+        InvalidFarm0() to TestType.REF,
+        InvalidFarm1() to TestType.REF,
+        InvalidFarm2() to TestType.REF,
+        InvalidFarm3() to TestType.REF,
+        InvalidFarm4() to TestType.REF,
+
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,
         OatsValidTest2() to TestType.MUTANT_AND_REF,
@@ -159,6 +166,8 @@ object SystemTestRegistration {
         PlantationResetCheckTick18() to TestType.MUTANT_AND_REF,
         PlantationLateHarvestGrape() to TestType.MUTANT_AND_REF,
         LateAppleHarvestTest() to TestType.MUTANT_AND_REF,
+        FullSimulationPotato() to TestType.REF,
+        FullSimulationPumpkin() to TestType.REF,
 
         Wheat0() to TestType.MUTANT_AND_REF,
         Wheat1() to TestType.MUTANT_AND_REF,

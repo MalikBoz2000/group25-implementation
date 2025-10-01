@@ -1,0 +1,37 @@
+{
+  "farms": [
+    {
+      "id": 2,
+      "name": "Planet of the Grapes",
+      "farmsteads": [30],
+      "fields": [10, 11, 12, 13],
+      "plantations": [17, 18, 150],
+      "machines": [
+        {
+          "id": 4,
+          "name": "Vin Diesel",
+          "actions": ["HARVESTING"],
+          "plants": ["CHERRY"],
+          "duration": 4,
+          "location": 30
+        },
+        {
+          "id": 5,
+          "name": "Chitti Robo 5000",
+          "actions": ["SOWING"],
+          "plants": ["PUMPKIN"],
+          "duration": 7,
+          "location": 30
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 1,
+          "tick": 0,
+          "plant": "PUMPKIN",
+          "fields": [11]
+        }
+      ]
+    }
+  ]
+}
