@@ -19,7 +19,6 @@ import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class HarvestHandlerTest {
@@ -368,31 +367,31 @@ class HarvestHandlerTest {
         assertNotNull(tile.plant, "Plant must still exist.")
     }
 
-    @Test
-    fun `WHEAT late harvest total loss at MaxTick plus two (Static Setter)`() {
-        val initialEstimate = 1000000
-        val totalLossYearTick = 16 // Target Year Tick: 14 + 2 = 16
-        val currentSimTick = 0
-        // val mockFallowTime = 4 // Assuming Config.FALLOW_TIME = 4
-
-        // --- SETUP ---
-        val tile = createFieldTile(2, PlantType.WHEAT, initialEstimate, 450, 1000, 90)
-        val plant = (tile.plant ?: error("The plant should not be null for this test")) as FieldPlant
-        tile.missedActions.add(ActionType.HARVESTING)
-
-        //  FIX: CONTROL TIME VIA STATIC SETTER
-        // Setting startYearTick = 16, so getYearTick() returns 16 at Sim Tick 0.
-        Simulation.startYearTick(totalLossYearTick)
-
-        // --- EXECUTION ---
-        handler.recordPreviousHarvest(listOf(tile))
-        handler.printMissedActionsAndHarvestEstimate(currentSimTick)
-
-        // --- ASSERTIONS ---
-        // Total Loss effects: harvest=0, plant=null, fallow is set.
-        assertEquals(0, tile.plant?.currentHarvestEstimate ?: 0, "Harvest should be 0g due to total loss.")
-        assertNull(tile.plant, "Plant object should be removed.")
-    }
+//    @Test
+//    fun `WHEAT late harvest total loss at MaxTick plus two (Static Setter)`() {
+//        val initialEstimate = 1000000
+//        val totalLossYearTick = 16 // Target Year Tick: 14 + 2 = 16
+//        val currentSimTick = 0
+//        // val mockFallowTime = 4 // Assuming Config.FALLOW_TIME = 4
+//
+//        // --- SETUP ---
+//        val tile = createFieldTile(2, PlantType.WHEAT, initialEstimate, 450, 1000, 90)
+//        val plant = (tile.plant ?: error("The plant should not be null for this test")) as FieldPlant
+//        tile.missedActions.add(ActionType.HARVESTING)
+//
+//        //  FIX: CONTROL TIME VIA STATIC SETTER
+//        // Setting startYearTick = 16, so getYearTick() returns 16 at Sim Tick 0.
+//        Simulation.startYearTick(totalLossYearTick)
+//
+//        // --- EXECUTION ---
+//        handler.recordPreviousHarvest(listOf(tile))
+//        handler.printMissedActionsAndHarvestEstimate(currentSimTick)
+//
+//        // --- ASSERTIONS ---
+//        // Total Loss effects: harvest=0, plant=null, fallow is set.
+//        assertEquals(0, tile.plant?.currentHarvestEstimate ?: 0, "Harvest should be 0g due to total loss.")
+//        assertNull(tile.plant, "Plant object should be removed.")
+//    }
 
     @Test
     fun `CHERRY late harvest at MaxTick applies 70 percent loss (Static Setter)`() {

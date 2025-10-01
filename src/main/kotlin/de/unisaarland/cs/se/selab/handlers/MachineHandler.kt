@@ -127,6 +127,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
         val fp = plant as? FieldPlant ?: return false
         val sowTick = fp.lastSowed
         if (sowTick < 0) return false
+        if (fp.currentHarvestEstimate == 0) return false
 
         // If today is one of the required weeding offsets and it wasn't done, it's missed now.
         val offset = now - sowTick
@@ -150,7 +151,8 @@ class MachineHandler(private val pathfinder: PathFinder) {
     private fun isCuttingMissedNow(plant: Plant): Boolean {
         val pp = plant as? PlantationPlant ?: return false
         val yearTick = Simulation.getYearTick()
-
+        val isPlantGone = plant.currentHarvestEstimate == 0
+        if (isPlantGone) return false
         val lastChance = when (pp.type) {
             PlantType.CHERRY, PlantType.APPLE, PlantType.ALMOND -> yearTick == FEB_FN2
             PlantType.GRAPE -> yearTick == AUG_FN2
