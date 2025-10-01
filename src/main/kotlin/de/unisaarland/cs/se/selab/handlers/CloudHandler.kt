@@ -34,16 +34,19 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
      *   for FIELD and PLANTATION tiles.
      */
     fun updateClouds() {
-        val cloudsOnVillage = cloudsById.values.filter { it.location.category == TileCategory.VILLAGE }
-        cloudsOnVillage.forEach { cloud -> // Handles clouds that gets parsed on Village Tile
-            Logger.logCloudStuck(cloud, cloud.location)
-            dissipate(cloud)
-        }
+//        val cloudsOnVillage = cloudsById.values.filter { it.location.category == TileCategory.VILLAGE }
+//        cloudsOnVillage.forEach { cloud -> // Handles clouds that gets parsed on Village Tile
+// //            Logger.logCloudStuck(cloud, cloud.location)
+//            dissipate(cloud)
+//        }
         val cloudQueue = ArrayDeque(cloudsById.keys.sorted())
 
         while (cloudQueue.isNotEmpty()) { // Check if the cloud exists
             val cloudId = cloudQueue.removeFirst()
             val cloud = cloudsById[cloudId] ?: continue
+            if (cloud.location.category == TileCategory.VILLAGE) {
+                dissipate(cloud)
+            }
             val newCloudId = processCloud(cloud)
             if (newCloudId != null) {
                 val newCloudIndex = cloudQueue.indexOfFirst { it > newCloudId }

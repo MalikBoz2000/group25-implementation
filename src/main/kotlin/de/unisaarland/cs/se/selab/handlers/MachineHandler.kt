@@ -73,8 +73,10 @@ class MachineHandler(private val pathfinder: PathFinder) {
         calculateReallyMissedActions(farm, tick)
     }
 
-    // ---- Public entry point ------------------------------------------------------
-
+    /**
+     * Calculates the really missed actions.
+     * and filters out the ones that will not be counted as missed due to harvest/ another chance.
+     */
     private fun calculateReallyMissedActions(farm: Farm, now: Int) {
         farm.tiles.forEach { tile ->
             val plant = tile.plant ?: return@forEach
@@ -385,7 +387,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
      *
      * @param machine Machine executing the action
      * @param task Task to be performed
-     * @param tick Current game tick
+     * @param tick Current sim. tick
      */
     private fun performAction(machine: Machine, task: Task, tick: Int, allActions: MutableList<Task>) {
         val currentAction = createAction(machine, tick, task)
