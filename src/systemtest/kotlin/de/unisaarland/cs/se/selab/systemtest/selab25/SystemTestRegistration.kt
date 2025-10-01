@@ -42,6 +42,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest3
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest4
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest5
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.ShedTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyIncidentTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyNoRadiusOnPlantationTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappySTACKEDTest
@@ -138,6 +139,7 @@ object SystemTestRegistration {
         CloudCreationTests() to TestType.REF,
         Continue2() to TestType.REF,
         MaybeInvalid() to TestType.REF,
+        ShedTest() to TestType.REF,
 
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,
