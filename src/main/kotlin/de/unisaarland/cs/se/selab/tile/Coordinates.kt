@@ -12,6 +12,8 @@ package de.unisaarland.cs.se.selab.tile
  * @throws IllegalArgumentException if the coordinates do not have the same parity or radius is less than 1.
  */
 data class Coordinates(val x: Int, val y: Int) {
+    private fun isEven(n: Int): Boolean = n and 1 == 0
+    private fun isOdd(n: Int): Boolean = !isEven(n)
 
     /**
      * Returns a set of adjacent coordinates within the specified radius.
@@ -69,7 +71,7 @@ data class Coordinates(val x: Int, val y: Int) {
      * @return A set of immediately adjacent [Coordinates].
      */
     private fun getAdjacents(): List<Coordinates> {
-        if (x % 2 == 0 && y % 2 == 0) {
+        if (isEven(x) && isEven(y)) {
             return listOf(
                 Coordinates(x + 2, y),
                 Coordinates(x - 2, y),
@@ -92,8 +94,6 @@ data class Coordinates(val x: Int, val y: Int) {
     }
 
     private fun hasParity(): Boolean {
-        fun isEven(n: Int): Boolean = n and 1 == 0
-        fun isOdd(n: Int): Boolean = !isEven(n)
         return isEven(x) && isEven(y) || isOdd(x) && isOdd(y)
     }
 }
