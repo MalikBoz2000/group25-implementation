@@ -129,7 +129,6 @@ object SystemTestRegistration {
         StackedDroughtsThenSowTest() to TestType.REF,
         StackedDroughtsThenSowPartTwoTest() to TestType.REF,
 
-
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
         OatsValidTest() to TestType.MUTANT_AND_REF,
         OatsValidTest2() to TestType.MUTANT_AND_REF,
@@ -171,6 +170,7 @@ object SystemTestRegistration {
 
         // SowingSpecialistTest() to TestType.REF,
         SowingSpecialistTest() to TestType.MUTANT_AND_REF,
+        CatchMatlabMutant() to TestType.MUTANT_AND_REF,
         // SwissArmyKnifeTest() to TestType.REF,
         SwissArmyKnifeTest() to TestType.MUTANT_SIM,
         BigBadWolfTest() to TestType.MUTANT_AND_REF,

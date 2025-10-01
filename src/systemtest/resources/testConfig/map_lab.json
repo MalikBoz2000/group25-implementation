@@ -1,0 +1,31 @@
+{
+  "tiles": [
+    {
+      "id": 100,
+      "coordinates": { "x": 1, "y": 1 },
+      "category": "FARMSTEAD",
+      "farm": 10,
+      "shed": true,
+      "airflow": false
+    },
+    {
+      "id": 5,
+      "coordinates": { "x": 0, "y": 2 },
+      "category": "FIELD",
+      "farm": 10,
+      "capacity": 30,
+      "possiblePlants": ["WHEAT"],
+      "airflow": false
+    },
+    {
+      "id": 6,
+      "coordinates": { "x": 2, "y": 2 },
+      "category": "FIELD",
+      "farm": 10,
+      "capacity": 500,
+      "possiblePlants": ["POTATO"],
+      "airflow": false
+    }
+  ]
+}
+
