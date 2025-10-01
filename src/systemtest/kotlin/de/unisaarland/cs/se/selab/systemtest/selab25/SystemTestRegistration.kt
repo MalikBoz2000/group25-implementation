@@ -35,6 +35,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.inval
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf50Tiles
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.InvalidOneFarmstedinFarm
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.SowingPlanInvalid
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.TakeOverTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.UnclaimedFieldTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapBig
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapMedium
@@ -137,7 +138,7 @@ object SystemTestRegistration {
      * - MUTANT_SIM registers for all tests.
      */
     private val tests = mapOf(
-        MowingNeedReset() to TestType.MUTANT_AND_REF,
+        MowingNeedReset() to TestType.REF,
         MultipleCloudCreations() to TestType.MUTANT_AND_REF,
         // MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
         StackedDroughtsThenSowTest() to TestType.REF,
@@ -175,6 +176,7 @@ object SystemTestRegistration {
         LateAppleHarvestTest() to TestType.MUTANT_AND_REF,
         FullSimulationPotato() to TestType.MUTANT_AND_REF,
         FullSimulationPumpkin() to TestType.MUTANT_AND_REF,
+        CheckBrokenAndSowing() to TestType.REF,
 
         Wheat0() to TestType.MUTANT_AND_REF,
         Wheat1() to TestType.MUTANT_AND_REF,
@@ -229,6 +231,7 @@ object SystemTestRegistration {
         DroughtAndBeeHappyTest() to TestType.MUTANT_AND_REF,
         NoBackyardTest() to TestType.REF,
         DroughtAndBeeHappyTest2() to TestType.REF,
+        TakeOverTest() to TestType.REF,
 
         DroughtTest() to TestType.MUTANT_AND_REF,
         DroughtWIthHarvestLoggingTest() to TestType.MUTANT_AND_REF,

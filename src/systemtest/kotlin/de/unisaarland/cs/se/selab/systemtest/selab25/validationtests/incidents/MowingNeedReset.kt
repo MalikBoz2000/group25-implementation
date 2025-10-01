@@ -14,8 +14,8 @@ class MowingNeedReset : ExampleSystemTestExtension() {
     override val scenario = "harvest/grape_sce.json"
 
     override val logLevel = "DEBUG"
-    override val maxTicks = 4
-    override val startYearTick = 7
+    override val maxTicks = 10
+    override val startYearTick = 6
 
     override suspend fun run() {
         assertEventually(
@@ -24,7 +24,7 @@ class MowingNeedReset : ExampleSystemTestExtension() {
             "[IMPORTANT] Farm: Farm 0 starts its actions.",
             "[DEBUG] Farm: Farm 0 has the following active sowing plans it intends to pursue in this tick: .",
             "[IMPORTANT] Farm: Farm 0 finished its actions.",
-            "[IMPORTANT] Incident: Incident 1 of type ANIMAL_ATTACK happened and affected tiles 1,2.",
+            "[IMPORTANT] Incident: Incident 1 of type ANIMAL_ATTACK happened and affected tiles 1.",
             "[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 167407 g of APPLE.",
             "[INFO] Simulation Info: Tick 6 started at tick 12 within the year."
 

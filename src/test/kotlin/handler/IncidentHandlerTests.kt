@@ -139,6 +139,71 @@ class IncidentHandlerTests {
         assertEquals(mockMachine.brokenUntil, Int.MAX_VALUE)
     }
 
+    // this check is to check if there is a new broken duration for the machine, it overrides the shorter one
+
+    @Test
+    fun `check new incident overrides shorter broken duration`() {
+        val incidentTick = 4
+        val baseMachine = baseMachine.copy()
+        baseMachine.brokenUntil = 3 // already broken until 3
+        val incident = baseBrokenMachine.copy(
+            0,
+            incidentTick,
+            mock(),
+            baseMachine,
+            3,
+            incidentType = IncidentType.BROKEN_MACHINE
+        )
+
+        // for 3 more ticks (i.e., until tick 4 + 3 = 7)
+        val handler = IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident)))
+        handler.executeIncident(incidentTick)
+
+        assertEquals(7, baseMachine.brokenUntil, "The longer broken duration is there.")
+    }
+
+    @Test
+    fun `check new incident do not override longer broken duration`() {
+        val incidentTick = 2
+        val baseMachine = baseMachine.copy()
+        baseMachine.brokenUntil = 10 // Already broken until tick 10
+        val incident = baseBrokenMachine.copy(
+            0,
+            incidentTick,
+            mock(),
+            baseMachine,
+            3,
+            incidentType = IncidentType.BROKEN_MACHINE
+        )
+
+        // does not change anything
+        val handler = IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident)))
+        handler.executeIncident(incidentTick)
+
+        assertEquals(10, baseMachine.brokenUntil, "The shoter broken duration is overridden.")
+    }
+
+    @Test
+    fun `check broken does not affect the permanently broken machine`() {
+        val incidentTick = 2
+        val baseMachine = baseMachine.copy()
+        baseMachine.brokenUntil = Int.MAX_VALUE // Already broken until tick 10
+        val incident = baseBrokenMachine.copy(
+            0,
+            incidentTick,
+            mock(),
+            baseMachine,
+            3,
+            incidentType = IncidentType.BROKEN_MACHINE
+        )
+
+        // does not change anything
+        val handler = IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident)))
+        handler.executeIncident(incidentTick)
+
+        assertEquals(Int.MAX_VALUE, baseMachine.brokenUntil, "The longer broken duration is there.")
+    }
+
     // INCIDENT TYPE : DROUGHT
 
     @Test

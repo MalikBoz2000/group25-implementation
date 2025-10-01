@@ -8,7 +8,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  */
 class NoBackyardTest : ExampleSystemTestExtension() {
     override val name = "NoBackyardTest"
-    override val description = "Parser should fail"
+    override val description = "Scenario Parser should fail"
 
     // Paths are relative from the `src/systemtest/resources` directory.
     override val farms = "sysFarm/fNoBackyard.json"
@@ -20,6 +20,6 @@ class NoBackyardTest : ExampleSystemTestExtension() {
     override val startYearTick = 1
 
     override suspend fun run() {
-        assertEventually("[IMPORTANT] Initialization Info: noBackyard.json is invalid.")
+        assertEventually("[IMPORTANT] Initialization Info: sNoBackyard.json is invalid.")
     }
 }
