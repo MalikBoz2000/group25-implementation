@@ -3,6 +3,7 @@ package de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents
 import de.unisaarland.cs.se.selab.systemtest.selab25.SystemTestRegistration.assertEventually
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowTest.Go.FARM_ACTIVE_SOWING_PLAN_1
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowTest.Go.FARM_ACTIVE_SOWING_PLAN_2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowTest.Go.FARM_FINISHED_ACTIONS
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowTest.Go.FARM_START_ACTIONS
 
@@ -29,6 +30,8 @@ class StackedDroughtsThenSowTest : ExampleSystemTestExtension() {
             "finished and returns to the shed at 5."
         const val FARM_ACTIVE_SOWING_PLAN_1 =
             "[DEBUG] Farm: Farm 1 has the following active sowing plans it intends to pursue in this tick: 1."
+        const val FARM_ACTIVE_SOWING_PLAN_2 = "[DEBUG] Farm: Farm 1 has the following active " +
+            "sowing plans it intends to pursue in this tick: 2."
     }
 
     override suspend fun run() {
@@ -56,16 +59,16 @@ class StackedDroughtsThenSowTest : ExampleSystemTestExtension() {
             "[INFO] Harvest Estimate: Harvest estimate on tile 14 changed to 0 g of OAT.",
         )
         assertEventually(
-            FARM_ACTIVE_SOWING_PLAN_1,
+            FARM_ACTIVE_SOWING_PLAN_2,
             FARM_FINISHED_ACTIONS,
             "[INFO] Simulation Info: Tick 11 started at tick 12 within the year.",
             "[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.",
             FARM_START_ACTIONS,
-            FARM_ACTIVE_SOWING_PLAN_1,
+            FARM_ACTIVE_SOWING_PLAN_2,
             "[IMPORTANT] Farm Action: Machine 1 performs SOWING on tile 7 for 4 days.",
-            "[IMPORTANT] Farm Sowing: Machine 1 has sowed PUMPKIN according to sowing plan 1.",
+            "[IMPORTANT] Farm Sowing: Machine 1 has sowed PUMPKIN according to sowing plan 2.",
             "[IMPORTANT] Farm Action: Machine 1 performs SOWING on tile 14 for 4 days.",
-            "[IMPORTANT] Farm Sowing: Machine 1 has sowed PUMPKIN according to sowing plan 1.",
+            "[IMPORTANT] Farm Sowing: Machine 1 has sowed PUMPKIN according to sowing plan 2.",
             "[IMPORTANT] Farm Machine: Machine 1 is finished and returns to the shed at 5.",
             FARM_FINISHED_ACTIONS,
             "[DEBUG] Harvest Estimate: Required actions on tile 7 were not performed: IRRIGATING.",
