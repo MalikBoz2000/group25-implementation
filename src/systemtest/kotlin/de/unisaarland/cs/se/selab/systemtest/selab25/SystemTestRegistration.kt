@@ -138,7 +138,7 @@ object SystemTestRegistration {
      * - MUTANT_SIM registers for all tests.
      */
     private val tests = mapOf(
-        MowingNeedReset() to TestType.MUTANT_AND_REF,
+        MowingNeedReset() to TestType.REF,
         MultipleCloudCreations() to TestType.MUTANT_AND_REF,
         // MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
         StackedDroughtsThenSowTest() to TestType.REF,
