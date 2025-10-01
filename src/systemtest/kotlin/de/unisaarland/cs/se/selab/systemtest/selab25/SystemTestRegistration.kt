@@ -46,7 +46,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest3
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.OatsValidTest4
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.ShedTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.SwissArmyTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyIncidentTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyNoRadiusOnPlantationTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappySTACKEDTest
@@ -421,6 +420,16 @@ object SystemTestRegistration {
                 throw SystemTestAssertionError("Expected '${expected[i]}' but got '$nextLine'")
             }
             assertCurrentLine(expected[i])
+        }
+    }
+
+    suspend fun SystemTest.skipUntilString(startString: String): String {
+        val line: String = getNextLine()
+            ?: throw SystemTestAssertionError("End of log reached when there should be more.")
+        return if (line.startsWith(startString)) {
+            line
+        } else {
+            skipUntilString(startString)
         }
     }
 
