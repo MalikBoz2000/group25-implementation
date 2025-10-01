@@ -62,7 +62,9 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.S
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsTest2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowPartTwoTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowPartTwoTest2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowTest2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.TwoCities
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalidNeigh
@@ -186,6 +188,8 @@ object SystemTestRegistration {
         StackedDroughtsTest() to TestType.MUTANT_AND_REF,
         StackedDroughtsTest2() to TestType.MUTANT_AND_REF,
         StackedDroughtsLONGexecTest() to TestType.MUTANT_AND_REF,
+        StackedDroughtsThenSowTest2() to TestType.REF,
+        StackedDroughtsThenSowPartTwoTest2() to TestType.REF,
         // AlternateShedTest() to TestType.REF,
         AlternateShedTest() to TestType.MUTANT_AND_REF,
 //        CloudCreationTest() to TestType.REF,
