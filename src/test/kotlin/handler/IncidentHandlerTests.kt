@@ -351,7 +351,6 @@ class IncidentHandlerTests {
             location = fieldTile,
             incidentType = IncidentType.CITY_EXPANSION,
             cloudsById = mutableMapOf(),
-            farmById = mutableMapOf(),
         )
         val handler = IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident)))
 
@@ -374,7 +373,6 @@ class IncidentHandlerTests {
             location = fieldTile,
             incidentType = IncidentType.CITY_EXPANSION,
             cloudsById = cloudsById,
-            farmById = mutableMapOf(),
         )
         val handler = IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident)))
 
@@ -389,7 +387,7 @@ class IncidentHandlerTests {
         val roadTile = createTestTile(1, TileCategory.ROAD, Coordinates(0, 0), fallowUntil = -1)
         val fakeMachine = baseMachine
         farmsById[1] = Farm(1, "FakeFarm", mutableListOf(), mutableListOf(fakeMachine), mutableMapOf(), mutableMapOf())
-        val incident = CityExpansion(1, incidentTick, roadTile, IncidentType.CITY_EXPANSION, farmsById, cloudsById)
+        val incident = CityExpansion(1, incidentTick, roadTile, IncidentType.CITY_EXPANSION, cloudsById)
         val handler = IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident)))
 
         handler.executeIncident(incidentTick)

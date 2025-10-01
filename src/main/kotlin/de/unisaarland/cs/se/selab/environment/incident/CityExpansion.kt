@@ -4,7 +4,6 @@ import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.enums.IncidentType
 import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.environment.Cloud
-import de.unisaarland.cs.se.selab.farm.Farm
 import de.unisaarland.cs.se.selab.tile.Tile
 
 /**
@@ -19,7 +18,6 @@ class CityExpansion(
     tick: Int,
     location: Tile,
     incidentType: IncidentType,
-    private val farmById: MutableMap<Int, Farm>,
     private val cloudsById: MutableMap<Int, Cloud>
 
 ) : Incident(id, tick, location, incidentType) {
