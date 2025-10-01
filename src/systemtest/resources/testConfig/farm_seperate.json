@@ -1,0 +1,29 @@
+{
+  "farms": [
+    {
+      "id": 40,
+      "name": "The Aggressor Farm",
+      "farmsteads": [400],
+      "fields": [40],
+      "plantations": [],
+      "machines": [],
+      "sowingPlans": [
+        {
+          "id": 1,
+          "tick": 0,
+          "plant": "WHEAT",
+          "fields": [41]
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "name": "The Victim Farm",
+      "farmsteads": [401],
+      "fields": [41],
+      "plantations": [],
+      "machines": [],
+      "sowingPlans": []
+    }
+  ]
+}
