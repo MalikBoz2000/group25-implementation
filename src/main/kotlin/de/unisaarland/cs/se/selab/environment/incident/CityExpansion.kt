@@ -55,6 +55,7 @@ class CityExpansion(
         affectedTile.farmId = -1
         affectedTile.airflowDirection = null
         affectedTile.missedActions.clear()
+        affectedTile.incidentsApplied.clear()
 
         // need to remove the airflow from here
 
