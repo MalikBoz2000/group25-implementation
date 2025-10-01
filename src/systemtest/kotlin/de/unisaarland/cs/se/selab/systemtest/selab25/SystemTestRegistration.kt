@@ -112,6 +112,7 @@ object SystemTestRegistration {
      */
     private val locallyRun = testList(
         // Put your local tests here like below
+        CheckCloudCreationFullMove()
     )
 
     /**
@@ -214,8 +215,7 @@ object SystemTestRegistration {
         DissipateNowTest() to TestType.MUTANT_AND_REF,
         // PumpkinLifeCycleTest() to TestType.REF,
         // FarmComplexAction() to TestType.REF,
-        CheckCloudCreation1() to TestType.MUTANT_AND_REF,
-        CheckCloudCreation3() to TestType.MUTANT_AND_REF,
+        CheckCloudCreationFullMove() to TestType.MUTANT_AND_REF,
         // LateSowingPlanPenalty() to TestType.REF,
         StuckPotatoHarvesterTest() to TestType.MUTANT_AND_REF,
 
