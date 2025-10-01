@@ -7,7 +7,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  */
 class AnimalDamage0 : ExampleSystemTestExtension() {
     override val name = "Animal damage on Apple and Grape"
-    override val description = "reset the Mowing need for Apple and Grape, missed Mowing logged"
+    override val description = "reset the Mowing need for Apple and Grape, no missed Mowing logged"
 
     // Paths are relative from the `src/systemtest/resources` directory.
     override val farms = "harvest/animal0_farm.json"
@@ -30,7 +30,8 @@ class AnimalDamage0 : ExampleSystemTestExtension() {
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 592751 g of APPLE.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 2 changed to 300000 g of GRAPE.")
 //
-//        skipUntilString("[INFO] Harvest Estimate")
+        skipUntilString("[INFO] Harvest Estimate")
+        assertCurrentLine("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 388902 g of APPLE.")
 //        assertNextLine("[IMPORTANT] Simulation Info: Simulation ended at tick 3.")
         skipLines()
     }
