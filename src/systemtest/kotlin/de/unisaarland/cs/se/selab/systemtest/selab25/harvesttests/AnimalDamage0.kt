@@ -30,7 +30,8 @@ class AnimalDamage0 : ExampleSystemTestExtension() {
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 592751 g of APPLE.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 2 changed to 300000 g of GRAPE.")
 //
-//        skipUntilString("[INFO] Harvest Estimate")
+        skipUntilString("[INFO] Harvest Estimate")
+        assertCurrentLine("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 388902 g of APPLE.")
 //        assertNextLine("[IMPORTANT] Simulation Info: Simulation ended at tick 3.")
         skipLines()
     }
