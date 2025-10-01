@@ -150,6 +150,7 @@ object SystemTestRegistration {
         DifferentSowingTile() to TestType.MUTANT_AND_REF,
         SwissArmyTest() to TestType.MUTANT_AND_REF,
         NIMBYTest() to TestType.MUTANT_AND_REF,
+        DoubleHarvestTest() to TestType.REF,
 
         InvalidFarm1() to TestType.REF,
 
