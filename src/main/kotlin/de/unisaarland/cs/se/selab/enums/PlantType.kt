@@ -126,7 +126,7 @@ enum class PlantType(
      */
     data class Periods(
         val harvest: List<Int> = emptyList(),
-        val blooming: List<Int> = (Config.JAN_FN1..Config.DEC_FN2).toList(),
+        val blooming: List<Int> = emptyList(),
         val mowing: List<Int> = emptyList(),
         val cutting: List<Int> = emptyList(),
         val sowing: List<Int> = emptyList()
