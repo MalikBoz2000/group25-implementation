@@ -7,7 +7,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  */
 class AnimalDamage0 : ExampleSystemTestExtension() {
     override val name = "Animal damage on Apple and Grape"
-    override val description = "reset the Mowing need for Apple and Grape, missed Mowing logged"
+    override val description = "reset the Mowing need for Apple and Grape, no missed Mowing logged"
 
     // Paths are relative from the `src/systemtest/resources` directory.
     override val farms = "harvest/animal0_farm.json"

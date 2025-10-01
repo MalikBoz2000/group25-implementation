@@ -7,6 +7,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckingPa
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CheckingParser2
 import de.unisaarland.cs.se.selab.systemtest.selab25.environmenttests.CloudDuration
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.AnimalDamage0
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.AnimalDamage1
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple1
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Apple2
@@ -130,6 +131,7 @@ object SystemTestRegistration {
         StackedDroughtsThenSowPartTwoTest() to TestType.REF,
 
         AnimalDamage0() to TestType.REF,
+        AnimalDamage1() to TestType.REF,
         DroughtEffect0() to TestType.REF,
 
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
