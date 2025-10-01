@@ -147,7 +147,8 @@ object SystemTestRegistration {
 
         ShedTest() to TestType.MUTANT_AND_REF,
         DifferentSowingTile() to TestType.MUTANT_AND_REF,
-        SwissArmyTest() to TestType.REF,
+        SwissArmyTest() to TestType.MUTANT_AND_REF,
+        NIMBYTest() to TestType.REF,
 
         InvalidFarm1() to TestType.REF,
 
