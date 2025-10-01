@@ -1,0 +1,24 @@
+{
+  "farms": [
+    {
+      "id": 1,
+      "name": "The Three Pigs Farm",
+      "farmsteads": [10],
+      "fields": [30],
+      "plantations": [40, 50],
+      "machines": [
+        {
+          "id": 1,
+          "name": "Generic Machine",
+          "actions": ["SOWING"],
+          "plants": ["WHEAT"],
+          "duration": 5,
+          "location": 10
+        }
+      ],
+      "sowingPlans": [
+        { "id": 1, "tick": 0, "plant": "WHEAT", "fields": [30] }
+      ]
+    }
+  ]
+}
