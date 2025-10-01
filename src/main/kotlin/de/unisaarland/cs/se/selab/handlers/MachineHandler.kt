@@ -101,7 +101,7 @@ class MachineHandler(private val pathfinder: PathFinder) {
     ): Boolean = when (action) {
         ActionType.IRRIGATING -> isIrrigationMissedNow(tile, plant)
         ActionType.WEEDING -> isWeedingMissedNow(plant, now)
-        ActionType.MOWING -> isMowingMissedNow(plant)
+        ActionType.MOWING -> isMowingMissedNow(tile, plant)
         ActionType.CUTTING -> isCuttingMissedNow(plant)
         ActionType.HARVESTING -> isHarvestMissedNow(plant.type)
         // SOWING is intentionally not logged; anything else is not considered missed.
@@ -138,9 +138,9 @@ class MachineHandler(private val pathfinder: PathFinder) {
 
 // mowing
 
-    private fun isMowingMissedNow(plant: Plant): Boolean {
+    private fun isMowingMissedNow(tile: Tile, plant: Plant): Boolean {
         if (plant !is PlantationPlant) return false
-        val isPlantGone = plant.currentHarvestEstimate == 0
+        val isPlantGone = plant.currentHarvestEstimate == 0 || tile.soilMoisture == 0
         if (isPlantGone) return false
         val yearTick = Simulation.getYearTick()
         val ticks = plant.type.periods.mowing
