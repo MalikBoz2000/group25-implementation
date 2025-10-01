@@ -1,0 +1,51 @@
+{
+  "tiles": [
+    {
+      "id": 1,
+      "coordinates": {
+        "x": 0,
+        "y": 4
+      },
+      "category": "PLANTATION",
+      "farm": 0,
+      "capacity": 50000,
+      "plant": "APPLE",
+      "airflow": true,
+      "direction": "90"
+    },
+    {
+      "id": 2,
+      "coordinates": {
+        "x": 2,
+        "y": 2
+      },
+      "category": "FIELD",
+      "farm": 0,
+      "capacity": 10000,
+      "possiblePlants": [
+        "PUMPKIN",
+        "WHEAT"
+      ],
+      "airflow": true,
+      "direction": "90"
+    },
+    {
+      "id": 10,
+      "coordinates": {
+        "x": -1,
+        "y": 3
+      },
+      "category": "FARMSTEAD",
+      "farm": 0,
+      "shed": true,
+      "airflow": false
+    },
+    {
+      "id": 11,
+      "category": "FOREST",
+      "coordinates": { "x": 2, "y": 4 },
+      "airflow": false
+    }
+
+  ]
+}
