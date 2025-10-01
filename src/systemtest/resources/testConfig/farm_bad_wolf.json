@@ -4,7 +4,7 @@
       "id": 1,
       "name": "The Three Pigs Farm",
       "farmsteads": [10],
-      "fields": [30],
+      "fields": [30, 12],
       "plantations": [40, 50],
       "machines": [
         {
