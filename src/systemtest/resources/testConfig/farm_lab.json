@@ -1,0 +1,30 @@
+{
+  "farms": [
+    {
+      "id": 10,
+      "name": "Cloud Catcher Farm",
+      "farmsteads": [100],
+      "fields": [5, 6],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 1,
+          "name": "Sower",
+          "actions": ["SOWING"],
+          "plants": ["WHEAT"],
+          "duration": 4,
+          "location": 100
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 1,
+          "tick": 0,
+          "plant": "WHEAT",
+          "fields": [5]
+        }
+      ]
+    }
+  ]
+}
+

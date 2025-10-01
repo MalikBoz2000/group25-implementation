@@ -1,0 +1,12 @@
+{
+  "clouds": [
+    {
+      "id": 0,
+      "location": 5,
+      "duration": -1,
+      "amount": 5000
+    }
+  ],
+  "incidents": []
+}
+
