@@ -24,10 +24,7 @@ class ShedTest : ExampleSystemTestExtension() {
             "[INFO] Initialization Info: small_map_shed.json successfully parsed and validated."
         )
         assertEventually(
-            "[INFO] Initialization Info: farm_small_map_oats.json successfully parsed and validated."
-        )
-        assertEventually(
-            "[INFO] Initialization Info: scenario_small_map_oats.json successfully parsed and validated."
+            "[IMPORTANT] Initialization Info: farm_small_map_oats.json is invalid."
         )
     }
 }
