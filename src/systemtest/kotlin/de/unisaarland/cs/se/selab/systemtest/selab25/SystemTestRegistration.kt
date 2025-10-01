@@ -51,6 +51,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.B
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BrokenMachineTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.CloudCreation9
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.CloudCreationTest1
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.CloudCreationTests
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyLONGTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyTest2
@@ -118,6 +119,7 @@ object SystemTestRegistration {
      */
     private val locallyRun = testList(
         // Put your local tests here like below
+
     )
 
     /**
@@ -133,7 +135,7 @@ object SystemTestRegistration {
         // MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
         StackedDroughtsThenSowTest() to TestType.REF,
         StackedDroughtsThenSowPartTwoTest() to TestType.REF,
-
+        CloudCreationTests() to TestType.REF,
         Continue2() to TestType.REF,
 
         UnclaimedFieldTest() to TestType.MUTANT_AND_REF,
