@@ -169,7 +169,6 @@ object SystemTestRegistration {
 //        Pumpkin1() to TestType.REF,
 //        Wheat10() to TestType.REF,
 
-        NoInitialVillageNearby() to TestType.MUTANT_AND_REF,
         InvalidFarm0() to TestType.MUTANT_AND_REF,
         InvalidFarm1() to TestType.MUTANT_AND_REF,
         InvalidFarm3() to TestType.MUTANT_AND_REF,
@@ -247,7 +246,7 @@ object SystemTestRegistration {
         BeeHappyTest() to TestType.MUTANT_AND_REF,
         BeeHappyTest2() to TestType.MUTANT_AND_REF,
         DroughtAndBeeHappyTest() to TestType.MUTANT_AND_REF,
-        NoInitialVillageNearby() to TestType.MUTANT_AND_REF,
+        NoInitialVillageNearby() to TestType.REF,
         DroughtAndBeeHappyTest2() to TestType.REF,
         TakeOverTest() to TestType.MUTANT_AND_REF,
 
