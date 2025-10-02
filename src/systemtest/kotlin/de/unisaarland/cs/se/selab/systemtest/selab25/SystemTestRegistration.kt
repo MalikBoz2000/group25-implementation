@@ -170,6 +170,7 @@ object SystemTestRegistration {
 //        Pumpkin1() to TestType.REF,
 //        Wheat10() to TestType.REF,
 
+        NoInitialVillageNearby() to TestType.MUTANT_AND_REF,
         InvalidFarm0() to TestType.MUTANT_AND_REF,
         InvalidFarm1() to TestType.MUTANT_AND_REF,
         InvalidFarm3() to TestType.MUTANT_AND_REF,
