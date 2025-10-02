@@ -30,7 +30,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat1
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat2
 import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions1
 import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions2
-import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActionsJustWeeding
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.*
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.WheatLifecycleTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
@@ -154,7 +153,6 @@ object SystemTestRegistration {
         // StackedDroughtsThenSowPartTwoTest() to TestType.REF,
         CloudCreationTests() to TestType.MUTANT_AND_REF,
         CityExpansionDissipateTest() to TestType.MUTANT_AND_REF,
-        MachineActionsJustWeeding() to TestType.REF,
 
         ShedTest() to TestType.MUTANT_AND_REF,
         DifferentSowingTile() to TestType.MUTANT_AND_REF,

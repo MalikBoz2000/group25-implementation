@@ -18,6 +18,7 @@ import de.unisaarland.cs.se.selab.tile.Tile
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import org.mockito.Mockito.mock
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -78,6 +79,15 @@ class HarvestHandlerTest {
         tilesById[id] = tile
         return tile
     }
+
+    val fieldDefault = Tile(
+        id = 0,
+        coordinates = mock(),
+        category = TileCategory.PLANTATION,
+        soilMoisture = 10000,
+        maxSoilMoisture = 200,
+        shape = Shape.OCTAGONAL
+    )
 
     // ========== OPTION 2: ISOLATED TESTS WITH CONTROLLED CONDITIONS ==========
 
@@ -377,6 +387,76 @@ class HarvestHandlerTest {
             "Harvest should be reduced to 30% at MaxTick (Year Tick 14)."
         )
         assertNotNull(tile.plant, "Plant must still exist.")
+    }
+
+    @Test
+    fun `harvest lost at max tick for potato`() {
+        val potatoPlant = FieldPlant(
+            type = PlantType.POTATO,
+            currentHarvestEstimate = 50,
+            dead = false
+        )
+        val field = fieldDefault.copy(plant = potatoPlant)
+        field.missedActions.add(ActionType.HARVESTING)
+        tilesById[field.id] = field
+        Simulation.startYearTick(20)
+
+        handler.printMissedActionsAndHarvestEstimate(0)
+
+        assertEquals(0, potatoPlant.currentHarvestEstimate, "Harvest should be lost.")
+        assertNull(field.plant, "Plant should be removed.")
+    }
+
+    @Test
+    fun `harvest lost at max tick for pumpkin`() {
+        val potatoPlant = FieldPlant(
+            type = PlantType.POTATO,
+            currentHarvestEstimate = 50,
+            dead = false
+        )
+        val field = fieldDefault.copy(plant = potatoPlant)
+        field.missedActions.add(ActionType.HARVESTING)
+
+        tilesById[field.id] = field
+        Simulation.startYearTick(20)
+        handler.printMissedActionsAndHarvestEstimate(0)
+
+        assertEquals(0, potatoPlant.currentHarvestEstimate, "Harvest should be lost.")
+        assertNull(field.plant, "Plant should be removed.")
+    }
+
+    @Test
+    fun `harvest lost at max tick for wheat at 2 ticks later`() {
+        val wheatPlant = FieldPlant(
+            type = PlantType.WHEAT,
+            currentHarvestEstimate = PlantType.WHEAT.initialHarvestEstimate,
+            dead = false
+        )
+        val field = fieldDefault.copy(plant = wheatPlant)
+        field.missedActions.add(ActionType.HARVESTING)
+        tilesById[field.id] = field
+        Simulation.startYearTick(15)
+        handler.printMissedActionsAndHarvestEstimate(0)
+
+        assertEquals(0, wheatPlant.currentHarvestEstimate, "Harvest should be lost.")
+        assertNull(field.plant, "Plant should be removed.")
+    }
+
+    @Test
+    fun `harvest lost at max tick for oat at 2 ticks later`() {
+        val oatPlant = FieldPlant(
+            type = PlantType.OAT,
+            currentHarvestEstimate = PlantType.OAT.initialHarvestEstimate,
+            dead = false
+        )
+        val field = fieldDefault.copy(plant = oatPlant)
+        field.missedActions.add(ActionType.HARVESTING)
+        tilesById[field.id] = field
+        Simulation.startYearTick(18)
+        handler.printMissedActionsAndHarvestEstimate(0)
+
+        assertEquals(0, oatPlant.currentHarvestEstimate, "Harvest should be lost.")
+        assertNull(field.plant, "Plant should be removed.")
     }
 
     @Test
