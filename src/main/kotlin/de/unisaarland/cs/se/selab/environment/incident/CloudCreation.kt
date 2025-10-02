@@ -83,29 +83,6 @@ class CloudCreation(
         }
     }
 
-//    private fun getNewDuration(existingCloud: Cloud, newCloud1: Cloud): Int {
-//        val remainingOriginal =
-//            if (existingCloud.maxDuration == -1) -1 else existingCloud.maxDuration - existingCloud.duration
-//        val remainingOther = if (newCloud1.maxDuration == -1) -1 else newCloud1.maxDuration - newCloud1.duration
-//        // the below is an actual cloud to add
-//        var newRemaining: Int
-//        // adding the merged cloud to the map
-//        if (remainingOriginal == -1 && remainingOther == -1) {
-//            // both are unlimited
-//            newRemaining = -1
-//        } else if (remainingOther == -1) {
-//            // new cloud duration is unlimited so we keep the old duration
-//            newRemaining = remainingOriginal
-//        } else if (remainingOriginal == -1) {
-//            // old cloud duration is unlimited
-//            newRemaining = remainingOther
-//        } else {
-//            // both are limited we take the minimum
-//            newRemaining = minOf(remainingOriginal, remainingOther)
-//        }
-//        return newRemaining
-//    }
-
     private fun merge(original: Cloud, other: Cloud): Cloud {
         val newId = SimulationData.getNewMaxCloudId()
         val newWater = original.waterAmount + other.waterAmount

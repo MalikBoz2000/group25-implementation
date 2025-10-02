@@ -31,13 +31,6 @@ class BrokenMachine(
      * - Logs the affected tile.
      */
     override fun execute() {
-//        val affectedTile = location()
-
-//        if (machine.currentLocation != affectedTile) {
-//            Logger.logIncident(this, mutableListOf())
-//            return
-//        }
-
         val oldBrokenUntil = machine.brokenUntil
 //        var changed = false
 

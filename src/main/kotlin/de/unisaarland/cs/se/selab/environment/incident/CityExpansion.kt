@@ -59,11 +59,6 @@ class CityExpansion(
 
         // need to remove the airflow from here
 
-//        farmById.values
-//            .flatMap { it.machines }
-//            .filter { it.currentLocation == affectedTile }
-//            .forEach { it.isAvailable = false }
-        // do we need to consider it as broken or not ?
         Logger.logIncident(this, mutableListOf(affectedTile))
 
         val cloudsToRemove = cloudsById.values
