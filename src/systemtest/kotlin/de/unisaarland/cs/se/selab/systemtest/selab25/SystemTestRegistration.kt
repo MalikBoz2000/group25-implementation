@@ -80,6 +80,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.N
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NoInitialVillageNearby2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NoInitialVillageNearby3
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NoInitialVillageNearby4
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NoInitialVillageNearby5
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationLateHarvestGrape
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationResetCheck
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationResetCheckTick18
@@ -253,6 +254,7 @@ object SystemTestRegistration {
         NoInitialVillageNearby2() to TestType.REF,
         NoInitialVillageNearby3() to TestType.REF,
         NoInitialVillageNearby4() to TestType.REF,
+        NoInitialVillageNearby5() to TestType.REF,
         DroughtAndBeeHappyTest2() to TestType.REF,
         TakeOverTest() to TestType.MUTANT_AND_REF,
 
