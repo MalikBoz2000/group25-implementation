@@ -23,7 +23,7 @@ The "implemented components" column should only include major contributions to t
 - Nahyan: implemented the full FarmHandler class and, additionally, helping in testing MachineHandler and ScenarioParser testing as we wanted to test things simultaneously.
 - Kaif: Implemented full Logger, CloudHandler (except two functions (merge() and canMove())) and partial FarmParser.
 - Afonso: Implemented all the classes from the plan, but tested FarmParser and ScenarioParser with their respective Bug fixes. I also created a System to help creating JSON strings for parser tests.
-- Malik: Implemented IncidentHandler and all incidents and started writing unit tests, integration and system tests for parser
+- Malik: Implemented IncidentHandler and all incidents and started writing unit tests, integration and system tests for parser also Wrote Integration tests for Parser Class (it was not assigned to anyone)
 - Sunny: Implemented EnvironmentHandler previously assigned to Kaif.
 - Li: Implemented Scenario Parser and partial FarmParser, implemented HarvestHandler.
 ---
@@ -74,12 +74,12 @@ For each student, this section should provide a detailed day-by-day timeline of 
 - **Day 3 (22.09.25):**  Wrote some System tests and also continue writing integration tests For MapParser to find where are we failing tests on the server
 - **Day 4 (23.09.25):** helped in writing tests and finding edge cases in scenarioParser and FarmParser 
 - **Day 5 (24.09.25):** Started writing unit tests for pathfinder and debugging and also started system tests for first Phase of simulation 
-- **Day 6 (25.09.25):** Created some Maps ,Farm Scenarios to help write more detailed Sys tests about Cloud phase and soil moisture phase
-  **Day 7 (26.09.25):** Wrote more detailed sys tests to find some Bugs in the cloud Handler not updating the sunlight in the right way and having the logs in the write order 
-- **Day 8 (29.09.25):** Moving to fix bugs in the next phase by writing sys tests for Machine  phase because and found it does not return to shed and also when a village blocking it in case harvest
+- **Day 6 (25.09.25):** Created some Maps ,Farm ,Scenarios to help write more detailed Sys tests about Cloud phase and soil moisture phase
+  **Day 7 (26.09.25):** Wrote more detailed sys tests to find some Bugs in the cloud Handler not updating the sunlight in the right way and not having the logs in the write order 
+- **Day 8 (29.09.25):** Moving to help in fixing bugs in the next phase by writing sys tests for Machine  phase because found it does not return to shed (and also returning to the lowest id Farmstead ) and also when a village blocking it in case harvest
 - **Day 9 (30.09.25):** Writing more sys tests for Incidents cause lots of component tests were not passing specially for Drought and BeeHappy and found some bugs in the order of logging 
-- **Day 10 (01.10.25):** Wrote more sys tests for cloud creation and see how the order of logs helped to pass some tests and also wrote more sys tests for Drought to find that we are not handling the soil moisture in the right way in case drought happened to Plantation 
-- **Day 11 (02.10.25):** Added a Parser (Integration) to test all the parsers together  
+- **Day 10 (01.10.25):** Wrote more sys tests for cloud creation and see how the order of logs ,it helped to pass some tests and also wrote more sys tests for Drought to find that we are not handling the soil moisture in the right way in case drought happened to Plantation and wrote also City Expansion for a Village case 
+- **Day 11 (02.10.25):** Added a Parser (Integration) to test all the parsers together because no one wrote for this class  
 - 
 ### Sunny
 
