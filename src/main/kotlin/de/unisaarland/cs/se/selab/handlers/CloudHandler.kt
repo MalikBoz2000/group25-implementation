@@ -6,7 +6,6 @@ import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.environment.Cloud
 import de.unisaarland.cs.se.selab.parser.SimulationData
 import de.unisaarland.cs.se.selab.tile.Tile
-import kotlin.math.max
 import kotlin.math.min
 
 /**
@@ -279,7 +278,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
             waterAmount = newWater,
             duration = 0, // reset age
             maxDuration = newMaxDuration, // shortest remaining life wins
-            moveCount = max(original.moveCount, other.moveCount)
+            moveCount = min(original.moveCount, other.moveCount)
         )
     }
 }
