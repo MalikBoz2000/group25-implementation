@@ -7,10 +7,12 @@ import de.unisaarland.cs.se.selab.enums.Shape
 import de.unisaarland.cs.se.selab.enums.TileCategory
 import de.unisaarland.cs.se.selab.environment.Cloud
 import de.unisaarland.cs.se.selab.environment.incident.AnimalAttack
+import de.unisaarland.cs.se.selab.environment.incident.BeeHappy
 import de.unisaarland.cs.se.selab.environment.incident.CloudCreation
 import de.unisaarland.cs.se.selab.farm.Farm
 import de.unisaarland.cs.se.selab.handlers.IncidentHandler
 import de.unisaarland.cs.se.selab.tile.Coordinates
+import de.unisaarland.cs.se.selab.tile.FieldPlant
 import de.unisaarland.cs.se.selab.tile.Plant
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
@@ -298,5 +300,164 @@ class IncidentHandlerTests2 {
         assertNotNull(mergedCloud)
         assertEquals(2500, mergedCloud.waterAmount)
         assertEquals(-1, mergedCloud.maxDuration, "new duration unlimited")
+    }
+// INCIDENT TYPE : BEE_HAPPY
+
+    @Test
+    fun `check bee happy requires meadow tiles to have effect`() {
+        val incidentTick = 5
+        val centerTile = createTestTile(0, TileCategory.ROAD, Coordinates(0, 0), fallowUntil = -1)
+        val apple = PlantationPlant(PlantType.APPLE, 500, false)
+        val plantationTile = createTestTile(1, TileCategory.PLANTATION, Coordinates(0, 1), 500, apple, fallowUntil = -1)
+
+        tilesByCoordinates[centerTile.coordinates] = centerTile
+        tilesByCoordinates[plantationTile.coordinates] = plantationTile
+
+        val incident = BeeHappy(1, incidentTick, centerTile, 1, IncidentType.BEE_HAPPY, 1.5, tilesByCoordinates)
+        IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident))).executeIncident(incidentTick)
+
+        assertTrue(plantationTile.incidentsApplied.isEmpty(), "no effect without meadows")
+    }
+
+    @Test
+    fun `check bee happy canBeBoosted returns false when tile has no plant`() {
+        val incidentTick = 5
+        val centerTile = createTestTile(0, TileCategory.ROAD, Coordinates(0, 0), fallowUntil = -1)
+        val meadowTile = createTestTile(1, TileCategory.MEADOW, Coordinates(0, 1), fallowUntil = -1)
+        val emptyTile = createTestTile(2, TileCategory.PLANTATION, Coordinates(0, 2), fallowUntil = -1)
+
+        tilesByCoordinates[centerTile.coordinates] = centerTile
+        tilesByCoordinates[meadowTile.coordinates] = meadowTile
+        tilesByCoordinates[emptyTile.coordinates] = emptyTile
+
+        val incident = BeeHappy(1, incidentTick, centerTile, 1, IncidentType.BEE_HAPPY, 1.5, tilesByCoordinates)
+        IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident))).executeIncident(incidentTick)
+
+        assertFalse(emptyTile.incidentsApplied.contains(incident), "tiles without plants should not be affected")
+    }
+
+    @Test
+    fun `check bee happy ignores non-field and non-plantation tiles`() {
+        val incidentTick = 5
+        val centerTile = createTestTile(0, TileCategory.ROAD, Coordinates(0, 0), fallowUntil = -1)
+        val meadowTile = createTestTile(1, TileCategory.MEADOW, Coordinates(0, 1), fallowUntil = -1)
+        val apple = PlantationPlant(PlantType.APPLE, 500, false)
+        val farmsteadTile = createTestTile(2, TileCategory.FARMSTEAD, Coordinates(0, 2), 500, apple, fallowUntil = -1)
+
+        tilesByCoordinates[centerTile.coordinates] = centerTile
+        tilesByCoordinates[meadowTile.coordinates] = meadowTile
+        tilesByCoordinates[farmsteadTile.coordinates] = farmsteadTile
+
+        val incident = BeeHappy(1, incidentTick, centerTile, 1, IncidentType.BEE_HAPPY, 1.5, tilesByCoordinates)
+        IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident))).executeIncident(incidentTick)
+
+        assertFalse(farmsteadTile.incidentsApplied.contains(incident), "farmstead tiles should not be affected")
+    }
+
+    @Test
+    fun `check bee happy does not affect self pollinating or disabled plants`() {
+        val incidentTick = 5
+        val centerTile = createTestTile(0, TileCategory.ROAD, Coordinates(0, 0), fallowUntil = -1)
+        val meadowTile = createTestTile(1, TileCategory.MEADOW, Coordinates(0, 1), fallowUntil = -1)
+
+        // Self-pollinating wheat
+        val wheatTile = createTestTile(
+            2,
+            TileCategory.PLANTATION,
+            Coordinates(0, 2),
+            500,
+            PlantationPlant(PlantType.WHEAT, 500, false),
+            fallowUntil = -1
+        )
+
+        // Disabled apple
+        val apple = PlantationPlant(PlantType.APPLE, 500, false).apply { disabled = true }
+        val appleTile = createTestTile(3, TileCategory.PLANTATION, Coordinates(0, 3), 500, apple, fallowUntil = -1)
+
+        tilesByCoordinates.putAll(
+            listOf(centerTile, meadowTile, wheatTile, appleTile).associateBy { it.coordinates }
+        )
+
+        val incident = BeeHappy(1, incidentTick, centerTile, 1, IncidentType.BEE_HAPPY, 1.5, tilesByCoordinates)
+        IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident))).executeIncident(incidentTick)
+
+        assertFalse(wheatTile.incidentsApplied.contains(incident), "self-pollinating plants ignored")
+        assertFalse(appleTile.incidentsApplied.contains(incident), "disabled plants ignored")
+    }
+
+    @Test
+    fun `check bee happy handles field plants depending on bloom and relBloomPlants`() {
+        val incidentTick = 5
+        val centerTile = createTestTile(0, TileCategory.ROAD, Coordinates(0, 0), fallowUntil = -1)
+        val meadowTile = createTestTile(1, TileCategory.MEADOW, Coordinates(0, 1), fallowUntil = -1)
+
+        // Oat field plant (not in relBloomPlants)
+        val oat = FieldPlant(PlantType.OAT, 500, false).apply { lastSowed = 90 }
+        val oatTile = createTestTile(2, TileCategory.FIELD, Coordinates(0, 2), 500, oat, fallowUntil = -1)
+
+        tilesByCoordinates.putAll(
+            listOf(centerTile, meadowTile, oatTile).associateBy { it.coordinates }
+        )
+
+        val incident = BeeHappy(1, incidentTick, centerTile, 1, IncidentType.BEE_HAPPY, 1.5, tilesByCoordinates)
+        IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident))).executeIncident(incidentTick)
+
+        val yearTick = 5
+        val shouldBeAffected = !PlantType.OAT.selfPollination && yearTick in PlantType.OAT.periods.blooming
+        assertEquals(shouldBeAffected, oatTile.incidentsApplied.contains(incident))
+    }
+
+    @Test
+    fun `check bee happy plantation plants depend only on bloom period`() {
+        val incidentTick = 5
+        val meadowTile = createTestTile(0, TileCategory.MEADOW, Coordinates(0, 0), fallowUntil = -1)
+        val apple = PlantationPlant(PlantType.APPLE, 500, false)
+        val appleTile = createTestTile(1, TileCategory.PLANTATION, Coordinates(0, 1), 500, apple, fallowUntil = -1)
+
+        tilesByCoordinates[meadowTile.coordinates] = meadowTile
+        tilesByCoordinates[appleTile.coordinates] = appleTile
+
+        val incident = BeeHappy(1, incidentTick, meadowTile, 0, IncidentType.BEE_HAPPY, 1.5, tilesByCoordinates)
+        IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident))).executeIncident(incidentTick)
+
+        val yearTick = 5
+        val shouldBeAffected = !PlantType.APPLE.selfPollination && yearTick in PlantType.APPLE.periods.blooming
+        assertEquals(shouldBeAffected, appleTile.incidentsApplied.contains(incident))
+    }
+
+    @Test
+    fun `check bee happy execute prevents duplicates and handles null mappings`() {
+        val incidentTick = 5
+        val centerTile = createTestTile(0, TileCategory.ROAD, Coordinates(0, 0), fallowUntil = -1)
+        val meadow1 = createTestTile(1, TileCategory.MEADOW, Coordinates(0, 1), fallowUntil = -1)
+        val meadow2 = createTestTile(2, TileCategory.MEADOW, Coordinates(1, 0), fallowUntil = -1)
+        val apple = PlantationPlant(PlantType.APPLE, 500, false)
+        val sharedTile = createTestTile(3, TileCategory.PLANTATION, Coordinates(1, 1), 500, apple, fallowUntil = -1)
+
+        tilesByCoordinates.putAll(
+            listOf(centerTile, meadow1, meadow2, sharedTile).associateBy { it.coordinates }
+        )
+
+        val incident = BeeHappy(1, incidentTick, centerTile, 2, IncidentType.BEE_HAPPY, 1.5, tilesByCoordinates)
+        IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident))).executeIncident(incidentTick)
+
+        val incidentCount = sharedTile.incidentsApplied.count { it == incident }
+        assertTrue(incidentCount <= 1, "tile affected at most once")
+    }
+
+    @Test
+    fun `check bee happy tests effect property accessor`() {
+        val effectValue = 2.5
+        val incident = BeeHappy(
+            1,
+            5,
+            createTestTile(0, TileCategory.ROAD, Coordinates(0, 0), fallowUntil = -1),
+            1,
+            IncidentType.BEE_HAPPY,
+            effectValue,
+            tilesByCoordinates
+        )
+
+        assertEquals(effectValue, incident.effect(), "effect property should return correct value")
     }
 }
