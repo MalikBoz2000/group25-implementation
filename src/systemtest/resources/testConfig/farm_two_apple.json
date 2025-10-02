@@ -1,0 +1,23 @@
+{
+  "farms": [
+    {
+      "id": 1,
+      "name": "The Apple Orchard",
+      "farmsteads": [10],
+      "fields": [],
+      "plantations": [20, 30, 40],
+      "machines": [
+        {
+          "id": 1,
+          "name": "Apple Picker",
+          "actions": ["HARVESTING"],
+          "plants": ["APPLE"],
+          "duration": 4,
+          "location": 10
+        }
+      ],
+      "sowingPlans": []
+    }
+  ]
+}
+

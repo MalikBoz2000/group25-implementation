@@ -1,0 +1,49 @@
+{
+  "clouds": [],
+  "incidents": [
+    {
+      "id": 1,
+      "type": "CLOUD_CREATION",
+      "tick": 5,
+      "location": 17,
+      "radius": 2,
+      "duration": 5,
+      "amount": 100
+    },
+    {
+      "id": 2,
+      "type": "DROUGHT",
+      "tick": 5,
+      "location": 14,
+      "radius": 1
+    },
+    {
+      "id": 3,
+      "type": "CITY_EXPANSION",
+      "tick": 6,
+      "location": 3
+    },
+    {
+      "id": 4,
+      "type": "BROKEN_MACHINE",
+      "tick": 5,
+      "duration": -1,
+      "machineId": 0
+    },
+    {
+      "id": 5,
+      "type": "BEE_HAPPY",
+      "tick": 5,
+      "location": 2,
+      "radius": 2,
+      "effect": 10
+    },
+    {
+      "id": 6,
+      "type": "ANIMAL_ATTACK",
+      "tick": 5,
+      "location": 7,
+      "radius": 1
+    }
+  ]
+}

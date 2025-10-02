@@ -39,6 +39,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.inval
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.FarmsMapOf50Tiles
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.InvalidOneFarmstedinFarm
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.SowingPlanInvalid
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.TakeOverTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.invalid.UnclaimedFieldTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapBig
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.FarmsMapMedium
@@ -69,6 +70,8 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.D
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtWIthHarvestLoggingTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.HarvestThenDroughtTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.MowingGrape
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.MowingNeedReset
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.MultipleCloudCreations
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NineCloudMerge
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NineCloudMergeRadius2
@@ -140,6 +143,8 @@ object SystemTestRegistration {
      * - MUTANT_SIM registers for all tests.
      */
     private val tests = mapOf(
+        MowingNeedReset() to TestType.MUTANT_AND_REF,
+        MowingGrape() to TestType.MUTANT_AND_REF,
         MultipleCloudCreations() to TestType.MUTANT_AND_REF,
         // MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
         StackedDroughtsThenSowTest() to TestType.REF,
@@ -149,7 +154,9 @@ object SystemTestRegistration {
 
         ShedTest() to TestType.MUTANT_AND_REF,
         DifferentSowingTile() to TestType.MUTANT_AND_REF,
-        SwissArmyTest() to TestType.REF,
+        SwissArmyTest() to TestType.MUTANT_AND_REF,
+        NIMBYTest() to TestType.MUTANT_AND_REF,
+        DoubleHarvestTest() to TestType.MUTANT_AND_REF,
 
         Potato0() to TestType.REF,
         Oat0() to TestType.REF,
@@ -183,6 +190,7 @@ object SystemTestRegistration {
         LateAppleHarvestTest() to TestType.MUTANT_AND_REF,
         FullSimulationPotato() to TestType.MUTANT_AND_REF,
         FullSimulationPumpkin() to TestType.MUTANT_AND_REF,
+        CheckBrokenAndSowing() to TestType.MUTANT_AND_REF,
 
         Wheat0() to TestType.MUTANT_AND_REF,
         Wheat1() to TestType.MUTANT_AND_REF,
@@ -235,8 +243,9 @@ object SystemTestRegistration {
         BeeHappyTest() to TestType.MUTANT_AND_REF,
         BeeHappyTest2() to TestType.MUTANT_AND_REF,
         DroughtAndBeeHappyTest() to TestType.MUTANT_AND_REF,
-        NoBackyardTest() to TestType.REF,
+        NoBackyardTest() to TestType.MUTANT_AND_REF,
         DroughtAndBeeHappyTest2() to TestType.REF,
+        TakeOverTest() to TestType.MUTANT_AND_REF,
 
         DroughtTest() to TestType.MUTANT_AND_REF,
         DroughtWIthHarvestLoggingTest() to TestType.MUTANT_AND_REF,
