@@ -8,7 +8,7 @@ The "implemented components" column should only include major contributions to t
 | Member | Implemented Components                                                                                                                                               | Testing Contributions                                                                                                                                                   | Additional Work                                                                                                         |
 |--------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
 | Anshul | MachineHandler (tickActions(), performAction(), getOtherTasks(), getPrioritizedMachine()), ActionType, Action, Harvest, Cutting, Weeding, Mowing, Sowing, Irrigating | Environment Handler (updation of Moisture, updation of global sunlight), CloudHandler (Integration Tests)                                                               | Code Review & Debugging for Farms and Scenario Parser                                                                   |
-| Afonso | MachineHandler, PathFinder, Main, Config, Simulation, Coordinates, PlantType                                                                                         | FarmParser, ScenarioParser                                                                                                                                              | Debugging certain elements and creation of internal QoL tool for testing.                                               |
+| Afonso | MachineHandler, PathFinder, Main, Config, Simulation, Coordinates, PlantType                                                                                         | FarmParser, ScenarioParser, FarmHandler                                                                                                                                                 | Debugging certain elements and creation of internal QoL tool for testing. And overall code reviews to others.           |
 | Kaif   | Cloud, CloudHandler, Logger, FarmParser (Partial)                                                                                                                    | IncidentHandler (Unit), FarmHandler (Unit Partial) and System Tests (Cloud Phase, Farm Actions, Incident Phase, Harvest Computation Phase)                              | Debugged FarmParser (other part) and IncidentHandler (Cloud Creation)                                                   |
 | Li     | Scenario Parser, FarmParser(parse and validate machines and sowingPlans), HarvestHandler                                                                             | Simulation(Unit), System Tests (Harvest Estimate Phase )                                                                                                                                                                                                                                 |                                                                                                                         |
 | Malik  | IncidentHandler, Incident, CityExpansion, AnimalAttack, BeeHappy, BrokenMachine, CloudCreation, Drought                                                              | Parser (Integration) MapParser (Unit + Integration), PathFinder (Unit ) ,   System Tests (Soil Moisture phase and sunlight , Cloud phase , Incident Phase, Farm Actions | Helping in writing tests in scenarioParser and farmParser and find edge cases , Help in debugging FarmParser ,MapParser |
@@ -44,11 +44,17 @@ For each student, this section should provide a detailed day-by-day timeline of 
 
 ### Afonso
 
-- **Day 1:** Implemented everything from my part essentially.
-- **Day 2:** Fixed some issues with detekt and changed a bit of the PlantType structure.
-- **Day 3:** Continued with additional small fixes in SowingPlans, MachineHandler and overall detekt issues.
-- **Day 4:** Started testing for FarmParser and finished the full Logger testing.
-- **Day 5:** Continued with FarmParser and ScenarioParser testing, fixed bugs in the respective parsers and started running server tests accordingly.
+- **Day 1 (18.09.25):** Implemented PathFinder, HarvestHandler, Config, and enums (PlantType, LogLevel). Laid down the foundations for simulation and incident handling.
+- **Day 2 (19.09.25):** Finalized PlantType logic, ensured machine compatibility, and fixed detekt issues across the code. Renamed and cleaned classes for compliance.
+- **Day 3 (22.09.25):** Improved SowingPlan docs, fixed issues in FarmHandler/MachineHandler, added per-tick logging in Simulation, and wrote/adjusted system tests for Farm/Map handling.
+- **Day 4 (23.09.25):** Worked on Logger (new tests, fixes, docs), default values for Incident, Farm, Machine, Tile. Helped with FarmParser test cases and bug fixing.
+- **Day 5 (24.09.25):** Heavy ScenarioParser debugging: added lots of system tests and JSONs, created an internal JSON test generator tool, migrated tests to it. Fixed incident radius handling and PlantType restrictions.
+- **Day 6 (25.09.25):** Focused on MapParser system tests: created large sets of valid/invalid maps (soil moisture, adjacency, tile count). Added unit tests for soil moisture/environment handler. Improved PathFinder boolean behavior.
+- **Day 7 (26.09.25):** Expanded BrokenMachine tests (unit + system). Registered many new system tests (farm/map scenarios). Helped debug MachineHandler pathfinder bug and refined FarmParser system tests.
+- **Day 8 (29.09.25):** Switched to machine + incident bugs: wrote system tests for BeeHappy/Drought interactions, machine return behavior, blocked villages. Iterated on FarmParser fixes and adjusted CityExpansion.
+- **Day 9 (30.09.25):** Focused on incident system tests: Drought, BeeHappy, and CityExpansion (“Boogalo” scenarios). Debugged ordering issues in HarvestHandler and ScenarioParser. Multiple fixes and test regressions.
+- **Day 10 (01.10.25):** Heavy parser + handler day: tuned FarmParser validation (farm IDs, sowing plan checks), fixed Coordinates parity, tested soil moisture fixes in HarvestHandler, and wrote system tests for NoBackyard and TakeOver. Also pushed City Expansion tests.
+- **Day 11 (02.10.25):** Focused on NoInitialVillageNearby incident: created multiple variations of tests and resources. Fixed/registered tests in SystemTestRegistration. Risky change in CloudCreation/Handler (switched max→min for move counts). Added final integration coverage and .mailmap setup.
 
 ### Kaif
 
@@ -141,8 +147,8 @@ Gemini: for searching individual cases in the specification.
 
 Afonso used the following tools in the implementation phase:
 
-
-ChatGPT/Gemini: Check specific cases in the specification, Copilot: Auto-completion and documentation.
+ChatGPT/Gemini: Check specific cases in the specification.
+Copilot: Auto-completion, documentation and unit testing (finding cases, etc.)
 
 **Kaif:**
 
