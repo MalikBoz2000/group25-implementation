@@ -95,8 +95,8 @@ class FarmHandler(
 
     /**
      * Merge two task queues into one priority queue (PQ).
-     * @param l1: first PQ
-     * @param l2: second PQ
+     * @param l1: first list
+     * @param l2: second list
      */
     private fun mergeLists(l1: MutableList<Task>, l2: MutableList<Task>): MutableList<Task> {
         val merged = mutableListOf<Task>()
@@ -112,6 +112,7 @@ class FarmHandler(
      * Collect all Plantation Plant actions of a farm at a specific tick
      * @param tile: the Plantation Tile
      * @param yearTick: the corresponding year tick of the simulationTick
+     * @param simulationTick: the current simulation tick
      */
     private fun getPlantationTasks(tile: Tile, yearTick: Int, simulationTick: Int): MutableList<Task> {
         val tasks = mutableListOf<Task>()
@@ -150,6 +151,7 @@ class FarmHandler(
      * Collect all Field Plant actions of a farm at a specific tick
      * @param tile: the Field Tile
      * @param yearTick: the corresponding year tick of the simulationTick
+     * @param tick: the current simulation tick
      */
     private fun getFieldTasks(tile: Tile, yearTick: Int, tick: Int): MutableList<Task> {
         val tasks = mutableListOf<Task>()
