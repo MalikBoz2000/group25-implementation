@@ -21,7 +21,7 @@ enum class Direction(val angle: Int) {
     /**
      * Companion object containing utility functions for the Direction enum.
      *
-     * Currently provides:
+     * Currently, provides:
      * - [fromDegrees]: get the Direction corresponding to a given angle in degrees.
      */
     companion object {
