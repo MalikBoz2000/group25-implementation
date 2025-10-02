@@ -75,7 +75,6 @@ class CityExpansion(
             if (cloud != null) {
                 Logger.logCloudStuck(cloud, affectedTile)
                 cloudsById.remove(cloudId) // This is now safe
-                Logger.logDissipation(cloud, affectedTile)
             }
         }
     }
