@@ -23,6 +23,7 @@ import org.mockito.Mockito
 import org.mockito.Mockito.mock
 import kotlin.Int
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -48,11 +49,13 @@ class IncidentHandlerTests {
         coordinates: Coordinates,
         soilMoisture: Int = 500,
         plant: Plant? = null,
+        farmId: Int = -1,
         fallowUntil: Int
     ): Tile {
         return Tile(
             id = id,
             coordinates = coordinates,
+            farmId = farmId,
             category = category,
             shape = Shape.SQUARE,
             soilMoisture = soilMoisture,
@@ -192,6 +195,54 @@ class IncidentHandlerTests {
         handler.executeIncident(incidentTick)
 
         assertEquals(Int.MAX_VALUE, baseMachine.brokenUntil, "The longer broken duration is there.")
+    }
+
+    @Test
+    fun `check permanent break incident does not affect already permanently broken machine`() {
+        val incidentTick = 2
+        val machine = baseMachine.copy()
+        machine.brokenUntil = Int.MAX_VALUE // permanently broken already
+
+        // apply the permanent broken incident again
+        val incident = baseBrokenMachine.copy(
+            tick = incidentTick,
+            machine = machine,
+            duration = -1
+        )
+        val handler = IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident)))
+
+        handler.executeIncident(incidentTick)
+
+        // it remains the same
+        assertEquals(Int.MAX_VALUE, machine.brokenUntil, "Machine should remain permanently broken.")
+    }
+
+    @Test
+    fun `check drought on plantation tile with no plant does nothing`() {
+        val incidentTick = 4
+        val plantationTile = createTestTile(
+            1,
+            TileCategory.PLANTATION,
+            Coordinates(0, 0),
+            soilMoisture = 600,
+            plant = null, // plant is null now
+            fallowUntil = -1
+        )
+        val tilesByCoordinates = mapOf(plantationTile.coordinates to plantationTile)
+        val incident = Drought(
+            1,
+            incidentTick,
+            plantationTile,
+            0,
+            tilesByCoordinates,
+            IncidentType.DROUGHT
+        )
+
+        val handler = IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident)))
+        handler.executeIncident(incidentTick)
+
+        // early return triggered no incident
+        assertEquals(600, plantationTile.soilMoisture, "Soil moisture remains unaffected.")
     }
 
     // INCIDENT TYPE : DROUGHT
@@ -398,7 +449,16 @@ class IncidentHandlerTests {
         val incidentTick = 5
         // adding plant to check
         val fieldPlant = FieldPlant(PlantType.WHEAT, 1500, false)
-        val fieldTile = createTestTile(1, TileCategory.FIELD, Coordinates(0, 0), plant = fieldPlant, fallowUntil = -1)
+        val fieldTile = createTestTile(
+            1,
+            TileCategory.FIELD,
+            Coordinates(0, 0),
+            plant = fieldPlant,
+            fallowUntil = -1,
+            farmId = 1
+        )
+        val farm = Farm(1, "FakeFarm", mutableListOf(fieldTile), mutableListOf(), mutableMapOf(), mutableMapOf())
+        farmsById[1] = farm
 
         val incident = CityExpansion(
             id = 1,
@@ -406,14 +466,28 @@ class IncidentHandlerTests {
             location = fieldTile,
             incidentType = IncidentType.CITY_EXPANSION,
             cloudsById = mutableMapOf(),
-            farmsById = mutableMapOf()
+            farmsById = farmsById
         )
         val handler = IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident)))
+        assertTrue(farm.tiles.contains(fieldTile), "Precondition")
 
         handler.executeIncident(incidentTick)
         // Field tile affected due to CITY_EXPANSION -> Village
         assertEquals(TileCategory.VILLAGE, fieldTile.category, "Change to village.")
         assertNull(fieldTile.plant, "No plant anymore")
+        assertFalse(farm.tiles.contains(fieldTile), "Postcondition")
+    }
+
+    @Test
+    fun `cityExpansion does nothing on invalid tile type`() {
+        val incidentTick = 5
+        val forestTile = createTestTile(1, TileCategory.FOREST, Coordinates(0, 0), fallowUntil = -1)
+
+        val incident = CityExpansion(1, incidentTick, forestTile, IncidentType.CITY_EXPANSION, cloudsById, farmsById)
+        val handler = IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident)))
+
+        handler.executeIncident(incidentTick)
+        assertEquals(TileCategory.FOREST, forestTile.category, "Incident should have no effect on a FOREST tile.")
     }
 
     @Test
@@ -452,6 +526,30 @@ class IncidentHandlerTests {
         // machine should stay unaffected
         assertTrue(fakeMachine.isAvailable, "Machine unaffected !")
         assertEquals(TileCategory.VILLAGE, roadTile.category)
+    }
+
+    @Test
+    fun `cityExpansion can chain off another expansion in the same tick`() {
+        val incidentTick = 6
+        val roadTileA = createTestTile(2, TileCategory.ROAD, Coordinates(0, 2), fallowUntil = -1)
+        val fieldTileB = createTestTile(3, TileCategory.FIELD, Coordinates(0, 4), fallowUntil = -1)
+
+        // Incident 1 targets A, which is valid because it's next to V.
+        val incident1 = CityExpansion(10, incidentTick, roadTileA, IncidentType.CITY_EXPANSION, cloudsById, farmsById)
+
+        // incident should because incident 1 is changing the  road tile to village so it is adjacent
+        val incident2 = CityExpansion(20, incidentTick, fieldTileB, IncidentType.CITY_EXPANSION, cloudsById, farmsById)
+
+        val handler = IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident1, incident2)))
+
+        handler.executeIncident(incidentTick)
+
+        assertEquals(TileCategory.VILLAGE, roadTileA.category, "Incident 1 should convert Road A to a Village.")
+        assertEquals(
+            TileCategory.VILLAGE,
+            fieldTileB.category,
+            "Incident 2 should chain off of Incident 1 and also succeed."
+        )
     }
 
     // INCIDENT TYPE : ANIMAL_ATTACK
