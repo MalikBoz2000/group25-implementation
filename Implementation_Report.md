@@ -75,7 +75,12 @@ For each student, this section should provide a detailed day-by-day timeline of 
 - **Day 4 (23.09.25):** helped in writing tests and finding edge cases in scenarioParser and FarmParser 
 - **Day 5 (24.09.25):** Started writing unit tests for pathfinder and debugging and also started system tests for first Phase of simulation 
 - **Day 6 (25.09.25):** Created some Maps ,Farm Scenarios to help write more detailed Sys tests about Cloud phase and soil moisture phase
-  **Day 7 (26.09.25):** 
+  **Day 7 (26.09.25):** Wrote more detailed sys tests to find some Bugs in the cloud Handler not updating the sunlight in the right way and having the logs in the write order 
+- **Day 8 (29.09.25):** Moving to fix bugs in the next phase by writing sys tests for Machine  phase because and found it does not return to shed and also when a village blocking it in case harvest
+- **Day 9 (30.09.25):** Writing more sys tests for Incidents cause lots of component tests were not passing specially for Drought and BeeHappy and found some bugs in the order of logging 
+- **Day 10 (01.10.25):** Wrote more sys tests for cloud creation and see how the order of logs helped to pass some tests and also wrote more sys tests for Drought to find that we are not handling the soil moisture in the right way in case drought happened to Plantation 
+- **Day 11 (02.10.25):** Added a Parser (Integration) to test all the parsers together  
+- 
 ### Sunny
 
 - **Day 1 (18.09.25):** Implemented skeletons for all assigned classes, FarmParser and ScenarioParser. Began developing core logic for Parser and MapParser.
@@ -150,7 +155,7 @@ ChatGPT/Gemini: Ask for some general Kotlin syntactical suggestions and clarify 
 Malik used the following tools in the implementation phase:
 
 
-ChatGPT: check some kotlin syntax and also help me in checking some cases from specification ,  Copilot: Auto-completion .
+ChatGPT: check some kotlin syntax and also help me in checking some cases from specification ,  Copilot: Auto-completion and also helped in generating some edge cases for Unit testing
 
 **Sunny:** 
 
