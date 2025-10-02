@@ -1,0 +1,30 @@
+{
+  "farms": [
+    {
+      "id": 1,
+      "name": "Green Valley Farm",
+      "farmsteads": [4],
+      "fields": [1,2, 20],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 1,
+          "name": "Combine Harvester",
+          "actions": ["HARVESTING", "SOWING"],
+          "plants": ["WHEAT", "OAT", "POTATO"],
+          "duration": 2,
+          "location": 4
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 1,
+          "tick": 0,
+          "plant": "OAT",
+          "fields": [1,2]
+        }
+      ]
+    }
+  ]
+}
+
