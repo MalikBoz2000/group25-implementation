@@ -15,6 +15,11 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
+/**
+ * This class contains sunlight update on tiles to default values,
+ * interaction of moisture reduction and types of tiles/presence of plants.
+ * (is an extension of EnvironmentTests)
+ */
 class EnvironmentUnitTests {
     // Make the reference immutable, only mutate the map itself
     private val tilesById: MutableMap<Int, Tile> = mutableMapOf()
