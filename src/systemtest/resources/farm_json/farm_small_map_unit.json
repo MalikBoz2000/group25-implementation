@@ -1,0 +1,56 @@
+{
+  "farms": [
+    {
+      "id": 0,
+      "name": "Farm_0",
+      "farmsteads": [10],
+      "fields": [],
+      "plantations": [1, 8, 15, 18, 17],
+      "machines": [
+        {
+          "id": 0,
+          "name": "Plantation King",
+          "actions": ["SOWING", "CUTTING", "MOWING", "WEEDING", "IRRIGATING", "HARVESTING"],
+          "plants": ["APPLE", "GRAPE", "ALMOND", "CHERRY"],
+          "duration": 7,
+          "location": 10
+        },
+        {
+          "id": 1,
+          "name": "Field King",
+          "actions": ["SOWING", "CUTTING", "MOWING", "WEEDING", "IRRIGATING", "HARVESTING"],
+          "plants": ["POTATO", "WHEAT", "OAT", "PUMPKIN"],
+          "duration": 7,
+          "location": 10
+        }
+      ],
+      "sowingPlans": []
+    },
+    {
+      "id": 1,
+      "name": "Farm_1",
+      "farmsteads": [5],
+      "fields": [2, 7, 12, 14],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 4,
+          "name": "Plantation Queen",
+          "actions": ["SOWING", "CUTTING", "MOWING", "WEEDING", "IRRIGATING", "HARVESTING"],
+          "plants": ["APPLE", "GRAPE", "ALMOND", "CHERRY"],
+          "duration": 5,
+          "location": 5
+        },
+        {
+          "id": 5,
+          "name": "Field Queen",
+          "actions": ["SOWING", "CUTTING", "MOWING", "WEEDING", "IRRIGATING", "HARVESTING"],
+          "plants": ["POTATO", "WHEAT", "OAT", "PUMPKIN"],
+          "duration": 5,
+          "location": 5
+        }
+      ],
+      "sowingPlans": []
+    }
+  ]
+}

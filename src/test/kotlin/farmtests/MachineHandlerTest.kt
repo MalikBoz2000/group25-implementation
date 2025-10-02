@@ -130,6 +130,24 @@ class MachineHandlerTest {
         val farmParser = FarmParser(data)
         assertTrue(farmParser.parse(farmJson))
     }
+
+    @Test
+    fun `Parsing Test for further map Tests`() {
+        val map: String = "testConfig/small_map_oats"
+        val mapPath = Paths.get("src/systemtest/resources/$map.json")
+        val farm = "farm_json/farm_small_map_oats"
+        val farmPath = Paths.get("src/systemtest/resources/$farm.json")
+
+        val mapJson = Files.readString(mapPath)
+
+        val data = SimulationData()
+
+        val mapParser = MapParser(data)
+        assertTrue(mapParser.parse(mapJson), "Map parsing failed.")
+        val farmJson = Files.readString(farmPath)
+        val farmParser = FarmParser(data)
+        assertTrue(farmParser.parse(farmJson), "Farm parsing failed.")
+    }
     // check multiple sheds
 
     // traversal
@@ -357,5 +375,33 @@ class MachineHandlerTest {
         val egTask2 = Task(ActionType.CUTTING, PlantType.CHERRY, tile8)
         val resultMachine2 = mH.getPossibleMachine(mutableListOf(machine, otherFarmMachine), egTask2, 14)
         assertNull(resultMachine2, "No possible machine for this planType")
+    }
+
+    @Test
+    fun `Machine actions Harvesting`() {
+        assertTrue(mapParser.parse(mapJson), "Map parsing failed.")
+        assertTrue(farmParser.parse(farmJson), "Farm parsing failed.")
+
+        val task = Task(ActionType.HARVESTING, PlantType.CHERRY, newData.tilesById[8]!!)
+
+        mH.tickActions(newData.farmsById[0]!!, mutableListOf(task), 14)
+        assertEquals(0, newData.tilesById[8]?.plant?.currentHarvestEstimate)
+    }
+
+    // Machine actions
+    val newMap: String = "testConfig/small_map_unit"
+    val newFarm: String = "farm_json/farm_small_map_unit"
+    val newMapPath: Path = Paths.get("src/systemtest/resources/$newMap.json")
+    val newFarmPath: Path = Paths.get("src/systemtest/resources/$newFarm.json")
+    val newDataNew = SimulationData()
+    val newMapJson: String = Files.readString(newMapPath)
+    val newFarmJson: String = Files.readString(newFarmPath)
+    val newMapParser = MapParser(newDataNew)
+    val newFarmParser = FarmParser(newDataNew)
+
+    @Test
+    fun `Machine actions IRRIGATING`() {
+        assertTrue(newMapParser.parse(newMapJson), "Map parsing failed.")
+        assertTrue(newFarmParser.parse(newFarmJson), "Farm parsing failed.")
     }
 }
