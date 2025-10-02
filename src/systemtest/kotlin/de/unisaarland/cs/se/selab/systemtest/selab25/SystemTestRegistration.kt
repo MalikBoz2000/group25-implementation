@@ -20,6 +20,8 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Continue1
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Continue2
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.DroughtEffect0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Oat0
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Plantation0ShouldFail
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.PlantationZero
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Potato
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Potato0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Potato1
@@ -143,6 +145,8 @@ object SystemTestRegistration {
      * - MUTANT_SIM registers for all tests.
      */
     private val tests = mapOf(
+        PlantationZero() to TestType.REF,
+        Plantation0ShouldFail() to TestType.REF,
         MowingNeedReset() to TestType.MUTANT_AND_REF,
         MowingGrape() to TestType.MUTANT_AND_REF,
         MultipleCloudCreations() to TestType.MUTANT_AND_REF,

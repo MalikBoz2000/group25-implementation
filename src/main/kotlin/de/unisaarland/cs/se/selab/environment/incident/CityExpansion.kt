@@ -74,7 +74,7 @@ class CityExpansion(
             val cloud = cloudsById[cloudId]
             if (cloud != null) {
                 Logger.logCloudStuck(cloud, affectedTile)
-                cloudsById.remove(cloudId) // This is now safe
+                cloudsById.remove(cloudId)
             }
         }
     }
