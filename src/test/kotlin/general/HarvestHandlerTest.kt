@@ -19,6 +19,7 @@ import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class HarvestHandlerTest {
@@ -91,15 +92,22 @@ class HarvestHandlerTest {
         )
         val plant = tile.plant as? FieldPlant ?: error("Expected FieldPlant")
 
-        plant.lastSowed = 11
-        handler.recordPreviousHarvest(listOf(tile))
-        handler.printMissedActionsAndHarvestEstimate(11)
+        val maxp = plant.type.periods.sowing.max()
+        val yearTick1Late = maxp + 1
+        Simulation.startYearTick(yearTick1Late)
 
-        assertEquals(1000000, plant.currentHarvestEstimate)
+        val currentSimTick = 11
+        plant.lastSowed = currentSimTick // sowed in this tick
+        handler.recordPreviousHarvest(listOf(tile))
+        handler.printMissedActionsAndHarvestEstimate(currentSimTick)
+
+        // expected: one application of SOW_PENALITY
+        val expected = (1000000 * Config.SOW_PENALITY).toInt()
+        assertEquals(expected, plant.currentHarvestEstimate)
     }
 
     @Test
-    fun `sunlight damage only - potato with excess sunlight and neutral conditions`() {
+    fun `sunlight damage - potato with excess sunlight and neutral conditions`() {
         val tile = createFieldTile(
             id = 3,
             plantType = PlantType.POTATO,
@@ -143,7 +151,10 @@ class HarvestHandlerTest {
         handler.recordPreviousHarvest(listOf(tile))
         handler.printMissedActionsAndHarvestEstimate(5)
 
-        assertEquals(1349900, tile.plant?.currentHarvestEstimate)
+        val sunlightDamage = 1500000 * 0.9 // 10% loss for 25h excess sun
+        val moistureDamage = 100 // 50g loss for 100L deficit
+        val expected = (sunlightDamage - moistureDamage).toInt()
+        assertEquals(expected, tile.plant?.currentHarvestEstimate)
     }
 
     @Test
@@ -179,6 +190,9 @@ class HarvestHandlerTest {
 
         handler.recordPreviousHarvest(listOf(tile))
         handler.printMissedActionsAndHarvestEstimate(10)
+        assertEquals(0, plant.currentHarvestEstimate, "Harvest should be 0g on zero moisture.")
+        assertNull(tile.plant, "Field plant should be removed on zero moisture.")
+        assertEquals(10 + Config.FALLOW_TIME, tile.fallowUntil, "Fallow time should be set correctly.")
     }
 
     @Test
@@ -197,6 +211,7 @@ class HarvestHandlerTest {
         handler.printMissedActionsAndHarvestEstimate(5)
 
         assertEquals(0, plant?.currentHarvestEstimate)
+        assertTrue(tile.plant?.dead == true)
         assertTrue(tile.plant != null)
     }
 
@@ -276,7 +291,8 @@ class HarvestHandlerTest {
 
         assertEquals(0, tile.plant?.currentHarvestEstimate ?: 0)
         assertTrue(tile.plant == null)
-        // assertTrue(tile.fallowUntil == 19)
+        // assertEquals(15 + Config.FALLOW_TIME, tile.fallowUntil, "Fallow time should be set after drought.")
+        // the above test line will not hold for this class as it is being done in the drought class, checked by Kaif.
     }
 
     @Test

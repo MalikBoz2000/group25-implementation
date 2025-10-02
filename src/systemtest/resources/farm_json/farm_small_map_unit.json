@@ -50,7 +50,14 @@
           "location": 5
         }
       ],
-      "sowingPlans": []
+      "sowingPlans": [
+        {
+          "id": 3,
+          "tick": 9,
+          "plant": "WHEAT",
+          "fields": [2,14]
+        }
+      ]
     }
   ]
 }
