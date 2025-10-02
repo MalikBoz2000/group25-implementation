@@ -5,6 +5,8 @@ import de.unisaarland.cs.se.selab.tile.Tile
 
 /**
  * PathFinder class to find paths between two [Tile] or [Coordinates] on the map
+ *
+ * @property tilesByCoordinates a map of [Coordinates] to their corresponding [Tile]
  */
 class PathFinder(val tilesByCoordinates: Map<Coordinates, Tile>) {
 
