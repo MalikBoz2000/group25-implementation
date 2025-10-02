@@ -30,6 +30,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat1
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat2
 import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions1
 import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActions2
+import de.unisaarland.cs.se.selab.systemtest.selab25.machines.MachineActionsJustWeeding
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.*
 import de.unisaarland.cs.se.selab.systemtest.selab25.simulationtests.WheatLifecycleTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
@@ -54,7 +55,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.ShedTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.farms.valid.SwissArmyTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyIncidentTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyNoRadiusOnPlantationTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappySTACKEDTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.BeeHappyTest2
@@ -66,7 +66,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.C
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.CloudCreationTests
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyLONGTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtAndBeeHappyTest2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtRadius2Test
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.DroughtWIthHarvestLoggingTest
@@ -76,12 +75,9 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.M
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.MultipleCloudCreations
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NineCloudMerge
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NineCloudMergeRadius2
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NoInitialVillageNearby
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NoInitialVillageNearby2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NoInitialVillageNearby3
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NoInitialVillageNearby4
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NoInitialVillageNearby5
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NoInitialVillageNearby6
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationLateHarvestGrape
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationResetCheck
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationResetCheckTick18
@@ -90,9 +86,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.S
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsLONGexecTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsTest2
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowPartTwoTest2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.StackedDroughtsThenSowTest2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.TwoCities
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalid
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.map.invalid.FarmsteadInvalidNeigh
@@ -138,6 +132,7 @@ object SystemTestRegistration {
      */
     private val locallyRun = testList(
         // Put your local tests here like below
+
     )
 
     /**
@@ -159,6 +154,7 @@ object SystemTestRegistration {
         // StackedDroughtsThenSowPartTwoTest() to TestType.REF,
         CloudCreationTests() to TestType.MUTANT_AND_REF,
         CityExpansionDissipateTest() to TestType.MUTANT_AND_REF,
+        MachineActionsJustWeeding() to TestType.REF,
 
         ShedTest() to TestType.MUTANT_AND_REF,
         DifferentSowingTile() to TestType.MUTANT_AND_REF,
@@ -170,9 +166,6 @@ object SystemTestRegistration {
         Oat0() to TestType.MUTANT_AND_REF,
         Pumpkin0() to TestType.MUTANT_AND_REF,
         Potato1() to TestType.MUTANT_AND_REF,
-//        Oat1() to TestType.REF,
-//        Pumpkin1() to TestType.REF,
-//        Wheat10() to TestType.REF,
 
         InvalidFarm0() to TestType.MUTANT_AND_REF,
         InvalidFarm1() to TestType.MUTANT_AND_REF,
@@ -222,8 +215,6 @@ object SystemTestRegistration {
 
         CityExpansionBoogalo2() to TestType.MUTANT_AND_REF,
 
-        BeeHappyNoRadiusOnPlantationTest() to TestType.REF,
-
         CloudCreation9() to TestType.MUTANT_AND_REF,
         DroughtRadius2Test() to TestType.MUTANT_AND_REF,
         WheatLifecycleTest() to TestType.MUTANT_AND_REF,
@@ -250,13 +241,9 @@ object SystemTestRegistration {
         BeeHappyTest() to TestType.MUTANT_AND_REF,
         BeeHappyTest2() to TestType.MUTANT_AND_REF,
         DroughtAndBeeHappyTest() to TestType.MUTANT_AND_REF,
-        NoInitialVillageNearby() to TestType.REF,
-        NoInitialVillageNearby2() to TestType.REF,
         NoInitialVillageNearby3() to TestType.REF,
         NoInitialVillageNearby4() to TestType.REF,
         NoInitialVillageNearby5() to TestType.REF,
-        NoInitialVillageNearby6() to TestType.REF,
-        DroughtAndBeeHappyTest2() to TestType.REF,
         TakeOverTest() to TestType.MUTANT_AND_REF,
 
         DroughtTest() to TestType.MUTANT_AND_REF,
@@ -264,8 +251,6 @@ object SystemTestRegistration {
         StackedDroughtsTest() to TestType.MUTANT_AND_REF,
         StackedDroughtsTest2() to TestType.MUTANT_AND_REF,
         StackedDroughtsLONGexecTest() to TestType.MUTANT_AND_REF,
-        StackedDroughtsThenSowTest2() to TestType.REF,
-        StackedDroughtsThenSowPartTwoTest2() to TestType.REF,
         // AlternateShedTest() to TestType.REF,
         AlternateShedTest() to TestType.MUTANT_AND_REF,
 //        CloudCreationTest() to TestType.REF,

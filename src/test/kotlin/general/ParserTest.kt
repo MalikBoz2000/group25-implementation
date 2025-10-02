@@ -101,7 +101,7 @@ class ParserTest {
         val parser = Parser()
         val result = parser.parse(listOf(mapPath.toString(), farmPath.toString(), scenarioPath.toString()))
 
-        assertNull(result, "Parser should succeed on valid files")
+        assertNull(result, "Parser should not succeed on invalid files")
     }
 
     @Test
@@ -113,7 +113,7 @@ class ParserTest {
         val parser = Parser()
         val result = parser.parse(listOf(mapPath.toString(), farmPath.toString(), scenarioPath.toString()))
 
-        assertNull(result, "Parser should succeed on valid files")
+        assertNull(result, "Parser should not succeed on invalid files")
     }
 
     @Test
@@ -125,7 +125,7 @@ class ParserTest {
         val parser = Parser()
         val result = parser.parse(listOf(mapPath.toString(), farmPath.toString(), scenarioPath.toString()))
 
-        assertNull(result, "Parser should succeed on valid files")
+        assertNull(result, "Parser should not succeed on invalid files")
     }
 
     @Test
@@ -137,7 +137,7 @@ class ParserTest {
         val parser = Parser()
         val result = parser.parse(listOf(mapPath.toString(), farmPath.toString(), scenarioPath.toString()))
 
-        assertNull(result, "Parser should succeed on valid files")
+        assertNull(result, "Parser should not succeed on invalid files")
     }
 
     @Test
@@ -149,6 +149,18 @@ class ParserTest {
         val parser = Parser()
         val result = parser.parse(listOf(mapPath.toString(), farmPath.toString(), scenarioPath.toString()))
 
-        assertNull(result, "Parser should succeed on valid files")
+        assertNull(result, "Parser should not succeed on invalid files")
+    }
+
+    @Test
+    fun `invalid valid parser full input 11`() {
+        val mapPath = Paths.get("src/systemtest/resources/testConfig/small_map_scenario.json")
+        val farmPath = Paths.get("src/systemtest/resources/farm_json/farm_small_map_scenario.json")
+        val scenarioPath = Paths.get("src/systemtest/resources/scenariosJSONS/ccInvalidatesDrought.json")
+
+        val parser = Parser()
+        val result = parser.parse(listOf(mapPath.toString(), farmPath.toString(), scenarioPath.toString()))
+
+        assertNull(result, "Parser should not succeed on invalid files")
     }
 }
