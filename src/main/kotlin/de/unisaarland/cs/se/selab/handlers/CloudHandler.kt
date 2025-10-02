@@ -33,11 +33,6 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
      *   for FIELD and PLANTATION tiles.
      */
     fun updateClouds() {
-//        val cloudsOnVillage = cloudsById.values.filter { it.location.category == TileCategory.VILLAGE }
-//        cloudsOnVillage.forEach { cloud -> // Handles clouds that gets parsed on Village Tile
-// //            Logger.logCloudStuck(cloud, cloud.location)
-//            dissipate(cloud)
-//        }
         val cloudQueue = ArrayDeque(cloudsById.keys.sorted())
 
         while (cloudQueue.isNotEmpty()) { // Check if the cloud exists
@@ -189,7 +184,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
         }
     }
 
-    /** True if cloud should dissipate (empty, expired, or on village). */
+    /** returns amount of rain a cloud did */
     private fun rain(cloud: Cloud, tile: Tile): Int {
         val rainAmount: Int
 
@@ -207,7 +202,7 @@ class CloudHandler(private val cloudsById: MutableMap<Int, Cloud>) {
         return rainAmount
     }
 
-    /** Removes cloud from map. */
+    /** True if cloud should dissipate (empty, expired, or on village). */
     private fun shouldDissipate(cloud: Cloud): Boolean {
         val expired = if (cloud.maxDuration != -1) cloud.duration >= cloud.maxDuration else false
         return cloud.waterAmount == 0 || expired || cloud.location.category == TileCategory.VILLAGE
