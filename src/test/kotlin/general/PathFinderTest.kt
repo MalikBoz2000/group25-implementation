@@ -39,8 +39,6 @@ class PathFinderTest {
         shape = shape
     )
 
-    private val nextDirIndex: MutableMap<Int, Int> = mutableMapOf()
-
     private fun allowedDirectionsFor(shape: Shape): List<Direction> =
         if (shape == Shape.SQUARE) {
             listOf(Direction.NE, Direction.SE, Direction.SW, Direction.NW) // squares only
@@ -59,21 +57,8 @@ class PathFinderTest {
 
     private fun pickNextFreeDirection(tile: Tile): Direction {
         val allowed = allowedDirectionsFor(tile.shape)
-        val start = nextDirIndex.getOrDefault(tile.id, 0)
-
-        for (offset in allowed.indices) {
-            val d = allowed[(start + offset) % allowed.size]
-            if (d !in tile.neighbors.keys) {
-                nextDirIndex[tile.id] = (start + offset + 1) % allowed.size
-                return d
-            }
-        }
-
-        val d = allowed[start % allowed.size]
-        nextDirIndex[tile.id] = (start + 1) % allowed.size
-        return d
+        return allowed.first { it !in tile.neighbors.keys }
     }
-
     private fun linkUndirected(a: Tile, b: Tile) {
         val dirA = pickNextFreeDirection(a)
         val dirB = pickNextFreeDirection(b)
