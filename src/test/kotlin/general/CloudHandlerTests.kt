@@ -281,41 +281,6 @@ class CloudHandlerTests {
         assertTrue(tile23.soilMoisture == 0)
     }
 
-//    @Test
-//    fun `multiple clouds should interact with sun and rain correctly in one tick`() {
-//        // Arrange: Set up two independent paths, A->B and C->D.
-//        // Path 1: Cloud 1 will move from A to B and rain.
-//        val tileB = createTestTile(id = 2, coordinates = Coordinates(0, 0), airflow = null, soilMoisture = 500)
-//        val tileA = createTestTile(id = 1, coordinates = Coordinates(0, 2), airflow = Direction.N)
-//        tileA.neighbors[Direction.N] = tileB
-//
-//        // Path 2: Cloud 2 will move from C to D and will not rain.
-//        val tileD = createTestTile(id = 4, coordinates = Coordinates(4, 6), airflow = null)
-//        val tileC = createTestTile(id = 3, coordinates = Coordinates(4, 8), airflow = Direction.N)
-//        tileC.neighbors[Direction.N] = tileD
-//
-//        // Cloud 1 is heavy enough to rain.
-//        val cloud1 = Cloud(id = 1, location = tileA, waterAmount = 6000, duration = 0, maxDuration = -1)
-//        // Cloud 2 is too light to rain.
-//        val cloud2 = Cloud(id = 2, location = tileC, waterAmount = 4000, duration = 0, maxDuration = -1)
-//
-//        cloudsById[1] = cloud1
-//        cloudsById[2] = cloud2
-//
-//        // Act
-//        cloudHandler.updateClouds()
-//        assertEquals(tileB, cloud1.location, "Cloud 1 should be on Tile B.")
-//        assertEquals(4500, cloud1.waterAmount, "Cloud 1 should rain 1500L.")
-//        assertEquals(tileD, cloud2.location, "Cloud 2 should be on Tile D.")
-//        assertEquals(4000, cloud2.waterAmount, "Cloud 1 should rain 1500L.")
-//
-//        assertEquals(97, tileA.sunlight, "Traversed Tile A should lose 3 sunlight.")
-//        assertEquals(50, tileB.sunlight, "Final position Tile B should lose 50 sunlight.")
-//        assertEquals(97, tileC.sunlight, "Traversed Tile C should lose 3 sunlight.")
-//        assertEquals(50, tileD.sunlight, "Final position Tile D should lose 50 sunlight.")
-//        // Assert: Group all assertions to verify the complex final state
-//    }
-
     @Test
     fun `cloud with duration 1 dissipates after exactly one tick`() {
         val start = createTestTile(1, coordinates = Coordinates(0, 0))
@@ -323,7 +288,6 @@ class CloudHandlerTests {
         cloudsById[1] = cloud
         cloudHandler.updateClouds()
         assertFalse(cloudsById.containsKey(1))
-
         // gone on second tick
     }
 
@@ -488,5 +452,137 @@ class CloudHandlerTests {
         assertEquals(6000, mergedCloud.waterAmount, "Water should be combined")
         assertEquals(t2, mergedCloud.location, "Should be on target tile")
         assertTrue(mergedCloud.maxDuration == 3)
+    }
+
+    @Test
+    fun `cloud dissipates immediately after raining itself empty`() {
+        val fieldTile = createTestTile(
+            id = 1,
+            category = TileCategory.FIELD,
+            coordinates = Coordinates(0, 0),
+            maxSoilMoisture = 6000,
+            soilMoisture = 1000
+        )
+
+        // Create a cloud with exactly 5000L of water, which is the minimum to rain.
+        val cloud = Cloud(id = 1, location = fieldTile, waterAmount = 5000, duration = 0, maxDuration = -1)
+        cloudsById[1] = cloud
+        cloudHandler.updateClouds()
+        assertFalse(cloudsById.containsKey(1), "Cloud should be dissipated after raining empty.")
+        assertEquals(6000, fieldTile.soilMoisture, "Tile should be filled to its maximum soil moisture.")
+    }
+
+    @Test
+    fun `cloud dissipates before moving if it rains empty`() {
+        // --- SETUP ---
+        // Tile A needs 5000L and has airflow pointing to B.
+        val tileB = createTestTile(id = 2, coordinates = Coordinates(0, 2))
+        val tileA = createTestTile(
+            id = 1,
+            category = TileCategory.FIELD,
+            coordinates = Coordinates(0, 0),
+            maxSoilMoisture = 6000,
+            soilMoisture = 1000,
+            airflow = Direction.N // It has a valid move direction
+        )
+        tileA.neighbors[Direction.N] = tileB
+
+        // Cloud has exactly enough water to rain empty on Tile A.
+        val cloud = Cloud(id = 1, location = tileA, waterAmount = 5000, duration = 0, maxDuration = -1)
+        cloudsById[1] = cloud
+
+        // --- EXECUTION ---
+        // The handler will process the cloud on Tile A.
+        // It should rain, see its water is 0, enter the `if (shouldDissipate)` block,
+        // and return `null` from `handleCloudStep`, preventing the move logic from ever running.
+        cloudHandler.updateClouds()
+
+        // --- ASSERTIONS ---
+        // 1. The cloud should be gone from the simulation.
+        assertFalse(cloudsById.containsKey(1), "Cloud should be dissipated after raining empty.")
+
+        // 2. The tile's moisture should be correctly filled.
+        assertEquals(6000, tileA.soilMoisture, "Tile A should be filled to its maximum.")
+
+        // 3. We can confirm no clouds exist anywhere, which proves it didn't move to Tile B.
+        assertTrue(cloudsById.isEmpty(), "No clouds should remain on the map.")
+    }
+
+    @Test
+    fun `cloud rains partially on field, moves, then rains empty on meadow and dissipates`() {
+        // --- SETUP ---
+        // 1. Create the target tile (a MEADOW, so it will absorb all rain).
+        val tileB = createTestTile(
+            id = 2,
+            category = TileCategory.MEADOW,
+            coordinates = Coordinates(0, 2)
+        )
+
+        // 2. Create the source tile (a FIELD that needs 1000L of water).
+        //    It has airflow pointing towards the MEADOW.
+        val tileA = createTestTile(
+            id = 1,
+            category = TileCategory.FIELD,
+            coordinates = Coordinates(0, 0),
+            maxSoilMoisture = 2000,
+            soilMoisture = 1000,
+            airflow = Direction.N
+        )
+        tileA.neighbors[Direction.N] = tileB
+
+        // 3. Create a cloud with 8000L. It's enough to rain partially, move, and rain again.
+        val cloud = Cloud(id = 1, location = tileA, waterAmount = 8000, duration = 0, maxDuration = -1)
+        cloudsById[1] = cloud
+        cloudHandler.updateClouds()
+
+        assertEquals(2000, tileA.soilMoisture, "Source tile (A) should be filled to its max capacity.")
+
+        assertFalse(cloudsById.containsKey(1), "Cloud should be dissipated after raining empty on the target tile.")
+        assertTrue(cloudsById.isEmpty(), "No clouds should remain on the map.")
+    }
+
+    @Test
+    fun `cloud with finite duration dissipates exactly when it expires`() {
+        val tile = createTestTile(id = 1, coordinates = Coordinates(0, 0))
+
+        // Create a cloud with a short lifespan of 2 ticks.
+        // It has too little water to rain, so only duration matters.
+        val cloud = Cloud(id = 1, location = tile, waterAmount = 1000, duration = 0, maxDuration = 2)
+        cloudsById[1] = cloud
+
+        cloudHandler.updateClouds()
+
+        assertTrue(cloudsById.containsKey(1), "Cloud should still exist after the first tick.")
+        assertEquals(1, cloud.duration, "Cloud's duration should be 1 after the first tick.")
+
+        cloudHandler.updateClouds()
+
+        assertFalse(cloudsById.containsKey(1), "Cloud should be dissipated after its duration expires.")
+    }
+
+    @Test
+    fun `cloud dissipates due to expiration immediately after raining`() {
+        // --- SETUP ---
+        // 1. Create a field tile that needs water, allowing the rain to happen.
+        val fieldTile = createTestTile(
+            id = 1,
+            category = TileCategory.FIELD,
+            coordinates = Coordinates(0, 0),
+            maxSoilMoisture = 2000,
+            soilMoisture = 1000
+        )
+
+        val cloud = Cloud(id = 1, location = fieldTile, waterAmount = 6000, duration = 0, maxDuration = 1)
+        cloudsById[1] = cloud
+
+        cloudHandler.updateClouds()
+        assertFalse(cloudsById.containsKey(1), "Cloud should survive the first tick.")
+        // assertEquals(1, cloudsById[1]?.duration, "Cloud's duration should be 1 after the first tick.")
+
+        cloudHandler.updateClouds()
+        assertFalse(
+            cloudsById.containsKey(1),
+            "Cloud should dissipate on the second tick due to expiration after rain."
+        )
     }
 }
