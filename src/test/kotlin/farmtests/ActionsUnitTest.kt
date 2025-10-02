@@ -12,14 +12,15 @@ import de.unisaarland.cs.se.selab.farm.action.Harvesting
 import de.unisaarland.cs.se.selab.farm.action.Irrigating
 import de.unisaarland.cs.se.selab.farm.action.Mowing
 import de.unisaarland.cs.se.selab.farm.action.Sowing
+import de.unisaarland.cs.se.selab.farm.action.Task
 import de.unisaarland.cs.se.selab.farm.action.Weeding
 import de.unisaarland.cs.se.selab.tile.Coordinates
 import de.unisaarland.cs.se.selab.tile.FieldPlant
 import de.unisaarland.cs.se.selab.tile.Plant
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
-import org.junit.jupiter.api.Assertions
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.assertThrows
 import org.mockito.Mockito.mock
 import kotlin.test.Test
 import kotlin.test.assertNotNull
@@ -56,7 +57,7 @@ class ActionsUnitTest {
             possiblePlants = possiblePlants,
             shed = false,
             shape = shape,
-            neighbors = mutableMapOf()
+            neighbors = mutableMapOf(),
         )
     }
 
@@ -67,10 +68,18 @@ class ActionsUnitTest {
         val tick = 0
 
         Irrigating(tile).execute()
-
-        // Adjust expected delta to your implementation.
-        // For example, if you add +10 but clamp to max, expect 55.
         assertEquals(tile.maxSoilMoisture, tile.soilMoisture)
+    }
+
+    @Test
+    fun `Irrigation on disabled tile`() {
+        val tile = makeTile(category = TileCategory.PLANTATION, soilMoisture = 50, maxSoilMoisture = 80)
+        val plant = PlantationPlant(type = PlantType.APPLE, currentHarvestEstimate = 1000, dead = true, disabled = true)
+        val tick = 1
+
+        Irrigating(tile).execute()
+
+        assertEquals(50, tile.soilMoisture)
     }
 
     // Cutting
@@ -85,6 +94,17 @@ class ActionsUnitTest {
         assertEquals(tick, plant.lastCut)
     }
 
+    @Test
+    fun `Cutting a field plant`() {
+        val plant = FieldPlant(type = PlantType.OAT, currentHarvestEstimate = 100, dead = false)
+        val tile = makeTile(category = TileCategory.FIELD, plant = plant)
+        val tick = 7
+        val ex = assertThrows<IllegalArgumentException> {
+            Cutting(tile, tick).execute()
+        }
+        assertEquals("Cutting requires PlantationPlant", ex.message)
+    }
+
     // Weeding
     @Test
     fun `execute sets lastWeed to tick on field plants`() {
@@ -97,9 +117,21 @@ class ActionsUnitTest {
         assertEquals(tick, plant.lastWeed)
     }
 
+    @Test
+    fun `weeding on plantation plant`() {
+        val plant = PlantationPlant(type = PlantType.APPLE, currentHarvestEstimate = 500, dead = false)
+        val tile = makeTile(category = TileCategory.PLANTATION, plant = plant)
+        val tick = 10
+
+        val ex = assertThrows<IllegalArgumentException> {
+            Weeding(tile, tick).execute()
+        }
+        assertEquals("Weeding requires FieldPlant", ex.message)
+    }
+
     // Mowing
     @Test
-    fun `sets lastMowed to tick on plantation plants`() {
+    fun `set lastMowed to tick on plantation plants`() {
         val plant = PlantationPlant(type = PlantType.GRAPE, currentHarvestEstimate = 800, lastMowed = -1, dead = false)
         val tile = makeTile(category = TileCategory.PLANTATION, plant = plant)
         val tick = 5
@@ -115,7 +147,7 @@ class ActionsUnitTest {
         val tile = makeTile(category = TileCategory.FIELD, plant = plant)
         val tick = 7
 
-        val ex = Assertions.assertThrows(IllegalArgumentException::class.java) {
+        val ex = assertThrows<IllegalArgumentException> {
             Mowing(tile, tick).execute()
         }
         assertEquals("Mowing requires PlantationPlant", ex.message)
@@ -188,47 +220,31 @@ class ActionsUnitTest {
         assertEquals(0, plant.currentHarvestEstimate)
         assertNotNull(tile.plant, "Plantation Plant should not be removed after harvest")
     }
-    /*
 
-
-        @Test
-    fun `sowing with disallowed plant type`() {
-        val type = PlantType.WHEAT
-        val tick = type.periods.sowing.minOrNull() ?: 0
-        val tile = makeTile(TileCategory.FIELD, possiblePlants = setOf(PlantType.POTATO))
-
-        assertThrows<IllegalArgumentException> {
-            Sowing(tile, type, tick).execute()
-        }
-        // Optionally assert message if you have a stable one:
-        // assertEquals("WHEAT not allowed on this tile", ex.message)
-    } // fail but checked in FarmHandler now
-
+    // Task
     @Test
-    fun `cannot sow on a field tile that already has a plant`() {
-        val existing = FieldPlant(type = PlantType.POTATO, currentHarvestEstimate = 100, lastSowed = -1, dead = false)
-        val typeToSow = PlantType.WHEAT
-        val tick = typeToSow.periods.sowing.minOrNull() ?: 0 // valid sow tick
-
-        val tile = makeTile(
-            category = TileCategory.FIELD,
-            plant = existing,
-            possiblePlants = setOf(PlantType.POTATO, typeToSow) // allow WHEAT to isolate the "already has plant" rule
+    fun `Task comparator`() {
+        // Arrange
+        val plantationTile = makeTile(category = TileCategory.PLANTATION)
+        val fieldTile = makeTile(category = TileCategory.FIELD)
+        val tasks = mutableListOf(
+            Task(ActionType.IRRIGATING, PlantType.WHEAT, fieldTile),
+            Task(ActionType.SOWING, PlantType.WHEAT, fieldTile, sowingPlanTick = 10, sowingPlanId = 2),
+            Task(ActionType.HARVESTING, PlantType.APPLE, plantationTile),
+            Task(ActionType.CUTTING, PlantType.APPLE, plantationTile),
+            Task(ActionType.HARVESTING, PlantType.WHEAT, fieldTile),
+            Task(ActionType.SOWING, PlantType.WHEAT, fieldTile, sowingPlanTick = 5, sowingPlanId = 1)
         )
-
-        // Try sowing; implementation may throw or be a no-op. In all cases, the existing plant must remain.
-        try {
-            Sowing(tile, typeToSow, tick).execute()
-        } catch (_: Exception) {
-            // acceptable: throwing is a valid way to prevent overwriting
-        }
-
-        // Verify no overwrite happened
-        val after = tile.plant as FieldPlant
-        assertSame(existing, after, "Existing plant instance should remain on the tile")
-        Assertions.assertEquals(PlantType.POTATO, after.type, "Tile plant type should remain unchanged")
-        Assertions.assertEquals(-1, after.lastSowed, "Existing plant metadata should remain unchanged")
-    } // fail here but checked in FarmHandler now
-
-    */
+        tasks.sort()
+        assertEquals(ActionType.SOWING, tasks[0].actionType)
+        assertEquals(5, tasks[0].sowingPlanTick)
+        assertEquals(ActionType.SOWING, tasks[1].actionType)
+        assertEquals(10, tasks[1].sowingPlanTick)
+        assertEquals(ActionType.HARVESTING, tasks[2].actionType)
+        assertEquals(TileCategory.PLANTATION, tasks[2].tile.category)
+        assertEquals(ActionType.HARVESTING, tasks[3].actionType)
+        assertEquals(TileCategory.FIELD, tasks[3].tile.category)
+        assertEquals(ActionType.CUTTING, tasks[4].actionType)
+        assertEquals(ActionType.IRRIGATING, tasks[5].actionType)
+    }
 }
