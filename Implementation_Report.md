@@ -175,9 +175,3 @@ ChatGPT: checked my code against the specification in case I missed any cases. G
 In case of option 2, add additional sentences in which you provide more details on which tools you used for which specific tasks and to which extent.
 
 We are aware of the potential dangers of using these tools and take full responsibility for any code, documents and other content produced during the group phase.
-
-## Duplicate Names in Git Commits
-
-(Noted here since the mailmap configuration did not resolve the issue.)
-
-### The names **"Sunny"** and **"Sunny Singh"** both refer to the same contributor (susi00002@stud.uni-saarland.de).
