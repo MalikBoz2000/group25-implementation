@@ -70,7 +70,7 @@ For each student, this section should provide a detailed day-by-day timeline of 
 ### Malik
 
 - **Day 1 (18.09.25):** Implemented IncidentHandler and its logic and implemented all incidents logic
--**Day 2 (19.09.25):** fixed all detekt issues for my part and Started writing unit and integration tests for MapParser and created some Maps for tiles to help us in testing valid/invalid 
+- **Day 2 (19.09.25):** fixed all detekt issues for my part and Started writing unit and integration tests for MapParser and created some Maps for tiles to help us in testing valid/invalid 
 - **Day 3 (22.09.25):**  Wrote some System tests and also continue writing integration tests For MapParser to find where are we failing tests on the server
 - **Day 4 (23.09.25):** helped in writing tests and finding edge cases in scenarioParser and FarmParser 
 - **Day 5 (24.09.25):** Started writing unit tests for pathfinder and debugging and also started system tests for first Phase of simulation 
