@@ -428,16 +428,81 @@ class FarmParserTests {
         assertTrue(quickParse(json), "FarmParser should parse plans with a non-field center with sowable neighbors")
     }
 
-//    @Test
-//    fun `non-field center with non-sowable neighbors`() {
-//        val newSp = baseSowingPlan.copy(fields = null, location = 12, radius = 2, plant = PlantType.POTATO)
-//        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(newSp)), baseFarmCopy)
-//        assertFalse(quickParse(json), "FarmParser shouldn't parse a P. w/ non-field center with non-sowable adj.")
-//    }
-
     @Test
     fun `tile has farmid but farm does not have tile`() {
         val json = TestingUtils.farmsJson(baseFarm.copy(farmsteads = listOf(6, 14)), baseFarmCopy)
         assertFalse(quickParse(json), "FarmParser shouldn't parse a P. w/ non-field center with non-sowable adj.")
+    }
+
+    @Test
+    fun `duplicate field id in same farm`() {
+        val farm = baseFarm.copy(fields = listOf(2, 2, 3))
+        val json = TestingUtils.farmsJson(farm, baseFarm)
+        assertFalse(quickParse(json), "FarmParser shouldn't parse a farm with duplicate field ids")
+    }
+
+    @Test
+    fun `field list contains a plantation tile id`() {
+        val farm = baseFarm.copy(fields = listOf(2, 5))
+        val json = TestingUtils.farmsJson(farm, baseFarm)
+        assertFalse(quickParse(json), "FarmParser shouldn't parse a farm with a plantation tile id in the field list")
+    }
+
+    @Test
+    fun `same tile listed as field and plantation`() {
+        val wrongFarm = baseFarm.copy(
+            fields = baseFarm.fields + baseFarm.plantations.first(),
+            plantations = baseFarm.plantations
+        )
+        val json = TestingUtils.farmsJson(wrongFarm, baseFarmCopy)
+        assertFalse(quickParse(json), "FarmParser should reject when a tile is listed in multiple categories")
+    }
+
+    @Test
+    fun `machine on shed of another farm`() {
+        val farm = baseFarm.copy(machines = listOf(baseMachine.copy(location = 37)))
+        val json = TestingUtils.farmsJson(farm, baseFarmCopy)
+        assertFalse(quickParse(json), "FarmParser should reject machines located on sheds not owned by the farm")
+    }
+
+    @Test
+    fun `sowing plan contains fields and location with radius`() {
+        val spConflict = baseSowingPlan.copy(fields = listOf(2, 3), location = 2, radius = 1)
+        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(spConflict)), baseFarmCopy)
+        assertFalse(
+            quickParse(json),
+            "FarmParser should reject sowing plans specifying both fields and location+radius"
+        )
+    }
+
+    @Test
+    fun `sowing plan with non-field center and 0 radius yuelds no fields`() {
+        val spNoFields = baseSowingPlan.copy(fields = null, location = 6, radius = 0) // 6 is a farmstead
+        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(spNoFields)), baseFarmCopy)
+        assertFalse(quickParse(json), "FarmParser should reject plans that resolve to an empty field set")
+    }
+
+    @Test
+    fun `sowing plan fields owned by another farm`() {
+        val spForeignField = baseSowingPlan.copy(fields = listOf(26))
+        val json = TestingUtils.farmsJson(baseFarm.copy(sowingPlans = listOf(spForeignField)), baseFarmCopy)
+        assertFalse(quickParse(json), "FarmParser should reject plans that do not target at least one owned field")
+    }
+
+    @Test
+    fun `machine with duplicate actions and plants`() {
+        val machine = baseMachine.copy(
+            actions = listOf(ActionType.SOWING, ActionType.SOWING),
+            plants = listOf(PlantType.PUMPKIN, PlantType.PUMPKIN)
+        )
+        val json = TestingUtils.farmsJson(baseFarm.copy(machines = listOf(machine)), baseFarmCopy)
+        assertTrue(quickParse(json), "FarmParser should accept duplicate actions/plants as sets")
+    }
+
+    @Test
+    fun `machine name with only whitespace`() {
+        val machine = baseMachine.copy(name = "   ")
+        val json = TestingUtils.farmsJson(baseFarm.copy(machines = listOf(machine)), baseFarmCopy)
+        assertTrue(quickParse(json), "FarmParser should accept machines with whitespace-only names")
     }
 }
