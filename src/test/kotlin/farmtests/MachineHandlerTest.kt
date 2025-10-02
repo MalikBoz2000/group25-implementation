@@ -14,6 +14,7 @@ import de.unisaarland.cs.se.selab.parser.FarmParser
 import de.unisaarland.cs.se.selab.parser.MapParser
 import de.unisaarland.cs.se.selab.parser.SimulationData
 import de.unisaarland.cs.se.selab.tile.Coordinates
+import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tile
 import org.junit.jupiter.api.Test
 import java.nio.file.Files
@@ -403,5 +404,45 @@ class MachineHandlerTest {
     fun `Machine actions IRRIGATING`() {
         assertTrue(newMapParser.parse(newMapJson), "Map parsing failed.")
         assertTrue(newFarmParser.parse(newFarmJson), "Farm parsing failed.")
+
+        val tile = newDataNew.tilesById[1] ?: error("Tile not found.")
+        val farm = newDataNew.farmsById[0] ?: error("Farm not found.") // detekt suggestion
+        val task = Task(ActionType.IRRIGATING, PlantType.APPLE, tile)
+
+        mH.tickActions(farm, mutableListOf(task), 9)
+        assertEquals(1000, newDataNew.tilesById[1]?.soilMoisture)
+    }
+
+    @Test
+    fun `Machine actions Cutting`() {
+        assertTrue(newMapParser.parse(newMapJson), "Map parsing failed.")
+        assertTrue(newFarmParser.parse(newFarmJson), "Farm parsing failed.")
+
+        val tile = newDataNew.tilesById[1] ?: error("Tile not found.")
+        val farm = newDataNew.farmsById[0] ?: error("Farm not found.") // detekt suggestion
+        val task = Task(ActionType.CUTTING, PlantType.APPLE, tile)
+        val tick = PlantType.APPLE.periods.cutting.min()
+        mH.tickActions(farm, mutableListOf(task), tick)
+        val plantTile = newDataNew.tilesById[1]?.plant ?: error("no plant")
+        val appleTile = plantTile as PlantationPlant
+        assertEquals(tick, appleTile.lastCut)
+    }
+
+    @Test
+    fun `Machine actions Mowing`() {
+        assertTrue(newMapParser.parse(newMapJson), "Map parsing failed.")
+        assertTrue(newFarmParser.parse(newFarmJson), "Farm parsing failed.")
+
+        val tile2 = newDataNew.tilesById[2] ?: error("Tile not found.")
+        val tile14 = newDataNew.tilesById[14] ?: error("Tile not found.")
+        val farm = newDataNew.farmsById[1] ?: error("Farm not found.") // detekt suggestion
+        val task1 = Task(ActionType.SOWING, PlantType.WHEAT, tile2)
+        val task2 = Task(ActionType.SOWING, PlantType.WHEAT, tile14)
+        val tick = PlantType.WHEAT.periods.sowing.min()
+        mH.tickActions(farm, mutableListOf(task1, task2), tick)
+        val fieldTile1 = tile2.plant ?: error("no plant")
+        val fieldTile2 = tile14.plant ?: error("no plant")
+        assertEquals(PlantType.WHEAT, fieldTile1.type)
+        assertEquals(PlantType.WHEAT, fieldTile2.type)
     }
 }
