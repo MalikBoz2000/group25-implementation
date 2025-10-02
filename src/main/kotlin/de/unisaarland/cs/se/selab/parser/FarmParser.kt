@@ -248,9 +248,6 @@ class FarmParser(private var data: SimulationData) {
     private fun validateAndCreateMachine(machine: JSONObject): Machine? {
         val location = machine.getInt(JsonKeys.LOCATION)
         val name = machine.getString(JsonKeys.NAME)
-//        if (name.isBlank()) {
-//            return Result.failure(ParserException("name is blank"))
-//        }
         val tile = data.tilesById[location]
             ?: return null
         val actionArray = machine.getJSONArray(JsonKeys.ACTIONS)
@@ -294,10 +291,6 @@ class FarmParser(private var data: SimulationData) {
         plans.forEach { plan ->
             if (plan is JSONObject) {
                 val newPlan = validateAndCreateSowingPlan(plan, farmId) ?: return null
-//                if (newPlan.id in sowingPlansById.keys) {
-//                    return null
-//                }
-//                sowingPlansById[newPlan.id] = newPlan
                 if (newPlan.id in planIdOfFarm) {
                     return null
                 }
@@ -315,9 +308,6 @@ class FarmParser(private var data: SimulationData) {
     private fun validateAndCreateSowingPlan(plan: JSONObject, farmId: Int): SowingPlan? {
         val plant = enumValueOf<PlantType>(plan.getString(JsonKeys.PLANT))
         val tick = plan.getInt(JsonKeys.TICK)
-//        if (tick > maxTick) {
-//            return null
-//        }
 
         if (plan.has(JsonKeys.FIELDS) && (plan.has(JsonKeys.LOCATION) || plan.has(JsonKeys.RADIUS))) {
             return null
@@ -380,30 +370,6 @@ class FarmParser(private var data: SimulationData) {
             }
         return true
     }
-
-//    private fun canPlanBeSowed(
-//        machines: MutableList<Machine>,
-//        plans: MutableMap<Int, MutableList<SowingPlan>>,
-//        tiles: MutableList<Tile>
-//    ): Boolean {
-//        val plantsCanSow = machines
-//            .filter { it.possibleActions.contains(ActionType.SOWING) }
-//            .flatMap { it.possiblePlants }
-//            .toSet()
-//        val fieldsOfFarm = tiles.filter { it.category == TileCategory.FIELD }
-//
-//        plans.flatMap { it.value }
-//            .forEach { plan ->
-//                if (plan.plant !in plantsCanSow || !fieldsOfFarm.containsAll(plan.fields)) {
-//                    return false
-//                }
-//
-//                if (!plan.fields.any { it.possiblePlants?.contains(plan.plant) == true }) {
-//                    return false
-//                }
-//            }
-//        return true
-//    }
 
     /**
      companion objects for Detekt
