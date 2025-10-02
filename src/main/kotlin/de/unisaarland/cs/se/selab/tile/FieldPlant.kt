@@ -3,16 +3,13 @@ package de.unisaarland.cs.se.selab.tile
 import de.unisaarland.cs.se.selab.enums.PlantType
 
 /**
- * Represents farm as in Class diagram.
+ * Represents Field Plant as in Class diagram.
  *
- * @property id A unique integer identifier for each farm.
- * @property name The unique name of the farm.
- * @property tiles A mutable list of [Tile] objects that stores the PlantationTile, FieldTile and
- * MeadowTile instances that the farm owns.
- * @property machines A mutable list of [Machine] objects, representing the machinery
- * available on the farm for various operations.
- * @property sowingPlans A mutable map where the key is the Tick of the Sowing Plan and the value
- * is a mutable list of [SowingPlan] objects.
+ * @property type PlantType can be POTATO/WHEAT/OAT or PUMPKIN.
+ * @property currentHarvestEstimate the current harvest estimate of the plant.
+ * @property dead whether the plant is dead or not due to moisture.
+ * @property lastWeed tick when it was last weed.
+ * @property lastSowed tick when it was last sowed.
  */
 
 data class FieldPlant(
