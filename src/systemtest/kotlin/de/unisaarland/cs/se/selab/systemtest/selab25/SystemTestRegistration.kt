@@ -77,6 +77,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.M
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NineCloudMerge
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NineCloudMergeRadius2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NoInitialVillageNearby
+import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.NoInitialVillageNearby2
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationLateHarvestGrape
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationResetCheck
 import de.unisaarland.cs.se.selab.systemtest.selab25.validationtests.incidents.PlantationResetCheckTick18
@@ -247,6 +248,7 @@ object SystemTestRegistration {
         BeeHappyTest2() to TestType.MUTANT_AND_REF,
         DroughtAndBeeHappyTest() to TestType.MUTANT_AND_REF,
         NoInitialVillageNearby() to TestType.REF,
+        NoInitialVillageNearby2() to TestType.REF,
         DroughtAndBeeHappyTest2() to TestType.REF,
         TakeOverTest() to TestType.MUTANT_AND_REF,
 
