@@ -23,7 +23,7 @@ The "implemented components" column should only include major contributions to t
 - Nahyan: implemented the full FarmHandler class (before divided between 2 others) and, additionally, helping in testing MachineHandler and ScenarioParser as we wanted to test things simultaneously and in pairs.
 - Kaif: Initially i was supposed to test Parser but it was later assigned to Malik.
 - Afonso: Implemented all the classes from the plan, but tested FarmParser and ScenarioParser with their respective Bug fixes. I also created a System to help creating JSON strings for parser tests.
-- Malik: Implemented IncidentHandler and all incidents and started writing unit tests, integration and system tests for parser also Wrote Integration tests for Parser Class (it was not assigned to anyone)
+- Malik: I did unit testing for Coordinates and Pathfinder , also MachineHandler is reassigned to Nahyan but i wrote system tests for FarmAction(MachineHandler)phase
 - Sunny: Implemented EnvironmentHandler previously assigned to Kaif.
 - Li: Implemented Scenario Parser and partial FarmParser, implemented HarvestHandler.
 ---
