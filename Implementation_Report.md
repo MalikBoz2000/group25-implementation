@@ -10,7 +10,7 @@ The "implemented components" column should only include major contributions to t
 | Anshul | MachineHandler (tickActions(), performAction(), getOtherTasks(), getPrioritizedMachine()), ActionType, Action, Harvest, Cutting, Weeding, Mowing, Sowing, Irrigating | Environment Handler (updation of Moisture, updation of global sunlight), CloudHandler (Integration Tests)                                                                               | Code Review & Debugging for Farms and Scenario Parser                                                                   |
 | Afonso | MachineHandler, PathFinder, Main, Config, Simulation, Coordinates, PlantType                                                                                         | FarmParser, ScenarioParser                                                                                                                                                              | Debugging certain elements and creation of internal QoL tool for testing.                                               |
 | Kaif   | Cloud, CloudHandler, Logger, FarmParser                                                                                                                              | IncidentHandler (Unit), FarmHandler (Unit Partial) and System Tests (Cloud Phase, Farm Actions, Incident Phase, Harvest Computation Phase)                                              | Debugged FarmParser (other part) and IncidentHandler (Cloud Creation)                                                   |
-| Li     | Scenario Parser, FarmParser(parse and validate machines and sowingPlans), HarvestHandler                                                                             |                                                                                                                                                                                         |                                                                                                                         |
+| Li     | Scenario Parser, FarmParser(parse and validate machines and sowingPlans), HarvestHandler                                                                             | Simulation(Unit), System Tests (Harvest Estimate Phase )                                                                                                                                                                                                                                 |                                                                                                                         |
 | Malik  | IncidentHandler, Incident, CityExpansion, AnimalAttack, BeeHappy, BrokenMachine, CloudCreation, Drought                                                              | Parser (Integration) MapParser (Unit + Integration), PathFinder (Unit ) Coordinate (Unit),  System Tests (Soil Moisture phase and sunlight , Cloud phase , Incident Phase, Farm Actions | Helping in writing tests in scenarioParser and farmParser and find edge cases , Help in debugging FarmParser ,MapParser |
 | Sunny  | Parser, MapParser, EnvironmentHandler, MachineHandler (move() , unloadStorage() , returnToHome(), findShedToReturn()), CloudHandler (merge(), canMove()), SowingPlan | CloudHandler (Unit), HarvestHandler(Unit), System Tests (Moisture Reduction Phase, Cloud Phase, Farm Actions, Incident Phase, Harvest Computation Phase)                                | Help in debugging CloudHandler, HarvestHandler                                                                          |
 | Nahyan | Tile, Farm, FarmHandler, Plant, FieldPlant, PlantationPlant                                                                                                          | ScenarioParser (Unit + Integration), Harvest, Cutting, Weeding, Mowing, Sowing, Irrigating                                                                                              |                                                                                                                         |
@@ -72,7 +72,14 @@ For each student, this section should provide a detailed day-by-day timeline of 
 - **Day 3:** Added more validation logic for FarmParser and ScenarioParser
 - **Day 4:** Implemented HarvestHandler
 - **Day 5:** Changed the Parser according to the test results
-- 
+- **Day 6:** Continued Changing Parser according to feedback of Code Review. (too strictive)
+- **Day 7:** Wrote some simple system tests to see how does it work
+- **Day 8:** Helped others to find bugs and wrote more system tests about harvest estimate
+- **Day 9:** Helped others to find bugs and wrote more system tests about interplay between harvest estimate and incident
+- **Day 10:** Aimed at the mutants results to write more system tests
+- **Day 11:** Passed enough tests and completed Implementation Report
+
+
 ### Malik
 
 - **Day 1 (18.09.25):** Implemented IncidentHandler and its logic and implemented all incidents logic
@@ -154,6 +161,7 @@ Li used the following tools in the implementation phase:
 
 
 ChatGPT/Gemini: Ask for some general Kotlin syntactical suggestions and clarify the usage of some functions.
+                Ask for help for how to do unit test properly.
 
 **Malik:** 
 
@@ -189,3 +197,11 @@ ChatGPT: checked my code against the specification in case I missed any cases. G
 In case of option 2, add additional sentences in which you provide more details on which tools you used for which specific tasks and to which extent.
 
 We are aware of the potential dangers of using these tools and take full responsibility for any code, documents and other content produced during the group phase.
+
+## Duplicate Names in Git Commits
+
+(Noted here since the mailmap configuration did not resolve the issue.)
+
+### The names **"Sunny"** and **"Sunny Singh"** both refer to the same contributor (susi00002@stud.uni-saarland.de).
+### The names **"TongS"** and **"Li.Tongshuai"** both refer to the same contributor (toli00002@stud.uni-saarland.de).
+
