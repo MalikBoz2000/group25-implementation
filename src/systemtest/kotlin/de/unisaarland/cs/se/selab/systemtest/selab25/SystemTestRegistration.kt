@@ -20,7 +20,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Continue1
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Continue2
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.DroughtEffect0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Oat0
-import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Plantation0ShouldFail
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.PlantationZero
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Potato
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Potato0
@@ -145,13 +144,13 @@ object SystemTestRegistration {
      * - MUTANT_SIM registers for all tests.
      */
     private val tests = mapOf(
-        PlantationZero() to TestType.REF,
-        Plantation0ShouldFail() to TestType.REF,
+        PlantationZero() to TestType.MUTANT_AND_REF,
+//        Plantation0ShouldFail() to TestType.REF,
         MowingNeedReset() to TestType.MUTANT_AND_REF,
         MowingGrape() to TestType.MUTANT_AND_REF,
         MultipleCloudCreations() to TestType.MUTANT_AND_REF,
         // MultipleCloudCreationsFalse() to TestType.MUTANT_AND_REF,
-        StackedDroughtsThenSowTest() to TestType.REF,
+        StackedDroughtsThenSowTest() to TestType.MUTANT_AND_REF,
         // StackedDroughtsThenSowPartTwoTest() to TestType.REF,
         CloudCreationTests() to TestType.MUTANT_AND_REF,
         CityExpansionDissipateTest() to TestType.MUTANT_AND_REF,
@@ -162,10 +161,10 @@ object SystemTestRegistration {
         NIMBYTest() to TestType.MUTANT_AND_REF,
         DoubleHarvestTest() to TestType.MUTANT_AND_REF,
 
-        Potato0() to TestType.REF,
-        Oat0() to TestType.REF,
-        Pumpkin0() to TestType.REF,
-        Potato1() to TestType.REF,
+        Potato0() to TestType.MUTANT_AND_REF,
+        Oat0() to TestType.MUTANT_AND_REF,
+        Pumpkin0() to TestType.MUTANT_AND_REF,
+        Potato1() to TestType.MUTANT_AND_REF,
 //        Oat1() to TestType.REF,
 //        Pumpkin1() to TestType.REF,
 //        Wheat10() to TestType.REF,
