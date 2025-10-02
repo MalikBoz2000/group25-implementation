@@ -13,14 +13,14 @@ The "implemented components" column should only include major contributions to t
 | Li     | Scenario Parser, FarmParser(parse and validate machines and sowingPlans), HarvestHandler                                                                             |                                                                                                                                                                         |                                                                                                                         |
 | Malik  | IncidentHandler, Incident, CityExpansion, AnimalAttack, BeeHappy, BrokenMachine, CloudCreation, Drought                                                              | Parser (Integration) MapParser (Unit + Integration), PathFinder (Unit ) ,   System Tests (Soil Moisture phase and sunlight , Cloud phase , Incident Phase, Farm Actions | Helping in writing tests in scenarioParser and farmParser and find edge cases , Help in debugging FarmParser ,MapParser |
 | Sunny  | Parser, MapParser, EnvironmentHandler, MachineHandler (move() , unloadStorage() , returnToHome(), findShedToReturn()), CloudHandler (merge(), canMove()), SowingPlan | CloudHandler (Unit), HarvestHandler(Unit), System Tests (Moisture Reduction Phase, Cloud Phase, Farm Actions, Incident Phase, Harvest Computation Phase)                | Help in debugging CloudHandler, HarvestHandler                                                                          |
-| Nahyan | Tile, Farm, FarmHandler, Plant, FieldPlant, PlantationPlant                                                                                                          | ScenarioParser (Unit + Integration), Harvest, Cutting, Weeding, Mowing, Sowing, Irrigating, MachineHandler (unit)                                                       | Code review in Scenario Parser and Simulation                                                                           |
+| Nahyan | Tile, Farm, FarmHandler, Plant, FieldPlant, PlantationPlant                                                                                                          | ScenarioParser (Unit + Integration), Harvest, Cutting, Weeding, Mowing, Sowing, Irrigating                                                                              |                                                                                                                         |
 
 ---
 
 ## Adjustments from the Implementation Plan
 
 - [Describe adjustment here, e.g., which tasks took more time or were reassigned]  
-- Nahyan: implemented the full FarmHandler class (before divided between 2 others) and, additionally, helping in testing MachineHandler and ScenarioParser as we wanted to test things simultaneously. System tests covered the rest of the unit tests.
+- Nahyan: implemented the full FarmHandler class and, additionally, helping in testing MachineHandler and ScenarioParser testing as we wanted to test things simultaneously.
 - Kaif: Initially i was supposed to test Parser but it was later assigned to Malik.
 - Afonso: Implemented all the classes from the plan, but tested FarmParser and ScenarioParser with their respective Bug fixes. I also created a System to help creating JSON strings for parser tests.
 - Malik: Implemented IncidentHandler and all incidents and started writing unit tests, integration and system tests for parser also Wrote Integration tests for Parser Class (it was not assigned to anyone)
@@ -102,18 +102,16 @@ For each student, this section should provide a detailed day-by-day timeline of 
 - **Day 11 (02.10.25):** Validated stability of edge cases, and completed the Implementation Report.
 ### Nahyan
 
-- **Day 1 (18.09.25):** Implemented all the data classes and abstract classes. Started the logic for FarmHandler (performFarmActions, mergeLists, getSowingPlan and its helpers)
-- **Day 2 (19.09.25):** Finished the getFarmActions and all of its helper methods.
-- **Day 3 (22.09.25):** Detekt compliance of all logic and going over the code with members implementing MachineHandler. Extra logic in Task class. Started Unit testing Farm actions (sowing, harvesting, ...)  
-- **Day 4 (23.09.25):** Focused on writing unit and integration tests for ScenarioParser since our parsers were failing validation tests. Documentation of code and classes.
-- **Day 5 (24.09.25):** More scenario Parser unit tests and small bug fixes in FarmHandler.
-- **Day 6 (25.09.25):** Started unit testing Machine Handler and wrote more ScenarioParser system tests.
-- **Day 7 (26.09.25):** bug fixes in FarmHandler from testing. Supported bug fixing. Unfortunately, fell sick so could not work more on other tasks.
-- **Day 8 (29.09.25):** Writing system tests to pass OatMilk component test and tests related to Droughts. Some more unit testing on Machine Handler and ScenarioParser since we got told that our parser was too strict.
-- **Day 9 (30.09.25):** Started writing tests that might be Mutant related and system tests for incidents. Bug fixes of FarmHandler from Office Hour.
-- **Day 10 (01.10.25):** Writing system tests mostly to find Mutants and fixing bugs that were found from the Office Hour.
-- **Day 11 (02.10.25):** Finished Unit Testing Machine Handler and Farm Actions (Sowing, Harvesting, Mowing, Irrigating, Cutting, Weeding).
-
+- **Day 1:** Implemented all the data classes and abstract classes. Started the logic for FarmHandler
+- **Day 2:** Finished the getFarmActions and getSowingPlan methods.
+- **Day 3:** Detekt compliance of all logic and going over the code with members implementing MachineHandler.  
+- **Day 4:** Started unit testing all the action subclasses and writing tests for ScenarioParser.
+- **Day 5:** More scenario Parser unit tests and small bug fixes in FarmHandler.
+- **Day 6:** Unit testing Machine Handler and ScenarioParser system tests.
+- **Day 7:** bug fixes in FarmHandler from testing and system tests for Incidents.
+- **Day 8:** Writing system tests to pass OatMilk component test and tests related to Droughts.
+- **Day 9:** Started writing tests specifically to find Mutants
+- **Day 10:** 
 ---
 
 ## Usage of Generative AI
