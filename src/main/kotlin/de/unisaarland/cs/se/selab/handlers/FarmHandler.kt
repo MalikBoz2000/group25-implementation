@@ -203,6 +203,7 @@ class FarmHandler(
      */
     private fun addSowingPlanToTask(plan: SowingPlan, tick: Int, tasks: MutableList<Task>) {
         for (tile in plan.fields) {
+            if (tile.category != TileCategory.FIELD) continue
             if (
                 tile.possiblePlants?.contains(plan.plant) == false || // plantType is in possiblePlants
                 tile.plant != null || // another plant is already planted
