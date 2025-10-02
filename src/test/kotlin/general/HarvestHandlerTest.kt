@@ -130,42 +130,6 @@ class HarvestHandlerTest {
         assertEquals(99900, tile.plant?.currentHarvestEstimate)
     }
 
-//    @Test
-//    fun `missed weeding only - oat with neutral conditions`() {
-//        val tile = createFieldTile(
-//            id = 5,
-//            plantType = PlantType.OAT,
-//            harvestEstimate = 1200000,
-//            soilMoisture = 300,
-//            sunlight = 90
-//        )
-//
-//        tile.missedActions.add(ActionType.WEEDING)
-//
-//        handler.recordPreviousHarvest(listOf(tile))
-//        handler.printMissedActionsAndHarvestEstimate(10)
-//
-//        assertEquals(1080000, tile.plant?.currentHarvestEstimate)
-//    }
-
-    /* @Test
-    fun `potato with late sowing and sunlight damage applies in correct order`() {
-        val tile = createFieldTile(
-            id = 6,
-            plantType = PlantType.POTATO,
-            harvestEstimate = 1000000,
-            soilMoisture = 500,
-            sunlight = 155
-        )
-        val plant = tile.plant as? FieldPlant ?: error("Expected FieldPlant")
-
-        plant.lastSowed = 11
-        handler.recordPreviousHarvest(listOf(tile))
-        handler.printMissedActionsAndHarvestEstimate(11)
-
-        assertEquals(720000, plant.currentHarvestEstimate)
-    } */
-
     @Test
     fun `wheat with sunlight and moisture damage - no late sowing`() {
         val tile = createFieldTile(
@@ -366,32 +330,6 @@ class HarvestHandlerTest {
         )
         assertNotNull(tile.plant, "Plant must still exist.")
     }
-
-//    @Test
-//    fun `WHEAT late harvest total loss at MaxTick plus two (Static Setter)`() {
-//        val initialEstimate = 1000000
-//        val totalLossYearTick = 16 // Target Year Tick: 14 + 2 = 16
-//        val currentSimTick = 0
-//        // val mockFallowTime = 4 // Assuming Config.FALLOW_TIME = 4
-//
-//        // --- SETUP ---
-//        val tile = createFieldTile(2, PlantType.WHEAT, initialEstimate, 450, 1000, 90)
-//        val plant = (tile.plant ?: error("The plant should not be null for this test")) as FieldPlant
-//        tile.missedActions.add(ActionType.HARVESTING)
-//
-//        //  FIX: CONTROL TIME VIA STATIC SETTER
-//        // Setting startYearTick = 16, so getYearTick() returns 16 at Sim Tick 0.
-//        Simulation.startYearTick(totalLossYearTick)
-//
-//        // --- EXECUTION ---
-//        handler.recordPreviousHarvest(listOf(tile))
-//        handler.printMissedActionsAndHarvestEstimate(currentSimTick)
-//
-//        // --- ASSERTIONS ---
-//        // Total Loss effects: harvest=0, plant=null, fallow is set.
-//        assertEquals(0, tile.plant?.currentHarvestEstimate ?: 0, "Harvest should be 0g due to total loss.")
-//        assertNull(tile.plant, "Plant object should be removed.")
-//    }
 
     @Test
     fun `CHERRY late harvest at MaxTick applies 70 percent loss (Static Setter)`() {
@@ -606,46 +544,6 @@ class HarvestHandlerTest {
         assertNotNull(tile.plant, "Plant must still exist.")
     }
 
-    /*
-    @Test
-    fun `GRAPE late harvest last penalty at MaxTick plus three (Static Setter)`() {
-        val initialEstimate = 1000000
-        val maxHarvestYearTick = 17
-        val damageFactor = 0.95
-        val lastPenaltyYearTick = maxHarvestYearTick + 3 // Year Tick 20 (3rd penalty tick)
-        val currentSimTick = 0
-
-        // Calculate expected value after 3 subsequent penalties: 1,000,000 * 0.95 * 0.95 * 0.95
-        val afterTick1 = (initialEstimate * damageFactor).toInt() // 950,000
-        val afterTick2 = (afterTick1 * damageFactor).toInt() // 902,500
-        val expectedFinal = (afterTick2 * damageFactor).toInt() // 857,375
-
-        // --- SETUP ---
-        // Start the test with an estimate that *already* had the previous 2 penalties applied,
-        // but the handler logic must run all 3 times to cover the loop/logic.
-        // Instead, we will simulate the correct logic application directly, checking the cumulative result.
-
-        val tile = createPlantationTile(17, PlantType.GRAPE, initialEstimate)
-        val plant = tile.plant!!
-        tile.missedActions.add(ActionType.HARVESTING)
-
-        // CONTROL TIME: Force getYearTick() to return 20 (3rd penalty tick)
-        Simulation.startYearTick(lastPenaltyYearTick)
-
-        // (This should apply 3 penalties since the check is 'tick in maxHarvestTick until maxHarvestTick + 3') ---
-        handler.recordPreviousHarvest(listOf(tile))
-        handler.printMissedActionsAndHarvestEstimate(currentSimTick)
-
-        // --- ASSERTIONS ---
-        // The handler logic executes the 5% penalty three times progressively.
-        assertEquals(
-            expectedFinal,
-            plant.currentHarvestEstimate,
-            "Harvest should be reduced cumulatively after 3 penalty ticks."
-        )
-        assertNotNull(tile.plant, "Plant must still exist.")
-    }
-*/
     @Test
     fun `GRAPE harvest total loss at MaxTick plus four (Static Setter)`() {
         val initialEstimate = 1000000

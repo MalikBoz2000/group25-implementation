@@ -3,7 +3,6 @@ package de.unisaarland.cs.se.selab.systemtest.selab25.validationtests
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
 
 /**
- * This test is designed to catch the `TwentyEightDaysLater` mutant.
  * The strategy is to schedule a DROUGHT incident for a specific tick (1)
  * and assert that its effects are logged immediately in that same tick.
  * A mutant that delays the incident will cause this test to fail.

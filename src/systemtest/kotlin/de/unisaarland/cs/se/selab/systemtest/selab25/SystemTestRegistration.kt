@@ -230,7 +230,6 @@ object SystemTestRegistration {
         NineCloudMergeRadius2() to TestType.MUTANT_AND_REF,
         DroughtSameTick() to TestType.MUTANT_AND_REF,
         SeperateFarmsTest() to TestType.MUTANT_AND_REF,
-        TestMatlab() to TestType.MUTANT_AND_REF,
 
         // SowingSpecialistTest() to TestType.REF,
         SowingSpecialistTest() to TestType.MUTANT_AND_REF,
