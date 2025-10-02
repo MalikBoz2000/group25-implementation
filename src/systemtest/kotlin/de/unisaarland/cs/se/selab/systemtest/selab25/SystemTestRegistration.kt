@@ -19,7 +19,11 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Continue0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Continue1
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Continue2
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.DroughtEffect0
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Oat0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Potato
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Potato0
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Potato1
+import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Pumpkin0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat0
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat1
 import de.unisaarland.cs.se.selab.systemtest.selab25.harvesttests.Wheat2
@@ -147,9 +151,16 @@ object SystemTestRegistration {
         DifferentSowingTile() to TestType.MUTANT_AND_REF,
         SwissArmyTest() to TestType.REF,
 
-        InvalidFarm1() to TestType.REF,
+        Potato0() to TestType.REF,
+        Oat0() to TestType.REF,
+        Pumpkin0() to TestType.REF,
+        Potato1() to TestType.REF,
+//        Oat1() to TestType.REF,
+//        Pumpkin1() to TestType.REF,
+//        Wheat10() to TestType.REF,
 
         InvalidFarm0() to TestType.MUTANT_AND_REF,
+        InvalidFarm1() to TestType.MUTANT_AND_REF,
         InvalidFarm3() to TestType.MUTANT_AND_REF,
         InvalidFarm4() to TestType.MUTANT_AND_REF,
         Potato() to TestType.MUTANT_AND_REF,

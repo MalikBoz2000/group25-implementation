@@ -8,7 +8,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  */
 class Wheat0 : ExampleSystemTestExtension() {
     override val name = "Sowing Wheat 0"
-    override val description = "Just let wheat grow"
+    override val description = "Just let wheat grow, with all actions missed"
 
     // Paths are relative from the `src/systemtest/resources` directory.
     override val farms = "harvest/wheat1_farms.json"
