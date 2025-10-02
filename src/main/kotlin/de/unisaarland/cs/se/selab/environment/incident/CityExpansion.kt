@@ -65,12 +65,18 @@ class CityExpansion(
 //            .forEach { it.isAvailable = false }
         // do we need to consider it as broken or not ?
         Logger.logIncident(this, mutableListOf(affectedTile))
-        cloudsById.values
+
+        val cloudsToRemove = cloudsById.values
             .filter { it.location == affectedTile }
-            .forEach {
-                Logger.logCloudStuck(it, affectedTile)
-//                cloudsById.remove(it.id)
-                // Logger.logDissipation(it, affectedTile)
+            .map { it.id }
+
+        cloudsToRemove.forEach { cloudId ->
+            val cloud = cloudsById[cloudId]
+            if (cloud != null) {
+                Logger.logCloudStuck(cloud, affectedTile)
+                cloudsById.remove(cloudId) // This is now safe
+                Logger.logDissipation(cloud, affectedTile)
             }
+        }
     }
 }

@@ -41,16 +41,6 @@ class IncidentHandlerTests {
         currentLocation = mock(),
         homeLocation = mock()
     )
-//    private fun createTestCloud(
-//        id: Int,
-//        location: Tile,
-//        waterAmount: Int,
-//        duration: Int,
-//        maxDuration: Int,
-//        moveCount: Int = 0
-//    ): Cloud {
-//        return Cloud(id, location, waterAmount, duration, maxDuration, moveCount)
-//    }
 
     private fun createTestTile(
         id: Int,
@@ -426,27 +416,28 @@ class IncidentHandlerTests {
         assertNull(fieldTile.plant, "No plant anymore")
     }
 
-//    @Test
-//    fun `check city expansion dissipates the cloud on a field tile`() {
-//        val incidentTick = 5
-//        val fieldTile = createTestTile(1, TileCategory.FIELD, Coordinates(0, 0), fallowUntil = -1)
-//        val cloud = createTestCloud(1, fieldTile, 400, 3, 10, 2)
-//        cloudsById[1] = cloud
-//
-//        val incident = CityExpansion(
-//            id = 1,
-//            tick = incidentTick,
-//            location = fieldTile,
-//            incidentType = IncidentType.CITY_EXPANSION,
-//            cloudsById = cloudsById,
-//            farmsById = farmsById
-//        )
-//        val handler = IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident)))
-//
-//        // cloud should dissipate and cloudsById should be empty
-//        handler.executeIncident(incidentTick)
-//        assertTrue(cloudsById.isEmpty(), "Cloud should dissipate.")
-//    }
+    @Test
+    fun `check city expansion dissipates the cloud on a field tile`() {
+        val incidentTick = 5
+        val fieldTile = createTestTile(1, TileCategory.FIELD, Coordinates(0, 0), fallowUntil = -1)
+        createTestTile(2, TileCategory.VILLAGE, Coordinates(0, 2), fallowUntil = -1)
+        val cloud = Cloud(1, fieldTile, 4000, 0, -1) // for validation purposes
+        cloudsById[1] = cloud
+
+        val incident = CityExpansion(
+            id = 1,
+            tick = incidentTick,
+            location = fieldTile,
+            incidentType = IncidentType.CITY_EXPANSION,
+            cloudsById = cloudsById,
+            farmsById = farmsById
+        )
+        val handler = IncidentHandler(mutableMapOf(incidentTick to mutableListOf(incident)))
+
+        // cloud should dissipate and cloudsById should be empty
+        handler.executeIncident(incidentTick)
+        assertTrue(cloudsById.isEmpty(), "Cloud should dissipate.")
+    }
 
     @Test
     fun `check machine on new tile remains available`() {
